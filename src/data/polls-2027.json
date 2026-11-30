@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-26",
+  "asOf": "2026-11-30",
   "electionDate": "2027-04-18",
   "windowDays": 21,
   "collection": {
@@ -1106,6 +1106,127 @@
   ],
   "polls": [
     {
+      "id": "cluster17-20261126",
+      "origin": "wikipedia",
+      "institute": "Cluster17",
+      "sponsor": "Non indiqué",
+      "fieldwork": {
+        "start": "2026-11-24",
+        "end": "2026-11-26"
+      },
+      "sampleSize": 1534,
+      "sources": [
+        {
+          "label": "Synthèse de l’institut",
+          "url": "https://cluster17.com/sondage-exclusif-pour-politico-presidentielle-2027-david-lisnard-se-place-en-troisieme-homme-devant-edouard-philippe/",
+          "kind": "synthese"
+        },
+        {
+          "label": "Notice (Commission des sondages)",
+          "url": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2430",
+          "kind": "notice"
+        },
+        {
+          "label": "Publication",
+          "url": "https://cluster17.com/wp-content/uploads/2026/11/Sondage_Cluster17_ITV_P2027-_Politico_Novembre.pdf"
+        },
+        {
+          "label": "Wikipedia – liste des sondages",
+          "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+        }
+      ],
+      "note": "Repris de Wikipedia : chiffres non revérifiés.",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "label": "Philippe",
+          "scores": {
+            "arthaud": 0.5,
+            "melenchon": 22,
+            "roussel": 2.5,
+            "tondelier": 2.5,
+            "glucksmann": 13,
+            "philippe": 15.5,
+            "dupont-aignan": 3.5,
+            "lepen": 35,
+            "zemmour": 5.5
+          }
+        },
+        {
+          "id": "H2",
+          "label": "Lisnard",
+          "scores": {
+            "arthaud": 1,
+            "melenchon": 22,
+            "roussel": 2.5,
+            "tondelier": 2.5,
+            "glucksmann": 15,
+            "lisnard": 18,
+            "dupont-aignan": 3,
+            "lepen": 33,
+            "zemmour": 3
+          }
+        },
+        {
+          "id": "H3",
+          "label": "Philippe, Lisnard",
+          "scores": {
+            "arthaud": 0.5,
+            "melenchon": 21,
+            "roussel": 2,
+            "tondelier": 2.5,
+            "glucksmann": 11,
+            "philippe": 12,
+            "lisnard": 14,
+            "dupont-aignan": 3,
+            "lepen": 31,
+            "zemmour": 3
+          }
+        },
+        {
+          "id": "H4",
+          "label": "Attal, Philippe, Villepin, Retailleau, Lisnard",
+          "scores": {
+            "arthaud": 0.5,
+            "melenchon": 21,
+            "roussel": 2,
+            "tondelier": 2,
+            "glucksmann": 10,
+            "attal": 2.5,
+            "philippe": 8.5,
+            "villepin": 3,
+            "retailleau": 5.5,
+            "lisnard": 11,
+            "dupont-aignan": 2.5,
+            "lepen": 29,
+            "zemmour": 2.5
+          }
+        },
+        {
+          "id": "H5",
+          "label": "Attal, Philippe, Villepin, Retailleau, Lisnard, Riner, Polony, Asselineau",
+          "scores": {
+            "arthaud": 0.5,
+            "melenchon": 20,
+            "roussel": 2,
+            "tondelier": 2,
+            "glucksmann": 9,
+            "attal": 2.5,
+            "philippe": 8,
+            "villepin": 3,
+            "retailleau": 5,
+            "lisnard": 10,
+            "dupont-aignan": 2,
+            "lepen": 28.5,
+            "zemmour": 2,
+            "riner": 2,
+            "polony": 2,
+            "asselineau": 1.5
+          }
+        }
+      ]
+    },
+    {
       "id": "opinionway-20261126",
       "origin": "wikipedia",
       "institute": "OpinionWay",
@@ -1252,7 +1373,7 @@
         "start": "2026-11-12",
         "end": "2026-11-17"
       },
-      "sampleSize": 952,
+      "sampleSize": 644,
       "sources": [
         {
           "label": "Notice (Commission des sondages)",
@@ -1268,7 +1389,6 @@
       "hypotheses": [
         {
           "id": "H1",
-          "label": "Tondelier, Attal, Philippe, Retailleau, Lisnard",
           "scores": {
             "arthaud": 1,
             "melenchon": 19,
@@ -1286,7 +1406,6 @@
         },
         {
           "id": "H2",
-          "label": "Tondelier, Attal, Retailleau, Lisnard",
           "scores": {
             "arthaud": 1,
             "melenchon": 19,
@@ -1303,7 +1422,6 @@
         },
         {
           "id": "H3",
-          "label": "Tondelier, Philippe, Retailleau, Lisnard",
           "scores": {
             "arthaud": 1,
             "melenchon": 19,
@@ -1320,7 +1438,6 @@
         },
         {
           "id": "H4",
-          "label": "Philippe",
           "scores": {
             "arthaud": 1,
             "melenchon": 22,
@@ -1334,7 +1451,6 @@
         },
         {
           "id": "H5",
-          "label": "Tondelier, Attal, Philippe, Villepin, Retailleau, Lisnard, Riner",
           "scores": {
             "arthaud": 1,
             "melenchon": 17,
@@ -1503,7 +1619,7 @@
         "start": "2026-11-12",
         "end": "2026-11-13"
       },
-      "sampleSize": 1500,
+      "sampleSize": 1076,
       "sources": [
         {
           "label": "Synthèse de l’institut",
@@ -1524,7 +1640,6 @@
       "hypotheses": [
         {
           "id": "H1",
-          "label": "Tondelier, Philippe, Villepin",
           "scores": {
             "arthaud": 0.5,
             "melenchon": 17,
@@ -1541,7 +1656,6 @@
         },
         {
           "id": "H2",
-          "label": "Tondelier, Attal, Villepin",
           "scores": {
             "arthaud": 1,
             "melenchon": 17.5,
@@ -1558,7 +1672,7 @@
         },
         {
           "id": "H3",
-          "label": "Tondelier, Attal, Philippe",
+          "label": "Tondelier, Philippe",
           "scores": {
             "arthaud": 0.5,
             "melenchon": 17.5,
@@ -1575,7 +1689,7 @@
         },
         {
           "id": "H4",
-          "label": "Attal, Lisnard, Ruffin",
+          "label": "Lisnard, Ruffin",
           "scores": {
             "arthaud": 0.5,
             "melenchon": 17.5,
@@ -1592,7 +1706,6 @@
         },
         {
           "id": "H5",
-          "label": "Philippe, Lisnard",
           "scores": {
             "arthaud": 0.5,
             "melenchon": 18.5,
@@ -1608,7 +1721,6 @@
         },
         {
           "id": "H6",
-          "label": "Tondelier, Attal, Philippe, Lisnard, Polony, Riner",
           "scores": {
             "arthaud": 0.5,
             "melenchon": 17,
@@ -1624,111 +1736,6 @@
             "zemmour": 3,
             "polony": 1.5,
             "riner": 4.5
-          }
-        }
-      ]
-    },
-    {
-      "id": "cluster17-20261110",
-      "origin": "wikipedia",
-      "institute": "Cluster17",
-      "sponsor": "Politico",
-      "fieldwork": {
-        "start": "2026-11-09",
-        "end": "2026-11-10"
-      },
-      "sampleSize": 1164,
-      "sources": [
-        {
-          "label": "Synthèse de l’institut",
-          "url": "https://cluster17.com/wp-content/uploads/2026/11/Sondage_Cluster17_ITV_P2027-Politico.pdf",
-          "kind": "synthese"
-        },
-        {
-          "label": "Notice (Commission des sondages)",
-          "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10368-pres-iv-cluster17-politico-11-novembre.pdf",
-          "kind": "notice"
-        },
-        {
-          "label": "Wikipedia – liste des sondages",
-          "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
-        }
-      ],
-      "note": "Repris de Wikipedia : chiffres non revérifiés.",
-      "hypotheses": [
-        {
-          "id": "H1",
-          "label": "Philippe",
-          "scores": {
-            "arthaud": 0.5,
-            "melenchon": 20,
-            "roussel": 2,
-            "tondelier": 1.5,
-            "glucksmann": 11,
-            "philippe": 13.5,
-            "retailleau": 5,
-            "lisnard": 10,
-            "dupont-aignan": 3,
-            "lepen": 30.5,
-            "zemmour": 3
-          }
-        },
-        {
-          "id": "H2",
-          "label": "Attal",
-          "scores": {
-            "arthaud": 0.5,
-            "melenchon": 20.5,
-            "roussel": 2,
-            "tondelier": 1.5,
-            "glucksmann": 11.5,
-            "attal": 11,
-            "retailleau": 6,
-            "lisnard": 10,
-            "dupont-aignan": 3,
-            "lepen": 31,
-            "zemmour": 3
-          }
-        },
-        {
-          "id": "H3",
-          "label": "Lagarde",
-          "scores": {
-            "arthaud": 0.5,
-            "melenchon": 20.5,
-            "roussel": 2.5,
-            "tondelier": 1.5,
-            "glucksmann": 10,
-            "retailleau": 5.5,
-            "lisnard": 10,
-            "dupont-aignan": 2,
-            "lepen": 30.5,
-            "zemmour": 3,
-            "lagarde": 14
-          }
-        },
-        {
-          "id": "H4",
-          "label": "Attal, Philippe, Villepin, Asselineau, Lagarde, Polony, Riner, Ruffin",
-          "scores": {
-            "arthaud": 0.5,
-            "melenchon": 19,
-            "roussel": 1.5,
-            "tondelier": 1,
-            "glucksmann": 8,
-            "attal": 2,
-            "philippe": 8,
-            "villepin": 1,
-            "retailleau": 5,
-            "lisnard": 8,
-            "dupont-aignan": 2,
-            "lepen": 27,
-            "zemmour": 2,
-            "asselineau": 1,
-            "lagarde": 8,
-            "polony": 2.5,
-            "riner": 2,
-            "ruffin": 1.5
           }
         }
       ]
@@ -1956,7 +1963,7 @@
         "start": "2026-11-18",
         "end": "2026-11-19"
       },
-      "sampleSize": 2088,
+      "sampleSize": 1208,
       "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10393-pres-iv-vague-10-toluna-harris-interactive-23-novembre.pdf",
       "scores": {
         "melenchon": 35,
@@ -1971,7 +1978,7 @@
         "start": "2026-11-12",
         "end": "2026-11-17"
       },
-      "sampleSize": 952,
+      "sampleSize": 542,
       "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
       "scores": {
         "attal": 45,
@@ -1986,7 +1993,7 @@
         "start": "2026-11-12",
         "end": "2026-11-17"
       },
-      "sampleSize": 952,
+      "sampleSize": 569,
       "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
       "scores": {
         "glucksmann": 42,
@@ -2001,7 +2008,7 @@
         "start": "2026-11-12",
         "end": "2026-11-17"
       },
-      "sampleSize": 952,
+      "sampleSize": 516,
       "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
       "scores": {
         "melenchon": 37,
@@ -2016,7 +2023,7 @@
         "start": "2026-11-12",
         "end": "2026-11-17"
       },
-      "sampleSize": 952,
+      "sampleSize": 552,
       "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
       "scores": {
         "philippe": 46,
@@ -2031,7 +2038,7 @@
         "start": "2026-11-12",
         "end": "2026-11-17"
       },
-      "sampleSize": 952,
+      "sampleSize": 395,
       "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
       "scores": {
         "melenchon": 39,
@@ -2046,7 +2053,7 @@
         "start": "2026-11-12",
         "end": "2026-11-13"
       },
-      "sampleSize": 1500,
+      "sampleSize": 952,
       "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
       "scores": {
         "glucksmann": 45,
@@ -2061,7 +2068,7 @@
         "start": "2026-11-12",
         "end": "2026-11-13"
       },
-      "sampleSize": 1500,
+      "sampleSize": 847,
       "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
       "scores": {
         "melenchon": 31.5,
@@ -2076,7 +2083,7 @@
         "start": "2026-11-12",
         "end": "2026-11-13"
       },
-      "sampleSize": 1500,
+      "sampleSize": 918,
       "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
       "scores": {
         "philippe": 45,
