@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-02",
+  "asOf": "2026-12-03",
   "electionDate": "2027-04-18",
   "windowDays": 21,
   "collection": {
@@ -1123,12 +1123,8 @@
         },
         {
           "label": "Notice (Commission des sondages)",
-          "url": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2431",
+          "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
           "kind": "notice"
-        },
-        {
-          "label": "Publication",
-          "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf"
         },
         {
           "label": "Wikipedia – liste des sondages",
@@ -1348,7 +1344,7 @@
         },
         {
           "id": "H5",
-          "label": "Attal, Philippe, Villepin, Retailleau, Lisnard, Riner, Polony, Asselineau",
+          "label": "Attal, Philippe, Villepin, Retailleau, Lisnard, Asselineau, Polony, Riner",
           "scores": {
             "arthaud": 0.5,
             "melenchon": 20,
@@ -1363,9 +1359,9 @@
             "dupont-aignan": 2,
             "lepen": 28.5,
             "zemmour": 2,
-            "riner": 2,
+            "asselineau": 1.5,
             "polony": 2,
-            "asselineau": 1.5
+            "riner": 2
           }
         }
       ]
@@ -1388,6 +1384,11 @@
         },
         {
           "label": "Notice (Commission des sondages)",
+          "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10406-pres-barometre-de-l-election-vague-1-opinionway-2-decembre.pdf",
+          "kind": "notice"
+        },
+        {
+          "label": "Notice (Commission des sondages)",
           "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
           "kind": "notice"
         },
@@ -1400,6 +1401,25 @@
       "hypotheses": [
         {
           "id": "H1",
+          "scores": {
+            "arthaud": 1,
+            "melenchon": 16,
+            "roussel": 2,
+            "tondelier": 2,
+            "glucksmann": 10,
+            "attal": 5,
+            "philippe": 7,
+            "villepin": 3,
+            "retailleau": 4,
+            "lisnard": 11,
+            "dupont-aignan": 1,
+            "lepen": 33,
+            "zemmour": 3,
+            "riner": 2
+          }
+        },
+        {
+          "id": "H2",
           "scores": {
             "arthaud": 1,
             "melenchon": 16,
@@ -1917,7 +1937,7 @@
         "end": "2026-11-30"
       },
       "sampleSize": 1694,
-      "url": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2431",
+      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
       "scores": {
         "attal": 40,
         "lepen": 60
@@ -1932,7 +1952,7 @@
         "end": "2026-11-30"
       },
       "sampleSize": 1694,
-      "url": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2431",
+      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
       "scores": {
         "glucksmann": 41,
         "lepen": 59
@@ -1947,7 +1967,7 @@
         "end": "2026-11-30"
       },
       "sampleSize": 1694,
-      "url": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2431",
+      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
       "scores": {
         "lisnard": 47,
         "lepen": 53
@@ -1962,7 +1982,7 @@
         "end": "2026-11-30"
       },
       "sampleSize": 1694,
-      "url": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2431",
+      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
       "scores": {
         "melenchon": 32,
         "lepen": 68
@@ -1977,7 +1997,7 @@
         "end": "2026-11-30"
       },
       "sampleSize": 1694,
-      "url": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2431",
+      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
       "scores": {
         "philippe": 43,
         "lepen": 57
@@ -1992,7 +2012,7 @@
         "end": "2026-11-30"
       },
       "sampleSize": 1694,
-      "url": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2431",
+      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
       "scores": {
         "retailleau": 39,
         "lepen": 61
