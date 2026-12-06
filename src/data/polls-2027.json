@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-06",
   "electionDate": "2027-04-18",
   "windowDays": 21,
   "collection": {
@@ -1106,6 +1106,143 @@
   ],
   "polls": [
     {
+      "id": "harris-interactive-toluna-20261203",
+      "origin": "wikipedia",
+      "institute": "Harris Interactive (Toluna)",
+      "sponsor": "Non indiqué",
+      "fieldwork": {
+        "start": "2026-12-02",
+        "end": "2026-12-03"
+      },
+      "sampleSize": 2103,
+      "sources": [
+        {
+          "label": "Publication",
+          "url": "https://tolunacorporate.com/wp-content/uploads/2026/12/Rapport-Toluna-Harris-Interactive-Barometre-Presidentielle-2027-Vague-11-M6-RTL-LExpress-7-decembre-2026-1.pdf"
+        },
+        {
+          "label": "Wikipedia – liste des sondages",
+          "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+        }
+      ],
+      "note": "Repris de Wikipedia : chiffres non revérifiés.",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "label": "Tondelier, Attal, Philippe",
+          "scores": {
+            "arthaud": 1,
+            "melenchon": 17,
+            "roussel": 1,
+            "tondelier": 1,
+            "glucksmann": 9,
+            "attal": 5,
+            "philippe": 6,
+            "villepin": 2,
+            "retailleau": 4,
+            "lisnard": 16,
+            "dupont-aignan": 1,
+            "lepen": 31,
+            "zemmour": 5,
+            "riner": 1
+          }
+        },
+        {
+          "id": "H2",
+          "label": "Attal, Philippe",
+          "scores": {
+            "arthaud": 1,
+            "melenchon": 17,
+            "roussel": 1,
+            "glucksmann": 10,
+            "attal": 5,
+            "philippe": 6,
+            "villepin": 2,
+            "retailleau": 4,
+            "lisnard": 16,
+            "dupont-aignan": 1,
+            "lepen": 31,
+            "zemmour": 5,
+            "riner": 1
+          }
+        },
+        {
+          "id": "H3",
+          "label": "Tondelier, Philippe",
+          "scores": {
+            "arthaud": 1,
+            "melenchon": 18,
+            "roussel": 1,
+            "tondelier": 1,
+            "glucksmann": 10,
+            "philippe": 8,
+            "villepin": 2,
+            "retailleau": 3,
+            "lisnard": 18,
+            "dupont-aignan": 1,
+            "lepen": 32,
+            "zemmour": 4,
+            "riner": 1
+          }
+        },
+        {
+          "id": "H4",
+          "label": "Philippe",
+          "scores": {
+            "arthaud": 1,
+            "melenchon": 18,
+            "roussel": 2,
+            "glucksmann": 10,
+            "philippe": 8,
+            "villepin": 2,
+            "retailleau": 4,
+            "lisnard": 17,
+            "dupont-aignan": 1,
+            "lepen": 32,
+            "zemmour": 4,
+            "riner": 1
+          }
+        },
+        {
+          "id": "H5",
+          "label": "Tondelier, Attal",
+          "scores": {
+            "arthaud": 1,
+            "melenchon": 17,
+            "roussel": 2,
+            "tondelier": 1,
+            "glucksmann": 11,
+            "attal": 6,
+            "villepin": 2,
+            "retailleau": 5,
+            "lisnard": 16,
+            "dupont-aignan": 1,
+            "lepen": 33,
+            "zemmour": 4,
+            "riner": 1
+          }
+        },
+        {
+          "id": "H6",
+          "label": "Attal",
+          "scores": {
+            "arthaud": 1,
+            "melenchon": 18,
+            "roussel": 2,
+            "glucksmann": 11,
+            "attal": 6,
+            "villepin": 2,
+            "retailleau": 4,
+            "lisnard": 17,
+            "dupont-aignan": 1,
+            "lepen": 33,
+            "zemmour": 4,
+            "riner": 1
+          }
+        }
+      ]
+    },
+    {
       "id": "ifop-fiducial-20261130",
       "origin": "wikipedia",
       "institute": "Ifop-Fiducial",
@@ -1436,94 +1573,6 @@
             "zemmour": 3,
             "bouamrane": 0.5,
             "riner": 2
-          }
-        }
-      ]
-    },
-    {
-      "id": "harris-interactive-toluna-20261119",
-      "origin": "wikipedia",
-      "institute": "Harris Interactive (Toluna)",
-      "sponsor": "Non indiqué",
-      "fieldwork": {
-        "start": "2026-11-18",
-        "end": "2026-11-19"
-      },
-      "sampleSize": 2088,
-      "sources": [
-        {
-          "label": "Synthèse de l’institut",
-          "url": "https://tolunacorporate.com/fr/intentions-de-vote-a-lelection-presidentielle-2027-vague-10/",
-          "kind": "synthese"
-        },
-        {
-          "label": "Notice (Commission des sondages)",
-          "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10393-pres-iv-vague-10-toluna-harris-interactive-23-novembre.pdf",
-          "kind": "notice"
-        },
-        {
-          "label": "Wikipedia – liste des sondages",
-          "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
-        }
-      ],
-      "note": "Repris de Wikipedia : chiffres non revérifiés.",
-      "hypotheses": [
-        {
-          "id": "H1",
-          "label": "Attal, Philippe",
-          "scores": {
-            "arthaud": 1,
-            "melenchon": 18,
-            "roussel": 1,
-            "tondelier": 1,
-            "glucksmann": 11,
-            "attal": 4,
-            "philippe": 9,
-            "villepin": 1,
-            "retailleau": 4,
-            "lisnard": 11,
-            "dupont-aignan": 1,
-            "lepen": 31,
-            "zemmour": 3,
-            "riner": 4
-          }
-        },
-        {
-          "id": "H2",
-          "label": "Philippe",
-          "scores": {
-            "arthaud": 1,
-            "melenchon": 19,
-            "roussel": 1,
-            "tondelier": 1,
-            "glucksmann": 11,
-            "philippe": 10,
-            "villepin": 2,
-            "retailleau": 4,
-            "lisnard": 11,
-            "dupont-aignan": 1,
-            "lepen": 31,
-            "zemmour": 4,
-            "riner": 4
-          }
-        },
-        {
-          "id": "H3",
-          "label": "Attal",
-          "scores": {
-            "arthaud": 1,
-            "melenchon": 19,
-            "roussel": 1,
-            "tondelier": 2,
-            "glucksmann": 11,
-            "attal": 7,
-            "villepin": 2,
-            "retailleau": 5,
-            "lisnard": 12,
-            "dupont-aignan": 1,
-            "lepen": 30,
-            "zemmour": 4,
-            "riner": 5
           }
         }
       ]
@@ -1930,6 +1979,36 @@
   "secondRoundPolls": [
     {
       "origin": "wikipedia",
+      "institute": "Harris Interactive (Toluna)",
+      "sponsor": "Non indiqué",
+      "fieldwork": {
+        "start": "2026-12-02",
+        "end": "2026-12-03"
+      },
+      "sampleSize": 2103,
+      "url": "https://tolunacorporate.com/wp-content/uploads/2026/12/Rapport-Toluna-Harris-Interactive-Barometre-Presidentielle-2027-Vague-11-M6-RTL-LExpress-7-decembre-2026-1.pdf",
+      "scores": {
+        "lisnard": 50,
+        "lepen": 50
+      }
+    },
+    {
+      "origin": "wikipedia",
+      "institute": "Harris Interactive (Toluna)",
+      "sponsor": "Non indiqué",
+      "fieldwork": {
+        "start": "2026-12-02",
+        "end": "2026-12-03"
+      },
+      "sampleSize": 2103,
+      "url": "https://tolunacorporate.com/wp-content/uploads/2026/12/Rapport-Toluna-Harris-Interactive-Barometre-Presidentielle-2027-Vague-11-M6-RTL-LExpress-7-decembre-2026-1.pdf",
+      "scores": {
+        "melenchon": 31,
+        "lepen": 69
+      }
+    },
+    {
+      "origin": "wikipedia",
       "institute": "Ifop-Fiducial",
       "sponsor": "Non indiqué",
       "fieldwork": {
@@ -2076,21 +2155,6 @@
       "scores": {
         "philippe": 41,
         "lepen": 59
-      }
-    },
-    {
-      "origin": "wikipedia",
-      "institute": "Harris Interactive (Toluna)",
-      "sponsor": "Non indiqué",
-      "fieldwork": {
-        "start": "2026-11-18",
-        "end": "2026-11-19"
-      },
-      "sampleSize": 1208,
-      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10393-pres-iv-vague-10-toluna-harris-interactive-23-novembre.pdf",
-      "scores": {
-        "melenchon": 35,
-        "lepen": 65
       }
     },
     {
