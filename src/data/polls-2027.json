@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-06",
+  "asOf": "2026-12-07",
   "electionDate": "2027-04-18",
   "windowDays": 21,
   "collection": {
@@ -1109,7 +1109,7 @@
       "id": "harris-interactive-toluna-20261203",
       "origin": "wikipedia",
       "institute": "Harris Interactive (Toluna)",
-      "sponsor": "Non indiqué",
+      "sponsor": "RTL",
       "fieldwork": {
         "start": "2026-12-02",
         "end": "2026-12-03"
@@ -1117,8 +1117,14 @@
       "sampleSize": 2103,
       "sources": [
         {
-          "label": "Publication",
-          "url": "https://tolunacorporate.com/wp-content/uploads/2026/12/Rapport-Toluna-Harris-Interactive-Barometre-Presidentielle-2027-Vague-11-M6-RTL-LExpress-7-decembre-2026-1.pdf"
+          "label": "Synthèse de l’institut",
+          "url": "https://tolunacorporate.com/fr/intentions-de-vote-a-lelection-presidentielle-2027-vague-11/",
+          "kind": "synthese"
+        },
+        {
+          "label": "Notice (Commission des sondages)",
+          "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf",
+          "kind": "notice"
         },
         {
           "label": "Wikipedia – liste des sondages",
@@ -1243,6 +1249,123 @@
       ]
     },
     {
+      "id": "ipsos-bva-20261203",
+      "origin": "wikipedia",
+      "institute": "Ipsos BVA",
+      "sponsor": "Non indiqué",
+      "fieldwork": {
+        "start": "2026-11-26",
+        "end": "2026-12-03"
+      },
+      "sampleSize": 12490,
+      "sources": [
+        {
+          "label": "Publication",
+          "url": "https://www.ipsos.com/sites/default/files/ct/news/documents/2026-12/enquete-electorale-francaise-2026-vague-4-rapport-complet-web.pdf"
+        },
+        {
+          "label": "Wikipedia – liste des sondages",
+          "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+        }
+      ],
+      "note": "Repris de Wikipedia : chiffres non revérifiés.",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "label": "Attal, Philippe, Retailleau, Lisnard, Polony",
+          "scores": {
+            "arthaud": 0.5,
+            "melenchon": 17.5,
+            "roussel": 2,
+            "tondelier": 2.5,
+            "glucksmann": 11,
+            "attal": 3,
+            "philippe": 7.5,
+            "villepin": 2.5,
+            "retailleau": 3,
+            "lisnard": 13.5,
+            "dupont-aignan": 2,
+            "lepen": 29.5,
+            "zemmour": 3,
+            "polony": 1,
+            "riner": 1.5
+          }
+        },
+        {
+          "id": "H2",
+          "label": "Philippe, Lisnard",
+          "scores": {
+            "arthaud": 0.5,
+            "melenchon": 17.5,
+            "roussel": 2,
+            "tondelier": 3,
+            "glucksmann": 12,
+            "philippe": 9.5,
+            "villepin": 3,
+            "lisnard": 15.5,
+            "dupont-aignan": 2,
+            "lepen": 30,
+            "zemmour": 3,
+            "riner": 2
+          }
+        },
+        {
+          "id": "H3",
+          "label": "Attal, Lisnard",
+          "scores": {
+            "arthaud": 0.5,
+            "melenchon": 17.5,
+            "roussel": 2,
+            "tondelier": 3,
+            "glucksmann": 13,
+            "attal": 6,
+            "villepin": 3.5,
+            "lisnard": 17,
+            "dupont-aignan": 2,
+            "lepen": 30.5,
+            "zemmour": 3,
+            "riner": 2
+          }
+        },
+        {
+          "id": "H4",
+          "label": "Philippe, Retailleau",
+          "scores": {
+            "arthaud": 0.5,
+            "melenchon": 17.5,
+            "roussel": 2,
+            "tondelier": 3,
+            "glucksmann": 13,
+            "philippe": 12,
+            "villepin": 3.5,
+            "retailleau": 7,
+            "dupont-aignan": 2,
+            "lepen": 33.5,
+            "zemmour": 3.5,
+            "riner": 2.5
+          }
+        },
+        {
+          "id": "H5",
+          "label": "Attal, Retailleau",
+          "scores": {
+            "arthaud": 0.5,
+            "melenchon": 17.5,
+            "roussel": 2,
+            "tondelier": 3,
+            "glucksmann": 14,
+            "attal": 7.5,
+            "villepin": 4,
+            "retailleau": 9,
+            "dupont-aignan": 2,
+            "lepen": 34,
+            "zemmour": 3.5,
+            "riner": 3
+          }
+        }
+      ]
+    },
+    {
       "id": "ifop-fiducial-20261130",
       "origin": "wikipedia",
       "institute": "Ifop-Fiducial",
@@ -1260,7 +1383,7 @@
         },
         {
           "label": "Notice (Commission des sondages)",
-          "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
+          "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
           "kind": "notice"
         },
         {
@@ -1404,7 +1527,7 @@
         },
         {
           "label": "Notice (Commission des sondages)",
-          "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10404-pres-iv-cluster17-politico-30-novembre.pdf",
+          "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10404-pres-iv-cluster17-politico-30-novembre.pdf",
           "kind": "notice"
         },
         {
@@ -1521,12 +1644,12 @@
         },
         {
           "label": "Notice (Commission des sondages)",
-          "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10406-pres-barometre-de-l-election-vague-1-opinionway-2-decembre.pdf",
+          "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10406-pres-barometre-de-l-election-vague-1-opinionway-2-decembre.pdf",
           "kind": "notice"
         },
         {
           "label": "Notice (Commission des sondages)",
-          "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
+          "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
           "kind": "notice"
         },
         {
@@ -1590,7 +1713,7 @@
       "sources": [
         {
           "label": "Notice (Commission des sondages)",
-          "url": "http://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
+          "url": "http://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
           "kind": "notice"
         },
         {
@@ -1706,7 +1829,7 @@
         },
         {
           "label": "Notice (Commission des sondages)",
-          "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
+          "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
           "kind": "notice"
         },
         {
@@ -1823,97 +1946,6 @@
       ]
     },
     {
-      "id": "ipsos-bva-20261022",
-      "origin": "wikipedia",
-      "institute": "Ipsos BVA",
-      "sponsor": "Le Parisien",
-      "fieldwork": {
-        "start": "2026-10-21",
-        "end": "2026-10-22"
-      },
-      "sampleSize": 1500,
-      "sources": [
-        {
-          "label": "Notice (Commission des sondages)",
-          "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10338-pres-iv-ipsos-bva-le-parisien-24-octobre.pdf",
-          "kind": "notice"
-        },
-        {
-          "label": "Wikipedia – liste des sondages",
-          "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
-        }
-      ],
-      "note": "Repris de Wikipedia : chiffres non revérifiés.",
-      "hypotheses": [
-        {
-          "id": "H1",
-          "label": "Attal, Philippe",
-          "scores": {
-            "arthaud": 0.5,
-            "melenchon": 17,
-            "roussel": 2,
-            "tondelier": 3.5,
-            "glucksmann": 13,
-            "attal": 4,
-            "philippe": 13,
-            "retailleau": 7.5,
-            "dupont-aignan": 1.5,
-            "lepen": 33.5,
-            "zemmour": 4.5
-          }
-        },
-        {
-          "id": "H2",
-          "label": "Philippe",
-          "scores": {
-            "arthaud": 0.5,
-            "melenchon": 17,
-            "roussel": 2,
-            "tondelier": 3.5,
-            "glucksmann": 14,
-            "philippe": 15,
-            "retailleau": 8,
-            "dupont-aignan": 2,
-            "lepen": 33.5,
-            "zemmour": 4.5
-          }
-        },
-        {
-          "id": "H3",
-          "label": "Attal",
-          "scores": {
-            "arthaud": 0.5,
-            "melenchon": 17,
-            "roussel": 2.5,
-            "tondelier": 3.5,
-            "glucksmann": 15.5,
-            "attal": 9.5,
-            "retailleau": 11.5,
-            "dupont-aignan": 2,
-            "lepen": 33.5,
-            "zemmour": 4.5
-          }
-        },
-        {
-          "id": "H4",
-          "label": "Philippe, Lisnard",
-          "scores": {
-            "arthaud": 0.5,
-            "melenchon": 17,
-            "roussel": 2.5,
-            "tondelier": 3.5,
-            "glucksmann": 13,
-            "philippe": 14,
-            "retailleau": 5.5,
-            "lisnard": 6.5,
-            "dupont-aignan": 1.5,
-            "lepen": 32,
-            "zemmour": 4
-          }
-        }
-      ]
-    },
-    {
       "id": "odoxa-20261007",
       "origin": "wikipedia",
       "institute": "Odoxa",
@@ -1986,7 +2018,7 @@
         "end": "2026-12-03"
       },
       "sampleSize": 2103,
-      "url": "https://tolunacorporate.com/wp-content/uploads/2026/12/Rapport-Toluna-Harris-Interactive-Barometre-Presidentielle-2027-Vague-11-M6-RTL-LExpress-7-decembre-2026-1.pdf",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf",
       "scores": {
         "lisnard": 50,
         "lepen": 50
@@ -2001,7 +2033,7 @@
         "end": "2026-12-03"
       },
       "sampleSize": 2103,
-      "url": "https://tolunacorporate.com/wp-content/uploads/2026/12/Rapport-Toluna-Harris-Interactive-Barometre-Presidentielle-2027-Vague-11-M6-RTL-LExpress-7-decembre-2026-1.pdf",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf",
       "scores": {
         "melenchon": 31,
         "lepen": 69
@@ -2016,7 +2048,7 @@
         "end": "2026-11-30"
       },
       "sampleSize": 1694,
-      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
       "scores": {
         "attal": 40,
         "lepen": 60
@@ -2031,7 +2063,7 @@
         "end": "2026-11-30"
       },
       "sampleSize": 1694,
-      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
       "scores": {
         "glucksmann": 41,
         "lepen": 59
@@ -2046,7 +2078,7 @@
         "end": "2026-11-30"
       },
       "sampleSize": 1694,
-      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
       "scores": {
         "lisnard": 47,
         "lepen": 53
@@ -2061,7 +2093,7 @@
         "end": "2026-11-30"
       },
       "sampleSize": 1694,
-      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
       "scores": {
         "melenchon": 32,
         "lepen": 68
@@ -2076,7 +2108,7 @@
         "end": "2026-11-30"
       },
       "sampleSize": 1694,
-      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
       "scores": {
         "philippe": 43,
         "lepen": 57
@@ -2091,7 +2123,7 @@
         "end": "2026-11-30"
       },
       "sampleSize": 1694,
-      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
       "scores": {
         "retailleau": 39,
         "lepen": 61
@@ -2106,7 +2138,7 @@
         "end": "2026-11-26"
       },
       "sampleSize": 912,
-      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
       "scores": {
         "glucksmann": 42,
         "lepen": 58
@@ -2121,7 +2153,7 @@
         "end": "2026-11-26"
       },
       "sampleSize": 912,
-      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
       "scores": {
         "lisnard": 45,
         "lepen": 55
@@ -2136,7 +2168,7 @@
         "end": "2026-11-26"
       },
       "sampleSize": 912,
-      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
       "scores": {
         "melenchon": 31,
         "lepen": 69
@@ -2151,7 +2183,7 @@
         "end": "2026-11-26"
       },
       "sampleSize": 912,
-      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
       "scores": {
         "philippe": 41,
         "lepen": 59
@@ -2166,7 +2198,7 @@
         "end": "2026-11-17"
       },
       "sampleSize": 952,
-      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
       "scores": {
         "attal": 45,
         "lepen": 55
@@ -2181,7 +2213,7 @@
         "end": "2026-11-17"
       },
       "sampleSize": 952,
-      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
       "scores": {
         "glucksmann": 42,
         "lepen": 58
@@ -2196,7 +2228,7 @@
         "end": "2026-11-17"
       },
       "sampleSize": 952,
-      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
       "scores": {
         "melenchon": 37,
         "lepen": 63
@@ -2211,7 +2243,7 @@
         "end": "2026-11-17"
       },
       "sampleSize": 952,
-      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
       "scores": {
         "philippe": 46,
         "lepen": 54
@@ -2226,7 +2258,7 @@
         "end": "2026-11-17"
       },
       "sampleSize": 952,
-      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
       "scores": {
         "melenchon": 39,
         "philippe": 61
@@ -2241,7 +2273,7 @@
         "end": "2026-11-13"
       },
       "sampleSize": 1500,
-      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
       "scores": {
         "glucksmann": 45,
         "lepen": 55
@@ -2256,7 +2288,7 @@
         "end": "2026-11-13"
       },
       "sampleSize": 1500,
-      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
       "scores": {
         "melenchon": 31.5,
         "lepen": 68.5
@@ -2271,7 +2303,7 @@
         "end": "2026-11-13"
       },
       "sampleSize": 1500,
-      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
       "scores": {
         "philippe": 45,
         "lepen": 55
@@ -2286,7 +2318,7 @@
         "end": "2026-11-05"
       },
       "sampleSize": 2101,
-      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf",
       "scores": {
         "glucksmann": 40,
         "lepen": 60
@@ -2301,7 +2333,7 @@
         "end": "2026-11-05"
       },
       "sampleSize": 2101,
-      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf",
       "scores": {
         "philippe": 42,
         "lepen": 58
@@ -2364,7 +2396,7 @@
         "end": "2026-09-10"
       },
       "sampleSize": 2052,
-      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10263-pres-iv-toluna-harris-interactive-rtl-14-septembre.pdf",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10263-pres-iv-toluna-harris-interactive-rtl-14-septembre.pdf",
       "scores": {
         "attal": 44,
         "lepen": 56
@@ -2379,7 +2411,7 @@
         "end": "2026-09-03"
       },
       "sampleSize": 1003,
-      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10252-pres-iv-opinionway-jdd-7-septembre.pdf",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10252-pres-iv-opinionway-jdd-7-septembre.pdf",
       "scores": {
         "attal": 45,
         "lepen": 55
@@ -2394,7 +2426,7 @@
         "end": "2026-08-28"
       },
       "sampleSize": 1503,
-      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
       "scores": {
         "attal": 43,
         "lepen": 57

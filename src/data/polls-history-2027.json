@@ -27,6 +27,32 @@
       }
     },
     {
+      "id": "ipsos-bva-20261203",
+      "institute": "Ipsos BVA",
+      "fieldwork": {
+        "start": "2026-11-26",
+        "end": "2026-12-03"
+      },
+      "sampleSize": 12490,
+      "scores": {
+        "arthaud": 0.5,
+        "melenchon": 17.5,
+        "roussel": 2,
+        "tondelier": 2.5,
+        "glucksmann": 11,
+        "attal": 3,
+        "philippe": 7.5,
+        "villepin": 2.5,
+        "retailleau": 3,
+        "lisnard": 13.5,
+        "dupont-aignan": 2,
+        "lepen": 29.5,
+        "zemmour": 3,
+        "polony": 1,
+        "riner": 1.5
+      }
+    },
+    {
       "id": "ifop-fiducial-20261130",
       "institute": "Ifop-Fiducial",
       "fieldwork": {
