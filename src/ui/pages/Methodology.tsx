@@ -1471,6 +1471,14 @@ export function Methodology({ result }: { result: SimulationResult }) {
               enfin, le devenir au 2nd tour des votants blancs et nuls du 1er tour n’est mesuré par aucune
               enquête publique.
             </p>
+            <p>
+              <strong>Incertitude du choix au 1er tour (affichage descriptif) :</strong> certains instituts
+              mesurent dans leurs vagues la part des électeurs exprimant une intention de vote qui déclarent
+              pouvoir encore changer d’avis (« sûreté du choix », complément à 100 % des électeurs « sûrs de leur
+              choix » ; actuellement Ifop-Fiducial et Elabe). Le simulateur présente ces résultats par candidat en
+              moyenne simple parmi les seuls sondeurs qui évaluent cet indicateur, à titre purement descriptif
+              et sans les utiliser dans les tirages Monte-Carlo ni dans les scores simulés.
+            </p>
             {NO_INTENTION && (
               <p>
                 <strong>Part sans intention de vote dans les sondages directs de 2nd tour :</strong> selon les

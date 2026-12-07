@@ -5,6 +5,7 @@ import type { SimulationResult } from '../../domain/types'
 import { CampaignTrajectory } from '../components/CampaignTrajectory'
 import { ElectedPresident } from '../components/ElectedPresident'
 import { FirstRoundChart } from '../components/FirstRoundChart'
+import { FirstRoundUncertainty } from '../components/FirstRoundUncertainty'
 import { QualificationSwitch } from '../components/QualificationSwitch'
 import { RetainedPolls } from '../components/RetainedPolls'
 import { ScenarioBar } from '../components/ScenarioBar'
@@ -113,6 +114,10 @@ export function Simulator({
 
       <div className="mt-10">
         <SecondRoundDuel result={result} />
+      </div>
+
+      <div className="mt-12">
+        <FirstRoundUncertainty result={result} />
       </div>
 
       <div className="mt-12 grid items-start gap-x-12 gap-y-12 lg:grid-cols-2">

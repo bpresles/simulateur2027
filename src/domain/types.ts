@@ -80,6 +80,18 @@ export interface Hypothesis {
 
 export type PollOrigin = 'manuel' | 'mieuxvoter' | '2027etmoi' | 'wikipedia'
 
+/** Part des électeurs déclarant une intention de vote au 1er tour qui peuvent encore changer d'avis. */
+export interface ChoiceUncertainty {
+  /** Part globale (%) sur l'ensemble des électeurs exprimant une intention de vote. */
+  overall: number
+  /** Part (%) par candidat (complément à 100 % des électeurs « sûrs de leur choix »). */
+  byCandidate: Record<CandidateId, number>
+  /** Base / hypothèse sur laquelle la question a été posée par l'institut. */
+  note: string
+  /** Lien direct vers le rapport PDF ou la notice publiant le détail par candidat. */
+  source: SourceLink
+}
+
 export interface Poll {
   id: string
   origin?: PollOrigin
@@ -91,6 +103,7 @@ export interface Poll {
   verified?: string
   note?: string
   hypotheses: Hypothesis[]
+  choiceUncertainty?: ChoiceUncertainty
 }
 
 export interface HypothesisSet {

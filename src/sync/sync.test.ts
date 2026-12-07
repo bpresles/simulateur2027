@@ -274,4 +274,36 @@ describe('candidats apparus dans les sondages (seuil MIN_MINOR_INSTITUTES = 3)',
     expect(alerts.some((a) => /Marine Le Pen/.test(a))).toBe(true)
     expect(alerts.some((a) => /Jordan Bardella remplace Marine Le Pen/.test(a))).toBe(true)
   })
+
+  it('conserve choiceUncertainty si la vague est inchangée mais ne la transfère pas à une nouvelle vague', () => {
+    const cu = {
+      overall: 35,
+      byCandidate: { lepen: 15, melenchon: 22 },
+      note: 'Test',
+      source: { label: 'Source', url: 'https://example.org/rapport.pdf' },
+    }
+    const { data: initial } = syncPolls(current, WIKITEXT, '2026-10-20')!
+    const keptPollId = initial.polls.find((p) => p.origin === 'wikipedia')!.id
+    // Ajoute choiceUncertainty sur le sondage conservé et sur un ancien sondage d'un institut remplacé (YouGov)
+    const withCu: PollsData = {
+      ...initial,
+      polls: [
+        ...initial.polls.map((p) => (p.id === keptPollId ? { ...p, choiceUncertainty: cu } : p)),
+        {
+          id: 'ifop-old-test',
+          institute: 'Ifop-Fiducial',
+          sponsor: 'Test',
+          fieldwork: { start: '2026-10-01', end: '2026-10-02' },
+          sampleSize: 1000,
+          sources: [],
+          hypotheses: initial.polls[0]!.hypotheses,
+          choiceUncertainty: cu,
+        },
+      ],
+    }
+    const after = syncPolls(withCu, WIKITEXT, '2026-10-21')!
+    expect(after.data.polls.find((p) => p.id === keptPollId)?.choiceUncertainty).toEqual(cu)
+    // Si un sondage est remplacé par une autre vague (date de fin différente), l'ancien choiceUncertainty n'est pas repris
+    expect(after.data.polls.find((p) => p.id === 'ifop-20261014')?.choiceUncertainty).toBeUndefined()
+  })
 })

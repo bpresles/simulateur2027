@@ -277,4 +277,16 @@ describe('données', () => {
       expect.stringMatching(/candidat inconnu « inconnu »/),
     ])
   })
+
+  it('valide choiceUncertainty et rejette un candidat inconnu ou un tableau vide', () => {
+    const unknown = structuredClone(simulationData)
+    const withCu = unknown.polls.polls.find((p) => p.choiceUncertainty)!
+    withCu.choiceUncertainty!.byCandidate.inconnu = 40
+    expect(validateData(unknown)).toEqual([expect.stringMatching(/candidat inconnu « inconnu » dans choiceUncertainty/)])
+
+    const empty = structuredClone(simulationData)
+    const withCuEmpty = empty.polls.polls.find((p) => p.choiceUncertainty)!
+    withCuEmpty.choiceUncertainty!.byCandidate = {}
+    expect(validateData(empty)).toEqual([expect.stringMatching(/choiceUncertainty\.byCandidate vide/)])
+  })
 })

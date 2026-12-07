@@ -79,3 +79,17 @@ if (!declared.updatedAt) {
     `Dernière mise à jour : ${declared.updatedAt} (il y a ${age} jours)${age > 45 ? ' — > 45 j : vérifier si de nouvelles matrices ont été publiées.' : ' — à jour.'}`,
   )
 }
+
+console.log('\n=== Incertitude du choix au 1er tour (choiceUncertainty) ===')
+const withUncertainty = polls.polls.filter((p) => p.choiceUncertainty)
+const withoutUncertainty = polls.polls.filter((p) => !p.choiceUncertainty)
+console.log(
+  `Sondages 1er tour suivis : ${polls.polls.length} · avec choiceUncertainty : ${withUncertainty.length} · sans : ${withoutUncertainty.length}`,
+)
+for (const p of withoutUncertainty) {
+  const link =
+    p.sources.find((s) => s.kind === 'synthese') ??
+    p.sources.find((s) => s.kind === 'notice') ??
+    p.sources[0]
+  console.log(`• ${p.institute} (${p.fieldwork.end})${link ? ` — ${link.label} : ${link.url}` : ''}`)
+}

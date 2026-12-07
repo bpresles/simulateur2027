@@ -1507,7 +1507,29 @@
             "zemmour": 3.5
           }
         }
-      ]
+      ],
+      "choiceUncertainty": {
+        "overall": 35,
+        "byCandidate": {
+          "melenchon": 22,
+          "roussel": 59,
+          "tondelier": 48,
+          "glucksmann": 55,
+          "attal": 56,
+          "philippe": 53,
+          "villepin": 60,
+          "retailleau": 65,
+          "lisnard": 54,
+          "dupont-aignan": 77,
+          "lepen": 15,
+          "zemmour": 23
+        },
+        "note": "Base : électeurs ayant exprimé l’intention de vote pour un candidat (hypothèse à quatre candidats de la droite et du centre, N = 1 377). Question : « Diriez-vous que vous êtes sûr(e) de votre choix ou que vous pouvez encore changer d’avis ? »",
+        "source": {
+          "label": "Rapport Ifop-Fiducial vague 8 (p. 9)",
+          "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf"
+        }
+      }
     },
     {
       "id": "cluster17-20261126",
@@ -1943,7 +1965,25 @@
             "riner": 4.5
           }
         }
-      ]
+      ],
+      "choiceUncertainty": {
+        "overall": 45,
+        "byCandidate": {
+          "melenchon": 25,
+          "tondelier": 69,
+          "glucksmann": 56,
+          "philippe": 72,
+          "villepin": 74,
+          "retailleau": 64,
+          "lepen": 18,
+          "zemmour": 35
+        },
+        "note": "Base : intentions de vote exprimées (probabilité d’aller voter 8 à 10, configuration 1 avec É. Philippe sans G. Attal ni D. Lisnard, N = 1 177, sans-réponses 0 %). Complément à 100 % de « Je suis sûr(e) de mon choix ».",
+        "source": {
+          "label": "Rapport Elabe novembre 2026 (slide 11)",
+          "url": "https://elabe.fr/fichier-pdf/13399-les-francais-et-lelection-presidentielle-2027/"
+        }
+      }
     },
     {
       "id": "odoxa-20261007",

@@ -126,6 +126,14 @@ const pollsSchema: z.ZodType<PollsData> = z.object({
           }),
         )
         .min(1),
+      choiceUncertainty: z
+        .object({
+          overall: percent,
+          byCandidate: z.record(z.string(), percent),
+          note: z.string(),
+          source: sourceLink,
+        })
+        .optional(),
     }),
   ),
   secondRoundPolls: z.array(
@@ -475,6 +483,13 @@ export function validateData(data: SimulationData): string[] {
     for (const h of poll.hypotheses) {
       for (const id of Object.keys(h.scores)) {
         if (!known.has(id)) errors.push(`${poll.id}/${h.id} : candidat inconnu « ${id} »`)
+      }
+    }
+    if (poll.choiceUncertainty) {
+      const ids = Object.keys(poll.choiceUncertainty.byCandidate)
+      if (ids.length === 0) errors.push(`Sondage ${poll.id} : choiceUncertainty.byCandidate vide`)
+      for (const id of ids) {
+        if (!known.has(id)) errors.push(`Sondage ${poll.id} : candidat inconnu « ${id} » dans choiceUncertainty`)
       }
     }
   }

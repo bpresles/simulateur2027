@@ -99,6 +99,18 @@ export function keepNoIntention(current: SecondRoundPoll[], duels: SecondRoundPo
   })
 }
 
+/**
+ * Incertitude du choix au 1er tour (`choiceUncertainty`) : saisie à la main d'après le rapport de l'institut,
+ * elle est conservée tant que le sondage (institut canonique + fin de terrain) reste le dernier de sa vague.
+ */
+export function keepChoiceUncertainty(current: Poll[], polls: Poll[]): Poll[] {
+  const known = new Map(current.flatMap((p) => (p.choiceUncertainty ? [[pollKey(p), p.choiceUncertainty] as const] : [])))
+  return polls.map((p) => {
+    const choiceUncertainty = known.get(pollKey(p))
+    return choiceUncertainty ? { ...p, choiceUncertainty } : p
+  })
+}
+
 // ——— Candidats apparus dans les sondages ———
 
 /** Couleurs neutres (fond clair, fond sombre) des candidats ajoutés automatiquement, à remplacer à la main. */
@@ -351,7 +363,7 @@ export function syncPolls(
   if (!wiki) return undefined
 
   const selected = selectPolls(current.polls, wiki.polls, wiki.period.start)
-  const polls = addLinks(selected, current.polls, links)
+  const polls = keepChoiceUncertainty(current.polls, addLinks(selected, current.polls, links))
   const { officialList: _prevOfficial, ...currentWithoutOfficial } = current
   const draft: PollsData = {
     ...currentWithoutOfficial,
