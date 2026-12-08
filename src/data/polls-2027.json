@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-07",
+  "asOf": "2026-12-08",
   "electionDate": "2027-04-18",
   "windowDays": 21,
   "collection": {
@@ -1260,8 +1260,9 @@
       "sampleSize": 12490,
       "sources": [
         {
-          "label": "Publication",
-          "url": "https://www.ipsos.com/sites/default/files/ct/news/documents/2026-12/enquete-electorale-francaise-2026-vague-4-rapport-complet-web.pdf"
+          "label": "Notice (Commission des sondages)",
+          "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10415-pres-enquete-electorale-v4-ipsos-bva-6-decembre.pdf",
+          "kind": "notice"
         },
         {
           "label": "Wikipedia – liste des sondages",
