@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-08",
+  "asOf": "2026-12-09",
   "electionDate": "2027-04-18",
   "windowDays": 21,
   "collection": {
@@ -1367,6 +1367,84 @@
       ]
     },
     {
+      "id": "odoxa-20261203",
+      "origin": "wikipedia",
+      "institute": "Odoxa",
+      "sponsor": "Non indiqué",
+      "fieldwork": {
+        "start": "2026-12-02",
+        "end": "2026-12-03"
+      },
+      "sampleSize": 1032,
+      "sources": [
+        {
+          "label": "Synthèse de l’institut",
+          "url": "https://www.odoxa.fr/sondage/la-transmission-un-sujet-cle-pour-les-francais-mais-aussi-pour-les-candidats-a-la-presidentielle/",
+          "kind": "synthese"
+        },
+        {
+          "label": "Publication",
+          "url": "https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/"
+        },
+        {
+          "label": "Wikipedia – liste des sondages",
+          "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+        }
+      ],
+      "note": "Repris de Wikipedia : chiffres non revérifiés.",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "label": "Philippe, Lisnard",
+          "scores": {
+            "arthaud": 0.5,
+            "melenchon": 19.5,
+            "roussel": 1,
+            "tondelier": 2,
+            "glucksmann": 11.5,
+            "philippe": 9,
+            "lisnard": 17.5,
+            "dupont-aignan": 2,
+            "lepen": 30.5,
+            "zemmour": 3.5,
+            "riner": 3
+          }
+        },
+        {
+          "id": "H2",
+          "label": "Philippe",
+          "scores": {
+            "arthaud": 1,
+            "melenchon": 21,
+            "roussel": 1,
+            "tondelier": 1.5,
+            "glucksmann": 13,
+            "philippe": 15.5,
+            "dupont-aignan": 2,
+            "lepen": 37,
+            "zemmour": 5,
+            "riner": 3
+          }
+        },
+        {
+          "id": "H3",
+          "label": "Lisnard",
+          "scores": {
+            "arthaud": 1,
+            "melenchon": 21,
+            "roussel": 1,
+            "tondelier": 1.5,
+            "glucksmann": 14,
+            "lisnard": 20,
+            "dupont-aignan": 2,
+            "lepen": 31.5,
+            "zemmour": 4.5,
+            "riner": 3.5
+          }
+        }
+      ]
+    },
+    {
       "id": "ifop-fiducial-20261130",
       "origin": "wikipedia",
       "institute": "Ifop-Fiducial",
@@ -1985,71 +2063,24 @@
           "url": "https://elabe.fr/fichier-pdf/13399-les-francais-et-lelection-presidentielle-2027/"
         }
       }
-    },
+    }
+  ],
+  "secondRoundPolls": [
     {
-      "id": "odoxa-20261007",
       "origin": "wikipedia",
       "institute": "Odoxa",
       "sponsor": "Non indiqué",
       "fieldwork": {
-        "start": "2026-09-24",
-        "end": "2026-10-07"
+        "start": "2026-12-02",
+        "end": "2026-12-03"
       },
-      "sampleSize": 12005,
-      "sources": [
-        {
-          "label": "Synthèse de l’institut",
-          "url": "https://www.odoxa.fr/sondage/melenchon-est-passe-devant-philippe-au-premier-tour-marine-le-pen-est-plus-que-jamais-la-grande-favorite-pour-2027-a-la-fois-au-premier-et-au-second-tour/",
-          "kind": "synthese"
-        },
-        {
-          "label": "Notice (Commission des sondages)",
-          "url": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2325",
-          "kind": "notice"
-        },
-        {
-          "label": "Wikipedia – liste des sondages",
-          "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
-        }
-      ],
-      "note": "Repris de Wikipedia : chiffres non revérifiés.",
-      "hypotheses": [
-        {
-          "id": "H1",
-          "label": "Philippe",
-          "scores": {
-            "arthaud": 0.5,
-            "melenchon": 18,
-            "roussel": 2,
-            "tondelier": 3,
-            "glucksmann": 9.5,
-            "philippe": 17,
-            "retailleau": 6.5,
-            "dupont-aignan": 2,
-            "lepen": 37,
-            "zemmour": 4.5
-          }
-        },
-        {
-          "id": "H2",
-          "label": "Attal",
-          "scores": {
-            "arthaud": 1,
-            "melenchon": 18.5,
-            "roussel": 2,
-            "tondelier": 3.5,
-            "glucksmann": 10.5,
-            "attal": 11,
-            "retailleau": 9,
-            "dupont-aignan": 2,
-            "lepen": 38,
-            "zemmour": 4.5
-          }
-        }
-      ]
-    }
-  ],
-  "secondRoundPolls": [
+      "sampleSize": 2103,
+      "url": "https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/",
+      "scores": {
+        "glucksmann": 46,
+        "lepen": 54
+      }
+    },
     {
       "origin": "wikipedia",
       "institute": "Harris Interactive (Toluna)",
@@ -2078,6 +2109,36 @@
       "scores": {
         "melenchon": 31,
         "lepen": 69
+      }
+    },
+    {
+      "origin": "wikipedia",
+      "institute": "Odoxa",
+      "sponsor": "Non indiqué",
+      "fieldwork": {
+        "start": "2026-12-02",
+        "end": "2026-12-03"
+      },
+      "sampleSize": 1302,
+      "url": "https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/",
+      "scores": {
+        "melenchon": 36,
+        "lepen": 64
+      }
+    },
+    {
+      "origin": "wikipedia",
+      "institute": "Odoxa",
+      "sponsor": "Non indiqué",
+      "fieldwork": {
+        "start": "2026-12-02",
+        "end": "2026-12-03"
+      },
+      "sampleSize": 1302,
+      "url": "https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/",
+      "scores": {
+        "philippe": 46.5,
+        "lepen": 53.5
       }
     },
     {
@@ -2378,54 +2439,6 @@
       "scores": {
         "philippe": 42,
         "lepen": 58
-      }
-    },
-    {
-      "origin": "wikipedia",
-      "institute": "Odoxa",
-      "sponsor": "Non indiqué",
-      "fieldwork": {
-        "start": "2026-09-24",
-        "end": "2026-10-07"
-      },
-      "sampleSize": 12005,
-      "url": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2325",
-      "scores": {
-        "melenchon": 32,
-        "lepen": 68
-      },
-      "noIntention": {
-        "share": 37,
-        "base": "votants",
-        "undecided": 14,
-        "source": {
-          "label": "Rapport de l’institut",
-          "url": "https://www.odoxa.fr/wp-content/uploads/2026/10/Odoxa-Backbone-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-IV-a-lelection-presidentielle-de-2027.pdf"
-        }
-      }
-    },
-    {
-      "origin": "wikipedia",
-      "institute": "Odoxa",
-      "sponsor": "Non indiqué",
-      "fieldwork": {
-        "start": "2026-09-24",
-        "end": "2026-10-07"
-      },
-      "sampleSize": 12005,
-      "url": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2325",
-      "scores": {
-        "philippe": 47,
-        "lepen": 53
-      },
-      "noIntention": {
-        "share": 32,
-        "base": "votants",
-        "undecided": 14,
-        "source": {
-          "label": "Rapport de l’institut",
-          "url": "https://www.odoxa.fr/wp-content/uploads/2026/10/Odoxa-Backbone-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-IV-a-lelection-presidentielle-de-2027.pdf"
-        }
       }
     },
     {

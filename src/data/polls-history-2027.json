@@ -53,6 +53,28 @@
       }
     },
     {
+      "id": "odoxa-20261203",
+      "institute": "Odoxa",
+      "fieldwork": {
+        "start": "2026-12-02",
+        "end": "2026-12-03"
+      },
+      "sampleSize": 1032,
+      "scores": {
+        "arthaud": 0.5,
+        "melenchon": 19.5,
+        "roussel": 1,
+        "tondelier": 2,
+        "glucksmann": 11.5,
+        "philippe": 9,
+        "lisnard": 17.5,
+        "dupont-aignan": 2,
+        "lepen": 30.5,
+        "zemmour": 3.5,
+        "riner": 3
+      }
+    },
+    {
       "id": "ifop-fiducial-20261130",
       "institute": "Ifop-Fiducial",
       "fieldwork": {
