@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-09",
+  "asOf": "2026-12-10",
   "electionDate": "2027-04-18",
   "windowDays": 21,
   "collection": {
@@ -2084,7 +2084,7 @@
     {
       "origin": "wikipedia",
       "institute": "Harris Interactive (Toluna)",
-      "sponsor": "Non indiqué",
+      "sponsor": "RTL",
       "fieldwork": {
         "start": "2026-12-02",
         "end": "2026-12-03"
@@ -2099,7 +2099,7 @@
     {
       "origin": "wikipedia",
       "institute": "Harris Interactive (Toluna)",
-      "sponsor": "Non indiqué",
+      "sponsor": "RTL",
       "fieldwork": {
         "start": "2026-12-02",
         "end": "2026-12-03"
@@ -2489,6 +2489,6 @@
   ],
   "period": {
     "label": "Octobre-décembre 2026",
-    "start": "2026-08-25"
+    "start": "2026-08-19"
   }
 }

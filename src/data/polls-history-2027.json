@@ -357,6 +357,26 @@
       }
     },
     {
+      "id": "ifop-fiducial-20261105",
+      "institute": "Ifop-Fiducial",
+      "fieldwork": {
+        "start": "2026-11-04",
+        "end": "2026-11-05"
+      },
+      "sampleSize": 1834,
+      "scores": {
+        "arthaud": 0.5,
+        "melenchon": 18,
+        "roussel": 3,
+        "tondelier": 3,
+        "glucksmann": 13,
+        "philippe": 19,
+        "dupont-aignan": 1.5,
+        "lepen": 37,
+        "zemmour": 5
+      }
+    },
+    {
       "id": "ifop-fiducial-20261104",
       "institute": "Ifop-Fiducial",
       "fieldwork": {
