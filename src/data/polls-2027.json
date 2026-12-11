@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-10",
+  "asOf": "2026-12-11",
   "electionDate": "2027-04-18",
   "windowDays": 21,
   "collection": {
@@ -1106,6 +1106,197 @@
   ],
   "polls": [
     {
+      "id": "ifop-fiducial-20261209",
+      "origin": "wikipedia",
+      "institute": "Ifop-Fiducial",
+      "sponsor": "Non indiqué",
+      "fieldwork": {
+        "start": "2026-12-07",
+        "end": "2026-12-09"
+      },
+      "sampleSize": 1884,
+      "sources": [
+        {
+          "label": "Synthèse de l’institut",
+          "url": "https://www.ifopgroup.com/article/les-intentions-de-vote-a-lelection-presidentielle-6",
+          "kind": "synthese"
+        },
+        {
+          "label": "Publication",
+          "url": "https://www.ifopgroup.com/article/les-intentions-de-vote-a-lelection-presidentielle-6/"
+        },
+        {
+          "label": "Wikipedia – liste des sondages",
+          "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+        }
+      ],
+      "note": "Repris de Wikipedia : chiffres non revérifiés.",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "label": "Tondelier, Attal, Philippe, Villepin, Retailleau, Lisnard, Polony, Riner",
+          "scores": {
+            "arthaud": 0,
+            "melenchon": 18,
+            "roussel": 2,
+            "tondelier": 1.5,
+            "glucksmann": 10,
+            "attal": 3,
+            "philippe": 7,
+            "villepin": 1.5,
+            "retailleau": 2,
+            "lisnard": 17,
+            "dupont-aignan": 1.5,
+            "lepen": 31,
+            "zemmour": 3,
+            "polony": 1,
+            "riner": 1.5
+          }
+        },
+        {
+          "id": "H2",
+          "label": "Attal, Philippe, Villepin, Retailleau, Lisnard",
+          "scores": {
+            "arthaud": 0.5,
+            "melenchon": 18.5,
+            "roussel": 2,
+            "glucksmann": 11,
+            "attal": 3,
+            "philippe": 7,
+            "villepin": 2,
+            "retailleau": 2,
+            "lisnard": 18,
+            "dupont-aignan": 1,
+            "lepen": 32,
+            "zemmour": 3
+          }
+        },
+        {
+          "id": "H3",
+          "label": "Philippe, Villepin, Lisnard",
+          "scores": {
+            "arthaud": 0.5,
+            "melenchon": 18.5,
+            "roussel": 2,
+            "glucksmann": 12,
+            "philippe": 9,
+            "villepin": 3,
+            "lisnard": 19,
+            "dupont-aignan": 1,
+            "lepen": 32,
+            "zemmour": 3
+          }
+        },
+        {
+          "id": "H4",
+          "label": "Philippe",
+          "scores": {
+            "arthaud": 1,
+            "melenchon": 20,
+            "roussel": 3.5,
+            "glucksmann": 15.5,
+            "philippe": 17,
+            "dupont-aignan": 3,
+            "lepen": 35,
+            "zemmour": 5
+          }
+        },
+        {
+          "id": "H5",
+          "label": "Lisnard",
+          "scores": {
+            "arthaud": 0.5,
+            "melenchon": 21,
+            "roussel": 3,
+            "glucksmann": 15,
+            "lisnard": 23,
+            "dupont-aignan": 2,
+            "lepen": 32,
+            "zemmour": 3.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "opinionway-20261209",
+      "origin": "wikipedia",
+      "institute": "OpinionWay",
+      "sponsor": "Non indiqué",
+      "fieldwork": {
+        "start": "2026-12-08",
+        "end": "2026-12-09"
+      },
+      "sampleSize": 945,
+      "sources": [
+        {
+          "label": "Publication",
+          "url": "https://www.lesechos.fr/elections/presidentielle/sondage-presidentielle-2027-tous-les-resultats-du-barometre-presitrack-2250959"
+        },
+        {
+          "label": "Wikipedia – liste des sondages",
+          "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+        }
+      ],
+      "note": "Repris de Wikipedia : chiffres non revérifiés.",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "label": "Tondelier, Attal, Retailleau",
+          "scores": {
+            "arthaud": 1,
+            "melenchon": 18,
+            "roussel": 1,
+            "tondelier": 1,
+            "glucksmann": 12,
+            "attal": 2,
+            "philippe": 7,
+            "villepin": 1,
+            "retailleau": 3,
+            "lisnard": 16,
+            "dupont-aignan": 1,
+            "lepen": 34,
+            "zemmour": 3,
+            "riner": 0.5
+          }
+        },
+        {
+          "id": "H2",
+          "label": "Tondelier, Retailleau",
+          "scores": {
+            "arthaud": 1,
+            "melenchon": 17,
+            "roussel": 1,
+            "tondelier": 1,
+            "glucksmann": 12,
+            "philippe": 9,
+            "villepin": 2,
+            "retailleau": 3,
+            "lisnard": 16,
+            "dupont-aignan": 1,
+            "lepen": 34,
+            "zemmour": 3,
+            "riner": 0.5
+          }
+        },
+        {
+          "id": "H3",
+          "scores": {
+            "arthaud": 1,
+            "melenchon": 18,
+            "roussel": 2,
+            "glucksmann": 12,
+            "philippe": 8,
+            "villepin": 2,
+            "lisnard": 18,
+            "dupont-aignan": 1,
+            "lepen": 35,
+            "zemmour": 3,
+            "riner": 0.5
+          }
+        }
+      ]
+    },
+    {
       "id": "harris-interactive-toluna-20261203",
       "origin": "wikipedia",
       "institute": "Harris Interactive (Toluna)",
@@ -1445,172 +1636,6 @@
       ]
     },
     {
-      "id": "ifop-fiducial-20261130",
-      "origin": "wikipedia",
-      "institute": "Ifop-Fiducial",
-      "sponsor": "Non indiqué",
-      "fieldwork": {
-        "start": "2026-11-27",
-        "end": "2026-11-30"
-      },
-      "sampleSize": 1694,
-      "sources": [
-        {
-          "label": "Synthèse de l’institut",
-          "url": "https://www.ifopgroup.com/article/barometre-de-lelection-presidentielle-vague-8-2",
-          "kind": "synthese"
-        },
-        {
-          "label": "Notice (Commission des sondages)",
-          "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
-          "kind": "notice"
-        },
-        {
-          "label": "Wikipedia – liste des sondages",
-          "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
-        }
-      ],
-      "note": "Repris de Wikipedia : chiffres non revérifiés.",
-      "hypotheses": [
-        {
-          "id": "H1",
-          "label": "Tondelier, Attal, Philippe, Villepin, Retailleau, Lisnard, Bouamrane, Polony, Riner",
-          "scores": {
-            "arthaud": 0.5,
-            "melenchon": 17,
-            "roussel": 1.5,
-            "tondelier": 2,
-            "glucksmann": 8,
-            "attal": 3,
-            "philippe": 8,
-            "villepin": 2,
-            "retailleau": 3,
-            "lisnard": 15,
-            "dupont-aignan": 1.5,
-            "lepen": 34,
-            "zemmour": 2,
-            "bouamrane": 0,
-            "polony": 1,
-            "riner": 1.5
-          }
-        },
-        {
-          "id": "H2",
-          "label": "Tondelier, Attal, Philippe, Villepin, Retailleau, Lisnard",
-          "scores": {
-            "arthaud": 0.5,
-            "melenchon": 17.5,
-            "roussel": 2,
-            "tondelier": 2,
-            "glucksmann": 8,
-            "attal": 3.5,
-            "philippe": 8,
-            "villepin": 2,
-            "retailleau": 3,
-            "lisnard": 15,
-            "dupont-aignan": 1.5,
-            "lepen": 35,
-            "zemmour": 2
-          }
-        },
-        {
-          "id": "H3",
-          "label": "Tondelier, Philippe, Villepin, Lisnard",
-          "scores": {
-            "arthaud": 0.5,
-            "melenchon": 17.5,
-            "roussel": 2,
-            "tondelier": 2.5,
-            "glucksmann": 9.5,
-            "philippe": 10,
-            "villepin": 2,
-            "lisnard": 16.5,
-            "dupont-aignan": 1.5,
-            "lepen": 36,
-            "zemmour": 2
-          }
-        },
-        {
-          "id": "H4",
-          "label": "Attal",
-          "scores": {
-            "arthaud": 1.5,
-            "melenchon": 20,
-            "roussel": 3.5,
-            "glucksmann": 16,
-            "attal": 13,
-            "dupont-aignan": 3,
-            "lepen": 39,
-            "zemmour": 4
-          }
-        },
-        {
-          "id": "H5",
-          "label": "Philippe",
-          "scores": {
-            "arthaud": 1,
-            "melenchon": 20,
-            "roussel": 3,
-            "glucksmann": 13,
-            "philippe": 19,
-            "dupont-aignan": 3.5,
-            "lepen": 36,
-            "zemmour": 4.5
-          }
-        },
-        {
-          "id": "H6",
-          "label": "Retailleau",
-          "scores": {
-            "arthaud": 1,
-            "melenchon": 21,
-            "roussel": 3.5,
-            "glucksmann": 17,
-            "retailleau": 13,
-            "dupont-aignan": 3.5,
-            "lepen": 37,
-            "zemmour": 4
-          }
-        },
-        {
-          "id": "H7",
-          "label": "Lisnard",
-          "scores": {
-            "arthaud": 1,
-            "melenchon": 20,
-            "roussel": 3,
-            "glucksmann": 14,
-            "lisnard": 22,
-            "dupont-aignan": 2.5,
-            "lepen": 34,
-            "zemmour": 3.5
-          }
-        }
-      ],
-      "choiceUncertainty": {
-        "overall": 35,
-        "byCandidate": {
-          "melenchon": 22,
-          "roussel": 59,
-          "tondelier": 48,
-          "glucksmann": 55,
-          "attal": 56,
-          "philippe": 53,
-          "villepin": 60,
-          "retailleau": 65,
-          "lisnard": 54,
-          "dupont-aignan": 77,
-          "lepen": 15,
-          "zemmour": 23
-        },
-        "note": "Base : électeurs ayant exprimé l’intention de vote pour un candidat (hypothèse à quatre candidats de la droite et du centre, N = 1 377). Question : « Diriez-vous que vous êtes sûr(e) de votre choix ou que vous pouvez encore changer d’avis ? »",
-        "source": {
-          "label": "Rapport Ifop-Fiducial vague 8 (p. 9)",
-          "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf"
-        }
-      }
-    },
-    {
       "id": "cluster17-20261126",
       "origin": "wikipedia",
       "institute": "Cluster17",
@@ -1722,80 +1747,6 @@
             "zemmour": 2,
             "asselineau": 1.5,
             "polony": 2,
-            "riner": 2
-          }
-        }
-      ]
-    },
-    {
-      "id": "opinionway-20261126",
-      "origin": "wikipedia",
-      "institute": "OpinionWay",
-      "sponsor": "Non indiqué",
-      "fieldwork": {
-        "start": "2026-11-25",
-        "end": "2026-11-26"
-      },
-      "sampleSize": 912,
-      "sources": [
-        {
-          "label": "Synthèse de l’institut",
-          "url": "https://www.opinion-way.com/fr/publications/les-intentions-de-vote-a-lelection-presidentielle-de-2027-5-2026-24860/",
-          "kind": "synthese"
-        },
-        {
-          "label": "Notice (Commission des sondages)",
-          "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10406-pres-barometre-de-l-election-vague-1-opinionway-2-decembre.pdf",
-          "kind": "notice"
-        },
-        {
-          "label": "Notice (Commission des sondages)",
-          "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
-          "kind": "notice"
-        },
-        {
-          "label": "Wikipedia – liste des sondages",
-          "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
-        }
-      ],
-      "note": "Repris de Wikipedia : chiffres non revérifiés.",
-      "hypotheses": [
-        {
-          "id": "H1",
-          "scores": {
-            "arthaud": 1,
-            "melenchon": 16,
-            "roussel": 2,
-            "tondelier": 2,
-            "glucksmann": 10,
-            "attal": 5,
-            "philippe": 7,
-            "villepin": 3,
-            "retailleau": 4,
-            "lisnard": 11,
-            "dupont-aignan": 1,
-            "lepen": 33,
-            "zemmour": 3,
-            "riner": 2
-          }
-        },
-        {
-          "id": "H2",
-          "scores": {
-            "arthaud": 1,
-            "melenchon": 16,
-            "roussel": 2,
-            "tondelier": 1,
-            "glucksmann": 10,
-            "attal": 4,
-            "philippe": 8,
-            "villepin": 2,
-            "retailleau": 4,
-            "lisnard": 12,
-            "dupont-aignan": 2,
-            "lepen": 33,
-            "zemmour": 3,
-            "bouamrane": 0.5,
             "riner": 2
           }
         }
@@ -2068,6 +2019,66 @@
   "secondRoundPolls": [
     {
       "origin": "wikipedia",
+      "institute": "Ifop-Fiducial",
+      "sponsor": "Non indiqué",
+      "fieldwork": {
+        "start": "2026-12-07",
+        "end": "2026-12-09"
+      },
+      "sampleSize": 1884,
+      "url": "https://www.ifopgroup.com/article/les-intentions-de-vote-a-lelection-presidentielle-6/",
+      "scores": {
+        "glucksmann": 44,
+        "lepen": 56
+      }
+    },
+    {
+      "origin": "wikipedia",
+      "institute": "Ifop-Fiducial",
+      "sponsor": "Non indiqué",
+      "fieldwork": {
+        "start": "2026-12-07",
+        "end": "2026-12-09"
+      },
+      "sampleSize": 1884,
+      "url": "https://www.ifopgroup.com/article/les-intentions-de-vote-a-lelection-presidentielle-6/",
+      "scores": {
+        "lisnard": 50,
+        "lepen": 50
+      }
+    },
+    {
+      "origin": "wikipedia",
+      "institute": "Ifop-Fiducial",
+      "sponsor": "Non indiqué",
+      "fieldwork": {
+        "start": "2026-12-07",
+        "end": "2026-12-09"
+      },
+      "sampleSize": 1884,
+      "url": "https://www.ifopgroup.com/article/les-intentions-de-vote-a-lelection-presidentielle-6/",
+      "scores": {
+        "melenchon": 33,
+        "lepen": 67
+      }
+    },
+    {
+      "origin": "wikipedia",
+      "institute": "Ifop-Fiducial",
+      "sponsor": "Non indiqué",
+      "fieldwork": {
+        "start": "2026-12-07",
+        "end": "2026-12-09"
+      },
+      "sampleSize": 1884,
+      "url": "https://www.ifopgroup.com/article/les-intentions-de-vote-a-lelection-presidentielle-6/",
+      "scores": {
+        "philippe": 43,
+        "lepen": 57
+      }
+    },
+    {
+      "origin": "wikipedia",
       "institute": "Odoxa",
       "sponsor": "Non indiqué",
       "fieldwork": {
@@ -2154,66 +2165,6 @@
       "scores": {
         "attal": 40,
         "lepen": 60
-      }
-    },
-    {
-      "origin": "wikipedia",
-      "institute": "Ifop-Fiducial",
-      "sponsor": "Non indiqué",
-      "fieldwork": {
-        "start": "2026-11-27",
-        "end": "2026-11-30"
-      },
-      "sampleSize": 1694,
-      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
-      "scores": {
-        "glucksmann": 41,
-        "lepen": 59
-      }
-    },
-    {
-      "origin": "wikipedia",
-      "institute": "Ifop-Fiducial",
-      "sponsor": "Non indiqué",
-      "fieldwork": {
-        "start": "2026-11-27",
-        "end": "2026-11-30"
-      },
-      "sampleSize": 1694,
-      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
-      "scores": {
-        "lisnard": 47,
-        "lepen": 53
-      }
-    },
-    {
-      "origin": "wikipedia",
-      "institute": "Ifop-Fiducial",
-      "sponsor": "Non indiqué",
-      "fieldwork": {
-        "start": "2026-11-27",
-        "end": "2026-11-30"
-      },
-      "sampleSize": 1694,
-      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
-      "scores": {
-        "melenchon": 32,
-        "lepen": 68
-      }
-    },
-    {
-      "origin": "wikipedia",
-      "institute": "Ifop-Fiducial",
-      "sponsor": "Non indiqué",
-      "fieldwork": {
-        "start": "2026-11-27",
-        "end": "2026-11-30"
-      },
-      "sampleSize": 1694,
-      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
-      "scores": {
-        "philippe": 43,
-        "lepen": 57
       }
     },
     {
