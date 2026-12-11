@@ -1,4 +1,4 @@
-import { simulationData } from '../data/schema'
+import { frozenDataDecember } from '../test/frozenData'
 import {
   buildTrajectory,
   computeDampedTrend,
@@ -10,8 +10,8 @@ import { defaultSettings, simulate } from './simulate'
 import type { HistoricalPoll } from './types'
 
 describe('campaignProjection : vote utile séparé, amortissement, tendance amortie et trajectoire', () => {
-  const candidates = simulationData.polls.candidates
-  const baseSim = simulate(simulationData, defaultSettings())
+  const candidates = frozenDataDecember.polls.candidates
+  const baseSim = simulate(frozenDataDecember, defaultSettings())
   const baseScores = Object.fromEntries(baseSim.firstRound.map((r) => [r.candidateId, r.currentScore]))
 
   it('à J−0 (jour du scrutin), la projection converge exactement vers les scores courants (zéro double comptage)', () => {
@@ -19,9 +19,9 @@ describe('campaignProjection : vote utile séparé, amortissement, tendance amor
       baseScores,
       candidates,
       { ...defaultProjectionSettings(), enabled: true },
-      simulationData.pollHistory.polls,
-      simulationData.polls.electionDate,
-      simulationData.polls.electionDate,
+      frozenDataDecember.pollHistory.polls,
+      frozenDataDecember.polls.electionDate,
+      frozenDataDecember.polls.electionDate,
     )
     expect(res.horizonFactor).toBe(0)
     for (const [id, v] of Object.entries(baseScores)) {
@@ -47,8 +47,8 @@ describe('campaignProjection : vote utile séparé, amortissement, tendance amor
           },
         },
         [],
-        simulationData.polls.asOf,
-        simulationData.polls.electionDate,
+        frozenDataDecember.polls.asOf,
+        frozenDataDecember.polls.electionDate,
       )
 
     const auto = onlyLeft('auto')
@@ -80,8 +80,8 @@ describe('campaignProjection : vote utile séparé, amortissement, tendance amor
         },
       },
       [],
-      simulationData.polls.asOf,
-      simulationData.polls.electionDate,
+      frozenDataDecember.polls.asOf,
+      frozenDataDecember.polls.electionDate,
     )
     const edPole = onlyEd.poles.find((p) => p.pole === 'extreme_droite')!
     expect(edPole.saturated).toBe(true)
@@ -106,8 +106,8 @@ describe('campaignProjection : vote utile séparé, amortissement, tendance amor
         },
       },
       [],
-      simulationData.polls.asOf,
-      simulationData.polls.electionDate,
+      frozenDataDecember.polls.asOf,
+      frozenDataDecember.polls.electionDate,
     )
     expect(merged.poles.some((p) => p.pole === 'centre_droite')).toBe(true)
     expect(merged.projectedScores.lisnard!).toBeGreaterThan(baseScores.lisnard! + 6)
@@ -128,17 +128,17 @@ describe('campaignProjection : vote utile séparé, amortissement, tendance amor
   })
 
   it('buildTrajectory couvre passé, présent et futur en projection, mais s’arrête à asOf en photographie actuelle', () => {
-    const projSim = simulate(simulationData, {
+    const projSim = simulate(frozenDataDecember, {
       ...defaultSettings(),
       projection: { ...defaultProjectionSettings(), enabled: true },
     })
     const traj = buildTrajectory(
-      simulationData.pollHistory.polls,
+      frozenDataDecember.pollHistory.polls,
       baseScores,
       candidates,
       { ...defaultProjectionSettings(), enabled: true },
-      simulationData.polls.asOf,
-      simulationData.polls.electionDate,
+      frozenDataDecember.polls.asOf,
+      frozenDataDecember.polls.electionDate,
       projSim.monteCarlo.candidates,
     )
     expect(traj.historyPollCount).toBeGreaterThan(20)
@@ -146,7 +146,7 @@ describe('campaignProjection : vote utile séparé, amortissement, tendance amor
     expect(traj.points.some((p) => p.kind === 'now')).toBe(true)
     const last = traj.points.at(-1)!
     expect(last.kind).toBe('projection')
-    expect(last.date).toBe(simulationData.polls.electionDate)
+    expect(last.date).toBe(frozenDataDecember.polls.electionDate)
     for (const id of traj.trackedIds) {
       expect(last.p10![id]!).toBeLessThanOrEqual(last.scores[id]! + 1e-6)
       expect(last.p90![id]!).toBeGreaterThanOrEqual(last.scores[id]! - 1e-6)
@@ -154,16 +154,16 @@ describe('campaignProjection : vote utile séparé, amortissement, tendance amor
 
     // Photographie actuelle (`enabled: false`) : aucun point projeté après `asOf`
     const nowTraj = buildTrajectory(
-      simulationData.pollHistory.polls,
+      frozenDataDecember.pollHistory.polls,
       baseScores,
       candidates,
       { ...defaultProjectionSettings(), enabled: false },
-      simulationData.polls.asOf,
-      simulationData.polls.electionDate,
+      frozenDataDecember.polls.asOf,
+      frozenDataDecember.polls.electionDate,
       projSim.monteCarlo.candidates,
     )
     expect(nowTraj.points.some((p) => p.kind === 'projection')).toBe(false)
     expect(nowTraj.points.at(-1)!.kind).toBe('now')
-    expect(nowTraj.points.at(-1)!.date).toBe(simulationData.polls.asOf)
+    expect(nowTraj.points.at(-1)!.date).toBe(frozenDataDecember.polls.asOf)
   })
 })

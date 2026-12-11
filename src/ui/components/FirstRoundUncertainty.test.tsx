@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { act } from 'react'
-import { simulationData } from '../../data/schema'
+import { frozenDataDecember } from '../../test/frozenData'
 import { defaultSettings, simulate } from '../../domain/simulate'
 import { FirstRoundUncertainty } from './FirstRoundUncertainty'
 
@@ -9,7 +9,7 @@ afterEach(cleanup)
 
 describe('FirstRoundUncertainty (tableau d’incertitude du choix au 1er tour)', () => {
   it('affiche l’incertitude globale visible par défaut et replie le détail par candidat', () => {
-    const res = simulate(simulationData, defaultSettings(), { monteCarloIterations: 1 })
+    const res = simulate(frozenDataDecember, defaultSettings(), { monteCarloIterations: 1 })
     render(<FirstRoundUncertainty result={res} />)
 
     expect(screen.getByRole('heading', { name: 'Incertitude du choix au premier tour' })).toBeTruthy()
@@ -81,7 +81,7 @@ describe('FirstRoundUncertainty (tableau d’incertitude du choix au 1er tour)',
 
   it('ne rend rien si aucun sondage actif ne publie l’incertitude du choix', () => {
     const res = simulate(
-      simulationData,
+      frozenDataDecember,
       { ...defaultSettings(), excludedPolls: ['ifop-fiducial-20261130', 'elabe-20261113'] },
       { monteCarloIterations: 1 },
     )

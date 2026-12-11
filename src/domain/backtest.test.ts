@@ -1,8 +1,8 @@
-import { simulationData } from '../data/schema'
+import { frozenDataDecember } from '../test/frozenData'
 import { computeBacktest, computeUsefulVoteVariants } from './backtest'
 
 describe('backtest (validation historique 2012, 2017, 2022 et 2024)', () => {
-  const report = computeBacktest(simulationData, simulationData.polls)
+  const report = computeBacktest(frozenDataDecember, frozenDataDecember.polls)
 
   it('évalue la dernière semaine 2012, 2017 et 2022 : sondages bruts cohérents (< 2,5 pts de RMSE)', () => {
     expect(report.firstRoundEve).toHaveLength(3)
@@ -94,12 +94,12 @@ describe('backtest (validation historique 2012, 2017, 2022 et 2024)', () => {
   })
 
   it('compare les variantes de vote utile A/B/C sur 2012, 2017 et 2022 (RMSE finis, A déterministe)', () => {
-    const variants = computeUsefulVoteVariants(simulationData)
+    const variants = computeUsefulVoteVariants(frozenDataDecember)
     expect(variants.map((v) => v.year)).toEqual([2012, 2017, 2022])
     for (const v of variants) {
       for (const k of ['A', 'B', 'C', 'raw'] as const) expect(Number.isFinite(v.rmse[k])).toBe(true)
       expect(Object.keys(v.leadersAtDate).length).toBeGreaterThan(0)
     }
-    expect(computeUsefulVoteVariants(simulationData)).toEqual(variants)
+    expect(computeUsefulVoteVariants(frozenDataDecember)).toEqual(variants)
   })
 })

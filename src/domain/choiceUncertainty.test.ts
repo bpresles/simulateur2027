@@ -1,10 +1,10 @@
-import { simulationData } from '../data/schema'
+import { frozenDataDecember } from '../test/frozenData'
 import { summarizeChoiceUncertainty } from './choiceUncertainty'
 import { defaultSettings, simulate } from './simulate'
 
 describe('summarizeChoiceUncertainty (incertitude du choix au 1er tour)', () => {
   it('calcule la moyenne simple par candidat et pour l’ensemble parmi les instituts qui l’évaluent', () => {
-    const res = simulate(simulationData, defaultSettings(), { monteCarloIterations: 1 })
+    const res = simulate(frozenDataDecember, defaultSettings(), { monteCarloIterations: 1 })
     const summary = summarizeChoiceUncertainty(res.pollUsage, res.entrants)
 
     expect(summary.measuringPolls.map((p) => p.institute)).toEqual(['Ifop-Fiducial', 'Elabe'])
@@ -61,7 +61,7 @@ describe('summarizeChoiceUncertainty (incertitude du choix au 1er tour)', () => 
 
   it('se replie sur le seul institut restant si l’autre est exclu', () => {
     const res = simulate(
-      simulationData,
+      frozenDataDecember,
       { ...defaultSettings(), excludedPolls: ['elabe-20261113'] },
       { monteCarloIterations: 1 },
     )
@@ -77,7 +77,7 @@ describe('summarizeChoiceUncertainty (incertitude du choix au 1er tour)', () => 
 
   it('renvoie un résumé vide si aucun sondage actif ne mesure l’indicateur', () => {
     const res = simulate(
-      simulationData,
+      frozenDataDecember,
       { ...defaultSettings(), excludedPolls: ['ifop-fiducial-20261130', 'elabe-20261113'] },
       { monteCarloIterations: 1 },
     )

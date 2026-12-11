@@ -10,7 +10,7 @@ import { averagePolls, hypothesisMatches, latestPerInstitute, windowDaysOf } fro
 import { aggregatedProfileDropout } from '../domain/secondRound'
 import { defaultSettings, simulate } from '../domain/simulate'
 import type { Alliance, Poll } from '../domain/types'
-import pollsJson from './polls-2027.json'
+import frozenPollsJson from './__fixtures__/polls-2027-20261210.json'
 import {
   legislativeDuelPolls2024,
   parseData,
@@ -22,6 +22,7 @@ import {
   validateLegislativeDuelPolls2024,
   validateSecondRoundReferenceMatrices,
 } from './schema'
+import { frozenDataDecember } from '../test/frozenData'
 
 describe('données', () => {
   it('tous les fichiers JSON passent la validation et les contrôles croisés', () => {
@@ -159,7 +160,7 @@ describe('données', () => {
   })
 
   it('rejette plus d’indécis que de personnes sans intention de vote dans un duel', () => {
-    const broken = structuredClone(simulationData)
+    const broken = structuredClone(frozenDataDecember)
     const duel = broken.polls.secondRoundPolls[0]!
     duel.noIntention = { share: 20, base: 'votants', undecided: 25, source: { label: 'Notice', url: duel.url } }
     expect(validateData(broken)).toEqual([expect.stringMatching(/plus d'indécis/)])
@@ -173,9 +174,9 @@ describe('données', () => {
   })
 
   it('rejette un candidat inconnu dans un sondage', () => {
-    const broken = structuredClone(pollsJson)
+    const broken = structuredClone(frozenPollsJson)
     broken.polls[0]!.hypotheses[0]!.scores = { ...broken.polls[0]!.hypotheses[0]!.scores, inconnu: 1 } as never
-    expect(() => parseData({ ...simulationData, polls: broken })).toThrow(/candidat inconnu/)
+    expect(() => parseData({ ...frozenDataDecember, polls: broken })).toThrow(/candidat inconnu/)
   })
 
   it('le 2nd tour de 2017 est requis et cohérent (votants = blancs + nuls + exprimés, voix = exprimés)', () => {
@@ -279,12 +280,12 @@ describe('données', () => {
   })
 
   it('valide choiceUncertainty et rejette un candidat inconnu ou un tableau vide', () => {
-    const unknown = structuredClone(simulationData)
+    const unknown = structuredClone(frozenDataDecember)
     const withCu = unknown.polls.polls.find((p) => p.choiceUncertainty)!
     withCu.choiceUncertainty!.byCandidate.inconnu = 40
     expect(validateData(unknown)).toEqual([expect.stringMatching(/candidat inconnu « inconnu » dans choiceUncertainty/)])
 
-    const empty = structuredClone(simulationData)
+    const empty = structuredClone(frozenDataDecember)
     const withCuEmpty = empty.polls.polls.find((p) => p.choiceUncertainty)!
     withCuEmpty.choiceUncertainty!.byCandidate = {}
     expect(validateData(empty)).toEqual([expect.stringMatching(/choiceUncertainty\.byCandidate vide/)])

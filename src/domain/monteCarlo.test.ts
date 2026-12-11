@@ -1,4 +1,4 @@
-import { simulationData } from '../data/schema'
+import { frozenDataDecember } from '../test/frozenData'
 import { mulberry32, runMonteCarlo } from './monteCarlo'
 import { newVoterRates } from './newVoters'
 import { defaultSettings, simulate } from './simulate'
@@ -6,11 +6,11 @@ import { minorTransferParts } from './transfers'
 
 describe('monteCarlo', () => {
   const settings = defaultSettings()
-  const baseSim = simulate(simulationData, settings)
-  const candidatesById = new Map(simulationData.polls.candidates.map((c) => [c.id, c]))
+  const baseSim = simulate(frozenDataDecember, settings)
+  const candidatesById = new Map(frozenDataDecember.polls.candidates.map((c) => [c.id, c]))
   const baseScores = Object.fromEntries(baseSim.firstRound.map((r) => [r.candidateId, r.score]))
-  const minorTransfers = minorTransferParts(simulationData.polls.candidates, settings.minorTransfers)
-  const { bnShare } = newVoterRates(simulationData)
+  const minorTransfers = minorTransferParts(frozenDataDecember.polls.candidates, settings.minorTransfers)
+  const { bnShare } = newVoterRates(frozenDataDecember)
 
   it('PRNG mulberry32 est strictement déterministe dans [0, 1)', () => {
     const r1 = mulberry32(2027)
@@ -26,7 +26,7 @@ describe('monteCarlo', () => {
 
   it('est strictement reproductible à graine identique', () => {
     const a = runMonteCarlo({
-      data: simulationData,
+      data: frozenDataDecember,
       settings,
       baseScores,
       candidatesById,
@@ -37,7 +37,7 @@ describe('monteCarlo', () => {
       seed: 2027,
     })
     const b = runMonteCarlo({
-      data: simulationData,
+      data: frozenDataDecember,
       settings,
       baseScores,
       candidatesById,
@@ -69,8 +69,8 @@ describe('monteCarlo', () => {
 
   it('la variance du 1er tour décroît lorsque l’on approche de la date du scrutin', () => {
     const closeData = {
-      ...simulationData,
-      polls: { ...simulationData.polls, asOf: '2027-04-12' },
+      ...frozenDataDecember,
+      polls: { ...frozenDataDecember.polls, asOf: '2027-04-12' },
     }
     const far = baseSim.monteCarlo
     const near = runMonteCarlo({
@@ -92,7 +92,7 @@ describe('monteCarlo', () => {
   it('front « incertain » : flux inchangé hors mode, tirage uniforme commun sinon, 0,5 en déterministe', () => {
     const run = (front: typeof settings.republicanFront) =>
       runMonteCarlo({
-        data: simulationData,
+        data: frozenDataDecember,
         settings: { ...settings, republicanFront: front },
         baseScores,
         candidatesById,
@@ -107,11 +107,14 @@ describe('monteCarlo', () => {
     expect(plainFalse).toEqual(plain)
     const unc = run({ gauche: 0.5, centre: 0.5, droite: 0.5, uncertain: true })
     expect(unc.displayedDuel.aScoreP90 - unc.displayedDuel.aScoreP10).toBeGreaterThan(0)
-    const det = simulate(simulationData, {
+    const det = simulate(frozenDataDecember, {
       ...settings,
       republicanFront: { gauche: 0.5, centre: 0.5, droite: 0.5, uncertain: true },
     })
-    const mid = simulate(simulationData, { ...settings, republicanFront: { gauche: 0.5, centre: 0.5, droite: 0.5 } })
+    const mid = simulate(frozenDataDecember, {
+      ...settings,
+      republicanFront: { gauche: 0.5, centre: 0.5, droite: 0.5 },
+    })
     expect(det.secondRound.pct.a).toBeCloseTo(mid.secondRound.pct.a, 10)
   })
 })
