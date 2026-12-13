@@ -2,6 +2,32 @@
   "description": "Historique des vagues de sondages de 1er tour 2025–2027 (une seule hypothèse cohérente retenue par vague depuis la page Wikipedia « Liste de sondages sur l’élection présidentielle française de 2027 », exigeant la présence simultanée de Marine Le Pen et Jean-Luc Mélenchon et ≥ 75 % de masse simulée).",
   "polls": [
     {
+      "id": "elabe-20261211",
+      "institute": "Elabe",
+      "fieldwork": {
+        "start": "2026-12-10",
+        "end": "2026-12-11"
+      },
+      "sampleSize": 1420,
+      "scores": {
+        "arthaud": 1,
+        "melenchon": 17,
+        "roussel": 1.5,
+        "tondelier": 1.5,
+        "glucksmann": 11.5,
+        "attal": 3,
+        "philippe": 6.5,
+        "villepin": 2,
+        "retailleau": 2.5,
+        "lisnard": 14.5,
+        "dupont-aignan": 3,
+        "lepen": 30,
+        "zemmour": 3,
+        "polony": 1.5,
+        "riner": 1.5
+      }
+    },
+    {
       "id": "ifop-fiducial-20261209",
       "institute": "Ifop-Fiducial",
       "fieldwork": {

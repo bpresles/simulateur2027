@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-11",
+  "asOf": "2026-12-13",
   "electionDate": "2027-04-18",
   "windowDays": 21,
   "collection": {
@@ -1106,6 +1106,117 @@
   ],
   "polls": [
     {
+      "id": "elabe-20261211",
+      "origin": "wikipedia",
+      "institute": "Elabe",
+      "sponsor": "Non indiqué",
+      "fieldwork": {
+        "start": "2026-12-10",
+        "end": "2026-12-11"
+      },
+      "sampleSize": 1420,
+      "sources": [
+        {
+          "label": "Synthèse de l’institut",
+          "url": "https://elabe.fr/presidentielle-2027-decembre/",
+          "kind": "synthese"
+        },
+        {
+          "label": "Publication",
+          "url": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/"
+        },
+        {
+          "label": "Wikipedia – liste des sondages",
+          "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+        }
+      ],
+      "note": "Repris de Wikipedia : chiffres non revérifiés.",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "label": "Tondelier, Glucksmann, Attal, Philippe, Villepin, Retailleau, Lisnard, Polony, Riner",
+          "scores": {
+            "arthaud": 1,
+            "melenchon": 17,
+            "roussel": 1.5,
+            "tondelier": 1.5,
+            "glucksmann": 11.5,
+            "attal": 3,
+            "philippe": 6.5,
+            "villepin": 2,
+            "retailleau": 2.5,
+            "lisnard": 14.5,
+            "dupont-aignan": 3,
+            "lepen": 30,
+            "zemmour": 3,
+            "polony": 1.5,
+            "riner": 1.5
+          }
+        },
+        {
+          "id": "H2",
+          "label": "Glucksmann, Philippe, Lisnard",
+          "scores": {
+            "arthaud": 1.5,
+            "melenchon": 18.5,
+            "roussel": 2,
+            "glucksmann": 13,
+            "philippe": 9.5,
+            "lisnard": 18,
+            "dupont-aignan": 3,
+            "lepen": 31,
+            "zemmour": 3.5
+          }
+        },
+        {
+          "id": "H3",
+          "label": "Hollande, Philippe, Lisnard",
+          "scores": {
+            "arthaud": 1,
+            "melenchon": 20,
+            "roussel": 3,
+            "hollande": 8,
+            "philippe": 10.5,
+            "lisnard": 19.5,
+            "dupont-aignan": 3,
+            "lepen": 32,
+            "zemmour": 3
+          },
+          "replacing": {
+            "hollande": "glucksmann"
+          }
+        },
+        {
+          "id": "H4",
+          "label": "Glucksmann, Lisnard",
+          "scores": {
+            "arthaud": 1,
+            "melenchon": 19,
+            "roussel": 2.5,
+            "glucksmann": 17,
+            "lisnard": 21,
+            "dupont-aignan": 3.5,
+            "lepen": 33,
+            "zemmour": 3
+          }
+        },
+        {
+          "id": "H5",
+          "label": "Glucksmann, Philippe",
+          "scores": {
+            "arthaud": 1,
+            "melenchon": 19,
+            "roussel": 3,
+            "glucksmann": 15.5,
+            "philippe": 15.5,
+            "dupont-aignan": 3.5,
+            "lepen": 38.5,
+            "zemmour": 4
+          }
+        }
+      ]
+    },
+    {
       "id": "ifop-fiducial-20261209",
       "origin": "wikipedia",
       "institute": "Ifop-Fiducial",
@@ -1862,161 +1973,69 @@
           }
         }
       ]
-    },
+    }
+  ],
+  "secondRoundPolls": [
     {
-      "id": "elabe-20261113",
       "origin": "wikipedia",
       "institute": "Elabe",
       "sponsor": "Non indiqué",
       "fieldwork": {
-        "start": "2026-11-12",
-        "end": "2026-11-13"
+        "start": "2026-12-10",
+        "end": "2026-12-11"
       },
-      "sampleSize": 1500,
-      "sources": [
-        {
-          "label": "Synthèse de l’institut",
-          "url": "https://elabe.fr/presidentielle-2027-novembre/",
-          "kind": "synthese"
-        },
-        {
-          "label": "Notice (Commission des sondages)",
-          "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
-          "kind": "notice"
-        },
-        {
-          "label": "Wikipedia – liste des sondages",
-          "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
-        }
-      ],
-      "note": "Repris de Wikipedia : chiffres non revérifiés.",
-      "hypotheses": [
-        {
-          "id": "H1",
-          "label": "Tondelier, Philippe, Villepin",
-          "scores": {
-            "arthaud": 0.5,
-            "melenchon": 17,
-            "roussel": 2,
-            "tondelier": 3,
-            "glucksmann": 13.5,
-            "philippe": 15,
-            "villepin": 2.5,
-            "retailleau": 6,
-            "dupont-aignan": 3,
-            "lepen": 33,
-            "zemmour": 4.5
-          }
-        },
-        {
-          "id": "H2",
-          "label": "Tondelier, Attal, Villepin",
-          "scores": {
-            "arthaud": 1,
-            "melenchon": 17.5,
-            "roussel": 2.5,
-            "tondelier": 3,
-            "glucksmann": 14,
-            "attal": 10,
-            "villepin": 3,
-            "retailleau": 9,
-            "dupont-aignan": 2.5,
-            "lepen": 33,
-            "zemmour": 4.5
-          }
-        },
-        {
-          "id": "H3",
-          "label": "Tondelier, Attal, Philippe",
-          "scores": {
-            "arthaud": 0.5,
-            "melenchon": 17.5,
-            "roussel": 2,
-            "tondelier": 3.5,
-            "glucksmann": 13,
-            "attal": 5.5,
-            "philippe": 12,
-            "retailleau": 6,
-            "dupont-aignan": 3,
-            "lepen": 33,
-            "zemmour": 4
-          }
-        },
-        {
-          "id": "H4",
-          "label": "Attal, Lisnard, Ruffin",
-          "scores": {
-            "arthaud": 0.5,
-            "melenchon": 17.5,
-            "roussel": 1.5,
-            "glucksmann": 14,
-            "attal": 8.5,
-            "retailleau": 6,
-            "lisnard": 10.5,
-            "dupont-aignan": 2.5,
-            "lepen": 32,
-            "zemmour": 4,
-            "ruffin": 3
-          }
-        },
-        {
-          "id": "H5",
-          "label": "Philippe, Lisnard",
-          "scores": {
-            "arthaud": 0.5,
-            "melenchon": 18.5,
-            "roussel": 2.5,
-            "glucksmann": 13.5,
-            "philippe": 13,
-            "retailleau": 4,
-            "lisnard": 9,
-            "dupont-aignan": 3,
-            "lepen": 32.5,
-            "zemmour": 3.5
-          }
-        },
-        {
-          "id": "H6",
-          "label": "Tondelier, Attal, Philippe, Lisnard, Polony, Riner",
-          "scores": {
-            "arthaud": 0.5,
-            "melenchon": 17,
-            "roussel": 1.5,
-            "tondelier": 3,
-            "glucksmann": 10.5,
-            "attal": 4,
-            "philippe": 9.5,
-            "retailleau": 4,
-            "lisnard": 8,
-            "dupont-aignan": 2,
-            "lepen": 31,
-            "zemmour": 3,
-            "polony": 1.5,
-            "riner": 4.5
-          }
-        }
-      ],
-      "choiceUncertainty": {
-        "overall": 45,
-        "byCandidate": {
-          "melenchon": 25,
-          "tondelier": 69,
-          "glucksmann": 56,
-          "philippe": 72,
-          "villepin": 74,
-          "retailleau": 64,
-          "lepen": 18,
-          "zemmour": 35
-        },
-        "note": "Base : intentions de vote exprimées (probabilité d’aller voter 8 à 10, configuration 1 avec É. Philippe sans G. Attal ni D. Lisnard, N = 1 177, sans-réponses 0 %). Complément à 100 % de « Je suis sûr(e) de mon choix ».",
-        "source": {
-          "label": "Rapport Elabe novembre 2026 (slide 11)",
-          "url": "https://elabe.fr/fichier-pdf/13399-les-francais-et-lelection-presidentielle-2027/"
-        }
+      "sampleSize": 1420,
+      "url": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/",
+      "scores": {
+        "glucksmann": 44,
+        "lepen": 56
       }
-    }
-  ],
-  "secondRoundPolls": [
+    },
+    {
+      "origin": "wikipedia",
+      "institute": "Elabe",
+      "sponsor": "Non indiqué",
+      "fieldwork": {
+        "start": "2026-12-10",
+        "end": "2026-12-11"
+      },
+      "sampleSize": 1420,
+      "url": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/",
+      "scores": {
+        "lisnard": 50.5,
+        "lepen": 49.5
+      }
+    },
+    {
+      "origin": "wikipedia",
+      "institute": "Elabe",
+      "sponsor": "Non indiqué",
+      "fieldwork": {
+        "start": "2026-12-10",
+        "end": "2026-12-11"
+      },
+      "sampleSize": 1420,
+      "url": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/",
+      "scores": {
+        "melenchon": 32.5,
+        "lepen": 67.5
+      }
+    },
+    {
+      "origin": "wikipedia",
+      "institute": "Elabe",
+      "sponsor": "Non indiqué",
+      "fieldwork": {
+        "start": "2026-12-10",
+        "end": "2026-12-11"
+      },
+      "sampleSize": 1420,
+      "url": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/",
+      "scores": {
+        "philippe": 44,
+        "lepen": 56
+      }
+    },
     {
       "origin": "wikipedia",
       "institute": "Ifop-Fiducial",
@@ -2315,51 +2334,6 @@
       "scores": {
         "melenchon": 39,
         "philippe": 61
-      }
-    },
-    {
-      "origin": "wikipedia",
-      "institute": "Elabe",
-      "sponsor": "Non indiqué",
-      "fieldwork": {
-        "start": "2026-11-12",
-        "end": "2026-11-13"
-      },
-      "sampleSize": 1500,
-      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
-      "scores": {
-        "glucksmann": 45,
-        "lepen": 55
-      }
-    },
-    {
-      "origin": "wikipedia",
-      "institute": "Elabe",
-      "sponsor": "Non indiqué",
-      "fieldwork": {
-        "start": "2026-11-12",
-        "end": "2026-11-13"
-      },
-      "sampleSize": 1500,
-      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
-      "scores": {
-        "melenchon": 31.5,
-        "lepen": 68.5
-      }
-    },
-    {
-      "origin": "wikipedia",
-      "institute": "Elabe",
-      "sponsor": "Non indiqué",
-      "fieldwork": {
-        "start": "2026-11-12",
-        "end": "2026-11-13"
-      },
-      "sampleSize": 1500,
-      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
-      "scores": {
-        "philippe": 45,
-        "lepen": 55
       }
     },
     {
