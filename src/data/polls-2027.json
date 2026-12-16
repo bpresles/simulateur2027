@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-14",
+  "asOf": "2026-12-16",
   "electionDate": "2027-04-18",
   "windowDays": 21,
   "collection": {
@@ -1106,6 +1106,48 @@
   ],
   "polls": [
     {
+      "id": "opinionway-20261215",
+      "origin": "wikipedia",
+      "institute": "OpinionWay",
+      "sponsor": "Non indiqué",
+      "fieldwork": {
+        "start": "2026-12-14",
+        "end": "2026-12-15"
+      },
+      "sampleSize": 1032,
+      "sources": [
+        {
+          "label": "Publication",
+          "url": "https://www.cnews.fr/france/2026-12-15/sondage-david-lisnard-donne-vainqueur-face-marine-le-pen-au-second-tour-de-la"
+        },
+        {
+          "label": "Wikipedia – liste des sondages",
+          "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+        }
+      ],
+      "note": "Repris de Wikipedia : chiffres non revérifiés.",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "scores": {
+            "arthaud": 0.5,
+            "melenchon": 19,
+            "roussel": 1,
+            "glucksmann": 12,
+            "attal": 2,
+            "philippe": 7,
+            "villepin": 2,
+            "retailleau": 3,
+            "lisnard": 18,
+            "dupont-aignan": 1,
+            "lepen": 32,
+            "zemmour": 2,
+            "riner": 1
+          }
+        }
+      ]
+    },
+    {
       "id": "elabe-20261211",
       "origin": "wikipedia",
       "institute": "Elabe",
@@ -1326,86 +1368,6 @@
             "dupont-aignan": 2,
             "lepen": 32,
             "zemmour": 3.5
-          }
-        }
-      ]
-    },
-    {
-      "id": "opinionway-20261209",
-      "origin": "wikipedia",
-      "institute": "OpinionWay",
-      "sponsor": "Non indiqué",
-      "fieldwork": {
-        "start": "2026-12-08",
-        "end": "2026-12-09"
-      },
-      "sampleSize": 945,
-      "sources": [
-        {
-          "label": "Notice (Commission des sondages)",
-          "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf",
-          "kind": "notice"
-        },
-        {
-          "label": "Wikipedia – liste des sondages",
-          "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
-        }
-      ],
-      "note": "Repris de Wikipedia : chiffres non revérifiés.",
-      "hypotheses": [
-        {
-          "id": "H1",
-          "label": "Tondelier, Attal, Retailleau",
-          "scores": {
-            "arthaud": 1,
-            "melenchon": 18,
-            "roussel": 1,
-            "tondelier": 1,
-            "glucksmann": 12,
-            "attal": 2,
-            "philippe": 7,
-            "villepin": 1,
-            "retailleau": 3,
-            "lisnard": 16,
-            "dupont-aignan": 1,
-            "lepen": 34,
-            "zemmour": 3,
-            "riner": 0.5
-          }
-        },
-        {
-          "id": "H2",
-          "label": "Tondelier, Retailleau",
-          "scores": {
-            "arthaud": 1,
-            "melenchon": 17,
-            "roussel": 1,
-            "tondelier": 1,
-            "glucksmann": 12,
-            "philippe": 9,
-            "villepin": 2,
-            "retailleau": 3,
-            "lisnard": 16,
-            "dupont-aignan": 1,
-            "lepen": 34,
-            "zemmour": 3,
-            "riner": 0.5
-          }
-        },
-        {
-          "id": "H3",
-          "scores": {
-            "arthaud": 1,
-            "melenchon": 18,
-            "roussel": 2,
-            "glucksmann": 12,
-            "philippe": 8,
-            "villepin": 2,
-            "lisnard": 18,
-            "dupont-aignan": 1,
-            "lepen": 35,
-            "zemmour": 3,
-            "riner": 0.5
           }
         }
       ]
@@ -1981,6 +1943,51 @@
   "secondRoundPolls": [
     {
       "origin": "wikipedia",
+      "institute": "OpinionWay",
+      "sponsor": "Non indiqué",
+      "fieldwork": {
+        "start": "2026-12-14",
+        "end": "2026-12-15"
+      },
+      "sampleSize": 1001,
+      "url": "https://www.cnews.fr/france/2026-12-15/sondage-david-lisnard-donne-vainqueur-face-marine-le-pen-au-second-tour-de-la",
+      "scores": {
+        "glucksmann": 45,
+        "lepen": 55
+      }
+    },
+    {
+      "origin": "wikipedia",
+      "institute": "OpinionWay",
+      "sponsor": "Non indiqué",
+      "fieldwork": {
+        "start": "2026-12-14",
+        "end": "2026-12-15"
+      },
+      "sampleSize": 1001,
+      "url": "https://www.cnews.fr/france/2026-12-15/sondage-david-lisnard-donne-vainqueur-face-marine-le-pen-au-second-tour-de-la",
+      "scores": {
+        "lisnard": 51,
+        "lepen": 49
+      }
+    },
+    {
+      "origin": "wikipedia",
+      "institute": "OpinionWay",
+      "sponsor": "Non indiqué",
+      "fieldwork": {
+        "start": "2026-12-14",
+        "end": "2026-12-15"
+      },
+      "sampleSize": 1001,
+      "url": "https://www.cnews.fr/france/2026-12-15/sondage-david-lisnard-donne-vainqueur-face-marine-le-pen-au-second-tour-de-la",
+      "scores": {
+        "melenchon": 32,
+        "lepen": 68
+      }
+    },
+    {
+      "origin": "wikipedia",
       "institute": "Elabe",
       "sponsor": "Non indiqué",
       "fieldwork": {
@@ -2215,51 +2222,6 @@
       "sampleSize": 912,
       "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
       "scores": {
-        "glucksmann": 42,
-        "lepen": 58
-      }
-    },
-    {
-      "origin": "wikipedia",
-      "institute": "OpinionWay",
-      "sponsor": "Non indiqué",
-      "fieldwork": {
-        "start": "2026-11-25",
-        "end": "2026-11-26"
-      },
-      "sampleSize": 912,
-      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
-      "scores": {
-        "lisnard": 45,
-        "lepen": 55
-      }
-    },
-    {
-      "origin": "wikipedia",
-      "institute": "OpinionWay",
-      "sponsor": "Non indiqué",
-      "fieldwork": {
-        "start": "2026-11-25",
-        "end": "2026-11-26"
-      },
-      "sampleSize": 912,
-      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
-      "scores": {
-        "melenchon": 31,
-        "lepen": 69
-      }
-    },
-    {
-      "origin": "wikipedia",
-      "institute": "OpinionWay",
-      "sponsor": "Non indiqué",
-      "fieldwork": {
-        "start": "2026-11-25",
-        "end": "2026-11-26"
-      },
-      "sampleSize": 912,
-      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
-      "scores": {
         "philippe": 41,
         "lepen": 59
       }
@@ -2417,6 +2379,6 @@
   ],
   "period": {
     "label": "Octobre-décembre 2026",
-    "start": "2026-08-19"
+    "start": "2026-08-25"
   }
 }
