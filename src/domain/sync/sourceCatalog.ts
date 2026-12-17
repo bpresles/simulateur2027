@@ -33,3 +33,8 @@ export const SYNTHESES: Record<string, { url: string; title: RegExp }> = {
     title: /intentions de vote|presidentielle|premier tour|second tour/,
   },
 }
+
+/** Pages d'index des rapports d'un institut (nom canonique), en plus des sources du sondage. */
+export const INDEX_PAGES: Record<string, string[]> = {
+  'Ifop-Fiducial': ['https://www.ifopgroup.com/article/lintention-de-vote-a-lelection-presidentielle-2027/'],
+}
