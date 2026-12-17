@@ -1,31 +1,12 @@
 // Lecture de la page Wikipedia « Liste de sondages sur l'élection présidentielle française de 2027 »,
 // à partir de son wikitext : sondages de 1er tour de la période la plus récente, duels de 2nd tour.
-import { addDays } from '../domain/shared/dates'
-import type { Fieldwork, HistoricalPoll, Hypothesis, Poll, SecondRoundPoll } from '../domain/shared/types'
-import { CandidateResolver, knownInstitute, pollId } from '../domain/polls/identity'
-import { FEEDS } from '../domain/sync/sourceCatalog'
-import { isoDate, month } from '../infra/sources/frenchDates'
-
-/** Fenêtre glissante par défaut (jours) pour relier deux sections consécutives (ex. fin décembre → début janvier). */
-export const ROLLING_BRIDGE_DAYS = 21
-
-export interface WikipediaPolls {
-  /** Période la plus récente du 1er tour : titre de sa section et premier jour. */
-  period: { label: string; start: string }
-  /** Vrai dès que ≥ 3 instituts publient dans la section « liste officielle » des candidats. */
-  officialList: boolean
-  /** Sondages de cette période, dans l'ordre de la page (une entrée par bloc institut / dates / échantillon). */
-  polls: Poll[]
-  /** Historique agrégé des vagues de 1er tour (depuis 2025) pour la trajectoire temporelle. */
-  history: HistoricalPoll[]
-  /** Duels de 2nd tour entre candidats simulés terminés depuis le début de la période. */
-  secondRound: SecondRoundPoll[]
-  /** Lignes de la période écartées, pour le rapport. */
-  skipped: string[]
-}
-
-/** Commanditaire : absent des tableaux, déduit quand c'est possible du nom de la notice officielle. */
-export const NO_SPONSOR = 'Non indiqué'
+import { addDays } from '../../domain/shared/dates'
+import type { Fieldwork, HistoricalPoll, Hypothesis, Poll, SecondRoundPoll } from '../../domain/shared/types'
+import { CandidateResolver, knownInstitute, pollId, surname } from '../../domain/polls/identity'
+import { NO_SPONSOR, ROLLING_BRIDGE_DAYS } from '../../domain/sync/pollPage'
+import type { PollPageReader, WikipediaPolls } from '../../domain/sync/pollPage'
+import { FEEDS } from '../../domain/sync/sourceCatalog'
+import { isoDate, month } from './frenchDates'
 
 /** Un total plus éloigné de 100 signale une ligne mal saisie ou décalée. */
 const TOTAL_TOLERANCE = { firstRound: 3, secondRound: 1 }
@@ -382,9 +363,6 @@ function periodStart(label: string): { year?: number; start?: string } {
   return { year, start: isoDate(year, first ?? (/second semestre/.test(folded) ? 6 : 0), 1) }
 }
 
-/** Nom de famille (nom court par défaut) : « Christine Lagarde » → « Lagarde ». */
-export const surname = (name: string) => name.split(' ').slice(1).join(' ') || name
-
 const OFFICIAL_LIST_HEADING = /liste officielle|campagne officielle|candidats officiels|depuis l.officialisation/
 const EXCLUDED_FIRST_ROUND_HEADING = /^autres\b|vote blanc/
 
@@ -615,3 +593,9 @@ function labelHypotheses(hypotheses: Hypothesis[], names: Map<string, string>): 
     return { id, label, scores, ...(replacing ? { replacing } : {}) }
   })
 }
+
+/** Lecteur de page de sondages fermé sur le wikitext récupéré : même lecture que `fromWikipedia`. */
+export const wikipediaPageReader =
+  (wikitext: string): PollPageReader =>
+  (resolver, simulated, rollingWindowDays, rnIds) =>
+    fromWikipedia(wikitext, resolver, simulated, rollingWindowDays, rnIds)

@@ -1,7 +1,8 @@
-import { frozenData } from '../test/frozenData'
-import { HEADER, NOTICE, WIKITEXT, row } from '../test/wikipediaFixture'
-import { CandidateResolver } from '../domain/polls/identity'
-import { NO_SPONSOR, fromWikipedia, parseFieldwork, parsePercent, sponsorFromNotice } from './wikipedia'
+import { frozenData } from '../../test/frozenData'
+import { HEADER, NOTICE, WIKITEXT, row } from '../../test/wikipediaFixture'
+import { CandidateResolver } from '../../domain/polls/identity'
+import { NO_SPONSOR } from '../../domain/sync/pollPage'
+import { fromWikipedia, parseFieldwork, parsePercent, sponsorFromNotice } from './wikipedia'
 
 const { polls: current } = frozenData
 const resolver = () => new CandidateResolver(current.candidates, current.otherCandidates)

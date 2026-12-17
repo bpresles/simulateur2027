@@ -9,7 +9,9 @@ import { parseData } from '../src/infra/data/parsers'
 import { daysBetween } from '../src/domain/shared/dates'
 import type { ChoiceUncertaintyData, PollHistoryData, PollsData } from '../src/domain/shared/types'
 import { FEEDS, SYNTHESES } from '../src/domain/sync/sourceCatalog'
-import { parseFeed, parseNoticeIndex } from '../src/sync/links'
+import { parseNoticeIndex } from '../src/infra/sources/commissionNotices'
+import { parseFeed } from '../src/infra/sources/rssFeed'
+import { wikipediaPageReader } from '../src/infra/sources/wikipedia'
 import {
   appendChoiceUncertainty,
   choiceUncertaintyToExtract,
@@ -17,7 +19,7 @@ import {
   mergePollHistory,
   syncPolls,
   wavesWithoutChoiceUncertainty,
-} from '../src/sync/sync'
+} from '../src/domain/sync/syncPolls'
 import { canonicalInstitute } from '../src/domain/polls/identity'
 import { extractChoiceUncertainty, waveLabel } from './extract-choice-uncertainty'
 import choiceUncertainty from '../src/data/choice-uncertainty-2027.json'
@@ -89,7 +91,7 @@ parseData({
   secondRoundDropout,
   secondRoundPollBias,
 })
-const result = syncPolls(current, wikitext, today, links, choiceUncertainty.entries)
+const result = syncPolls(current, wikipediaPageReader(wikitext), today, links, choiceUncertainty.entries)
 if (!result) fail('Aucun sondage de 1er tour reconnu sur la page Wikipedia (format modifié ?).')
 const { data, report } = result!
 const { data: historyData, changed: historyChanged } = mergePollHistory(currentHistory, report.history)

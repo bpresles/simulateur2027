@@ -1,10 +1,10 @@
-import { parseData } from '../infra/data/parsers'
-import { simulationData } from '../infra/data/bundledData'
-import { MIN_MINOR_INSTITUTES } from '../domain/polls/pollAverage'
-import type { Poll, PollsData } from '../domain/shared/types'
-import { frozenData } from '../test/frozenData'
-import { WIKITEXT } from '../test/wikipediaFixture'
-import { CandidateResolver, canonicalInstitute } from '../domain/polls/identity'
+import { parseData } from '../../infra/data/parsers'
+import { simulationData } from '../../infra/data/bundledData'
+import { MIN_MINOR_INSTITUTES } from '../polls/pollAverage'
+import type { Poll, PollsData } from '../shared/types'
+import { frozenData } from '../../test/frozenData'
+import { WIKITEXT } from '../../test/wikipediaFixture'
+import { CandidateResolver, canonicalInstitute } from '../polls/identity'
 import {
   AUTO_COLORS,
   appendChoiceUncertainty,
@@ -15,10 +15,17 @@ import {
   mergePollHistory,
   promoteTested,
   stableStringify,
-  syncPolls,
+  syncPolls as syncPollsFromPage,
   testedNewcomers,
   wavesWithoutChoiceUncertainty,
-} from './sync'
+} from './syncPolls'
+import { wikipediaPageReader } from '../../infra/sources/wikipedia'
+
+// Adaptateur local : `syncPolls` reçoit un lecteur de page (`PollPageReader`) ; les tests lui passent le wikitext figé.
+type SyncPollsRest = Parameters<typeof syncPollsFromPage> extends [unknown, unknown, ...infer R] ? R : never
+const syncPolls = (current: PollsData, wikitext: string, ...rest: SyncPollsRest) =>
+  syncPollsFromPage(current, wikipediaPageReader(wikitext), ...rest)
+
 
 const { polls: current } = frozenData
 

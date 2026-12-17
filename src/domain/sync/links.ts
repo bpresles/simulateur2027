@@ -1,9 +1,8 @@
 // Liens de chaque sondage au-delà de la page Wikipedia : synthèse publiée par l'institut (repérée dans le flux
 // de ses publications) et notice déposée à la Commission des sondages (repérée dans la liste des notices).
-import type { Poll, PollSource, SecondRoundPoll } from '../domain/shared/types'
-import { canonicalInstitute, knownInstitute } from '../domain/polls/identity'
-import { FEEDS, SYNTHESES } from '../domain/sync/sourceCatalog'
-import { isoDate, month } from '../infra/sources/frenchDates'
+import type { Poll, PollSource, SecondRoundPoll } from '../shared/types'
+import { canonicalInstitute, knownInstitute } from '../polls/identity'
+import { SYNTHESES } from './sourceCatalog'
 
 /** Une notice de la liste de la Commission (« 10324 Pres IV ELABE 17 octobre ») et son jour de publication. */
 export interface NoticeEntry {
@@ -39,18 +38,6 @@ const plain = (s: string) =>
     .replace(/\p{Diacritic}/gu, '')
     .toLowerCase()
 
-const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' }
-
-/** Texte d'un titre HTML ou RSS : entités décodées, section CDATA dépliée, espaces réduits. */
-const text = (s: string) =>
-  s
-    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-    .replace(/&(?:#(\d+)|#x([0-9a-f]+)|([a-z]+));/gi, (m, dec?: string, hex?: string, name?: string) =>
-      dec || hex ? String.fromCodePoint(dec ? Number(dec) : parseInt(hex!, 16)) : (ENTITIES[name!] ?? m),
-    )
-    .replace(/\s+/g, ' ')
-    .trim()
-
 const addDays = (iso: string, days: number) =>
   new Date(Date.parse(iso) + days * 86_400_000).toISOString().slice(0, 10)
 
@@ -62,32 +49,6 @@ const earliest = <T extends { date: string }>(items: T[]) =>
   [...items].sort((a, b) => a.date.localeCompare(b.date))[0]
 
 // ——— Notices de la Commission des sondages ———
-
-/**
- * Notices de la liste de la Commission, rangées sous des titres de mois (« Octobre 2026 ») ; le jour de
- * publication termine le titre de chaque notice. Une notice de décembre listée en janvier tombe l'année
- * précédente.
- */
-export function parseNoticeIndex(html: string): NoticeEntry[] {
-  const entries: NoticeEntry[] = []
-  let heading: { year: number; month: number } | undefined
-  for (const m of html.matchAll(
-    /<h2[^>]*notices-mois-titre[^>]*>([^<]*)<\/h2>|<a href="([^"]*\/notices\/medias\/fichiers\/add\/\d+)"[^>]*>([^<]*)<\/a>/g,
-  )) {
-    if (m[1] !== undefined) {
-      const h = plain(text(m[1])).match(/([a-z]+)\s+(\d{4})/)
-      heading = h && month(h[1]!) >= 0 ? { year: Number(h[2]), month: month(h[1]!) } : undefined
-      continue
-    }
-    const title = text(m[3]!)
-    const day = plain(title).match(/(\d{1,2})(?:er)?\s+([a-z]+)$/)
-    const dayMonth = day ? month(day[2]!) : -1
-    if (!heading || !day || dayMonth < 0) continue
-    const date = isoDate(heading.year - (dayMonth > heading.month + 1 ? 1 : 0), dayMonth, Number(day[1]))
-    if (date) entries.push({ title, url: new URL(m[2]!, FEEDS.notices.url).href, date })
-  }
-  return entries
-}
 
 /** Notice d'intentions de vote à la présidentielle : « Pres IV … », « Pres Presitrack … ». */
 export function isVotingIntentionNotice(title: string): boolean {
@@ -137,18 +98,6 @@ export function addSecondRoundNotices(
 }
 
 // ——— Synthèses des instituts ———
-
-/** Publications d'un flux RSS, avec leur jour de publication. */
-export function parseFeed(xml: string): FeedItem[] {
-  return [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/g)].flatMap(([, item]) => {
-    const tag = (name: string) => text(item!.match(new RegExp(`<${name}>([\\s\\S]*?)</${name}>`))?.[1] ?? '')
-    const time = Date.parse(tag('pubDate'))
-    const url = tag('link')
-    return url && !Number.isNaN(time)
-      ? [{ title: tag('title'), url, date: new Date(time).toISOString().slice(0, 10) }]
-      : []
-  })
-}
 
 /** Synthèse d'intentions de vote publiée par l'institut le plus tôt après la fin du terrain. */
 export function findSynthesis(poll: Poll, items: FeedItem[]): FeedItem | undefined {

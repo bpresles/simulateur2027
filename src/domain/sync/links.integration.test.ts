@@ -1,6 +1,6 @@
-import type { Poll } from '../domain/shared/types'
-import { frozenData } from '../test/frozenData'
-import { WIKITEXT } from '../test/wikipediaFixture'
+import type { Poll, PollsData } from '../shared/types'
+import { frozenData } from '../../test/frozenData'
+import { WIKITEXT } from '../../test/wikipediaFixture'
 import {
   NOTICE_LABEL,
   SYNTHESIS_LABEL,
@@ -8,11 +8,18 @@ import {
   findNotice,
   findSynthesis,
   isVotingIntentionNotice,
-  parseFeed,
-  parseNoticeIndex,
 } from './links'
 import type { LinkSources } from './links'
-import { syncPolls } from './sync'
+import { parseNoticeIndex } from '../../infra/sources/commissionNotices'
+import { parseFeed } from '../../infra/sources/rssFeed'
+import { syncPolls as syncPollsFromPage } from './syncPolls'
+import { wikipediaPageReader } from '../../infra/sources/wikipedia'
+
+// Adaptateur local : `syncPolls` reçoit un lecteur de page (`PollPageReader`) ; les tests lui passent le wikitext figé.
+type SyncPollsRest = Parameters<typeof syncPollsFromPage> extends [unknown, unknown, ...infer R] ? R : never
+const syncPolls = (current: PollsData, wikitext: string, ...rest: SyncPollsRest) =>
+  syncPollsFromPage(current, wikipediaPageReader(wikitext), ...rest)
+
 
 const ADD = 'https://www.commission-des-sondages.fr/notices/medias/fichiers/add'
 

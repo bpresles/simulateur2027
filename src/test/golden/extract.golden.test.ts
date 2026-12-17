@@ -1,8 +1,8 @@
 // Tests de référence (golden master) de l'extraction de l'incertitude du choix depuis les rapports PDF :
-// résultats (saisie extraite ou raison du refus) sur les rapports figés de `src/sync/__fixtures__/`.
-import elabeReport from '../../sync/__fixtures__/elabe-20261212.json'
-import ifop123014 from '../../sync/__fixtures__/ifop-123014.json'
-import ifop123025 from '../../sync/__fixtures__/ifop-123025.json'
+// résultats (saisie extraite ou raison du refus) sur les rapports figés de `src/infra/sources/__fixtures__/`.
+import elabeReport from '../../infra/sources/__fixtures__/elabe-20261212.json'
+import ifop123014 from '../../infra/sources/__fixtures__/ifop-123014.json'
+import ifop123025 from '../../infra/sources/__fixtures__/ifop-123025.json'
 import {
   EXTRACTORS,
   extractElabe,
@@ -10,8 +10,8 @@ import {
   extractorFor,
   findReportLinks,
   htmlToText,
-} from '../../sync/choiceUncertaintyExtract'
-import type { ExtractInput } from '../../sync/choiceUncertaintyExtract'
+} from '../../infra/sources/reports'
+import type { ExtractInput } from '../../domain/choiceUncertainty/extraction'
 import { serialize } from './serialize'
 
 const candidates = [

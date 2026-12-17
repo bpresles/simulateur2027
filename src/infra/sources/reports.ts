@@ -1,47 +1,16 @@
-// Extraction de l'incertitude du choix au 1er tour depuis le rapport PDF d'un institut. Module pur : il reçoit
-// le texte du rapport page par page (extrait ailleurs) et rend la saisie ou la raison de l'échec. Au moindre
-// doute (dates, question, total, nom inconnu, ligne ≠ 100), il n'écrit rien : l'alerte de saisie prend le relais.
-import type { ChoiceUncertaintyEntry, Poll } from '../domain/shared/types'
-import { canonicalInstitute } from '../domain/polls/identity'
-import { isoDate, month } from '../infra/sources/frenchDates'
-
-/** Nombre minimal de candidats lus pour accepter l'extraction. */
-export const MIN_EXTRACTED_CANDIDATES = 5
-
-export interface KnownCandidate {
-  id: string
-  name: string
-}
-
-export interface ExtractInput {
-  poll: Pick<Poll, 'institute' | 'fieldwork'>
-  /** Texte du rapport, une chaîne par page (la première page d'index 0). */
-  pages: readonly string[]
-  /** Lien du rapport PDF, repris dans la source de la saisie. */
-  pdfUrl: string
-  /** Candidats de `polls-2027.json`, simulés ou non. */
-  candidates: readonly KnownCandidate[]
-  /** Texte de la page de synthèse de l'institut, quand il en faut une pour lever une ambiguïté. */
-  synthesisText?: string
-}
-
-export type ExtractResult = { ok: true; entry: ChoiceUncertaintyEntry } | { ok: false; reason: string }
-
-export type Extractor = (input: ExtractInput) => ExtractResult
-
-const fail = (reason: string): { ok: false; reason: string } => ({ ok: false, reason })
-
-/** Minuscules, sans accents, apostrophes droites, espaces réduits. */
-const plain = (s: string) =>
-  s
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .toLowerCase()
-    .replace(/[’‘]/g, "'")
-    .replace(/\s+/g, ' ')
-    .trim()
-
-const fold = (s: string) => plain(s).replace(/[^a-z0-9]/g, '')
+// Lecture des rapports PDF des instituts (Ifop-Fiducial, Elabe) pour l'incertitude du choix : un extracteur par
+// institut (fonctions pures, texte du rapport page par page) et la recherche des rapports dans les pages HTML.
+import {
+  MAX_REPORT_LINKS,
+  done,
+  fail,
+  fold,
+  plain,
+  toByCandidate,
+} from '../../domain/choiceUncertainty/extraction'
+import type { ExtractedInstitute, Extractor, Row } from '../../domain/choiceUncertainty/extraction'
+import { canonicalInstitute } from '../../domain/polls/identity'
+import { isoDate, month } from './frenchDates'
 
 const lines = (page: string) => page.split('\n').map((l) => l.replace(/\s+$/, ''))
 
@@ -79,14 +48,6 @@ function checkFieldwork(
   return undefined
 }
 
-interface Row {
-  name: string
-  /** Part (%) qui est sûre de son choix. */
-  sure: number
-  /** Part (%) qui pourrait changer d'avis. */
-  change: number
-}
-
 /**
  * Les lignes sont lues « sûr » puis « changer d'avis » : l'en-tête « sûr » doit précéder l'en-tête « changer
  * d'avis » sur une même ligne de la page, car sûr + changer = 100 ne détecte pas deux colonnes inversées.
@@ -98,41 +59,6 @@ function checkColumnOrder(pageLines: readonly string[], sure: string, change: st
     ? undefined
     : 'colonnes « sûr » et « changer d’avis » dans un ordre inattendu'
 }
-
-/** Associe chaque ligne à un candidat connu et vérifie sûr + changer = 100 ; un nom inconnu fait tout échouer. */
-function toByCandidate(rows: readonly Row[], candidates: readonly KnownCandidate[]): Record<string, number> | string {
-  const byName = new Map(candidates.map((c) => [fold(c.name), c.id]))
-  const byCandidate: Record<string, number> = {}
-  for (const r of rows) {
-    if (r.sure + r.change !== 100) return `ligne « ${r.name} » : ${r.sure} + ${r.change} ≠ 100`
-    const id = byName.get(fold(r.name))
-    if (!id) return `candidat inconnu : « ${r.name} »`
-    if (id in byCandidate) return `candidat en double : « ${r.name} »`
-    byCandidate[id] = r.change
-  }
-  if (Object.keys(byCandidate).length < MIN_EXTRACTED_CANDIDATES) {
-    return `moins de ${MIN_EXTRACTED_CANDIDATES} candidats lus (${Object.keys(byCandidate).length})`
-  }
-  return byCandidate
-}
-
-const done = (
-  input: ExtractInput,
-  overall: number,
-  byCandidate: Record<string, number>,
-  note: string,
-  label: string,
-): ExtractResult => ({
-  ok: true,
-  entry: {
-    institute: input.poll.institute,
-    fieldworkEnd: input.poll.fieldwork.end,
-    overall,
-    byCandidate,
-    note: `${note} Extrait automatiquement du rapport.`,
-    source: { label, url: input.pdfUrl },
-  },
-})
 
 // ——— Ifop-Fiducial ———
 
@@ -230,12 +156,13 @@ export const extractElabe: Extractor = (input) => {
 }
 
 /** Extracteur de chaque institut (nom canonique) dont le rapport publie l'incertitude du choix. */
-export const EXTRACTORS: Record<string, Extractor> = {
+export const EXTRACTORS: Record<ExtractedInstitute, Extractor> = {
   'Ifop-Fiducial': extractIfop,
   Elabe: extractElabe,
 }
 
-export const extractorFor = (institute: string): Extractor | undefined => EXTRACTORS[canonicalInstitute(institute)]
+export const extractorFor = (institute: string): Extractor | undefined =>
+  EXTRACTORS[canonicalInstitute(institute) as ExtractedInstitute]
 
 // ——— Recherche des rapports ———
 
@@ -255,9 +182,6 @@ export function htmlToText(html: string): string {
     .replace(/\s+/g, ' ')
     .trim()
 }
-
-/** Nombre maximal de PDF essayés par vague. */
-export const MAX_REPORT_LINKS = 8
 
 /**
  * Liens vers des rapports PDF d'une page HTML : fichiers `.pdf` et fichiers Elabe sans extension
@@ -281,3 +205,6 @@ export function findReportLinks(html: string, baseUrl: string): string[] {
   }
   return urls.slice(0, MAX_REPORT_LINKS)
 }
+
+/** Lecture des rapports : extracteur de chaque institut, texte des pages HTML, liens vers les PDF. */
+export const reportReader = { extractorFor, htmlToText, findReportLinks }

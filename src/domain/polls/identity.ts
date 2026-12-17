@@ -68,3 +68,6 @@ export class CandidateResolver {
 }
 
 export const pollId = (institute: string, end: string) => `${slugify(institute)}-${end.replaceAll('-', '')}`
+
+/** Nom de famille (nom court par défaut) : « Christine Lagarde » → « Lagarde ». */
+export const surname = (name: string) => name.split(' ').slice(1).join(' ') || name

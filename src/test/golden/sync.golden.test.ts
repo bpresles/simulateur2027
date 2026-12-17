@@ -1,8 +1,8 @@
 // Tests de référence (golden master) de la synchronisation des sondages : `syncPolls` sur la page Wikipédia figée
 // (`src/test/wikipediaFixture.ts`) à partir des sondages figés du 18/10/2026, et des fonctions de sélection,
 // d'alerte et d'incertitude du choix. Aucun JSON vivant, aucune date du jour (la date de synchronisation est passée en argument).
-import type { Poll, SecondRoundPoll } from '../../domain/shared/types'
-import { fromWikipedia } from '../../sync/wikipedia'
+import type { Poll, PollsData, SecondRoundPoll } from '../../domain/shared/types'
+import { fromWikipedia } from '../../infra/sources/wikipedia'
 import { CandidateResolver } from '../../domain/polls/identity'
 import {
   appendChoiceUncertainty,
@@ -17,15 +17,24 @@ import {
   selectDuels,
   selectPolls,
   stableStringify,
-  syncPolls,
+  syncPolls as syncPollsFromPage,
   testedNewcomers,
   wavesWithoutChoiceUncertainty,
-} from '../../sync/sync'
-import { addSecondRoundNotices, parseFeed, parseNoticeIndex } from '../../sync/links'
-import type { LinkSources } from '../../sync/links'
+} from '../../domain/sync/syncPolls'
+import { addSecondRoundNotices } from '../../domain/sync/links'
+import { parseNoticeIndex } from '../../infra/sources/commissionNotices'
+import { parseFeed } from '../../infra/sources/rssFeed'
+import type { LinkSources } from '../../domain/sync/links'
 import { frozenData, frozenDataDecember } from '../frozenData'
 import { WIKITEXT } from '../wikipediaFixture'
 import { serialize } from './serialize'
+import { wikipediaPageReader } from '../../infra/sources/wikipedia'
+
+// Adaptateur local : `syncPolls` reçoit un lecteur de page (`PollPageReader`) ; les tests lui passent le wikitext figé.
+type SyncPollsRest = Parameters<typeof syncPollsFromPage> extends [unknown, unknown, ...infer R] ? R : never
+const syncPolls = (current: PollsData, wikitext: string, ...rest: SyncPollsRest) =>
+  syncPollsFromPage(current, wikipediaPageReader(wikitext), ...rest)
+
 
 const snapshot = (value: unknown, name: string) =>
   expect(serialize(value)).toMatchFileSnapshot(`./__snapshots__/sync/${name}.json`)

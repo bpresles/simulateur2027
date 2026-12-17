@@ -1,13 +1,14 @@
 // Synchronisation des sondages depuis la page Wikipedia de la liste des sondages : période la plus
 // récente du 1er tour, dernier sondage de chaque institut avec toutes ses hypothèses.
-import { MIN_MINOR_INSTITUTES, meanByKey, normalize, pick, windowDaysOf } from '../domain/polls/pollAverage'
-import type { Candidate, CandidateId, ChoiceUncertaintyData, ChoiceUncertaintyEntry, HistoricalPoll, Poll, PollHistoryData, PollsData, SecondRoundPoll } from '../domain/shared/types'
-import { extractorFor } from './choiceUncertaintyExtract'
-import { CandidateResolver, canonicalInstitute } from '../domain/polls/identity'
-import { FEEDS } from '../domain/sync/sourceCatalog'
+import { MIN_MINOR_INSTITUTES, meanByKey, normalize, pick, windowDaysOf } from '../polls/pollAverage'
+import type { Candidate, CandidateId, ChoiceUncertaintyData, ChoiceUncertaintyEntry, HistoricalPoll, Poll, PollHistoryData, PollsData, SecondRoundPoll } from '../shared/types'
+import { hasReportExtractor } from '../choiceUncertainty/extraction'
+import { CandidateResolver, canonicalInstitute, surname } from '../polls/identity'
+import { FEEDS } from './sourceCatalog'
 import { NO_LINKS, addLinks, addSecondRoundNotices } from './links'
 import type { LinkSources } from './links'
-import { NO_SPONSOR, fromWikipedia, surname } from './wikipedia'
+import { NO_SPONSOR } from './pollPage'
+import type { PollPageReader } from './pollPage'
 
 /** Sérialisation à clés triées : compare le contenu indépendamment de l'ordre des champs. */
 export function stableStringify(value: unknown): string {
@@ -132,7 +133,7 @@ export function wavesWithoutChoiceUncertainty<T extends Pick<Poll, 'institute' |
   const entered = new Set(entries.map((e) => pollKey({ institute: e.institute, fieldwork: { start: '', end: e.fieldworkEnd } })))
   const publishing = new Set(entries.map((e) => canonicalInstitute(e.institute)))
   return latestPerInstitute(polls).filter(
-    (p) => (publishing.has(canonicalInstitute(p.institute)) || extractorFor(p.institute)) && !entered.has(pollKey(p)),
+    (p) => (publishing.has(canonicalInstitute(p.institute)) || hasReportExtractor(p.institute)) && !entered.has(pollKey(p)),
   )
 }
 
@@ -140,7 +141,7 @@ export function wavesWithoutChoiceUncertainty<T extends Pick<Poll, 'institute' |
 export const choiceUncertaintyToExtract = <T extends Pick<Poll, 'institute' | 'fieldwork'>>(
   polls: T[],
   entries: readonly Pick<ChoiceUncertaintyEntry, 'institute' | 'fieldworkEnd'>[],
-): T[] => wavesWithoutChoiceUncertainty(polls, entries).filter((p) => extractorFor(p.institute))
+): T[] => wavesWithoutChoiceUncertainty(polls, entries).filter((p) => hasReportExtractor(p.institute))
 
 /**
  * Ajoute des saisies en fin de fichier, sans jamais modifier ni supprimer une saisie existante : une saisie dont
@@ -403,7 +404,7 @@ export function mergePollHistory(
  */
 export function syncPolls(
   current: PollsData,
-  wikitext: string,
+  readPage: PollPageReader,
   today: string,
   links: LinkSources = NO_LINKS,
   choiceUncertaintyEntries: readonly Pick<ChoiceUncertaintyEntry, 'institute' | 'fieldworkEnd'>[] = [],
@@ -412,7 +413,7 @@ export function syncPolls(
   const simulated = new Set(current.candidates.map((c) => c.id))
   const rnIds = new Set(current.candidates.filter((c) => c.isRN).map((c) => c.id))
   const bridgeDays = windowDaysOf(current)
-  const wiki = fromWikipedia(wikitext, resolver, simulated, bridgeDays, rnIds)
+  const wiki = readPage(resolver, simulated, bridgeDays, rnIds)
   if (!wiki) return undefined
 
   const selected = selectPolls(current.polls, wiki.polls, wiki.period.start)
@@ -436,7 +437,7 @@ export function syncPolls(
   const { data: promotedData, promoted } = promoteTested(draft)
   // Les duels ne gardent que des candidats simulés : nouvelle lecture avec les candidats ajoutés.
   const duels = promoted.length
-    ? fromWikipedia(wikitext, resolver, new Set(promotedData.candidates.map((c) => c.id)), bridgeDays, rnIds)!
+    ? readPage(resolver, new Set(promotedData.candidates.map((c) => c.id)), bridgeDays, rnIds)!
         .secondRound
     : wiki.secondRound
   const secondRoundPolls = addSecondRoundNotices(
