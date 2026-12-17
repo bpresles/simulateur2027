@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from '@testing-library/react'
 import { act } from 'react'
-import { defaultSettings, simulate } from '../../domain/simulate'
-import type { CandidateId, SimulationResult } from '../../domain/types'
+import { defaultSettings, simulate } from '../../domain/simulation/simulate'
+import type { CandidateId, SimulationResult } from '../../domain/shared/types'
 import { useSettings } from '../../state/settingsStore'
 import { frozenData } from '../../test/frozenData'
 import { SecondRoundDuel } from './SecondRoundDuel'

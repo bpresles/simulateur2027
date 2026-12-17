@@ -5,11 +5,11 @@ import {
   describingCombos,
   scenarioFilter,
   testedOptions,
-} from '../domain/alliances'
-import { averagePolls, hypothesisMatches, latestPerInstitute, windowDaysOf } from '../domain/pollAverage'
-import { aggregatedProfileDropout } from '../domain/secondRound'
-import { defaultSettings, simulate } from '../domain/simulate'
-import type { Alliance, Poll } from '../domain/types'
+} from '../domain/polls/alliances'
+import { averagePolls, hypothesisMatches, latestPerInstitute, windowDaysOf } from '../domain/polls/pollAverage'
+import { aggregatedProfileDropout } from '../domain/secondRound/secondRound'
+import { defaultSettings, simulate } from '../domain/simulation/simulate'
+import type { Alliance, Poll } from '../domain/shared/types'
 import frozenPollsJson from './__fixtures__/polls-2027-20261210.json'
 import {
   legislativeDuelPolls2024,

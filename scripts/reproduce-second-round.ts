@@ -2,13 +2,13 @@
 // (règles R1.1, R1.6, R1.7 et R1.8, docs/plan-front-republicain.md).
 // Usage : bun scripts/reproduce-second-round.ts [--json]
 import { secondRoundReferenceMatrices, simulationData } from '../src/data/schema'
-import { newVoterRates } from '../src/domain/newVoters'
+import { newVoterRates } from '../src/domain/simulation/newVoters'
 import {
   ALL_REPRODUCTION_VARIANTS,
   reproduceReferenceElection,
-} from '../src/domain/secondRoundReproduction'
-import type { PartialReproductionResult, ReproductionVariant } from '../src/domain/secondRoundReproduction'
-import type { ReferenceMatrixYear } from '../src/domain/types'
+} from '../src/domain/validation/secondRoundReproduction'
+import type { PartialReproductionResult, ReproductionVariant } from '../src/domain/validation/secondRoundReproduction'
+import type { ReferenceMatrixYear } from '../src/domain/shared/types'
 
 const VARIANT_LABELS: Record<ReproductionVariant, string> = {
   r1_1: 'R1.1 (moyenne Ipsos/Ifop publiés)',

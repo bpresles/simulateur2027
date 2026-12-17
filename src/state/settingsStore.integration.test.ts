@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // Migration des réglages persistés (v1–v15 → v17) : front républicain par électorat qui se reporte.
-import { defaultSettings } from '../domain/simulate'
+import { defaultSettings } from '../domain/simulation/simulate'
 import { useSettings } from './settingsStore'
 
 const KEY = 'simulateur2027:settings'

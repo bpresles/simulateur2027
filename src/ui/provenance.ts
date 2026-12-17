@@ -1,4 +1,4 @@
-import type { ProvenanceId } from '../domain/types'
+import type { ProvenanceId } from '../domain/shared/types'
 
 /** Classe CSS qui encode la provenance d'une valeur : pleine, pointillée ou hachurée. */
 export function provenanceClass(p: ProvenanceId): string {

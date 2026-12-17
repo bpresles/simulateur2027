@@ -1,7 +1,7 @@
 // Tests de référence (golden master) de la synchronisation des sondages : `syncPolls` sur la page Wikipédia figée
 // (`src/test/wikipediaFixture.ts`) à partir des sondages figés du 18/10/2026, et des fonctions de sélection,
 // d'alerte et d'incertitude du choix. Aucun JSON vivant, aucune date du jour (la date de synchronisation est passée en argument).
-import type { Poll, SecondRoundPoll } from '../../domain/types'
+import type { Poll, SecondRoundPoll } from '../../domain/shared/types'
 import { fromWikipedia } from '../../sync/wikipedia'
 import { CandidateResolver } from '../../sync/feeds'
 import {

@@ -1,4 +1,4 @@
-import type { Poll } from '../domain/types'
+import type { Poll } from '../domain/shared/types'
 import { frozenData } from '../test/frozenData'
 import { WIKITEXT } from '../test/wikipediaFixture'
 import {

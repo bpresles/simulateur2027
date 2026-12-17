@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { simulationData } from '../data/schema'
-import type { Bloc, Candidate, CandidateId, Entrant, ProfileId, ReferencePart } from '../domain/types'
+import type { Bloc, Candidate, CandidateId, Entrant, ProfileId, ReferencePart } from '../domain/shared/types'
 import { pct } from './format'
 
 export const candidatesById = new Map(simulationData.polls.candidates.map((c) => [c.id, c]))

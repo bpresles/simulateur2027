@@ -1,7 +1,7 @@
 // Script reproductible B4 (P2) : calcul de s_2017 (R2.5), variantes, 3 ancres et leave-one-out R2.4 sur P1-bis.
 // Exécution : bun scripts/evaluate-p2.ts
 import { secondRoundReferenceMatrices, simulationData } from '../src/data/schema'
-import { evaluateP2Report } from '../src/domain/secondRoundP2'
+import { evaluateP2Report } from '../src/domain/validation/secondRoundP2'
 
 const r = evaluateP2Report(simulationData, secondRoundReferenceMatrices)
 

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { SimulationResult, VoteFlow as Flow } from '../../domain/types'
+import type { SimulationResult, VoteFlow as Flow } from '../../domain/shared/types'
 import { newVoterReferenceRates } from '../../hooks/useSimulation'
 import { useSettings } from '../../state/settingsStore'
 import { cand, colorVars, transferLabel } from '../candidates'

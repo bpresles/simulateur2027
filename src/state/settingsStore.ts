@@ -1,13 +1,13 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
-import { defaultProjectionSettings } from '../domain/campaignProjection'
-import { defaultSettings } from '../domain/simulate'
+import { defaultProjectionSettings } from '../domain/polls/campaignProjection'
+import { defaultSettings } from '../domain/simulation/simulate'
 import {
   DEFAULT_LFI_LEFT_TRANSFER_RANGE,
   defaultRepublicanFront,
   REPUBLICAN_FRONT_PRESETS,
-} from '../domain/transfers'
-import { REPUBLICAN_FRONT_BLOCS } from '../domain/types'
+} from '../domain/secondRound/transfers'
+import { REPUBLICAN_FRONT_BLOCS } from '../domain/shared/types'
 import type {
   BetweenRoundsBiasMode,
   Bloc,
@@ -19,7 +19,7 @@ import type {
   Settings,
   TransferSource,
   TransferValues,
-} from '../domain/types'
+} from '../domain/shared/types'
 
 const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v))
 const clamp01 = (v: number) => clamp(v, 0, 1)

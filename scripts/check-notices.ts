@@ -3,8 +3,8 @@
 // de `src/data/transfers-2027-declared.json`.
 // Usage : bun run check-notices [--offline]
 import { readFile } from 'node:fs/promises'
-import { daysBetween } from '../src/domain/pollAverage'
-import type { ChoiceUncertaintyData, DeclaredTransfersData, PollsData } from '../src/domain/types'
+import { daysBetween } from '../src/domain/shared/dates'
+import type { ChoiceUncertaintyData, DeclaredTransfersData, PollsData } from '../src/domain/shared/types'
 import { FEEDS, canonicalInstitute } from '../src/sync/feeds'
 import { addSecondRoundNotices, parseNoticeIndex } from '../src/sync/links'
 

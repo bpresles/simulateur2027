@@ -1,6 +1,6 @@
 import * as ToggleGroup from '@radix-ui/react-toggle-group'
-import { PLAUSIBLE_DUEL_MIN_FREQUENCY } from '../../domain/simulate'
-import type { SimulationResult } from '../../domain/types'
+import { PLAUSIBLE_DUEL_MIN_FREQUENCY } from '../../domain/simulation/simulate'
+import type { SimulationResult } from '../../domain/shared/types'
 import { useSettings } from '../../state/settingsStore'
 import { cand, colorVars } from '../candidates'
 import { pct } from '../format'

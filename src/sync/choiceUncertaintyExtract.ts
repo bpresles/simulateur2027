@@ -1,7 +1,7 @@
 // Extraction de l'incertitude du choix au 1er tour depuis le rapport PDF d'un institut. Module pur : il reçoit
 // le texte du rapport page par page (extrait ailleurs) et rend la saisie ou la raison de l'échec. Au moindre
 // doute (dates, question, total, nom inconnu, ligne ≠ 100), il n'écrit rien : l'alerte de saisie prend le relais.
-import type { ChoiceUncertaintyEntry, Poll } from '../domain/types'
+import type { ChoiceUncertaintyEntry, Poll } from '../domain/shared/types'
 import { canonicalInstitute, isoDate } from './feeds'
 import { month } from './wikipedia'
 

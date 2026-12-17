@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
-import { summarizeChoiceUncertainty } from '../../domain/choiceUncertainty'
-import type { SimulationResult } from '../../domain/types'
+import { summarizeChoiceUncertainty } from '../../domain/choiceUncertainty/summary'
+import type { SimulationResult } from '../../domain/shared/types'
 import { cand, colorVars } from '../candidates'
 import { date, fieldwork, integer, pct, shownScore } from '../format'
 import { Segmented } from './controls'

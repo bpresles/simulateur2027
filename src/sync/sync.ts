@@ -1,7 +1,7 @@
 // Synchronisation des sondages depuis la page Wikipedia de la liste des sondages : période la plus
 // récente du 1er tour, dernier sondage de chaque institut avec toutes ses hypothèses.
-import { MIN_MINOR_INSTITUTES, meanByKey, normalize, pick, windowDaysOf } from '../domain/pollAverage'
-import type { Candidate, CandidateId, ChoiceUncertaintyData, ChoiceUncertaintyEntry, HistoricalPoll, Poll, PollHistoryData, PollsData, SecondRoundPoll } from '../domain/types'
+import { MIN_MINOR_INSTITUTES, meanByKey, normalize, pick, windowDaysOf } from '../domain/polls/pollAverage'
+import type { Candidate, CandidateId, ChoiceUncertaintyData, ChoiceUncertaintyEntry, HistoricalPoll, Poll, PollHistoryData, PollsData, SecondRoundPoll } from '../domain/shared/types'
 import { extractorFor } from './choiceUncertaintyExtract'
 import { CandidateResolver, FEEDS, canonicalInstitute } from './feeds'
 import { NO_LINKS, addLinks, addSecondRoundNotices } from './links'

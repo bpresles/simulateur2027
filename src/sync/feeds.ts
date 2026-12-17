@@ -1,5 +1,5 @@
 // Source des sondages et outils communs : instituts harmonisés, candidats associés aux identifiants.
-import type { Candidate, OtherCandidate } from '../domain/types'
+import type { Candidate, OtherCandidate } from '../domain/shared/types'
 
 export const FEEDS = {
   wikipedia: {

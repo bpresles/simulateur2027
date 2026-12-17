@@ -6,8 +6,8 @@
 // données obtenues sont invalides.
 import { appendFile, readFile, writeFile } from 'node:fs/promises'
 import { parseData } from '../src/data/schema'
-import { daysBetween } from '../src/domain/pollAverage'
-import type { ChoiceUncertaintyData, PollHistoryData, PollsData } from '../src/domain/types'
+import { daysBetween } from '../src/domain/shared/dates'
+import type { ChoiceUncertaintyData, PollHistoryData, PollsData } from '../src/domain/shared/types'
 import { FEEDS, SYNTHESES } from '../src/sync/feeds'
 import { parseFeed, parseNoticeIndex } from '../src/sync/links'
 import {

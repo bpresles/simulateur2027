@@ -1,5 +1,5 @@
-import { newestFirst, POLL_HALF_LIFE_DAYS, SAMPLE_SIZE_CAP } from '../../domain/pollAverage'
-import type { SimulationResult } from '../../domain/types'
+import { newestFirst, POLL_HALF_LIFE_DAYS, SAMPLE_SIZE_CAP } from '../../domain/polls/pollAverage'
+import type { SimulationResult } from '../../domain/shared/types'
 import { fieldwork, integer, pct } from '../format'
 
 /** Sondages entrant dans la moyenne pondérée, du plus récent au plus ancien, avec poids et éventuelle projection. */

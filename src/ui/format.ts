@@ -1,4 +1,4 @@
-import type { CandidateId, Entrant, Fieldwork, NoIntention, SimulationResult } from '../domain/types'
+import type { CandidateId, Entrant, Fieldwork, NoIntention, SimulationResult } from '../domain/shared/types'
 
 const formatters = new Map<number, Intl.NumberFormat>()
 function nf(digits: number): Intl.NumberFormat {

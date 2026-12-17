@@ -1,5 +1,5 @@
 import { simulationData } from '../data/schema'
-import type { NewVoterRates } from '../domain/newVoters'
+import type { NewVoterRates } from '../domain/simulation/newVoters'
 import { pct, points } from './format'
 
 const newVoters = simulationData.secondRoundDropout.newVoters

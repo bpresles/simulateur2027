@@ -1,6 +1,6 @@
 // Liens de chaque sondage au-delà de la page Wikipedia : synthèse publiée par l'institut (repérée dans le flux
 // de ses publications) et notice déposée à la Commission des sondages (repérée dans la liste des notices).
-import type { Poll, PollSource, SecondRoundPoll } from '../domain/types'
+import type { Poll, PollSource, SecondRoundPoll } from '../domain/shared/types'
 import { FEEDS, SYNTHESES, canonicalInstitute, isoDate, knownInstitute } from './feeds'
 import { month } from './wikipedia'
 

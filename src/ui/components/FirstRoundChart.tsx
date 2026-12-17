@@ -5,7 +5,7 @@ import type {
   Entrant,
   ImputationDonors,
   SimulationResult,
-} from '../../domain/types'
+} from '../../domain/shared/types'
 import { cand, colorVars } from '../candidates'
 import { pct, pts, shownScore } from '../format'
 import { InfoTip } from './InfoTip'

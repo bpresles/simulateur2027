@@ -2,10 +2,10 @@
 // représentatives, sur les données figées uniquement (jamais les JSON vivants ni la date du jour).
 // La simulation est déterministe (Monte-Carlo `mulberry32`, graine `MONTE_CARLO_SEED`) : toute différence d'instantané
 // est un changement de comportement. Mise à jour volontaire : `bunx vitest run -u src/test/golden`.
-import { defaultProjectionSettings } from '../../domain/campaignProjection'
-import { defaultSettings, simulate } from '../../domain/simulate'
-import { REPUBLICAN_FRONT_PRESETS } from '../../domain/transfers'
-import type { Settings, SimulationData } from '../../domain/types'
+import { defaultProjectionSettings } from '../../domain/polls/campaignProjection'
+import { defaultSettings, simulate } from '../../domain/simulation/simulate'
+import { REPUBLICAN_FRONT_PRESETS } from '../../domain/secondRound/transfers'
+import type { Settings, SimulationData } from '../../domain/shared/types'
 import { frozenData, frozenDataDecember } from '../frozenData'
 import { serialize } from './serialize'
 

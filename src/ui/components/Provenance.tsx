@@ -1,5 +1,5 @@
 import { simulationData } from '../../data/schema'
-import type { ProvenanceId } from '../../domain/types'
+import type { ProvenanceId } from '../../domain/shared/types'
 import { num } from '../format'
 import { provenanceClass } from '../provenance'
 

@@ -1,6 +1,6 @@
 import { parseData, simulationData } from '../data/schema'
-import { MIN_MINOR_INSTITUTES } from '../domain/pollAverage'
-import type { Poll, PollsData } from '../domain/types'
+import { MIN_MINOR_INSTITUTES } from '../domain/polls/pollAverage'
+import type { Poll, PollsData } from '../domain/shared/types'
 import { frozenData } from '../test/frozenData'
 import { WIKITEXT } from '../test/wikipediaFixture'
 import { CandidateResolver, canonicalInstitute } from './feeds'

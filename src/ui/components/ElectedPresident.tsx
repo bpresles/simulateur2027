@@ -1,6 +1,6 @@
 import { motion } from 'motion/react'
 import { simulationData } from '../../data/schema'
-import type { SimulationResult } from '../../domain/types'
+import type { SimulationResult } from '../../domain/shared/types'
 import { useSettings } from '../../state/settingsStore'
 import { cand, colorVars } from '../candidates'
 import { distance, integer, pct } from '../format'

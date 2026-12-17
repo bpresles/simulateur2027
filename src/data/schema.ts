@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { BLOCS } from '../domain/types'
+import { BLOCS } from '../domain/shared/types'
 import { canonicalInstitute } from '../sync/feeds'
 import type {
   ChoiceUncertaintyData,
@@ -17,7 +17,7 @@ import type {
   SecondRoundReferenceMatricesData,
   SimulationData,
   TransfersData,
-} from '../domain/types'
+} from '../domain/shared/types'
 import choiceUncertaintyJson from './choice-uncertainty-2027.json'
 import legislativeDuelPolls2024Json from './legislative-duel-polls-2024.json'
 import pollsJson from './polls-2027.json'

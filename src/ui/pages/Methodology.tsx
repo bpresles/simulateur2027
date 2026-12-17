@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import p3AuditJson from '../../data/second-round-p3-audit.json'
 import sigmaCalibrationJson from '../../data/sigma-calibration.json'
 import { secondRoundReferenceMatrices, simulationData } from '../../data/schema'
-import { availableAlliances, testedOptions } from '../../domain/alliances'
+import { availableAlliances, testedOptions } from '../../domain/polls/alliances'
 import {
   CANDIDATE_FLOOR,
   CROSS_BLOC_LEAK,
@@ -13,30 +13,30 @@ import {
   PROJECTION_HORIZON_DAYS,
   TARGET_CONCENTRATION,
   TREND_DAMPING_DAYS,
-} from '../../domain/campaignProjection'
-import { CAMPAIGN_REF_DAYS, SIGMA_CAMPAIGN_REF, SIGMA_POLLING_FLOOR } from '../../domain/monteCarlo'
-import { parseSigmaCalibration } from '../../domain/sigmaCalibration'
-import type { CoverageStat } from '../../domain/sigmaCalibration'
+} from '../../domain/polls/campaignProjection'
+import { CAMPAIGN_REF_DAYS, SIGMA_CAMPAIGN_REF, SIGMA_POLLING_FLOOR } from '../../domain/simulation/monteCarlo'
+import { parseSigmaCalibration } from '../../domain/validation/sigmaCalibration'
+import type { CoverageStat } from '../../domain/validation/sigmaCalibration'
 import {
   MIN_MINOR_INSTITUTES,
   POLL_HALF_LIFE_DAYS,
   SAMPLE_SIZE_CAP,
   windowDaysOf,
-} from '../../domain/pollAverage'
-import { noIntentionRange, presidentialDropout, secondRoundDropout } from '../../domain/secondRound'
-import { computeStep2Report } from '../../domain/secondRoundDegradation'
-import { parseP3AuditJson } from '../../domain/secondRoundP3'
-import { ALL_REPRODUCTION_VARIANTS, reproduceReferenceElection } from '../../domain/secondRoundReproduction'
-import type { ReproductionVariant } from '../../domain/secondRoundReproduction'
-import { computeStep3Report } from '../../domain/secondRoundStep3'
+} from '../../domain/polls/pollAverage'
+import { noIntentionRange, presidentialDropout, secondRoundDropout } from '../../domain/secondRound/secondRound'
+import { computeStep2Report } from '../../domain/validation/secondRoundDegradation'
+import { parseP3AuditJson } from '../../domain/validation/secondRoundP3'
+import { ALL_REPRODUCTION_VARIANTS, reproduceReferenceElection } from '../../domain/validation/secondRoundReproduction'
+import type { ReproductionVariant } from '../../domain/validation/secondRoundReproduction'
+import { computeStep3Report } from '../../domain/validation/secondRoundStep3'
 import {
   REPUBLICAN_FRONT_PRESETS,
   correctDeclaredRowLogit,
   effectiveProfiles,
   frontStrengthForBloc,
-} from '../../domain/transfers'
-import type { PollOrigin, PollStatus, ProfileId, SimulationResult } from '../../domain/types'
-import { BLOCS } from '../../domain/types'
+} from '../../domain/secondRound/transfers'
+import type { PollOrigin, PollStatus, ProfileId, SimulationResult } from '../../domain/shared/types'
+import { BLOCS } from '../../domain/shared/types'
 import { backtestReport, newVoterReferenceRates } from '../../hooks/useSimulation'
 import { useSettings } from '../../state/settingsStore'
 import { BLOC_LABELS, BLOC_VOTERS, cand } from '../candidates'

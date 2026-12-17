@@ -4,9 +4,9 @@
 // Usage : bun scripts/calibrate-sigma.ts [--out chemin.json]
 import { writeFile } from 'node:fs/promises'
 import { simulationData } from '../src/data/schema'
-import { buildSigmaCalibrationCases, sigmaCalibrationMcInput } from '../src/domain/backtest'
-import type { SigmaCalibrationCase } from '../src/domain/backtest'
-import { runMonteCarlo } from '../src/domain/monteCarlo'
+import { buildSigmaCalibrationCases, sigmaCalibrationMcInput } from '../src/domain/validation/backtest'
+import type { SigmaCalibrationCase } from '../src/domain/validation/backtest'
+import { runMonteCarlo } from '../src/domain/simulation/monteCarlo'
 import {
   CALIBRATION_ITERATIONS,
   CALIBRATION_SEED,
@@ -27,8 +27,8 @@ import {
   meanByElection,
   pooledCrps,
   sigmaGrid,
-} from '../src/domain/sigmaCalibration'
-import type { DateCoverage, DateCrps, SigmaCalibration } from '../src/domain/sigmaCalibration'
+} from '../src/domain/validation/sigmaCalibration'
+import type { DateCoverage, DateCrps, SigmaCalibration } from '../src/domain/validation/sigmaCalibration'
 
 const outIdx = process.argv.indexOf('--out')
 const outPath = outIdx >= 0 ? process.argv[outIdx + 1]! : new URL('../src/data/sigma-calibration.json', import.meta.url).pathname

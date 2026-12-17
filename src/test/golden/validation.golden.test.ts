@@ -2,11 +2,11 @@
 // évaluations du 2nd tour (P1-bis, P2, étapes 2 et 3, P3, reproduction partielle). Données figées uniquement ;
 // les références 2012/2017/2022 et les matrices historiques sont des fichiers statiques que le robot ne touche pas.
 import { secondRoundReferenceMatrices } from '../../data/schema'
-import { buildSigmaCalibrationCases, computeBacktest, computeUsefulVoteVariants, sigmaCalibrationMcInput } from '../../domain/backtest'
-import { runMonteCarlo } from '../../domain/monteCarlo'
-import { newVoterRates } from '../../domain/newVoters'
-import { defaultSettings } from '../../domain/simulate'
-import { computeSensitivity } from '../../domain/sensitivity'
+import { buildSigmaCalibrationCases, computeBacktest, computeUsefulVoteVariants, sigmaCalibrationMcInput } from '../../domain/validation/backtest'
+import { runMonteCarlo } from '../../domain/simulation/monteCarlo'
+import { newVoterRates } from '../../domain/simulation/newVoters'
+import { defaultSettings } from '../../domain/simulation/simulate'
+import { computeSensitivity } from '../../domain/simulation/sensitivity'
 import {
   CALIBRATION_ITERATIONS,
   CALIBRATION_SEED,
@@ -15,14 +15,14 @@ import {
   calibrationHorizons,
   crpsFromSamples,
   sigmaGrid,
-} from '../../domain/sigmaCalibration'
-import { computeStep2Report } from '../../domain/secondRoundDegradation'
-import { computeP1BisReport } from '../../domain/secondRoundP1Bis'
-import { evaluateP2Report } from '../../domain/secondRoundP2'
-import { computeP3Report } from '../../domain/secondRoundP3'
-import { ALL_REPRODUCTION_VARIANTS, reproduceReferenceElection } from '../../domain/secondRoundReproduction'
-import { computeStep3Report } from '../../domain/secondRoundStep3'
-import { REPUBLICAN_FRONT_PRESETS } from '../../domain/transfers'
+} from '../../domain/validation/sigmaCalibration'
+import { computeStep2Report } from '../../domain/validation/secondRoundDegradation'
+import { computeP1BisReport } from '../../domain/validation/secondRoundP1Bis'
+import { evaluateP2Report } from '../../domain/validation/secondRoundP2'
+import { computeP3Report } from '../../domain/validation/secondRoundP3'
+import { ALL_REPRODUCTION_VARIANTS, reproduceReferenceElection } from '../../domain/validation/secondRoundReproduction'
+import { computeStep3Report } from '../../domain/validation/secondRoundStep3'
+import { REPUBLICAN_FRONT_PRESETS } from '../../domain/secondRound/transfers'
 import { frozenDataDecember as data } from '../frozenData'
 import { serialize } from './serialize'
 

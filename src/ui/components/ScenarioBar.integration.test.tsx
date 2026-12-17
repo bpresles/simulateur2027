@@ -3,7 +3,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { act } from 'react'
 import { simulationData } from '../../data/schema'
-import { simulate } from '../../domain/simulate'
+import { simulate } from '../../domain/simulation/simulate'
 import { selectSettings, useSettings } from '../../state/settingsStore'
 import { ScenarioBar } from './ScenarioBar'
 import { SettingsSheet } from './SettingsSheet'

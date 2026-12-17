@@ -10,9 +10,9 @@ import {
   matchingLegislativeDuelPolls,
   noIntentionRange,
   secondRoundDropout,
-} from '../../domain/secondRound'
-import { computeSensitivity } from '../../domain/sensitivity'
-import type { Entrant, SimulationResult } from '../../domain/types'
+} from '../../domain/secondRound/secondRound'
+import { computeSensitivity } from '../../domain/simulation/sensitivity'
+import type { Entrant, SimulationResult } from '../../domain/shared/types'
 import { useSettings } from '../../state/settingsStore'
 import { cand, colorVars, entrantLabel, profileLabel } from '../candidates'
 import { date, fieldwork, integer, noIntentionLabel, num, pct, pts, range, shownScore } from '../format'

@@ -1,7 +1,7 @@
 // Temps de calcul de `simulate` (réglages par défaut, données figées du 10/12/2026) : médiane de 20 exécutions
 // après un tour de chauffe. Sert de repère avant/après un refactoring, ce n'est pas un test.
 // Usage : bun scripts/bench-simulate.ts
-import { defaultSettings, simulate } from '../src/domain/simulate'
+import { defaultSettings, simulate } from '../src/domain/simulation/simulate'
 import { frozenDataDecember } from '../src/test/frozenData'
 
 const RUNS = 20

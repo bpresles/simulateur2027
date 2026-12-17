@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { act } from 'react'
 import { frozenDataDecember } from '../../test/frozenData'
-import { defaultSettings, simulate } from '../../domain/simulate'
+import { defaultSettings, simulate } from '../../domain/simulation/simulate'
 import { FirstRoundUncertainty } from './FirstRoundUncertainty'
 
 afterEach(cleanup)

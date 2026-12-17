@@ -1,5 +1,5 @@
 import { simulationData } from '../data/schema'
-import { defaultSettings, simulate } from '../domain/simulate'
+import { defaultSettings, simulate } from '../domain/simulation/simulate'
 import { noIntentionLabel, points, range, roundToTotal, shownScore } from './format'
 
 const total = (values: number[]) => Math.round(values.reduce((s, v) => s + v, 0) * 10) / 10

@@ -1,7 +1,7 @@
 // Lecture de la page Wikipedia « Liste de sondages sur l'élection présidentielle française de 2027 »,
 // à partir de son wikitext : sondages de 1er tour de la période la plus récente, duels de 2nd tour.
-import { addDays } from '../domain/pollAverage'
-import type { Fieldwork, HistoricalPoll, Hypothesis, Poll, SecondRoundPoll } from '../domain/types'
+import { addDays } from '../domain/shared/dates'
+import type { Fieldwork, HistoricalPoll, Hypothesis, Poll, SecondRoundPoll } from '../domain/shared/types'
 import { CandidateResolver, FEEDS, isoDate, knownInstitute, pollId } from './feeds'
 
 /** Fenêtre glissante par défaut (jours) pour relier deux sections consécutives (ex. fin décembre → début janvier). */

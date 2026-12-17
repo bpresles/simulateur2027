@@ -4,8 +4,8 @@ import {
   REPUBLICAN_FRONT_PRESETS,
   effectiveProfiles,
   eliminatedBlocsForProfile,
-} from '../../domain/transfers'
-import { REPUBLICAN_FRONT_BLOCS } from '../../domain/types'
+} from '../../domain/secondRound/transfers'
+import { REPUBLICAN_FRONT_BLOCS } from '../../domain/shared/types'
 import type {
   ProfileId,
   RepublicanFrontBloc,
@@ -13,7 +13,7 @@ import type {
   RepublicanFrontSettings,
   SimulationResult,
   TransferSource,
-} from '../../domain/types'
+} from '../../domain/shared/types'
 import { selectSettings, useSettings } from '../../state/settingsStore'
 import { cand } from '../candidates'
 import { num } from '../format'

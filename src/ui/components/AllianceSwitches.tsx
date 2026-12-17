@@ -6,8 +6,8 @@ import {
   comboWith,
   isOptionChecked,
   testedOptions,
-} from '../../domain/alliances'
-import type { Alliance, SimulationResult } from '../../domain/types'
+} from '../../domain/polls/alliances'
+import type { Alliance, SimulationResult } from '../../domain/shared/types'
 import { useSettings } from '../../state/settingsStore'
 import { cand, colorVars } from '../candidates'
 import { Switch } from './controls'

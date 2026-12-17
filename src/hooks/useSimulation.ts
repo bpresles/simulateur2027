@@ -1,9 +1,9 @@
 import { useMemo } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { simulationData } from '../data/schema'
-import { computeBacktest } from '../domain/backtest'
-import { newVoterRates } from '../domain/newVoters'
-import { simulate } from '../domain/simulate'
+import { computeBacktest } from '../domain/validation/backtest'
+import { newVoterRates } from '../domain/simulation/newVoters'
+import { simulate } from '../domain/simulation/simulate'
 import { selectSettings, useSettings } from '../state/settingsStore'
 
 /** Validation historique (2017, 2022 et agrégats 2024) : indépendante des réglages, calculée une seule fois. */

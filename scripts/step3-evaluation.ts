@@ -2,9 +2,9 @@
 // (avec les variantes R1.6 et R1.7), sans modifier aucun réglage par défaut.
 // Usage : bun scripts/step3-evaluation.ts [--json]
 import { secondRoundReferenceMatrices, simulationData } from '../src/data/schema'
-import { ALL_REPRODUCTION_VARIANTS } from '../src/domain/secondRoundReproduction'
-import { computeStep3Report } from '../src/domain/secondRoundStep3'
-import type { R14EvaluationResult } from '../src/domain/secondRoundStep3'
+import { ALL_REPRODUCTION_VARIANTS } from '../src/domain/validation/secondRoundReproduction'
+import { computeStep3Report } from '../src/domain/validation/secondRoundStep3'
+import type { R14EvaluationResult } from '../src/domain/validation/secondRoundStep3'
 
 const fmtSigned = (n: number, digits = 2) =>
   `${n >= 0 ? '+' : '−'}${Math.abs(n).toFixed(digits).replace('.', ',')}`

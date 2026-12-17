@@ -2,8 +2,8 @@
 // sur 2012, 2017, 2022 et législatives 2024, sans modifier le moteur par défaut ni calculer 2027 (R1.5-bis).
 // Usage : bun scripts/evaluate-p1-bis.ts [--json]
 import { secondRoundReferenceMatrices, simulationData } from '../src/data/schema'
-import { computeP1BisReport } from '../src/domain/secondRoundP1Bis'
-import type { P1BisPresidentialEval, P1BisVariantBlock } from '../src/domain/secondRoundP1Bis'
+import { computeP1BisReport } from '../src/domain/validation/secondRoundP1Bis'
+import type { P1BisPresidentialEval, P1BisVariantBlock } from '../src/domain/validation/secondRoundP1Bis'
 
 const fmtSigned = (n: number, digits = 2) =>
   `${n >= 0 ? '+' : '−'}${Math.abs(n).toFixed(digits).replace('.', ',')}`

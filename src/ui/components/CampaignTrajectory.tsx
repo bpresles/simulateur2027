@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import type { CandidateId, SimulationResult, TrajectoryPoint } from '../../domain/types'
+import type { CandidateId, SimulationResult, TrajectoryPoint } from '../../domain/shared/types'
 import { cand, colorVars } from '../candidates'
 import { date, integer, pct } from '../format'
 

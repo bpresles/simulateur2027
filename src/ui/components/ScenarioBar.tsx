@@ -1,6 +1,6 @@
 import { simulationData } from '../../data/schema'
-import { newestFirst } from '../../domain/pollAverage'
-import type { SimulationResult } from '../../domain/types'
+import { newestFirst } from '../../domain/polls/pollAverage'
+import type { SimulationResult } from '../../domain/shared/types'
 import { useSettings } from '../../state/settingsStore'
 import { cand } from '../candidates'
 import { fieldwork, num, pct } from '../format'

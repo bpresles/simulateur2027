@@ -3,8 +3,8 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { act } from 'react'
 import { simulationData } from '../../data/schema'
-import { availableAlliances, testedOptions } from '../../domain/alliances'
-import { simulate } from '../../domain/simulate'
+import { availableAlliances, testedOptions } from '../../domain/polls/alliances'
+import { simulate } from '../../domain/simulation/simulate'
 import { selectSettings, useSettings } from '../../state/settingsStore'
 import { AllianceSwitches } from './AllianceSwitches'
 
