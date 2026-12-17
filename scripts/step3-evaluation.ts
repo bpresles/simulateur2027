@@ -1,16 +1,16 @@
 // P1, étape 3 : sélection des corrections selon R1.3, R1.12 et R1.14, et évaluation complète de R1.4
 // (avec les variantes R1.6 et R1.7), sans modifier aucun réglage par défaut.
 // Usage : bun scripts/step3-evaluation.ts [--json]
-import { secondRoundReferenceMatrices, simulationData } from '../src/infra/data/bundledData'
+import { EvaluateStep3 } from '../src/application/evaluation/EvaluateStep3'
+import { bundledDataSource } from '../src/infra/data/bundledDataSource'
 import { ALL_REPRODUCTION_VARIANTS } from '../src/domain/validation/secondRoundReproduction'
-import { computeStep3Report } from '../src/domain/validation/secondRoundStep3'
 import type { R14EvaluationResult } from '../src/domain/validation/secondRoundStep3'
 
 const fmtSigned = (n: number, digits = 2) =>
   `${n >= 0 ? '+' : '−'}${Math.abs(n).toFixed(digits).replace('.', ',')}`
 const fmtNum = (n: number, digits = 2) => n.toFixed(digits).replace('.', ',')
 
-const report = computeStep3Report(simulationData, secondRoundReferenceMatrices)
+const report = new EvaluateStep3({ data: bundledDataSource }).execute()
 
 function printEvalLine(label: string, r: R14EvaluationResult) {
   const verdict = r.r14Passed ? 'R1.4 ADOPTÉ' : 'R1.4 ÉCHOUÉ'

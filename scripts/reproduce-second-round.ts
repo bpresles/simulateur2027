@@ -1,14 +1,11 @@
 // P1, étape 1 : reproduction partielle en voix des seconds tours 2017 et 2022 sans le moteur
 // (règles R1.1, R1.6, R1.7 et R1.8, docs/plan-front-republicain.md).
 // Usage : bun scripts/reproduce-second-round.ts [--json]
-import { secondRoundReferenceMatrices, simulationData } from '../src/infra/data/bundledData'
+import { ReproduceSecondRound } from '../src/application/evaluation/ReproduceSecondRound'
 import { newVoterRates } from '../src/domain/simulation/newVoters'
-import {
-  ALL_REPRODUCTION_VARIANTS,
-  reproduceReferenceElection,
-} from '../src/domain/validation/secondRoundReproduction'
-import type { PartialReproductionResult, ReproductionVariant } from '../src/domain/validation/secondRoundReproduction'
-import type { ReferenceMatrixYear } from '../src/domain/shared/types'
+import { bundledDataSource } from '../src/infra/data/bundledDataSource'
+import { ALL_REPRODUCTION_VARIANTS } from '../src/domain/validation/secondRoundReproduction'
+import type { ReproductionVariant } from '../src/domain/validation/secondRoundReproduction'
 
 const VARIANT_LABELS: Record<ReproductionVariant, string> = {
   r1_1: 'R1.1 (moyenne Ipsos/Ifop publiés)',
@@ -22,28 +19,11 @@ const fmtInt = (n: number) => Math.round(n).toLocaleString('fr-FR')
 const fmtSignedInt = (n: number) => `${n >= 0 ? '+' : '−'}${Math.abs(Math.round(n)).toLocaleString('fr-FR')}`
 const fmtPct = (n: number, digits = 2) => `${n < 0 ? '−' : ''}${Math.abs(n).toFixed(digits).replace('.', ',')} %`
 
+const simulationData = bundledDataSource.simulationData()
 const rates = newVoterRates(simulationData)
 const inseeByYear = new Map(rates.insee.map((x) => [String(x.year), x.share]))
 
-const refs = {
-  '2017': simulationData.reference2017,
-  '2022': simulationData.reference2022,
-} as const
-
-const allResults: Record<ReferenceMatrixYear, Record<ReproductionVariant, PartialReproductionResult>> = {
-  '2017': Object.fromEntries(
-    ALL_REPRODUCTION_VARIANTS.map((v) => [
-      v,
-      reproduceReferenceElection('2017', refs['2017'], secondRoundReferenceMatrices, v),
-    ]),
-  ) as Record<ReproductionVariant, PartialReproductionResult>,
-  '2022': Object.fromEntries(
-    ALL_REPRODUCTION_VARIANTS.map((v) => [
-      v,
-      reproduceReferenceElection('2022', refs['2022'], secondRoundReferenceMatrices, v),
-    ]),
-  ) as Record<ReproductionVariant, PartialReproductionResult>,
-}
+const allResults = new ReproduceSecondRound({ data: bundledDataSource }).execute()
 
 if (process.argv.includes('--json')) {
   console.log(JSON.stringify({ inseeAbstainersVotingPct: Object.fromEntries(inseeByYear), results: allResults }, null, 2))

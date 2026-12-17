@@ -1,19 +1,17 @@
 // Script reproductible P3 : décomposition de variance du 2nd tour, contrôle de double emploi et
 // calage conditionnel de σ_η (grille 0 à 5 pts, pas 0,25, LOO R2.4, finalistes R2.5).
 // Exécution : bun scripts/evaluate-p3.ts [--write]
-import { writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { secondRoundReferenceMatrices, simulationData } from '../src/infra/data/bundledData'
-import { computeP3Report, serializeP3AuditJson } from '../src/domain/validation/secondRoundP3'
+import { EvaluateP3 } from '../src/application/evaluation/EvaluateP3'
+import { bundledDataSource } from '../src/infra/data/bundledDataSource'
+import { createP3AuditWriter } from '../src/infra/node/data/calibrationWriters'
 import type { EtaCalibrationCurve } from '../src/domain/validation/secondRoundP3'
 
-const report = computeP3Report(simulationData, secondRoundReferenceMatrices)
-if (process.argv.includes('--write')) {
-  const outPath = resolve(import.meta.dirname, '../src/data/second-round-p3-audit.json')
-  const json = serializeP3AuditJson(report, simulationData.polls.asOf)
-  writeFileSync(outPath, `${JSON.stringify(json, null, 2)}\n`, 'utf8')
-  console.log(`Écrit : ${outPath}`)
-}
+const outPath = resolve(import.meta.dirname, '../src/data/second-round-p3-audit.json')
+const evaluateP3 = new EvaluateP3({ data: bundledDataSource, auditWriter: createP3AuditWriter(outPath) })
+const write = process.argv.includes('--write')
+const report = await evaluateP3.execute({ write: write ? { generatedOn: bundledDataSource.simulationData().polls.asOf } : undefined })
+if (write) console.log(`Écrit : ${outPath}`)
 const f = (n: number, d = 2) => n.toFixed(d)
 const sgn = (n: number, d = 2) => `${n >= 0 ? '+' : ''}${n.toFixed(d)}`
 

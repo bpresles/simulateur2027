@@ -1,15 +1,15 @@
 // Option B, étape B2 : évaluation complète de P1-bis (règles S1–S5, R1.2-bis, R1.4-bis)
 // sur 2012, 2017, 2022 et législatives 2024, sans modifier le moteur par défaut ni calculer 2027 (R1.5-bis).
 // Usage : bun scripts/evaluate-p1-bis.ts [--json]
-import { secondRoundReferenceMatrices, simulationData } from '../src/infra/data/bundledData'
-import { computeP1BisReport } from '../src/domain/validation/secondRoundP1Bis'
+import { EvaluateP1Bis } from '../src/application/evaluation/EvaluateP1Bis'
+import { bundledDataSource } from '../src/infra/data/bundledDataSource'
 import type { P1BisPresidentialEval, P1BisVariantBlock } from '../src/domain/validation/secondRoundP1Bis'
 
 const fmtSigned = (n: number, digits = 2) =>
   `${n >= 0 ? '+' : '−'}${Math.abs(n).toFixed(digits).replace('.', ',')}`
 const fmtNum = (n: number, digits = 2) => n.toFixed(digits).replace('.', ',')
 
-const report = computeP1BisReport(simulationData, secondRoundReferenceMatrices)
+const report = new EvaluateP1Bis({ data: bundledDataSource }).execute()
 
 function fmtEval(e: P1BisPresidentialEval) {
   return (

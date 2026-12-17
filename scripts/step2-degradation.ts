@@ -1,8 +1,8 @@
 // P1, étape 2 : configuration de référence (contrôle R1.2), dégradations (a), (b), (d), (f)
 // dans les deux ordres et borne de (c) (R1.9), docs/plan-front-republicain.md.
 // Usage : bun scripts/step2-degradation.ts [--json] [--strict]
-import { secondRoundReferenceMatrices, simulationData } from '../src/infra/data/bundledData'
-import { computeStep2Report } from '../src/domain/validation/secondRoundDegradation'
+import { EvaluateDegradation } from '../src/application/evaluation/EvaluateDegradation'
+import { bundledDataSource } from '../src/infra/data/bundledDataSource'
 import { ALL_REPRODUCTION_VARIANTS } from '../src/domain/validation/secondRoundReproduction'
 import type { ReferenceMatrixYear } from '../src/domain/shared/types'
 
@@ -10,10 +10,7 @@ const fmtSigned = (n: number, digits = 2) =>
   `${n >= 0 ? '+' : '−'}${Math.abs(n).toFixed(digits).replace('.', ',')}`
 const fmtNum = (n: number, digits = 2) => n.toFixed(digits).replace('.', ',')
 
-const reports = {
-  '2017': computeStep2Report('2017', simulationData.reference2017, secondRoundReferenceMatrices, simulationData.transfers),
-  '2022': computeStep2Report('2022', simulationData.reference2022, secondRoundReferenceMatrices, simulationData.transfers),
-}
+const reports = new EvaluateDegradation({ data: bundledDataSource }).execute()
 
 if (process.argv.includes('--json')) {
   console.log(JSON.stringify(reports, null, 2))
