@@ -1,6 +1,6 @@
 import { motion } from 'motion/react'
 import { useMemo, useState } from 'react'
-import { legislativeDuelPolls2024, simulationData } from '../../data/schema'
+import { computeSensitivity, legislativeDuelPolls2024, simulationData } from '../../composition/web'
 import {
   betweenRoundsLastDayGap,
   betweenRoundsSummaries,
@@ -11,7 +11,6 @@ import {
   noIntentionRange,
   secondRoundDropout,
 } from '../../domain/secondRound/secondRound'
-import { computeSensitivity } from '../../domain/simulation/sensitivity'
 import type { Entrant, SimulationResult } from '../../domain/shared/types'
 import { useSettings } from '../../state/settingsStore'
 import { cand, colorVars, entrantLabel, profileLabel } from '../candidates'
@@ -552,7 +551,7 @@ function MethodLine({ result }: { result: SimulationResult }) {
 function SensitivityTable({ result }: { result: SimulationResult }) {
   const settings = useSettings()
   const [open, setOpen] = useState(false)
-  const rows = useMemo(() => (open ? computeSensitivity(simulationData, settings) : []), [open, settings])
+  const rows = useMemo(() => (open ? computeSensitivity.execute({ settings }) : []), [open, settings])
   return (
     <details
       className="mt-4 rounded-lg border border-rule px-3.5 py-2.5 text-sm text-ink-2"

@@ -2,24 +2,25 @@
 // Tests de référence (golden master) du rendu HTML des deux pages (Simulateur et Méthodologie), en jsdom.
 // Les données vivantes sont remplacées par les sondages figés du 10/12/2026 et la date est figée.
 //
-// Cible du `vi.mock` : aujourd'hui `src/data/schema` (importé par l'interface et par `src/hooks/useSimulation.ts`).
-// Elle changera à la partie 1 du refactoring (déplacement des modules) ; l'instantané, lui, doit rester identique.
+// Cible du `vi.mock` : `src/infra/data/bundledData`, en amont de tout calcul dérivé (validation historique, rapports
+// de la page Méthodologie), lu à l'appel par `bundledDataSource`.
 import { cleanup, render } from '@testing-library/react'
 import { MotionConfig } from 'motion/react'
 import * as Tooltip from '@radix-ui/react-tooltip'
 import type { ReactNode } from 'react'
 import { afterEach, beforeEach, vi } from 'vitest'
-import { simulationData } from '../../data/schema'
+import { simulationData } from '../../composition/web'
 import { defaultProjectionSettings } from '../../domain/polls/campaignProjection'
 import { defaultSettings, simulate } from '../../domain/simulation/simulate'
 import { useSettings } from '../../state/settingsStore'
 import { Methodology } from '../../ui/pages/Methodology'
 import { Simulator } from '../../ui/pages/Simulator'
 
-vi.mock('../../data/schema', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('../../data/schema')>()
+vi.mock('../../infra/data/bundledData', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../infra/data/bundledData')>()
+  const { parseData } = await import('../../infra/data/parsers')
   const { buildFrozenDecember } = await import('./frozenDecember')
-  return { ...actual, simulationData: buildFrozenDecember(actual.parseData) }
+  return { ...actual, simulationData: buildFrozenDecember(parseData) }
 })
 
 /** HTML lisible (une balise par ligne) ; identifiants React/Radix (`useId`) neutralisés : ils dépendent de l'ordre des rendus. */

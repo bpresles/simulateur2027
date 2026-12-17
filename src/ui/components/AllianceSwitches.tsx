@@ -1,4 +1,4 @@
-import { simulationData } from '../../data/schema'
+import { simulationData } from '../../composition/web'
 import {
   acceptAlliances,
   alliancesConflict,

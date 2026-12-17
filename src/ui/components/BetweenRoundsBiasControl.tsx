@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { simulationData } from '../../data/schema'
+import { simulationData } from '../../composition/web'
 import { betweenRoundsLastDayGap, betweenRoundsSummaries } from '../../domain/secondRound/secondRound'
 import type { BetweenRoundsBiasMode, SimulationResult } from '../../domain/shared/types'
 import { useSettings } from '../../state/settingsStore'

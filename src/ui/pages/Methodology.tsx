@@ -1,7 +1,12 @@
 import type { ReactNode } from 'react'
-import p3AuditJson from '../../data/second-round-p3-audit.json'
-import sigmaCalibrationJson from '../../data/sigma-calibration.json'
-import { secondRoundReferenceMatrices, simulationData } from '../../data/schema'
+import {
+  evaluateDegradation,
+  evaluateStep3,
+  p3Audit,
+  reproduceSecondRound,
+  sigmaCalibration,
+  simulationData,
+} from '../../composition/web'
 import { availableAlliances, testedOptions } from '../../domain/polls/alliances'
 import {
   CANDIDATE_FLOOR,
@@ -15,7 +20,6 @@ import {
   TREND_DAMPING_DAYS,
 } from '../../domain/polls/campaignProjection'
 import { CAMPAIGN_REF_DAYS, SIGMA_CAMPAIGN_REF, SIGMA_POLLING_FLOOR } from '../../domain/simulation/monteCarlo'
-import { parseSigmaCalibration } from '../../infra/data/calibrationFiles'
 import type { CoverageStat } from '../../domain/validation/sigmaCalibration'
 import {
   MIN_MINOR_INSTITUTES,
@@ -24,11 +28,8 @@ import {
   windowDaysOf,
 } from '../../domain/polls/pollAverage'
 import { noIntentionRange, presidentialDropout, secondRoundDropout } from '../../domain/secondRound/secondRound'
-import { computeStep2Report } from '../../domain/validation/secondRoundDegradation'
-import { parseP3AuditJson } from '../../infra/data/calibrationFiles'
-import { ALL_REPRODUCTION_VARIANTS, reproduceReferenceElection } from '../../domain/validation/secondRoundReproduction'
+import { ALL_REPRODUCTION_VARIANTS } from '../../domain/validation/secondRoundReproduction'
 import type { ReproductionVariant } from '../../domain/validation/secondRoundReproduction'
-import { computeStep3Report } from '../../domain/validation/secondRoundStep3'
 import {
   REPUBLICAN_FRONT_PRESETS,
   correctDeclaredRowLogit,
@@ -147,8 +148,6 @@ function Table({ children, caption }: { children: ReactNode; caption?: string })
   )
 }
 
-const sigmaCalibration = parseSigmaCalibration(sigmaCalibrationJson)
-
 const coverageLabel = (c: CoverageStat) =>
   `${c.covered} / ${c.total} (${pct(100 * c.rate, 0)}) · IC 95 % [${pct(100 * c.ci95[0], 0)} ; ${pct(100 * c.ci95[1], 0)}]`
 
@@ -251,28 +250,11 @@ const P1_VARIANT_LABELS: Record<ReproductionVariant, string> = {
   r1_7_ifop_only: 'R1.7 sur Ifop seul',
 }
 
-const p1Step1 = {
-  '2017': Object.fromEntries(
-    ALL_REPRODUCTION_VARIANTS.map((v) => [
-      v,
-      reproduceReferenceElection('2017', reference2017, secondRoundReferenceMatrices, v),
-    ]),
-  ) as Record<ReproductionVariant, ReturnType<typeof reproduceReferenceElection>>,
-  '2022': Object.fromEntries(
-    ALL_REPRODUCTION_VARIANTS.map((v) => [
-      v,
-      reproduceReferenceElection('2022', reference2022, secondRoundReferenceMatrices, v),
-    ]),
-  ) as Record<ReproductionVariant, ReturnType<typeof reproduceReferenceElection>>,
-}
+const p1Step1 = reproduceSecondRound.execute()
 
-const p1Step2 = {
-  '2017': computeStep2Report('2017', reference2017, secondRoundReferenceMatrices, transfers),
-  '2022': computeStep2Report('2022', reference2022, secondRoundReferenceMatrices, transfers),
-}
+const p1Step2 = evaluateDegradation.execute()
 
-const p1Step3 = computeStep3Report(simulationData, secondRoundReferenceMatrices, backtestReport)
-const p3Audit = parseP3AuditJson(p3AuditJson)
+const p1Step3 = evaluateStep3.execute({ backtest: backtestReport })
 
 const P3_SHOCK_ROLES: { shock: string; role: string; overlap: string }[] = [
   {

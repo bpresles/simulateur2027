@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { simulationData } from '../data/schema'
+import { simulationData } from '../composition/web'
 import type { Bloc, Candidate, CandidateId, Entrant, ProfileId, ReferencePart } from '../domain/shared/types'
 import { pct } from './format'
 

@@ -11,7 +11,7 @@ import declaredTransfers from '../../data/transfers-2027-declared.json'
 import secondRoundDropout from '../../data/second-round-dropout.json'
 import secondRoundPollBias from '../../data/second-round-poll-bias.json'
 
-type ParseData = typeof import('../../data/schema').parseData
+type ParseData = typeof import('../../infra/data/parsers').parseData
 
 export const buildFrozenDecember = (parseData: ParseData): ReturnType<ParseData> =>
   parseData({

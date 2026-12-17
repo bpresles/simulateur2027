@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { simulationData } from '../../data/schema'
+import { simulationData } from '../../composition/web'
 import type { SimulationResult } from '../../domain/shared/types'
 import { useSettings } from '../../state/settingsStore'
 import { cand, colorVars } from '../candidates'

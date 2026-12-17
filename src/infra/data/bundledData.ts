@@ -5,12 +5,17 @@ import pollsHistoryJson from '../../data/polls-history-2027.json'
 import reference2012Json from '../../data/reference-2012.json'
 import reference2017Json from '../../data/reference-2017.json'
 import referenceJson from '../../data/reference-2022.json'
+import p3AuditJson from '../../data/second-round-p3-audit.json'
 import secondRoundDropoutJson from '../../data/second-round-dropout.json'
 import secondRoundPollBiasJson from '../../data/second-round-poll-bias.json'
+import sigmaCalibrationJson from '../../data/sigma-calibration.json'
 import secondRoundReferenceMatricesJson from '../../data/second-round-reference-matrices.json'
 import transfersJson from '../../data/transfers-legislatives-2024.json'
 import declaredTransfersJson from '../../data/transfers-2027-declared.json'
 import type { LegislativeDuelPolls2024Data, SecondRoundReferenceMatricesData, SimulationData } from '../../domain/shared/types'
+import type { P3AuditJson } from '../../domain/validation/secondRoundP3'
+import type { SigmaCalibration } from '../../domain/validation/sigmaCalibration'
+import { parseP3AuditJson, parseSigmaCalibration } from './calibrationFiles'
 import { parseData, parseLegislativeDuelPolls2024, parseSecondRoundReferenceMatrices } from './parsers'
 
 export const simulationData: SimulationData = parseData({
@@ -37,3 +42,9 @@ export const legislativeDuelPolls2024: LegislativeDuelPolls2024Data = parseLegis
   legislativeDuelPolls2024Json,
   simulationData.polls,
 )
+
+/** Calage de σ_ref par couverture : JSON produit hors application par `scripts/calibrate-sigma.ts`. */
+export const sigmaCalibration: SigmaCalibration = parseSigmaCalibration(sigmaCalibrationJson)
+
+/** Audit P3 : JSON produit hors application par `scripts/evaluate-p3.ts --write`. */
+export const p3Audit: P3AuditJson = parseP3AuditJson(p3AuditJson)

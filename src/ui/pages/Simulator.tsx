@@ -1,4 +1,4 @@
-import { simulationData } from '../../data/schema'
+import { simulationData } from '../../composition/web'
 import { POLL_HALF_LIFE_DAYS, SAMPLE_SIZE_CAP } from '../../domain/polls/pollAverage'
 import { noIntentionRange } from '../../domain/secondRound/secondRound'
 import type { SimulationResult } from '../../domain/shared/types'

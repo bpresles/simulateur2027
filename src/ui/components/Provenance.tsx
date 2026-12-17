@@ -1,4 +1,4 @@
-import { simulationData } from '../../data/schema'
+import { simulationData } from '../../composition/web'
 import type { ProvenanceId } from '../../domain/shared/types'
 import { num } from '../format'
 import { provenanceClass } from '../provenance'

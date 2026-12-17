@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { simulationData } from '../data/schema'
+import { simulationData } from '../composition/web'
 import { useSimulation } from '../hooks/useSimulation'
 import { Methodology } from './pages/Methodology'
 import { SettingsSheet } from './components/SettingsSheet'

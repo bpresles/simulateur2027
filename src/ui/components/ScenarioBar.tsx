@@ -1,4 +1,4 @@
-import { simulationData } from '../../data/schema'
+import { simulationData } from '../../composition/web'
 import { newestFirst } from '../../domain/polls/pollAverage'
 import type { SimulationResult } from '../../domain/shared/types'
 import { useSettings } from '../../state/settingsStore'

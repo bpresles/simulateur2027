@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import * as Tabs from '@radix-ui/react-tabs'
-import { simulationData } from '../../data/schema'
+import { simulationData } from '../../composition/web'
 import { effectiveProfiles, frontStrengthForBloc, minorTransfer } from '../../domain/secondRound/transfers'
 import { BLOCS } from '../../domain/shared/types'
 import type { Bloc, CandidateId, ProfileId, SimulationResult, TransferValues } from '../../domain/shared/types'
