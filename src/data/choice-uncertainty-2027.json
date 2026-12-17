@@ -1,5 +1,5 @@
 {
-  "description": "Incertitude du choix au 1er tour (part des électeurs exprimant une intention de vote qui peuvent encore changer d'avis), saisie à la main d'après le rapport de chaque institut. Une entrée par vague, identifiée par l'institut (comme écrit dans les sondages) et la fin de terrain AAAA-MM-JJ. Fichier que la synchronisation des sondages lit sans jamais l'écrire ; une entrée dont la vague a quitté polls-2027.json est ignorée à l'affichage et sert d'historique.",
+  "description": "Incertitude du choix au 1er tour (part des électeurs exprimant une intention de vote qui peuvent encore changer d'avis), extraite des rapports PDF des instituts (Ifop-Fiducial, Elabe) par la synchronisation quotidienne des sondages, qui n'y fait que des ajouts, sans jamais modifier ni supprimer une entrée ; une saisie à la main reste possible. Une entrée par vague, identifiée par l'institut (comme écrit dans les sondages) et la fin de terrain AAAA-MM-JJ. Une entrée dont la vague a quitté polls-2027.json est ignorée à l'affichage et sert d'historique.",
   "entries": [
     {
       "institute": "Ifop-Fiducial",

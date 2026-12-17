@@ -1,5 +1,5 @@
 import choiceUncertainty from '../data/choice-uncertainty-2027.json'
-import { extractElabe, extractIfop, extractorFor } from './choiceUncertaintyExtract'
+import { extractElabe, extractIfop, extractorFor, findReportLinks, htmlToText } from './choiceUncertaintyExtract'
 import type { ExtractInput } from './choiceUncertaintyExtract'
 import elabeReport from './__fixtures__/elabe-20261212.json'
 import ifop123014 from './__fixtures__/ifop-123014.json'
@@ -162,5 +162,30 @@ describe('registre des extracteurs', () => {
     expect(extractorFor('IFOP')).toBe(extractIfop)
     expect(extractorFor('Elabe')).toBe(extractElabe)
     expect(extractorFor('Odoxa')).toBeUndefined()
+  })
+})
+
+describe('recherche des rapports', () => {
+  it('trouve les PDF et les fichiers Elabe sans extension, hors notices, sans doublon', () => {
+    const html = `
+      <a href="/wp-content/uploads/2026/12/123025-resultats-ensemble.pdf">Rapport</a>
+      <a href="https://elabe.fr/fichier-pdf/13479-rapport/">Télécharger le rapport</a>
+      <a href="https://www.commission-des-sondages.fr/files/notices/2026/decembre/10430-notice.pdf">Notice</a>
+      <a href='https://example.org/a.pdf?x=1&amp;y=2#p3'>A</a>
+      <a href="/wp-content/uploads/2026/12/123025-resultats-ensemble.pdf">Rapport (bis)</a>
+      <a href="/page">Page</a><a href="mailto:a@b.fr">Mail</a>`
+    expect(findReportLinks(html, 'https://www.ifopgroup.com/article/x/')).toEqual([
+      'https://www.ifopgroup.com/wp-content/uploads/2026/12/123025-resultats-ensemble.pdf',
+      'https://elabe.fr/fichier-pdf/13479-rapport/',
+      'https://example.org/a.pdf?x=1&y=2',
+    ])
+  })
+
+  it('lit la phrase de synthèse dans une page HTML (entités, espaces insécables)', () => {
+    const text = htmlToText(
+      '<script>var a = 1</script><p><strong>42&nbsp;%</strong> des personnes ayant déclaré une intention de vote affirment qu&rsquo;elles pourraient changer d&#8217;avis</p>',
+    )
+    const r = extractElabe(elabeInput({ synthesisText: text }))
+    expect(r.ok && r.entry.overall).toBe(42)
   })
 })

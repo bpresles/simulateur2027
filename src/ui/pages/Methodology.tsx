@@ -1475,7 +1475,7 @@ export function Methodology({ result }: { result: SimulationResult }) {
               <strong>Incertitude du choix au 1er tour (affichage descriptif) :</strong> certains instituts
               mesurent dans leurs vagues la part des électeurs exprimant une intention de vote qui déclarent
               pouvoir encore changer d’avis (« sûreté du choix », complément à 100 % des électeurs « sûrs de leur
-              choix » ; actuellement Ifop-Fiducial et Elabe ; saisie à la main d’après le rapport de l’institut, vague par vague, dans{' '}
+              choix » ; actuellement Ifop-Fiducial et Elabe ; extraite chaque jour par la synchronisation du rapport PDF de l’institut, vague par vague, avec des contrôles stricts (dates de terrain, lignes à 100 %, candidats connus), et ajoutée à{' '}
               <code>src/data/choice-uncertainty-2027.json</code>). Le simulateur présente ces résultats par candidat en
               moyenne simple parmi les seuls sondeurs qui évaluent cet indicateur, à titre purement descriptif
               et sans les utiliser dans les tirages Monte-Carlo ni dans les scores simulés.

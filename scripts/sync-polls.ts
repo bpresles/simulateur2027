@@ -1,14 +1,25 @@
 // Synchronise src/data/polls-2027.json et src/data/polls-history-2027.json avec la page Wikipedia de la liste
 // des sondages (bun run sync-polls), en y ajoutant les synthèses des instituts et les notices de la Commission
-// des sondages. N'écrit les fichiers que si les données changent ; échoue si la page est injoignable, si son
-// format n'est plus reconnu ou si les données obtenues sont invalides.
+// des sondages. Extrait aussi l'incertitude du choix des rapports PDF d'Ifop-Fiducial et d'Elabe, en ajout seulement
+// dans src/data/choice-uncertainty-2027.json (sans jamais faire échouer la synchronisation). N'écrit les fichiers
+// que si les données changent ; échoue si la page est injoignable, si son format n'est plus reconnu ou si les
+// données obtenues sont invalides.
 import { appendFile, readFile, writeFile } from 'node:fs/promises'
 import { parseData } from '../src/data/schema'
 import { daysBetween } from '../src/domain/pollAverage'
-import type { PollHistoryData, PollsData } from '../src/domain/types'
+import type { ChoiceUncertaintyData, PollHistoryData, PollsData } from '../src/domain/types'
 import { FEEDS, SYNTHESES } from '../src/sync/feeds'
 import { parseFeed, parseNoticeIndex } from '../src/sync/links'
-import { mergePollHistory, syncPolls } from '../src/sync/sync'
+import {
+  appendChoiceUncertainty,
+  choiceUncertaintyToExtract,
+  detectChoiceUncertaintyToEnter,
+  mergePollHistory,
+  syncPolls,
+  wavesWithoutChoiceUncertainty,
+} from '../src/sync/sync'
+import { canonicalInstitute } from '../src/sync/feeds'
+import { extractChoiceUncertainty, waveLabel } from './extract-choice-uncertainty'
 import choiceUncertainty from '../src/data/choice-uncertainty-2027.json'
 import reference2012 from '../src/data/reference-2012.json'
 import reference2017 from '../src/data/reference-2017.json'
@@ -20,6 +31,7 @@ import secondRoundPollBias from '../src/data/second-round-poll-bias.json'
 
 const POLLS_FILE = new URL('../src/data/polls-2027.json', import.meta.url)
 const HISTORY_FILE = new URL('../src/data/polls-history-2027.json', import.meta.url)
+const CHOICE_UNCERTAINTY_FILE = new URL('../src/data/choice-uncertainty-2027.json', import.meta.url)
 const DECLARED_STALE_DAYS = 45
 
 // Wikipedia demande un user-agent qui permette de contacter l'auteur.
@@ -82,10 +94,73 @@ if (!result) fail('Aucun sondage de 1er tour reconnu sur la page Wikipedia (form
 const { data, report } = result!
 const { data: historyData, changed: historyChanged } = mergePollHistory(currentHistory, report.history)
 
+// Incertitude du choix : extraction des rapports pour les vagues les plus récentes sans saisie, en ajout seulement.
+// Jamais bloquant : un échec devient un avertissement et l'alerte de saisie prend le relais.
+const currentChoiceUncertainty = JSON.parse(await readFile(CHOICE_UNCERTAINTY_FILE, 'utf8')) as ChoiceUncertaintyData
+let nextChoiceUncertainty = currentChoiceUncertainty
+let choiceUncertaintyChanged = false
+const extractedLabels: string[] = []
+const extractionFailures = new Map<string, string>()
+const extractionWarnings: string[] = []
+try {
+  const targets = choiceUncertaintyToExtract(data.polls, currentChoiceUncertainty.entries)
+  const fetchReport = async (url: string, kind: 'html' | 'pdf') => {
+    const r = await fetch(url, {
+      headers: { 'user-agent': USER_AGENT, accept: kind === 'pdf' ? 'application/pdf,*/*' : 'text/html,*/*' },
+      signal: AbortSignal.timeout(30_000),
+    })
+    if (!r.ok) throw new Error(`HTTP ${r.status}`)
+    return r
+  }
+  const known = [...data.candidates, ...data.otherCandidates].map((c) => ({ id: c.id, name: c.name }))
+  const outcome = await extractChoiceUncertainty(targets, known, fetchReport)
+  for (const w of outcome.warnings) {
+    extractionFailures.set(w.institute, w.reason)
+    extractionWarnings.push(`Incertitude du choix non extraite pour ${w.label} : ${w.reason}`)
+  }
+  const appended = appendChoiceUncertainty(currentChoiceUncertainty, outcome.entries)
+  if (appended.added.length) {
+    // Les saisies extraites passent la même validation que l'application, sinon elles sont écartées.
+    try {
+      parseData({
+        polls: data,
+        choiceUncertainty: appended.data,
+        pollHistory: historyData,
+        reference2022,
+        reference2017,
+        reference2012,
+        transfers,
+        declaredTransfers,
+        secondRoundDropout,
+        secondRoundPollBias,
+      })
+      nextChoiceUncertainty = appended.data
+      choiceUncertaintyChanged = true
+      for (const e of appended.added) {
+        const p = targets.find((t) => canonicalInstitute(t.institute) === canonicalInstitute(e.institute))!
+        extractedLabels.push(waveLabel(p))
+      }
+    } catch (e) {
+      extractionWarnings.push(
+        `Incertitude du choix extraite mais invalide, écartée : ${e instanceof Error ? e.message.split('\n')[0] : String(e)}`,
+      )
+    }
+  }
+} catch (e) {
+  extractionWarnings.push(`Extraction de l’incertitude du choix interrompue : ${e instanceof Error ? e.message : String(e)}`)
+}
+// L'alerte ne voit que les vagues encore sans saisie après l'extraction.
+report.choiceUncertaintyToEnter = detectChoiceUncertaintyToEnter(
+  data.polls,
+  [...report.added, ...report.replaced],
+  nextChoiceUncertainty.entries,
+)
+const choiceUncertaintyPending = wavesWithoutChoiceUncertainty(data.polls, nextChoiceUncertainty.entries).length > 0
+
 // Les données obtenues doivent passer la même validation que celle de l'application.
 parseData({
   polls: data,
-  choiceUncertainty,
+  choiceUncertainty: nextChoiceUncertainty,
   pollHistory: historyData,
   reference2022,
   reference2017,
@@ -105,7 +180,7 @@ if (declaredUpdatedAt && daysBetween(declaredUpdatedAt, today) > DECLARED_STALE_
   )
 }
 
-const anyChanged = report.changed || historyChanged
+const anyChanged = report.changed || historyChanged || choiceUncertaintyChanged
 const hasAlerts = report.structuralAlerts.length > 0
 const list = (items: string[], none: string) => (items.length ? items.join(', ') : none)
 const missingMd = report.missingNoIntentionNotices.length
@@ -124,6 +199,8 @@ const lines = [
   `Sondages retirés : ${list(report.removed, 'aucun')}`,
   `Duels de 2nd tour : ${report.secondRound}`,
   `Duels sans part sans intention de vote (à saisir d'après la notice) : ${list(report.missingNoIntention, 'aucun')}`,
+  `Incertitude du choix extraite : ${list(extractedLabels, 'aucune')}`,
+  ...extractionWarnings.map((w) => `Avertissement : ${w}`),
   `Incertitude du choix à saisir : ${list(report.choiceUncertaintyToEnter.map((m) => `${m.label} — ${m.url}`), 'aucune')}`,
   `Liens ajoutés : ${list(report.newLinks, 'aucun')}`,
   `Candidats ajoutés aux simulés (≥ 3 instituts, bloc/couleurs/reports par défaut à compléter) : ${list(report.promoted, 'aucun')}`,
@@ -137,6 +214,9 @@ console.log(lines.join('\n'))
 
 if (report.changed) await writeFile(POLLS_FILE, `${JSON.stringify(data, null, 2)}\n`)
 if (historyChanged) await writeFile(HISTORY_FILE, `${JSON.stringify(historyData, null, 2)}\n`)
+if (choiceUncertaintyChanged) {
+  await writeFile(CHOICE_UNCERTAINTY_FILE, `${JSON.stringify(nextChoiceUncertainty, null, 2)}\n`)
+}
 
 if (hasAlerts && process.env.SYNC_ALERTS_FILE) {
   const alertBody = [
@@ -155,11 +235,14 @@ if (toEnter && process.env.SYNC_CHOICE_UNCERTAINTY_FILE) {
   const body = [
     `## Incertitude du choix à saisir (synchronisation du ${today})`,
     '',
-    'Une nouvelle vague d’un institut qui publie l’incertitude du choix au 1er tour est apparue sans saisie :',
+    'Une nouvelle vague d’un institut qui publie l’incertitude du choix au 1er tour est apparue, et l’extraction automatique de son rapport a échoué :',
     '',
-    ...report.choiceUncertaintyToEnter.map((m) => `- [${m.label}](${m.url})`),
+    ...report.choiceUncertaintyToEnter.map((m) => {
+      const reason = extractionFailures.get(canonicalInstitute(m.label.split(',')[0]!))
+      return `- [${m.label}](${m.url})${reason ? ` — raison : ${reason}` : ''}`
+    }),
     '',
-    'Fichier à compléter : `src/data/choice-uncertainty-2027.json` (tableau `entries`, jamais écrit par la synchronisation). Tant que la saisie manque, la section « Incertitude du choix au premier tour » indique qu’elle n’est pas encore saisie. Format d’une entrée, d’après le rapport de l’institut :',
+    'La synchronisation retente l’extraction à chaque passage tant que la vague n’a pas de saisie, et ferme cette issue quand plus aucune vague n’est en attente. Pour saisir la donnée sans attendre, ajouter une entrée à `src/data/choice-uncertainty-2027.json` (tableau `entries`, ajout seulement) d’après le rapport de l’institut :',
     '',
     '```json',
     '{',
@@ -180,7 +263,7 @@ if (toEnter && process.env.SYNC_CHOICE_UNCERTAINTY_FILE) {
 if (process.env.GITHUB_OUTPUT) {
   await appendFile(
     process.env.GITHUB_OUTPUT,
-    `changed=${anyChanged}\nhas_alerts=${hasAlerts}\nhas_choice_uncertainty_to_enter=${toEnter}\n`,
+    `changed=${anyChanged}\nhas_alerts=${hasAlerts}\nhas_choice_uncertainty_to_enter=${toEnter}\nhas_choice_uncertainty_pending=${choiceUncertaintyPending}\n`,
   )
 }
 if (process.env.GITHUB_STEP_SUMMARY) {

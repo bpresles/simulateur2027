@@ -99,7 +99,7 @@ export interface ChoiceUncertaintyEntry extends ChoiceUncertainty {
   fieldworkEnd: string
 }
 
-/** Contenu de `choice-uncertainty-2027.json` : saisies à la main, jamais écrites par la synchronisation. */
+/** Contenu de `choice-uncertainty-2027.json` : saisies extraites des rapports par la synchronisation (ajout seulement), ou à la main. */
 export interface ChoiceUncertaintyData {
   description: string
   entries: ChoiceUncertaintyEntry[]

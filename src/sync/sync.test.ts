@@ -6,7 +6,9 @@ import { WIKITEXT } from '../test/wikipediaFixture'
 import { CandidateResolver, canonicalInstitute } from './feeds'
 import {
   AUTO_COLORS,
+  appendChoiceUncertainty,
   autoCandidate,
+  choiceUncertaintyToExtract,
   detectChoiceUncertaintyToEnter,
   detectStructuralAlerts,
   mergePollHistory,
@@ -14,6 +16,7 @@ import {
   stableStringify,
   syncPolls,
   testedNewcomers,
+  wavesWithoutChoiceUncertainty,
 } from './sync'
 
 const { polls: current } = frozenData
@@ -342,5 +345,66 @@ describe('detectChoiceUncertaintyToEnter (vagues à saisir)', () => {
       { institute: 'Ifop', fieldworkEnd: '2026-09-01' },
     ])!
     expect(again.report.choiceUncertaintyToEnter).toEqual([])
+  })
+})
+
+describe('incertitude du choix : extraction, ajout seulement et vagues en attente', () => {
+  const hypotheses = current.polls[0]!.hypotheses
+  const poll = (id: string, institute: string, start: string, end: string): Poll => ({
+    id,
+    institute,
+    sponsor: 'Test',
+    fieldwork: { start, end },
+    sampleSize: 1000,
+    sources: [{ label: 'Wikipedia', url: 'https://example.org/wiki' }],
+    hypotheses,
+  })
+  const entry = (institute: string, fieldworkEnd: string, overall = 30) => ({
+    institute,
+    fieldworkEnd,
+    overall,
+    byCandidate: { lepen: 13 },
+    note: 'Base.',
+    source: { label: 'Rapport', url: 'https://example.org/r.pdf' },
+  })
+  const file = { description: 'Description.', entries: [entry('Ifop-Fiducial', '2026-12-16'), entry('Elabe', '2026-12-11', 42)] }
+
+  it('ajoute à la fin sans modifier ni supprimer une saisie existante', () => {
+    const extracted = [entry('Ifop', '2026-12-30', 99), entry('Ifop-Fiducial', '2026-12-16', 77)]
+    const { data, added } = appendChoiceUncertainty(file, extracted)
+    expect(added).toEqual([extracted[0]])
+    expect(data.entries.slice(0, 2)).toEqual(file.entries)
+    expect(data.entries).toHaveLength(3)
+    expect(data.entries[2]).toEqual(extracted[0])
+    expect(data.description).toBe('Description.')
+    expect(file.entries).toHaveLength(2)
+  })
+
+  it('rend les mêmes données quand il n’y a rien à ajouter', () => {
+    expect(appendChoiceUncertainty(file, []).data).toBe(file)
+    expect(appendChoiceUncertainty(file, [entry('IFOP', '2026-12-16')]).data).toBe(file)
+    expect(appendChoiceUncertainty(file, [entry('Elabe', '2026-12-11')]).added).toEqual([])
+  })
+
+  it('n’extrait que la vague la plus récente de chaque institut doté d’un extracteur, sans saisie', () => {
+    const polls = [
+      poll('i-new', 'Ifop-Fiducial', '2026-12-28', '2026-12-30'),
+      poll('i-old', 'Ifop-Fiducial', '2026-12-14', '2026-12-16'),
+      poll('e-done', 'Elabe', '2026-12-10', '2026-12-11'),
+      poll('o', 'Odoxa', '2026-12-28', '2026-12-30'),
+    ]
+    expect(choiceUncertaintyToExtract(polls, file.entries).map((p) => p.id)).toEqual(['i-new'])
+    expect(choiceUncertaintyToExtract(polls.slice(1), file.entries)).toEqual([])
+  })
+
+  it('compte en attente les vagues sans saisie, toutes vagues confondues, et plus rien une fois ajoutées', () => {
+    const polls = [
+      poll('i-new', 'Ifop-Fiducial', '2026-12-28', '2026-12-30'),
+      poll('e-new', 'Elabe', '2026-12-28', '2026-12-30'),
+      poll('o', 'Odoxa', '2026-12-28', '2026-12-30'),
+    ]
+    expect(wavesWithoutChoiceUncertainty(polls, file.entries).map((p) => p.id)).toEqual(['e-new', 'i-new'])
+    const { data } = appendChoiceUncertainty(file, [entry('Ifop-Fiducial', '2026-12-30'), entry('Elabe', '2026-12-30')])
+    expect(wavesWithoutChoiceUncertainty(polls, data.entries)).toEqual([])
   })
 })

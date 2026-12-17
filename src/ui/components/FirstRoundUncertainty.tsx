@@ -25,8 +25,8 @@ export function FirstRoundUncertainty({ result }: { result: SimulationResult }) 
         </h2>
         <p className="mt-1.5 max-w-4xl text-sm text-ink-2">
           {summary.awaitingInstitutes.length > 0
-            ? `Pas encore saisie pour les vagues actuelles de : ${summary.awaitingInstitutes.join(', ')}.`
-            : 'Pas encore saisie pour les vagues actuelles.'}
+            ? `Pas encore disponible pour les vagues actuelles de : ${summary.awaitingInstitutes.join(', ')}.`
+            : 'Pas encore disponible pour les vagues actuelles.'}
         </p>
       </section>
     )

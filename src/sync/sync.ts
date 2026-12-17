@@ -1,7 +1,8 @@
 // Synchronisation des sondages depuis la page Wikipedia de la liste des sondages : période la plus
 // récente du 1er tour, dernier sondage de chaque institut avec toutes ses hypothèses.
 import { MIN_MINOR_INSTITUTES, meanByKey, normalize, pick, windowDaysOf } from '../domain/pollAverage'
-import type { Candidate, CandidateId, ChoiceUncertaintyEntry, HistoricalPoll, Poll, PollHistoryData, PollsData, SecondRoundPoll } from '../domain/types'
+import type { Candidate, CandidateId, ChoiceUncertaintyData, ChoiceUncertaintyEntry, HistoricalPoll, Poll, PollHistoryData, PollsData, SecondRoundPoll } from '../domain/types'
+import { extractorFor } from './choiceUncertaintyExtract'
 import { CandidateResolver, FEEDS, canonicalInstitute } from './feeds'
 import { NO_LINKS, addLinks, addSecondRoundNotices } from './links'
 import type { LinkSources } from './links'
@@ -120,6 +121,43 @@ export function detectChoiceUncertaintyToEnter(
         p.sources.find((s) => s.kind === 'synthese') ?? p.sources.find((s) => s.kind === 'notice') ?? p.sources[0]
       return { label: `${p.institute}, terrain du ${p.fieldwork.start} au ${p.fieldwork.end}`, url: link?.url ?? '' }
     })
+}
+
+/** Vagues sans saisie, parmi les plus récentes de chaque institut dont le rapport publie l'indicateur. */
+export function wavesWithoutChoiceUncertainty<T extends Pick<Poll, 'institute' | 'fieldwork'>>(
+  polls: T[],
+  entries: readonly Pick<ChoiceUncertaintyEntry, 'institute' | 'fieldworkEnd'>[],
+): T[] {
+  const entered = new Set(entries.map((e) => pollKey({ institute: e.institute, fieldwork: { start: '', end: e.fieldworkEnd } })))
+  const publishing = new Set(entries.map((e) => canonicalInstitute(e.institute)))
+  return latestPerInstitute(polls).filter(
+    (p) => (publishing.has(canonicalInstitute(p.institute)) || extractorFor(p.institute)) && !entered.has(pollKey(p)),
+  )
+}
+
+/** Vagues à extraire : la plus récente de chaque institut doté d'un extracteur, sans saisie. */
+export const choiceUncertaintyToExtract = <T extends Pick<Poll, 'institute' | 'fieldwork'>>(
+  polls: T[],
+  entries: readonly Pick<ChoiceUncertaintyEntry, 'institute' | 'fieldworkEnd'>[],
+): T[] => wavesWithoutChoiceUncertainty(polls, entries).filter((p) => extractorFor(p.institute))
+
+/**
+ * Ajoute des saisies en fin de fichier, sans jamais modifier ni supprimer une saisie existante : une saisie dont
+ * la vague (institut canonique, fin de terrain) a déjà une entrée est écartée.
+ */
+export function appendChoiceUncertainty(
+  current: ChoiceUncertaintyData,
+  extracted: readonly ChoiceUncertaintyEntry[],
+): { data: ChoiceUncertaintyData; added: ChoiceUncertaintyEntry[] } {
+  const keys = new Set(current.entries.map((e) => pollKey({ institute: e.institute, fieldwork: { start: '', end: e.fieldworkEnd } })))
+  const added: ChoiceUncertaintyEntry[] = []
+  for (const e of extracted) {
+    const key = pollKey({ institute: e.institute, fieldwork: { start: '', end: e.fieldworkEnd } })
+    if (keys.has(key)) continue
+    keys.add(key)
+    added.push(e)
+  }
+  return { data: added.length ? { ...current, entries: [...current.entries, ...added] } : current, added }
 }
 
 // ——— Candidats apparus dans les sondages ———

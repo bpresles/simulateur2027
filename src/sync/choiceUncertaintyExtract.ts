@@ -128,7 +128,7 @@ const IFOP_QUESTION = 'etes sur(e) de votre choix ou que vous pouvez encore chan
 
 /** Rapport Ifop : « Nom ..... sûr changer 100 » par candidat, « Ensemble des électeurs » en tête. */
 export const extractIfop: Extractor = (input) => {
-  const dates = checkFieldwork(input.pages, 'en ligne', input.poll.fieldwork)
+  const dates = checkFieldwork(input.pages, 'questionnaire auto-administre en ligne', input.poll.fieldwork)
   if (dates) return fail(dates)
   const index = input.pages.findIndex((p) => plain(p).includes(IFOP_QUESTION))
   if (index < 0) return fail('question sur la sûreté du choix absente du rapport')
@@ -220,3 +220,48 @@ export const EXTRACTORS: Record<string, Extractor> = {
 }
 
 export const extractorFor = (institute: string): Extractor | undefined => EXTRACTORS[canonicalInstitute(institute)]
+
+// ——— Recherche des rapports ———
+
+const NAMED_ENTITIES: Record<string, string> = {
+  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rsquo: '’', lsquo: '‘', laquo: '«', raquo: '»',
+  hellip: '…', eacute: 'é', egrave: 'è', agrave: 'à', ecirc: 'ê', ccedil: 'ç',
+}
+
+/** Texte brut d'une page HTML : scripts et styles retirés, balises remplacées par une espace, entités décodées. */
+export function htmlToText(html: string): string {
+  return html
+    .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&(?:#(\d+)|#x([0-9a-f]+)|([a-z]+));/gi, (m, dec?: string, hex?: string, name?: string) =>
+      dec || hex ? String.fromCodePoint(dec ? Number(dec) : parseInt(hex!, 16)) : (NAMED_ENTITIES[name!] ?? m),
+    )
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+/** Nombre maximal de PDF essayés par vague. */
+export const MAX_REPORT_LINKS = 8
+
+/**
+ * Liens vers des rapports PDF d'une page HTML : fichiers `.pdf` et fichiers Elabe sans extension
+ * (`elabe.fr/fichier-pdf/…`), hors notices de la Commission des sondages. Liens relatifs résolus par rapport à
+ * `baseUrl` ; sans doublon, dans l'ordre de la page.
+ */
+export function findReportLinks(html: string, baseUrl: string): string[] {
+  const urls: string[] = []
+  for (const m of html.matchAll(/href\s*=\s*["']([^"']+)["']/gi)) {
+    let url: URL
+    try {
+      url = new URL(m[1]!.replace(/&amp;/g, '&'), baseUrl)
+    } catch {
+      continue
+    }
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') continue
+    if (/(^|\.)commission-des-sondages\.fr$/.test(url.hostname)) continue
+    if (!/\.pdf$/i.test(url.pathname) && !/\/fichier-pdf\//.test(url.pathname)) continue
+    url.hash = ''
+    if (!urls.includes(url.href)) urls.push(url.href)
+  }
+  return urls.slice(0, MAX_REPORT_LINKS)
+}

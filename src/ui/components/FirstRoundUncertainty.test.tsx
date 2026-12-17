@@ -88,7 +88,7 @@ describe('FirstRoundUncertainty (tableau d’incertitude du choix au 1er tour)',
     const { container } = render(<FirstRoundUncertainty result={res} />)
     expect(screen.getByRole('heading', { name: 'Incertitude du choix au premier tour' })).toBeTruthy()
     // Les vagues du 30/11 et du 13/11 sont écartées : ne restent actives que des vagues antérieures sans saisie.
-    expect(container.textContent).toMatch(/Pas encore saisie pour les vagues actuelles/)
+    expect(container.textContent).toMatch(/Pas encore disponible pour les vagues actuelles/)
     expect(container.textContent).not.toMatch(/\d\s*%/)
     expect(container.querySelector('table')).toBeNull()
   })
@@ -100,7 +100,7 @@ describe('FirstRoundUncertainty (tableau d’incertitude du choix au 1er tour)',
       { monteCarloIterations: 1 },
     )
     render(<FirstRoundUncertainty result={{ ...res, choiceUncertaintyInstitutes: ['Odoxa', 'Ipsos bva'] }} />)
-    expect(screen.getByText('Pas encore saisie pour les vagues actuelles de : Odoxa, Ipsos BVA.')).toBeTruthy()
+    expect(screen.getByText('Pas encore disponible pour les vagues actuelles de : Odoxa, Ipsos BVA.')).toBeTruthy()
   })
 
   it('sans institut ayant une saisie, la phrase ne cite personne', () => {
@@ -110,6 +110,6 @@ describe('FirstRoundUncertainty (tableau d’incertitude du choix au 1er tour)',
       { monteCarloIterations: 1 },
     )
     render(<FirstRoundUncertainty result={{ ...res, choiceUncertaintyInstitutes: [] }} />)
-    expect(screen.getByText('Pas encore saisie pour les vagues actuelles.')).toBeTruthy()
+    expect(screen.getByText('Pas encore disponible pour les vagues actuelles.')).toBeTruthy()
   })
 })
