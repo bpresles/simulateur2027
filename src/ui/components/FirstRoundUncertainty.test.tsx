@@ -79,13 +79,37 @@ describe('FirstRoundUncertainty (tableau d’incertitude du choix au 1er tour)',
     expect(within(bodyRowsAfter[bodyRowsAfter.length - 1] as HTMLElement).getByText('Le Pen')).toBeTruthy()
   })
 
-  it('ne rend rien si aucun sondage actif ne publie l’incertitude du choix', () => {
+  it('garde la section avec une phrase unique si aucune vague active n’a la donnée, sans chiffres anciens', () => {
     const res = simulate(
       frozenDataDecember,
       { ...defaultSettings(), excludedPolls: ['ifop-fiducial-20261130', 'elabe-20261113'] },
       { monteCarloIterations: 1 },
     )
     const { container } = render(<FirstRoundUncertainty result={res} />)
-    expect(container.firstChild).toBeNull()
+    expect(screen.getByRole('heading', { name: 'Incertitude du choix au premier tour' })).toBeTruthy()
+    // Les vagues du 30/11 et du 13/11 sont écartées : ne restent actives que des vagues antérieures sans saisie.
+    expect(container.textContent).toMatch(/Pas encore saisie pour les vagues actuelles/)
+    expect(container.textContent).not.toMatch(/\d\s*%/)
+    expect(container.querySelector('table')).toBeNull()
+  })
+
+  it('cite les instituts qui ont une saisie mais dont la vague active n’en a pas', () => {
+    const res = simulate(
+      frozenDataDecember,
+      { ...defaultSettings(), excludedPolls: ['ifop-fiducial-20261130', 'elabe-20261113'] },
+      { monteCarloIterations: 1 },
+    )
+    render(<FirstRoundUncertainty result={{ ...res, choiceUncertaintyInstitutes: ['Odoxa', 'Ipsos bva'] }} />)
+    expect(screen.getByText('Pas encore saisie pour les vagues actuelles de : Odoxa, Ipsos BVA.')).toBeTruthy()
+  })
+
+  it('sans institut ayant une saisie, la phrase ne cite personne', () => {
+    const res = simulate(
+      frozenDataDecember,
+      { ...defaultSettings(), excludedPolls: ['ifop-fiducial-20261130', 'elabe-20261113'] },
+      { monteCarloIterations: 1 },
+    )
+    render(<FirstRoundUncertainty result={{ ...res, choiceUncertaintyInstitutes: [] }} />)
+    expect(screen.getByText('Pas encore saisie pour les vagues actuelles.')).toBeTruthy()
   })
 })

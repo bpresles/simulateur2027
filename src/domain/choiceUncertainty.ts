@@ -1,3 +1,4 @@
+import { canonicalInstitute } from '../sync/feeds'
 import { newestFirst } from './pollAverage'
 import type { CandidateId, Entrant, Fieldwork, PollUsage, SourceLink } from './types'
 
@@ -23,6 +24,8 @@ export interface CandidateChoiceUncertaintyRow {
 export interface ChoiceUncertaintySummary {
   measuringPolls: ChoiceUncertaintyPoll[]
   notMeasuringInstitutes: string[]
+  /** Instituts ayant déjà publié l'indicateur (une saisie existe) mais sans saisie pour leur vague active. */
+  awaitingInstitutes: string[]
   totalActivePolls: number
   overallMean: number | null
   overallCertaintyMean: number | null
@@ -41,6 +44,8 @@ const isActivePoll = (u: PollUsage) =>
 export function summarizeChoiceUncertainty(
   pollUsage: PollUsage[],
   entrants: Entrant[],
+  /** Instituts ayant au moins une saisie dans `choice-uncertainty-2027.json`. */
+  enteredInstitutes: readonly string[] = [],
 ): ChoiceUncertaintySummary {
   const active = pollUsage.filter(isActivePoll).sort((a, b) => newestFirst(a.poll, b.poll))
 
@@ -60,6 +65,15 @@ export function summarizeChoiceUncertainty(
   const notMeasuringInstitutes = active
     .filter((u) => u.poll.choiceUncertainty === undefined)
     .map((u) => u.poll.institute)
+
+  const entered = new Set(enteredInstitutes.map(canonicalInstitute))
+  const awaitingInstitutes = [
+    ...new Map(
+      active
+        .filter((u) => u.poll.choiceUncertainty === undefined && entered.has(canonicalInstitute(u.poll.institute)))
+        .map((u) => [canonicalInstitute(u.poll.institute), u.poll.institute] as const),
+    ).values(),
+  ]
 
   const overallMean =
     measuringPolls.length > 0
@@ -103,6 +117,7 @@ export function summarizeChoiceUncertainty(
   return {
     measuringPolls,
     notMeasuringInstitutes,
+    awaitingInstitutes,
     totalActivePolls: active.length,
     overallMean,
     overallCertaintyMean,

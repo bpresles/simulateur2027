@@ -9,11 +9,29 @@ export function FirstRoundUncertainty({ result }: { result: SimulationResult }) 
   const [sortBy, setSortBy] = useState<'score' | 'uncertainty'>('score')
 
   const summary = useMemo(
-    () => summarizeChoiceUncertainty(result.pollUsage, result.entrants),
-    [result.pollUsage, result.entrants],
+    () => summarizeChoiceUncertainty(result.pollUsage, result.entrants, result.choiceUncertaintyInstitutes),
+    [result.pollUsage, result.entrants, result.choiceUncertaintyInstitutes],
   )
 
-  if (summary.measuringPolls.length === 0 || summary.rows.length === 0) return null
+  // Aucune vague active n'a la donnée : la section reste, sans jamais montrer les chiffres d'une vague précédente.
+  if (summary.measuringPolls.length === 0) {
+    return (
+      <section
+        aria-labelledby="first-round-uncertainty-title"
+        className="rounded-xl bg-surface p-5 shadow-(--ballot-shadow) sm:p-6"
+      >
+        <h2 id="first-round-uncertainty-title" className="text-2xl font-bold tracking-tight">
+          Incertitude du choix au premier tour
+        </h2>
+        <p className="mt-1.5 max-w-4xl text-sm text-ink-2">
+          {summary.awaitingInstitutes.length > 0
+            ? `Pas encore saisie pour les vagues actuelles de : ${summary.awaitingInstitutes.join(', ')}.`
+            : 'Pas encore saisie pour les vagues actuelles.'}
+        </p>
+      </section>
+    )
+  }
+  if (summary.rows.length === 0) return null
 
   const entrantsById = new Map(result.entrants.map((e) => [e.id, e]))
   const rows =

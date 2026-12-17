@@ -89,4 +89,20 @@ describe('summarizeChoiceUncertainty (incertitude du choix au 1er tour)', () => 
     expect(summary.overallCertaintyMean).toBeNull()
     expect(summary.totalActivePolls).toBe(6)
   })
+
+  it('liste les instituts ayant une saisie mais dont la vague active n’en a pas, sans reprendre d’anciens chiffres', () => {
+    const res = simulate(
+      frozenDataDecember,
+      { ...defaultSettings(), excludedPolls: ['ifop-fiducial-20261130', 'elabe-20261113'] },
+      { monteCarloIterations: 1 },
+    )
+    expect(summarizeChoiceUncertainty(res.pollUsage, res.entrants, ['Ifop-Fiducial', 'Elabe']).awaitingInstitutes).toEqual(
+      [],
+    )
+    // Appellation différente d'un même institut ; un institut absent des vagues actives est ignoré.
+    const summary = summarizeChoiceUncertainty(res.pollUsage, res.entrants, ['Odoxa', 'Ipsos bva', 'Inconnu'])
+    expect(summary.awaitingInstitutes).toEqual(['Odoxa', 'Ipsos BVA'])
+    expect(summary.measuringPolls).toEqual([])
+    expect(summarizeChoiceUncertainty(res.pollUsage, res.entrants).awaitingInstitutes).toEqual([])
+  })
 })
