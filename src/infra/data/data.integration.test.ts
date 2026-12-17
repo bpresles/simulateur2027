@@ -5,12 +5,12 @@ import {
   describingCombos,
   scenarioFilter,
   testedOptions,
-} from '../domain/polls/alliances'
-import { averagePolls, hypothesisMatches, latestPerInstitute, windowDaysOf } from '../domain/polls/pollAverage'
-import { aggregatedProfileDropout } from '../domain/secondRound/secondRound'
-import { defaultSettings, simulate } from '../domain/simulation/simulate'
-import type { Alliance, Poll } from '../domain/shared/types'
-import frozenPollsJson from './__fixtures__/polls-2027-20261210.json'
+} from '../../domain/polls/alliances'
+import { averagePolls, hypothesisMatches, latestPerInstitute, windowDaysOf } from '../../domain/polls/pollAverage'
+import { aggregatedProfileDropout } from '../../domain/secondRound/secondRound'
+import { defaultSettings, simulate } from '../../domain/simulation/simulate'
+import type { Alliance, Poll } from '../../domain/shared/types'
+import frozenPollsJson from '../../data/__fixtures__/polls-2027-20261210.json'
 import {
   legislativeDuelPolls2024,
   parseData,
@@ -21,8 +21,8 @@ import {
   validateData,
   validateLegislativeDuelPolls2024,
   validateSecondRoundReferenceMatrices,
-} from './schema'
-import { frozenDataDecember } from '../test/frozenData'
+} from '../../data/schema'
+import { frozenDataDecember } from '../../test/frozenData'
 
 describe('données', () => {
   it('tous les fichiers JSON passent la validation et les contrôles croisés', () => {

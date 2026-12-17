@@ -1,4 +1,5 @@
 import { simulationData } from '../../data/schema'
+import { parseSigmaCalibration } from '../../infra/data/calibrationFiles'
 import sigmaCalibrationJson from '../../data/sigma-calibration.json'
 import { buildSigmaCalibrationCases } from './backtest'
 import { SIGMA_CAMPAIGN_REF, runMonteCarlo } from '../simulation/monteCarlo'
@@ -18,7 +19,6 @@ import {
   horizonBand,
   leaveOneOutCoverage,
   meanByElection,
-  parseSigmaCalibration,
   pooledCrps,
   sigmaGrid,
 } from './sigmaCalibration'

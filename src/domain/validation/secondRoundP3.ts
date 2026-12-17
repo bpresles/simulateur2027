@@ -270,14 +270,6 @@ export function serializeP3AuditJson(report: P3Report, generatedOn: string): P3A
   }
 }
 
-export function parseP3AuditJson(raw: unknown): P3AuditJson {
-  const data = raw as P3AuditJson
-  if (!data || typeof data !== 'object' || !Array.isArray(data.curves?.primary_leg2024_r25?.grid)) {
-    throw new Error('Fichier second-round-p3-audit.json invalide')
-  }
-  return data
-}
-
 export interface P3Report {
   varianceFixedR1: VarianceDecompCase[]
   campaignVsSecondRound: CampaignVsSecondRoundRow[]

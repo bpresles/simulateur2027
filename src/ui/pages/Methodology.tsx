@@ -15,7 +15,7 @@ import {
   TREND_DAMPING_DAYS,
 } from '../../domain/polls/campaignProjection'
 import { CAMPAIGN_REF_DAYS, SIGMA_CAMPAIGN_REF, SIGMA_POLLING_FLOOR } from '../../domain/simulation/monteCarlo'
-import { parseSigmaCalibration } from '../../domain/validation/sigmaCalibration'
+import { parseSigmaCalibration } from '../../infra/data/calibrationFiles'
 import type { CoverageStat } from '../../domain/validation/sigmaCalibration'
 import {
   MIN_MINOR_INSTITUTES,
@@ -25,7 +25,7 @@ import {
 } from '../../domain/polls/pollAverage'
 import { noIntentionRange, presidentialDropout, secondRoundDropout } from '../../domain/secondRound/secondRound'
 import { computeStep2Report } from '../../domain/validation/secondRoundDegradation'
-import { parseP3AuditJson } from '../../domain/validation/secondRoundP3'
+import { parseP3AuditJson } from '../../infra/data/calibrationFiles'
 import { ALL_REPRODUCTION_VARIANTS, reproduceReferenceElection } from '../../domain/validation/secondRoundReproduction'
 import type { ReproductionVariant } from '../../domain/validation/secondRoundReproduction'
 import { computeStep3Report } from '../../domain/validation/secondRoundStep3'

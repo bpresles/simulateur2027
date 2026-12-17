@@ -1,12 +1,12 @@
 import p3AuditJson from '../../data/second-round-p3-audit.json'
 import { secondRoundReferenceMatrices, simulationData } from '../../data/schema'
+import { parseP3AuditJson } from '../../infra/data/calibrationFiles'
 import {
   CURRENT_SIGMA_ETA_NON_RN,
   CURRENT_SIGMA_ETA_RN,
   P3_SIGMA_ETA_GRID,
   computeP3Report,
   evaluateEtaCalibrationCurve,
-  parseP3AuditJson,
 } from './secondRoundP3'
 
 describe('P3 — décomposition de variance du 2nd tour et calage CRPS conditionnel de σ_η', () => {
