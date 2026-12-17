@@ -7,6 +7,7 @@ import { CandidateResolver, canonicalInstitute } from './feeds'
 import {
   AUTO_COLORS,
   autoCandidate,
+  detectChoiceUncertaintyToEnter,
   detectStructuralAlerts,
   mergePollHistory,
   promoteTested,
@@ -273,5 +274,73 @@ describe('candidats apparus dans les sondages (seuil MIN_MINOR_INSTITUTES = 3)',
     expect(alerts.some((a) => /liste officielle/i.test(a))).toBe(true)
     expect(alerts.some((a) => /Marine Le Pen/.test(a))).toBe(true)
     expect(alerts.some((a) => /Jordan Bardella remplace Marine Le Pen/.test(a))).toBe(true)
+  })
+})
+
+describe('detectChoiceUncertaintyToEnter (vagues à saisir)', () => {
+  const hypotheses = current.polls[0]!.hypotheses
+  const poll = (id: string, institute: string, start: string, end: string, kind?: 'synthese' | 'notice'): Poll => ({
+    id,
+    institute,
+    sponsor: 'Test',
+    fieldwork: { start, end },
+    sampleSize: 1000,
+    sources: [
+      { label: 'Wikipedia', url: 'https://example.org/wiki' },
+      ...(kind ? [{ label: kind, url: `https://example.org/${kind}`, kind }] : []),
+    ],
+    hypotheses,
+  })
+  const entries = [{ institute: 'Ifop-Fiducial', fieldworkEnd: '2026-11-30' }]
+
+  it('signale une nouvelle vague d’un institut qui publie l’indicateur, avec la synthèse en priorité', () => {
+    const polls = [poll('ifop-20261216', 'Ifop', '2026-12-14', '2026-12-16', 'synthese')]
+    expect(detectChoiceUncertaintyToEnter(polls, ['ifop-20261216'], entries)).toEqual([
+      { label: 'Ifop, terrain du 2026-12-14 au 2026-12-16', url: 'https://example.org/synthese' },
+    ])
+  })
+
+  it('à défaut de synthèse prend la notice, puis la première source', () => {
+    const [notice] = detectChoiceUncertaintyToEnter([poll('a', 'Ifop', '2026-12-14', '2026-12-16', 'notice')], ['a'], entries)
+    expect(notice!.url).toBe('https://example.org/notice')
+    const [first] = detectChoiceUncertaintyToEnter([poll('a', 'Ifop', '2026-12-14', '2026-12-16')], ['a'], entries)
+    expect(first!.url).toBe('https://example.org/wiki')
+  })
+
+  it('ne signale rien si la vague est déjà saisie', () => {
+    const polls = [poll('ifop-20261130', 'Ifop-Fiducial', '2026-11-28', '2026-11-30')]
+    expect(detectChoiceUncertaintyToEnter(polls, ['ifop-20261130'], entries)).toEqual([])
+  })
+
+  it('ne signale rien pour un institut qui n’a jamais publié l’indicateur', () => {
+    const polls = [poll('odoxa-20261203', 'Odoxa', '2026-12-01', '2026-12-03')]
+    expect(detectChoiceUncertaintyToEnter(polls, ['odoxa-20261203'], entries)).toEqual([])
+  })
+
+  it('ne signale rien pour une vague inchangée d’un passage à l’autre', () => {
+    const polls = [poll('ifop-20261216', 'Ifop', '2026-12-14', '2026-12-16')]
+    expect(detectChoiceUncertaintyToEnter(polls, [], entries)).toEqual([])
+  })
+
+  it('ne signale que la vague la plus récente de l’institut', () => {
+    const polls = [
+      poll('ifop-20261216', 'Ifop-Fiducial', '2026-12-14', '2026-12-16'),
+      poll('ifop-20261207', 'Ifop-Fiducial', '2026-12-05', '2026-12-07'),
+    ]
+    const found = detectChoiceUncertaintyToEnter(polls, ['ifop-20261216', 'ifop-20261207'], entries)
+    expect(found.map((f) => f.label)).toEqual(['Ifop-Fiducial, terrain du 2026-12-14 au 2026-12-16'])
+  })
+
+  it('syncPolls le reporte une seule fois : la seconde synchronisation identique ne signale plus rien', () => {
+    const ifopWave = syncPolls(current, WIKITEXT, '2026-10-20', undefined, [
+      { institute: 'Ifop', fieldworkEnd: '2026-09-01' },
+    ])!
+    expect(ifopWave.report.choiceUncertaintyToEnter.map((m) => m.label)).toEqual([
+      expect.stringContaining('Ifop-Fiducial, terrain du'),
+    ])
+    const again = syncPolls(ifopWave.data, WIKITEXT, '2026-10-21', undefined, [
+      { institute: 'Ifop', fieldworkEnd: '2026-09-01' },
+    ])!
+    expect(again.report.choiceUncertaintyToEnter).toEqual([])
   })
 })

@@ -77,7 +77,7 @@ parseData({
   secondRoundDropout,
   secondRoundPollBias,
 })
-const result = syncPolls(current, wikitext, today, links)
+const result = syncPolls(current, wikitext, today, links, choiceUncertainty.entries)
 if (!result) fail('Aucun sondage de 1er tour reconnu sur la page Wikipedia (format modifié ?).')
 const { data, report } = result!
 const { data: historyData, changed: historyChanged } = mergePollHistory(currentHistory, report.history)
@@ -111,6 +111,10 @@ const list = (items: string[], none: string) => (items.length ? items.join(', ')
 const missingMd = report.missingNoIntentionNotices.length
   ? report.missingNoIntentionNotices.map((m) => `[${m.label}](${m.url})`).join(', ')
   : 'aucun'
+const toEnterMd = report.choiceUncertaintyToEnter.length
+  ? report.choiceUncertaintyToEnter.map((m) => `[${m.label}](${m.url})`).join(', ')
+  : 'aucune'
+const toEnter = report.choiceUncertaintyToEnter.length > 0
 const lines = [
   anyChanged ? `Données mises à jour au ${report.asOf}.` : 'Aucun changement dans les données.',
   `Période retenue : ${report.period}${report.officialList ? ' (liste officielle)' : ''}`,
@@ -120,6 +124,7 @@ const lines = [
   `Sondages retirés : ${list(report.removed, 'aucun')}`,
   `Duels de 2nd tour : ${report.secondRound}`,
   `Duels sans part sans intention de vote (à saisir d'après la notice) : ${list(report.missingNoIntention, 'aucun')}`,
+  `Incertitude du choix à saisir : ${list(report.choiceUncertaintyToEnter.map((m) => `${m.label} — ${m.url}`), 'aucune')}`,
   `Liens ajoutés : ${list(report.newLinks, 'aucun')}`,
   `Candidats ajoutés aux simulés (≥ 3 instituts, bloc/couleurs/reports par défaut à compléter) : ${list(report.promoted, 'aucun')}`,
   `Nouveaux candidats non simulés : ${list(report.newCandidates, 'aucun')}`,
@@ -146,14 +151,45 @@ if (hasAlerts && process.env.SYNC_ALERTS_FILE) {
   await writeFile(process.env.SYNC_ALERTS_FILE, `${alertBody}\n`)
 }
 
+if (toEnter && process.env.SYNC_CHOICE_UNCERTAINTY_FILE) {
+  const body = [
+    `## Incertitude du choix à saisir (synchronisation du ${today})`,
+    '',
+    'Une nouvelle vague d’un institut qui publie l’incertitude du choix au 1er tour est apparue sans saisie :',
+    '',
+    ...report.choiceUncertaintyToEnter.map((m) => `- [${m.label}](${m.url})`),
+    '',
+    'Fichier à compléter : `src/data/choice-uncertainty-2027.json` (tableau `entries`, jamais écrit par la synchronisation). Tant que la saisie manque, la section « Incertitude du choix au premier tour » indique qu’elle n’est pas encore saisie. Format d’une entrée, d’après le rapport de l’institut :',
+    '',
+    '```json',
+    '{',
+    '  "institute": "Ifop-Fiducial",',
+    '  "fieldworkEnd": "AAAA-MM-JJ",',
+    '  "overall": 30,',
+    '  "byCandidate": { "lepen": 13, "melenchon": 21 },',
+    '  "note": "Base et question posée.",',
+    '  "source": { "label": "Rapport (page)", "url": "https://…" }',
+    '}',
+    '```',
+    '',
+    '`institute` et `fieldworkEnd` doivent correspondre au sondage de `src/data/polls-2027.json` (institut comparé après harmonisation des noms). `byCandidate` : part (%) de chaque candidat qui peut encore changer d’avis, avec les identifiants de `polls-2027.json`.',
+  ].join('\n')
+  await writeFile(process.env.SYNC_CHOICE_UNCERTAINTY_FILE, `${body}\n`)
+}
+
 if (process.env.GITHUB_OUTPUT) {
-  await appendFile(process.env.GITHUB_OUTPUT, `changed=${anyChanged}\nhas_alerts=${hasAlerts}\n`)
+  await appendFile(
+    process.env.GITHUB_OUTPUT,
+    `changed=${anyChanged}\nhas_alerts=${hasAlerts}\nhas_choice_uncertainty_to_enter=${toEnter}\n`,
+  )
 }
 if (process.env.GITHUB_STEP_SUMMARY) {
   const summaryLines = lines.map((l) =>
     l.startsWith('Duels sans part sans intention de vote')
       ? `Duels sans part sans intention de vote (notices) : ${missingMd}`
-      : l,
+      : l.startsWith('Incertitude du choix à saisir')
+        ? `Incertitude du choix à saisir : ${toEnterMd}`
+        : l,
   )
   await appendFile(
     process.env.GITHUB_STEP_SUMMARY,

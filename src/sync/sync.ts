@@ -1,7 +1,7 @@
 // Synchronisation des sondages depuis la page Wikipedia de la liste des sondages : période la plus
 // récente du 1er tour, dernier sondage de chaque institut avec toutes ses hypothèses.
 import { MIN_MINOR_INSTITUTES, meanByKey, normalize, pick, windowDaysOf } from '../domain/pollAverage'
-import type { Candidate, CandidateId, HistoricalPoll, Poll, PollHistoryData, PollsData, SecondRoundPoll } from '../domain/types'
+import type { Candidate, CandidateId, ChoiceUncertaintyEntry, HistoricalPoll, Poll, PollHistoryData, PollsData, SecondRoundPoll } from '../domain/types'
 import { CandidateResolver, FEEDS, canonicalInstitute } from './feeds'
 import { NO_LINKS, addLinks, addSecondRoundNotices } from './links'
 import type { LinkSources } from './links'
@@ -97,6 +97,29 @@ export function keepNoIntention(current: SecondRoundPoll[], duels: SecondRoundPo
     const noIntention = known.get(duelKey(d))
     return noIntention ? { ...d, noIntention } : d
   })
+}
+
+/**
+ * Vagues à saisir dans `choice-uncertainty-2027.json` : vague ajoutée ou remplacée lors de ce passage
+ * (`changedIds`), dernière de son institut parmi les sondages retenus, sans saisie, alors que son institut
+ * (canonique) a déjà au moins une saisie, donc publie l'indicateur. Chaque vague est signalée une seule fois,
+ * le jour où elle apparaît. Lien : synthèse, à défaut notice, à défaut première source.
+ */
+export function detectChoiceUncertaintyToEnter(
+  polls: Poll[],
+  changedIds: readonly string[],
+  entries: readonly Pick<ChoiceUncertaintyEntry, 'institute' | 'fieldworkEnd'>[],
+): { label: string; url: string }[] {
+  const changed = new Set(changedIds)
+  const publishing = new Set(entries.map((e) => canonicalInstitute(e.institute)))
+  const entered = new Set(entries.map((e) => pollKey({ institute: e.institute, fieldwork: { start: '', end: e.fieldworkEnd } })))
+  return latestPerInstitute(polls)
+    .filter((p) => changed.has(p.id) && publishing.has(canonicalInstitute(p.institute)) && !entered.has(pollKey(p)))
+    .map((p) => {
+      const link =
+        p.sources.find((s) => s.kind === 'synthese') ?? p.sources.find((s) => s.kind === 'notice') ?? p.sources[0]
+      return { label: `${p.institute}, terrain du ${p.fieldwork.start} au ${p.fieldwork.end}`, url: link?.url ?? '' }
+    })
 }
 
 // ——— Candidats apparus dans les sondages ———
@@ -239,6 +262,8 @@ export interface SyncReport {
   missingNoIntention: string[]
   /** Duels sans `noIntention` enrichis du lien vers la notice officielle (ou la source disponible). */
   missingNoIntentionNotices: { label: string; url: string }[]
+  /** Vagues dont l'institut publie l'incertitude du choix et dont la saisie manque (`detectChoiceUncertaintyToEnter`). */
+  choiceUncertaintyToEnter: { label: string; url: string }[]
   /** Synthèses et notices nouvellement associées, par sondage. */
   newLinks: string[]
   /** Candidats apparus dans les sondages, ajoutés aux candidats simulés avec des valeurs par défaut. */
@@ -342,6 +367,7 @@ export function syncPolls(
   wikitext: string,
   today: string,
   links: LinkSources = NO_LINKS,
+  choiceUncertaintyEntries: readonly Pick<ChoiceUncertaintyEntry, 'institute' | 'fieldworkEnd'>[] = [],
 ): { data: PollsData; report: SyncReport } | undefined {
   const resolver = new CandidateResolver(current.candidates, current.otherCandidates)
   const simulated = new Set(current.candidates.map((c) => c.id))
@@ -401,6 +427,8 @@ export function syncPolls(
       label: `${d.institute} ${d.fieldwork.end} (${Object.keys(d.scores).join('-')})`,
       url: d.url,
     }))
+  const added = polls.filter((p) => !before.has(p.id)).map((p) => p.id)
+  const replaced = polls.filter((p) => before.has(p.id) && before.get(p.id) !== stableStringify(p)).map((p) => p.id)
   const structuralAlerts = detectStructuralAlerts(next, promoted, wiki.officialList, Boolean(current.officialList))
 
   return {
@@ -410,14 +438,13 @@ export function syncPolls(
       asOf: changed ? today : current.asOf,
       period: wiki.period.label,
       officialList: wiki.officialList,
-      added: polls.filter((p) => !before.has(p.id)).map((p) => p.id),
-      replaced: polls
-        .filter((p) => before.has(p.id) && before.get(p.id) !== stableStringify(p))
-        .map((p) => p.id),
+      added,
+      replaced,
       removed: current.polls.filter((p) => !after.has(p.id)).map((p) => p.id),
       secondRound: secondRoundPolls.length,
       missingNoIntention: missingNoIntentionNotices.map((m) => m.label),
       missingNoIntentionNotices,
+      choiceUncertaintyToEnter: detectChoiceUncertaintyToEnter(polls, [...added, ...replaced], choiceUncertaintyEntries),
       // Liens ajoutés par cette synchronisation : ni sur la page, ni dans les données précédentes.
       newLinks: polls.flatMap((p, i) => {
         const known = new Set([...selected[i]!.sources.map((s) => s.url), ...(urlsBefore.get(p.id) ?? [])])
