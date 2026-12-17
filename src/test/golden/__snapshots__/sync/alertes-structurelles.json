@@ -1,0 +1,15 @@
+{
+  "none": [],
+  "officialList": [
+    "Bascule vers la section « liste officielle » détectée (≥ 3 instituts) : vérifier `candidates`, `hypothesisSets` et `alliances` dans `src/data/polls-2027.json`."
+  ],
+  "promoted": [
+    "Nouveau(x) candidat(s) promu(s) automatiquement (bloc, couleurs et reports par défaut à compléter) : Nathalie Arthaud."
+  ],
+  "replacement": [
+    "Bascule vers la section « liste officielle » détectée (≥ 3 instituts) : vérifier `candidates`, `hypothesisSets` et `alliances` dans `src/data/polls-2027.json`.",
+    "Candidat principal absent de plus de la moitié des sondages récents : Gabriel Attal (0/3 instituts) — retrait ou remplacement ?",
+    "Candidat principal absent de plus de la moitié des sondages récents : Marine Le Pen (0/3 instituts) — retrait ou remplacement ?",
+    "Remplaçant fréquent détecté : Jordan Bardella remplace Marine Le Pen dans 3/3 instituts."
+  ]
+}

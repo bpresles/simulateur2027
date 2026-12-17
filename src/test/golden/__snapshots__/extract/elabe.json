@@ -1,0 +1,53 @@
+{
+  "noQuestion": {
+    "ok": false,
+    "reason": "question sur la sûreté du choix absente du rapport"
+  },
+  "noSynthesis": {
+    "ok": false,
+    "reason": "total ambigu dans le rapport et phrase de la page de synthèse introuvable"
+  },
+  "otherDates": {
+    "ok": false,
+    "reason": "dates de terrain du rapport (2026-12-10/2026-12-11) différentes de celles du sondage (2026-11-10/2026-11-11)"
+  },
+  "report": {
+    "entry": {
+      "byCandidate": {
+        "glucksmann": 55,
+        "lepen": 15,
+        "lisnard": 58,
+        "melenchon": 25,
+        "philippe": 63,
+        "retailleau": 60,
+        "villepin": 84,
+        "zemmour": 25
+      },
+      "fieldworkEnd": "2026-12-11",
+      "institute": "Elabe",
+      "note": "Base : en % des intentions de vote (probabilité d’aller voter notes 8 à 10), configuration 1. Extrait automatiquement du rapport.",
+      "overall": 42,
+      "source": {
+        "label": "Rapport Elabe (slide 10)",
+        "url": "https://elabe.fr/fichier-pdf/13479-rapport/"
+      }
+    },
+    "ok": true
+  },
+  "rowNot100": {
+    "ok": false,
+    "reason": "ligne « Marine LE PEN » : 85 + 16 ≠ 100"
+  },
+  "swappedColumns": {
+    "ok": false,
+    "reason": "colonnes « sûr » et « changer d’avis » dans un ordre inattendu"
+  },
+  "unknownName": {
+    "ok": false,
+    "reason": "candidat inconnu : « Zoé INCONNUE »"
+  },
+  "wrongSynthesis": {
+    "ok": false,
+    "reason": "total de la synthèse (37) absent de la diapositive (42 / 58)"
+  }
+}

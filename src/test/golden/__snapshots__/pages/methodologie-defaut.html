@@ -1,0 +1,1787 @@
+<article aria-labelledby="methodo-title">
+<h1 id="methodo-title" class="wide text-[2rem] font-extrabold leading-[1.05] tracking-tight sm:text-[2.75rem]">Méthodologie et validation</h1>
+<div class="prose-method mt-4">
+<p>Le simulateur enchaîne six étapes publiques et auditées. Chaque chiffre reflète le scénario actif sur le <a href="/">simulateur</a>. Chaque changement de réglage par défaut est consigné et daté dans le journal méthodologique (<code>docs/changelog-methode.md</code>) avant examen de ses effets sur 2027. Aucun paramètre n’est recalibré sur les sondages directs de second tour 2027, et les mentions « hors échantillon » sont strictement réservées aux tests dont aucun paramètre n’a été estimé sur l’élection évaluée.</p>
+</div>
+<nav aria-label="Étapes du calcul" class="mt-6">
+<ol class="flex flex-wrap gap-2">
+<li>
+<a href="/methodologie#sondages" class="inline-flex items-baseline gap-2 rounded-lg bg-surface px-3 py-2 text-sm font-medium shadow-(--ballot-shadow) hover:text-ballpoint">
+<span class="figure text-base text-ballpoint">1</span>Moyenne pondérée et projection d’offre</a>
+</li>
+<li>
+<a href="/methodologie#alliances" class="inline-flex items-baseline gap-2 rounded-lg bg-surface px-3 py-2 text-sm font-medium shadow-(--ballot-shadow) hover:text-ballpoint">
+<span class="figure text-base text-ballpoint">2</span>Alliances testées</a>
+</li>
+<li>
+<a href="/methodologie#projection" class="inline-flex items-baseline gap-2 rounded-lg bg-surface px-3 py-2 text-sm font-medium shadow-(--ballot-shadow) hover:text-ballpoint">
+<span class="figure text-base text-ballpoint">3</span>Projection temporelle (avril 2027)</a>
+</li>
+<li>
+<a href="/methodologie#reports" class="inline-flex items-baseline gap-2 rounded-lg bg-surface px-3 py-2 text-sm font-medium shadow-(--ballot-shadow) hover:text-ballpoint">
+<span class="figure text-base text-ballpoint">4</span>Reports et front républicain (2022 ↔ 2024)</a>
+</li>
+<li>
+<a href="/methodologie#flux" class="inline-flex items-baseline gap-2 rounded-lg bg-surface px-3 py-2 text-sm font-medium shadow-(--ballot-shadow) hover:text-ballpoint">
+<span class="figure text-base text-ballpoint">5</span>Second tour en flux bruts</a>
+</li>
+<li>
+<a href="/methodologie#validation" class="inline-flex items-baseline gap-2 rounded-lg bg-surface px-3 py-2 text-sm font-medium shadow-(--ballot-shadow) hover:text-ballpoint">
+<span class="figure text-base text-ballpoint">6</span>Incertitude Monte-Carlo et validation historique</a>
+</li>
+<li>
+<a href="/methodologie#limites" class="inline-flex rounded-lg px-3 py-2 text-sm font-medium text-ink-2 hover:text-ballpoint">Limites et sources</a>
+</li>
+</ol>
+</nav>
+<div class="mt-10 space-y-12">
+<section id="sondages" aria-labelledby="sondages-title" class="scroll-mt-6 border-t border-rule pt-8">
+<h3 id="sondages-title" class="flex items-baseline gap-3 text-xl font-bold tracking-tight">
+<span class="figure text-3xl text-ballpoint">1</span>Moyenne pondérée et projection d’offre</h3>
+<div class="mt-4 space-y-5">
+<div class="prose-method">
+<p>Dans la fenêtre retenue (113 jours jusqu’au 10/12/2026), on conserve le dernier sondage de chaque institut. Chaque institut <em>i</em> reçoit un poids combiné fraîcheur × échantillon :</p>
+<p class="font-mono text-sm">w_i = 2<sup>−âge / 14</sup> × √(min(n_i, 2 000) / 1 000)</p>
+<p>La demi-vie de 14 jours divise par deux le poids d’un sondage toutes les deux semaines, tout en plafonnant l’effet de taille à 2 000 répondants afin qu’une très grande enquête ancienne n’écrase pas les mesures récentes.</p>
+<p>
+<strong>Candidats principaux et petits candidats :</strong> les candidats testés quasi systématiquement (y compris David Lisnard, présent dans 7 instituts sur 8 et qui relève au 2nd tour du bloc droite comme Bruno Retailleau) sont traités comme candidats principaux. Un petit candidat n’entre dans l’offre de base que s’il est testé par au moins 3 instituts distincts (3 retenus : Villepin, Polony, Riner ; 4 écartés faute de recul suffisant : Ruffin, Bouamrane, Lagarde, Asselineau).</p>
+<p>
+<strong>Projection d’offre intra-institut (paires propres) :</strong> lorsqu’un institut récent ne teste pas exactement l’offre cible (par exemple Odoxa ou Cluster17 sans Gabriel Attal sur leur hypothèse principale), le simulateur mesure les transferts sur paires strictement <em>ceteris paribus</em> (un seul candidat d’écart au sein d’un même institut) et redistribue 100 % des voix selon ces poids mesurés, à distance ≤ 2 candidats.</p>
+</div>
+<div class="overflow-x-auto rounded-lg bg-surface p-1 shadow-(--ballot-shadow)">
+<table class="w-full min-w-136 text-sm">
+<caption class="px-3 pb-1 pt-2 text-left text-ink-3">Sondages dans la fenêtre (8 sondages, 8 instituts retenus)</caption>
+<thead>
+<tr class="border-b border-rule">
+<th class="px-3 py-2 text-left font-medium text-ink-3">Institut</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3">Terrain</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Échantillon</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3">Statut / Projection</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Poids</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3">Origine</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">Harris Interactive (Toluna)</td>
+<td class="px-3 py-1.5 align-top num">02-03/12/2026</td>
+<td class="px-3 py-1.5 align-top num text-right">2 103</td>
+<td class="px-3 py-1.5 align-top">Retenu<span class="ml-1.5 text-xs text-ink-3">(H1)</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">19,1 %</td>
+<td class="px-3 py-1.5 align-top text-ink-3">Wikipedia</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">Ipsos BVA</td>
+<td class="px-3 py-1.5 align-top num">26/11-03/12/2026</td>
+<td class="px-3 py-1.5 align-top num text-right">12 490</td>
+<td class="px-3 py-1.5 align-top">Retenu<span class="ml-1.5 text-xs text-ink-3">(H1)</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">19,1 %</td>
+<td class="px-3 py-1.5 align-top text-ink-3">Wikipedia</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">Odoxa</td>
+<td class="px-3 py-1.5 align-top num">02-03/12/2026</td>
+<td class="px-3 py-1.5 align-top num text-right">1 032</td>
+<td class="px-3 py-1.5 align-top">Retenu<span class="ml-1.5 rounded bg-sunken px-1.5 py-0.5 text-xs text-ink-2">projeté (+Attal, +Retailleau)</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">13,7 %</td>
+<td class="px-3 py-1.5 align-top text-ink-3">Wikipedia</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">Ifop-Fiducial</td>
+<td class="px-3 py-1.5 align-top num">27-30/11/2026</td>
+<td class="px-3 py-1.5 align-top num text-right">1 694</td>
+<td class="px-3 py-1.5 align-top">Retenu<span class="ml-1.5 text-xs text-ink-3">(H1, H2)</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">15,1 %</td>
+<td class="px-3 py-1.5 align-top text-ink-3">Wikipedia</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">Cluster17</td>
+<td class="px-3 py-1.5 align-top num">24-26/11/2026</td>
+<td class="px-3 py-1.5 align-top num text-right">1 534</td>
+<td class="px-3 py-1.5 align-top">Retenu<span class="ml-1.5 text-xs text-ink-3">(H4, H5)</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">11,8 %</td>
+<td class="px-3 py-1.5 align-top text-ink-3">Wikipedia</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">OpinionWay</td>
+<td class="px-3 py-1.5 align-top num">25-26/11/2026</td>
+<td class="px-3 py-1.5 align-top num text-right">912</td>
+<td class="px-3 py-1.5 align-top">Retenu<span class="ml-1.5 text-xs text-ink-3">(H1, H2)</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">9,1 %</td>
+<td class="px-3 py-1.5 align-top text-ink-3">Wikipedia</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">YouGov</td>
+<td class="px-3 py-1.5 align-top num">12-17/11/2026</td>
+<td class="px-3 py-1.5 align-top num text-right">952</td>
+<td class="px-3 py-1.5 align-top">Retenu<span class="ml-1.5 text-xs text-ink-3">(H1, H5)</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">6,0 %</td>
+<td class="px-3 py-1.5 align-top text-ink-3">Wikipedia</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">Elabe</td>
+<td class="px-3 py-1.5 align-top num">12-13/11/2026</td>
+<td class="px-3 py-1.5 align-top num text-right">1 500</td>
+<td class="px-3 py-1.5 align-top">Retenu<span class="ml-1.5 text-xs text-ink-3">(H6)</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">6,1 %</td>
+<td class="px-3 py-1.5 align-top text-ink-3">Wikipedia</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="alliances" aria-labelledby="alliances-title" class="scroll-mt-6 border-t border-rule pt-8">
+<h3 id="alliances-title" class="flex items-baseline gap-3 text-xl font-bold tracking-tight">
+<span class="figure text-3xl text-ballpoint">2</span>Alliances testées par les sondeurs</h3>
+<div class="mt-4 space-y-5">
+<div class="prose-method">
+<p>Seules les configurations effectivement testées par au moins un institut de la période sont proposées (14 alliances simples et 7 combinaisons, accessibles dans la section repliable des paramètres). Activer une alliance sélectionne les hypothèses où le candidat rallié est absent et où le leader reste seul candidat principal de son camp : ce sont donc les sondés eux-mêmes qui répartissent ses voix.</p>
+</div>
+</div>
+</section>
+<section id="projection" aria-labelledby="projection-title" class="scroll-mt-6 border-t border-rule pt-8">
+<h3 id="projection-title" class="flex items-baseline gap-3 text-xl font-bold tracking-tight">
+<span class="figure text-3xl text-ballpoint">3</span>Projection temporelle vers avril 2027</h3>
+<div class="mt-4 space-y-5">
+<div class="prose-method">
+<p>La projection avril 2027 est <strong>activée par défaut</strong> (actuellement <strong>activée</strong>, à J−129, facteur d’horizon <span class="num">86 %</span>), avec bascule en un clic vers la <strong>photographie actuelle</strong> des sondages (« Aujourd’hui »). Limite connue : en validation croisée leave-one-out, la projection ne bat pas la moyenne brute sur les trois élections (au 23/11/2026 : égalité en 2012, moins bien en 2017, mieux en 2022) ; elle reste activée par défaut par choix éditorial, et la photographie actuelle reste disponible. Le bénéficiaire du vote utile « Auto » est le candidat le plus haut de son bloc à la date, sans tirage aléatoire (variante retenue après comparaison A/B/C, voir le journal des changements). Tous les mécanismes décroissent continûment et <strong>s’annulent exactement le jour du scrutin</strong> (facteur <span class="font-mono text-xs">h = min(1, joursRestants / 150)</span>) :</p>
+<ul>
+<li>
+<strong>Vote utile intra-bloc (actif par défaut quand la projection est activée) :</strong> l’intensité (0 à 100 %) et le candidat pivot (<em>Auto</em> ou forcé) sont réglables par bloc dans les réglages avancés. Les cibles de concentration retenues sont les moyennes observées en 2017 et 2022 : <strong>70 %</strong> à gauche (70,8 % en 2017, 68,7 % en 2022), <strong>77 %</strong> à droite (94,3 % et 60,4 %), <strong>75 %</strong> à l’extrême droite (79,1 % et 71,7 %), et <strong>75 %</strong> au centre (<strong>hypothèse non sourcée</strong>, plage de sensibilité 65–85 % : le centre n’ayant eu qu’un seul candidat principal en 2012, 2017 et 2022, aucune mesure). Une option regroupe centre et droite (cible 65 %). Garde-fous : <strong>12 %</strong> de fuite vers les blocs voisins (hypothèse non sourcée, plage de sensibilité 6–18 %), plancher de <strong>0,5 %</strong> par candidat et drainage réduit pour un co-favori proche.</li>
+<li>
+<strong>Amortissement vers les fondamentaux (option, 0 % par défaut) :</strong> le rappel des totaux de blocs vers une moyenne 2017–2024 (poids maximal 25 % à J−150) est désactivé par défaut (curseur actuel : <span class="num">0 %</span>), car ses poids de blocs sont conventionnels et non validés hors échantillon.</li>
+<li>
+<strong>Tendance récente amortie sur 21 jours (option, 0 % par défaut) :</strong> la synchronisation archive une seule hypothèse cohérente par vague depuis Wikipedia (66 vagues du 26/03/2025 au 03/12/2026, filtrées sur présence simultanée Le Pen + Mélenchon et masse couverte ≥ 75 %). L’extrapolation de pente (plafonnée à ±2,5 pts) est désactivée par défaut (curseur actuel : <span class="num">0 %</span>), car sur les présidentielles 1995–2022 la corrélation entre pente sur 6 semaines et évolution jusqu’au scrutin est négative et non significative (r = −0,26). L’historique sert principalement à tracer la trajectoire passée.</li>
+</ul>
+</div>
+<div class="overflow-x-auto rounded-lg bg-surface p-1 shadow-(--ballot-shadow)">
+<table class="w-full min-w-136 text-sm">
+<caption class="px-3 pb-1 pt-2 text-left text-ink-3">Paramètres structurels de la projection par pôle (4 blocs séparés)</caption>
+<thead>
+<tr class="border-b border-rule">
+<th class="px-3 py-2 text-left font-medium text-ink-3">Bloc / Pôle</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Cible vote utile</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Fondamental (option)</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3">Pivot actuel</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Part du pivot (actuel → projeté)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">Gauche</td>
+<td class="px-3 py-1.5 align-top num text-right">70 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">30 %</td>
+<td class="px-3 py-1.5 align-top">Mélenchon</td>
+<td class="px-3 py-1.5 align-top num text-right">56 % → 69 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">Centre</td>
+<td class="px-3 py-1.5 align-top num text-right">75 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">21 %</td>
+<td class="px-3 py-1.5 align-top">Philippe</td>
+<td class="px-3 py-1.5 align-top num text-right">42 % → 73 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">Droite (LR)</td>
+<td class="px-3 py-1.5 align-top num text-right">77 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">17 %</td>
+<td class="px-3 py-1.5 align-top">Lisnard</td>
+<td class="px-3 py-1.5 align-top num text-right">77 % → 77 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">Extrême droite</td>
+<td class="px-3 py-1.5 align-top num text-right">75 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">32 %</td>
+<td class="px-3 py-1.5 align-top">Le Pen</td>
+<td class="px-3 py-1.5 align-top num text-right">86 % (déjà au seuil)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="reports" aria-labelledby="reports-title" class="scroll-mt-6 border-t border-rule pt-8">
+<h3 id="reports-title" class="flex items-baseline gap-3 text-xl font-bold tracking-tight">
+<span class="figure text-3xl text-ballpoint">4</span>Matrices de reports et front républicain (2022 ↔ 2024)</h3>
+<div class="mt-4 space-y-5">
+<div class="prose-method">
+<p>Pour les duels face au RN, la <strong>base historique</strong> repose sur une <strong>interpolation directe sur échelle logit entre deux scrutins réellement mesurés</strong> — sans coefficients ad hoc ni extrapolation en dessous de 2022 :</p>
+<ul>
+<li>
+<strong>Repère 100 % — Législatives 2024 (défaut provisoire) :</strong> taux directs de l’enquête Ipsos-Talan du 7 juillet 2024, seule enquête publique mesurant simultanément les 4 configurations de duels face au RN (<code>lfi_rn</code>, <code>ecolo_ps_pcf_rn</code>, <code>ensemble_rn</code>, <code>lr_rn</code>).</li>
+<li>
+<strong>Repère 0 % — Présidentielle 2022 (admissible R1.8) :</strong> pour <code>ensemble_rn</code>, le modèle rejoint exactement les taux mesurés « jour du vote » admissibles en 2022 (gauche : 45,9 / 13,5 / 40,6 ; droite : 52,5 / 18,0 / 29,5).</li>
+<li>
+<strong>Repère 55 % — Présidentielle 2017 (P2, <em>s</em>₂₀₁₇ = 0,5502) :</strong> les lignes admissibles 2017 (Ipsos : gauche 56,7 / 5,8 / 37,6 ; droite 48,0 / 20,0 / 32,0) forment une troisième ancre placée à la position reproduisant le résultat 2017 sous R2.5 (finalistes et extrême droite mesurés en 2017). L’interpolation logit est linéaire par morceaux sur <code>2022 (0 %) → 2017 (55 %) → 2024 (100 %)</code>, sans extrapolation hors [0 % ; 100 %]. Pour les autres profils, le déplacement logit 2024 → position active de <code>ensemble_rn</code> est appliqué (sur les lignes déjà à ≥ 10 % de vote RN en 2024, seul le décalage <em>df</em> vers l’abstention est appliqué afin de ne pas gonfler artificiellement le vote RN).</li>
+<li>
+<strong>Réglage global et par électorat qui se reporte :</strong> 4 préréglages (Présidentielle 2022, Mi-chemin, Législatives 2024 maintenu par défaut, Incertain tirant uniformément sur [0 % ; 100 %]), un curseur global et 3 curseurs par électorat éliminé du 1er tour. Réglage actif : <strong>Électeurs de gauche 100 %</strong>, <strong>Électeurs du centre 100 %</strong>, <strong>Électeurs de droite 100 %</strong>.</li>
+<li>
+<strong>Cas particulier — Report gauche hors LFI → Mélenchon (<code>lfi_rn.gauche</code>) :</strong> le report des électeurs de gauche modérée / écologiste / communiste (Glucksmann, Tondelier, Roussel) vers Jean-Luc Mélenchon face au RN n’a jamais été mesuré à une présidentielle (le taux de 72 % des législatives 2024 portait sur des candidatures uniques NFP, alors que les déclarations 2027 corrigées en logit donnent 36 %). Ce report est piloté directement par le curseur <strong>Électeurs de gauche (hors LFI)</strong> selon la même règle à 3 ancres (100 % = 72 % repère NFP 2024, 55 % = 56,7 % repère Prés. 2017, 0 % = 45,9 % niveau Prés. 2022 ; taux actif : <strong class="num">72 %</strong>), complété par une <strong>analyse de sensibilité affichée</strong> sur les duels LFI – RN et un <strong>tirage triangulaire dans Monte-Carlo</strong> couvrant la plage <strong class="num">[35 % ; 75 %]</strong> autour du taux actif (plage configurable dans les réglages).</li>
+<li>
+<strong>Extrême droite hors finaliste RN (S4) :</strong> le rattachement forcé à la fidélité RN (0 / 96 / 4) est supprimé ; la ligne unique mesurée est la moyenne simple des observations présidentielles admissibles R1.8 de Dupont-Aignan 2017 (27 / 30 / 43) et Zemmour 2022 (9,5 / 75,5 / 15), soit <strong>18,25 / 52,75 / 29 %</strong>, avec tirage uniforme entre ces deux bornes dans Monte-Carlo.</li>
+</ul>
+<p>
+<strong>Option déclarations 2027 (désactivée par défaut) :</strong> les reports déclarés à l’automne 2026 (Harris Interactive / Odoxa) peuvent être activés seuls ou en mélange pondéré, avec redressement sur échelle <em>logit multinomial</em> (δ_finaliste = 0,35, δ_RN = −0,20 par rapport à l’abstention) d’après l’écart moyen constaté entre campagne et jour du vote en 2017 et 2022.</p>
+<p>
+<strong>Duels hors RN :</strong> pour un duel gauche contre centre ou droite, les reports proviennent des enquêtes « jour du vote » des présidentielles 2007 (Sarkozy – Royal) et 2012 (Hollande – Sarkozy). Une matrice symétrique de repli ne s’applique qu’aux duels entre deux candidats du même côté.</p>
+</div>
+<div class="overflow-x-auto rounded-lg bg-surface p-1 shadow-(--ballot-shadow)">
+<table class="w-full min-w-136 text-sm">
+<caption class="px-3 pb-1 pt-2 text-left text-ink-3">Préréglages du front républicain par électorat qui se reporte (interpolation directe 2022 ↔ 2024)</caption>
+<thead>
+<tr class="border-b border-rule">
+<th class="px-3 py-2 text-left font-medium text-ink-3">Préréglage</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Élect. gauche</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Élect. centre</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Élect. droite</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3">Interprétation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">Présidentielle 2022 (0 %)</td>
+<td class="px-3 py-1.5 align-top num text-right">0 %</td>
+<td class="px-3 py-1.5 align-top num text-right">0 %</td>
+<td class="px-3 py-1.5 align-top num text-right">0 %</td>
+<td class="px-3 py-1.5 align-top text-ink-2">Ancre basse mesurée par les enquêtes « jour du vote » admissibles de la présidentielle 2022 (Macron – Le Pen : 58,55 %).</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">Mi-chemin (50 %)</td>
+<td class="px-3 py-1.5 align-top num text-right">50 %</td>
+<td class="px-3 py-1.5 align-top num text-right">50 %</td>
+<td class="px-3 py-1.5 align-top num text-right">50 %</td>
+<td class="px-3 py-1.5 align-top text-ink-2">Interpolation logit sur 3 ancres : 2022 (0 %), présidentielle 2017 (55 %) et législatives 2024 (100 %).</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">Législatives 2024 (100 %)</td>
+<td class="px-3 py-1.5 align-top num text-right">100 %</td>
+<td class="px-3 py-1.5 align-top num text-right">100 %</td>
+<td class="px-3 py-1.5 align-top num text-right">100 %</td>
+<td class="px-3 py-1.5 align-top text-ink-2">Défaut maintenu par choix explicite : taux directs Ipsos-Talan du 7 juillet 2024, seule source mesurant les 4 duels.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="overflow-x-auto rounded-lg bg-surface p-1 shadow-(--ballot-shadow)">
+<table class="w-full min-w-136 text-sm">
+<caption class="px-3 pb-1 pt-2 text-left text-ink-3">Reports effectifs appliqués dans le scénario actif (base historique 2022 ↔ 2024 par paire exacte de finalistes)</caption>
+<thead>
+<tr class="border-b border-rule">
+<th class="px-3 py-2 text-left font-medium text-ink-3">Paire de finalistes</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3">Électorat (curseur 2022 ↔ 2024)</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Finaliste</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">RN</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Abst./BN</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">Candidat LFI face au RN</td>
+<td class="px-3 py-1.5 align-top">Électeurs de gauche (hors LFI)<span class="ml-1.5 text-xs text-ink-3">(100 %, MC 35–75 %)</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">72,0 %</td>
+<td class="px-3 py-1.5 align-top num text-right">3,0 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">25,0 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">
+</td>
+<td class="px-3 py-1.5 align-top">Électeurs du centre<span class="ml-1.5 text-xs text-ink-3">(100 %)</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">43,0 %</td>
+<td class="px-3 py-1.5 align-top num text-right">19,0 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">38,0 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">
+</td>
+<td class="px-3 py-1.5 align-top">Électeurs LR<span class="ml-1.5 text-xs text-ink-3">(100 %)</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">26,0 %</td>
+<td class="px-3 py-1.5 align-top num text-right">38,0 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">36,0 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">Candidat PS, écologiste ou PCF face au RN</td>
+<td class="px-3 py-1.5 align-top">Électeurs de gauche<span class="ml-1.5 text-xs text-ink-3">(100 %)</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">72,0 %</td>
+<td class="px-3 py-1.5 align-top num text-right">3,0 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">25,0 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">
+</td>
+<td class="px-3 py-1.5 align-top">Électeurs du centre<span class="ml-1.5 text-xs text-ink-3">(100 %)</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">54,0 %</td>
+<td class="px-3 py-1.5 align-top num text-right">15,0 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">31,0 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">
+</td>
+<td class="px-3 py-1.5 align-top">Électeurs LR<span class="ml-1.5 text-xs text-ink-3">(100 %)</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">29,0 %</td>
+<td class="px-3 py-1.5 align-top num text-right">34,0 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">37,0 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">Candidat Ensemble face au RN</td>
+<td class="px-3 py-1.5 align-top">Électeurs de gauche<span class="ml-1.5 text-xs text-ink-3">(100 %)</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">72,0 %</td>
+<td class="px-3 py-1.5 align-top num text-right">3,0 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">25,0 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">
+</td>
+<td class="px-3 py-1.5 align-top">Électeurs du centre<span class="ml-1.5 text-xs text-ink-3">(100 %)</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">79,0 %</td>
+<td class="px-3 py-1.5 align-top num text-right">6,9 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">14,2 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">
+</td>
+<td class="px-3 py-1.5 align-top">Électeurs LR<span class="ml-1.5 text-xs text-ink-3">(100 %)</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">53,0 %</td>
+<td class="px-3 py-1.5 align-top num text-right">22,5 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">24,5 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">Candidat LR face au RN</td>
+<td class="px-3 py-1.5 align-top">Électeurs de gauche<span class="ml-1.5 text-xs text-ink-3">(100 %)</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">70,0 %</td>
+<td class="px-3 py-1.5 align-top num text-right">3,2 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">26,8 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">
+</td>
+<td class="px-3 py-1.5 align-top">Électeurs du centre<span class="ml-1.5 text-xs text-ink-3">(100 %)</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">79,0 %</td>
+<td class="px-3 py-1.5 align-top num text-right">6,9 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">14,2 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">
+</td>
+<td class="px-3 py-1.5 align-top">Électeurs LR<span class="ml-1.5 text-xs text-ink-3">(100 %)</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">53,0 %</td>
+<td class="px-3 py-1.5 align-top num text-right">22,5 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">24,5 %</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-2">
+<li>
+<span class="num font-semibold text-ink">43</span> sourcé (Ipsos 2024 / présidentielles 2007–2022)</li>
+<li>
+<span class="num prov-derive text-ink">31</span> complété par règle</li>
+<li>
+<span class="num prov-transpose text-ink">72</span> taux 2024 d’un autre duel</li>
+<li>
+<span class="num prov-camp">96</span> camp RN (fidélité)</li>
+<li>
+<span class="num prov-hypothese px-1">25</span> hypothèse</li>
+</ul>
+<div class="grid gap-6 md:grid-cols-2">
+<div class="overflow-x-auto rounded-lg bg-surface p-1 shadow-(--ballot-shadow)">
+<table class="w-full min-w-136 text-sm">
+<caption class="px-3 pb-1 pt-2 text-left text-ink-3">Candidat LFI face au RN — source brute Ipsos-Talan 2024 (ancre 100 %)</caption>
+<thead>
+<tr class="border-b border-rule">
+<th class="px-3 py-2 text-left font-medium text-ink-3">Électorat</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Finaliste</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">RN</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Abst./BN</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">Électeurs de gauche</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num prov-transpose" title="Taux 2024 d'un autre duel">72</span>
+</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num prov-transpose" title="Taux 2024 d'un autre duel">3</span>
+</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num prov-transpose" title="Taux 2024 d'un autre duel">25</span>
+</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">Électeurs du centre</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num " title="franceinfo / Ipsos-Talan">43</span>
+</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num " title="Public Sénat / Ipsos-Talan">19</span>
+</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num " title="LCP / Ipsos-Talan">38</span>
+</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">Électeurs LR</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num " title="franceinfo / Ipsos-Talan">26</span>
+</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num " title="franceinfo / Ipsos-Talan">38</span>
+</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num " title="franceinfo / Ipsos-Talan">36</span>
+</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">Électeurs d’extrême droite</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num " title="Présidentielles 2017 et 2022 (Ipsos / Ifop)">18,3</span>
+</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num " title="Présidentielles 2017 et 2022 (Ipsos / Ifop)">52,8</span>
+</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num " title="Présidentielles 2017 et 2022 (Ipsos / Ifop)">29</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="overflow-x-auto rounded-lg bg-surface p-1 shadow-(--ballot-shadow)">
+<table class="w-full min-w-136 text-sm">
+<caption class="px-3 pb-1 pt-2 text-left text-ink-3">Candidat PS, écologiste ou PCF face au RN — source brute Ipsos-Talan 2024 (ancre 100 %)</caption>
+<thead>
+<tr class="border-b border-rule">
+<th class="px-3 py-2 text-left font-medium text-ink-3">Électorat</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Finaliste</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">RN</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Abst./BN</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">Électeurs de gauche</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num prov-transpose" title="Taux 2024 d'un autre duel">72</span>
+</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num prov-transpose" title="Taux 2024 d'un autre duel">3</span>
+</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num prov-transpose" title="Taux 2024 d'un autre duel">25</span>
+</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">Électeurs du centre</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num " title="franceinfo / Ipsos-Talan">54</span>
+</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num " title="Public Sénat / Ipsos-Talan">15</span>
+</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num prov-derive" title="Complété par règle">31</span>
+</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">Électeurs LR</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num " title="franceinfo / Ipsos-Talan">29</span>
+</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num " title="franceinfo / Ipsos-Talan">34</span>
+</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num " title="franceinfo / Ipsos-Talan">37</span>
+</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">Électeurs d’extrême droite</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num " title="Présidentielles 2017 et 2022 (Ipsos / Ifop)">18,3</span>
+</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num " title="Présidentielles 2017 et 2022 (Ipsos / Ifop)">52,8</span>
+</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num " title="Présidentielles 2017 et 2022 (Ipsos / Ifop)">29</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="overflow-x-auto rounded-lg bg-surface p-1 shadow-(--ballot-shadow)">
+<table class="w-full min-w-136 text-sm">
+<caption class="px-3 pb-1 pt-2 text-left text-ink-3">Candidat Ensemble face au RN — source brute Ipsos-Talan 2024 (ancre 100 %)</caption>
+<thead>
+<tr class="border-b border-rule">
+<th class="px-3 py-2 text-left font-medium text-ink-3">Électorat</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Finaliste</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">RN</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Abst./BN</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">Électeurs de gauche</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num " title="franceinfo / Ipsos-Talan">72</span>
+</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num prov-derive" title="Complété par règle">3</span>
+</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num " title="Public Sénat / Ipsos-Talan">25</span>
+</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">Électeurs du centre</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num prov-transpose" title="Taux 2024 d'un autre duel">79</span>
+</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num prov-transpose" title="Taux 2024 d'un autre duel">6,9</span>
+</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num prov-transpose" title="Taux 2024 d'un autre duel">14,2</span>
+</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">Électeurs LR</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num " title="franceinfo / Ipsos-Talan">53</span>
+</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num prov-derive" title="Complété par règle">22,5</span>
+</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num prov-derive" title="Complété par règle">24,5</span>
+</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">Électeurs d’extrême droite</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num " title="Présidentielles 2017 et 2022 (Ipsos / Ifop)">18,3</span>
+</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num " title="Présidentielles 2017 et 2022 (Ipsos / Ifop)">52,8</span>
+</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num " title="Présidentielles 2017 et 2022 (Ipsos / Ifop)">29</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="overflow-x-auto rounded-lg bg-surface p-1 shadow-(--ballot-shadow)">
+<table class="w-full min-w-136 text-sm">
+<caption class="px-3 pb-1 pt-2 text-left text-ink-3">Candidat LR face au RN — source brute Ipsos-Talan 2024 (ancre 100 %)</caption>
+<thead>
+<tr class="border-b border-rule">
+<th class="px-3 py-2 text-left font-medium text-ink-3">Électorat</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Finaliste</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">RN</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Abst./BN</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">Électeurs de gauche</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num " title="franceinfo / Ipsos-Talan">70</span>
+</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num prov-derive" title="Complété par règle">3,2</span>
+</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num prov-derive" title="Complété par règle">26,8</span>
+</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">Électeurs du centre</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num " title="franceinfo / Ipsos-Talan">79</span>
+</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num prov-derive" title="Complété par règle">6,9</span>
+</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num prov-derive" title="Complété par règle">14,2</span>
+</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">Électeurs LR</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num prov-transpose" title="Taux 2024 d'un autre duel">53</span>
+</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num prov-transpose" title="Taux 2024 d'un autre duel">22,5</span>
+</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num prov-transpose" title="Taux 2024 d'un autre duel">24,5</span>
+</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">Électeurs d’extrême droite</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num " title="Présidentielles 2017 et 2022 (Ipsos / Ifop)">18,3</span>
+</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num " title="Présidentielles 2017 et 2022 (Ipsos / Ifop)">52,8</span>
+</td>
+<td class="px-3 py-1.5 align-top text-right">
+<span class="num " title="Présidentielles 2017 et 2022 (Ipsos / Ifop)">29</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="grid gap-6 md:grid-cols-2">
+<div class="overflow-x-auto rounded-lg bg-surface p-1 shadow-(--ballot-shadow)">
+<table class="w-full min-w-136 text-sm">
+<caption class="px-3 pb-1 pt-2 text-left text-ink-3">Repères présidentiels Macron – Le Pen : enquêtes « jour du vote » 2017 et 2022 (ancre 0 %)</caption>
+<thead>
+<tr class="border-b border-rule">
+<th class="px-3 py-2 text-left font-medium text-ink-3">Électorat</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">2017 (Mac / RN / Abst)</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">2022 (Mac / RN / Abst)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">Électeurs de gauche</td>
+<td class="px-3 py-1.5 align-top num text-right">56,7 / 5,8 / 37,6</td>
+<td class="px-3 py-1.5 align-top num text-right">45,9 / 13,5 / 40,6</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">Électeurs du centre</td>
+<td class="px-3 py-1.5 align-top num text-right">79,0 / 7,0 / 14,0</td>
+<td class="px-3 py-1.5 align-top num text-right">79,0 / 7,0 / 14,0</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">Électeurs LR</td>
+<td class="px-3 py-1.5 align-top num text-right">48,0 / 20,0 / 32,0</td>
+<td class="px-3 py-1.5 align-top num text-right">52,5 / 18,0 / 29,5</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">Électeurs d’extrême droite</td>
+<td class="px-3 py-1.5 align-top num text-right">27,0 / 30,0 / 43,0</td>
+<td class="px-3 py-1.5 align-top num text-right">9,5 / 75,5 / 15,0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="overflow-x-auto rounded-lg bg-surface p-1 shadow-(--ballot-shadow)">
+<table class="w-full min-w-136 text-sm">
+<caption class="px-3 pb-1 pt-2 text-left text-ink-3">Duels hors RN (gauche vs centre/droite) : présidentielles 2007 et 2012</caption>
+<thead>
+<tr class="border-b border-rule">
+<th class="px-3 py-2 text-left font-medium text-ink-3">Électorat</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Gauche</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Centre / Droite</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Abst./BN</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">Électeurs de gauche</td>
+<td class="px-3 py-1.5 align-top num text-right">75,0</td>
+<td class="px-3 py-1.5 align-top num text-right">6,0</td>
+<td class="px-3 py-1.5 align-top num text-right">19,0</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">Électeurs du centre</td>
+<td class="px-3 py-1.5 align-top num text-right">32,5</td>
+<td class="px-3 py-1.5 align-top num text-right">40,0</td>
+<td class="px-3 py-1.5 align-top num text-right">27,5</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">Électeurs LR</td>
+<td class="px-3 py-1.5 align-top num text-right">10,0</td>
+<td class="px-3 py-1.5 align-top num text-right">65,0</td>
+<td class="px-3 py-1.5 align-top num text-right">25,0</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">Électeurs d’extrême droite</td>
+<td class="px-3 py-1.5 align-top num text-right">12,5</td>
+<td class="px-3 py-1.5 align-top num text-right">56,5</td>
+<td class="px-3 py-1.5 align-top num text-right">31,0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="overflow-x-auto rounded-lg bg-surface p-1 shadow-(--ballot-shadow)">
+<table class="w-full min-w-136 text-sm">
+<caption class="px-3 pb-1 pt-2 text-left text-ink-3">Option déclarations 2027 (Harris / Odoxa) : valeurs brutes → après correction logit multinomial</caption>
+<thead>
+<tr class="border-b border-rule">
+<th class="px-3 py-2 text-left font-medium text-ink-3">Profil / Électorat</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Brut (Fin / RN / Abst)</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Corrigé logit (Fin / RN / Abst)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">lfi rn · Électeurs de gauche</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">28 / 15 / 57</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">36,4 / 11,3 / 52,3</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">lfi rn · Électeurs du centre</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">11 / 30 / 59</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">15,7 / 24,8 / 59,5</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">lfi rn · Électeurs LR</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">6 / 61 / 33</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">9,3 / 54,6 / 36,1</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">ecolo ps pcf rn · Électeurs de gauche</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">52 / 8 / 40</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">61,3 / 5,4 / 33,2</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">ecolo ps pcf rn · Électeurs du centre</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">38 / 20 / 42</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">48,0 / 14,6 / 37,4</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">ecolo ps pcf rn · Électeurs LR</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">14 / 52 / 34</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">20,6 / 44,1 / 35,3</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">ensemble rn · Électeurs de gauche</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">40 / 10 / 50</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">49,4 / 7,1 / 43,5</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">ensemble rn · Électeurs du centre</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">72 / 10 / 18</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">79,6 / 6,4 / 14,0</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">ensemble rn · Électeurs LR</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">38 / 32 / 30</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">49,0 / 23,8 / 27,2</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">lr rn · Électeurs de gauche</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">35 / 8 / 57</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">43,9 / 5,8 / 50,3</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">lr rn · Électeurs du centre</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">64 / 14 / 22</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">73,1 / 9,2 / 17,7</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">lr rn · Électeurs LR</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">50 / 26 / 24</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">61,0 / 18,3 / 20,6</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="flux" aria-labelledby="flux-title" class="scroll-mt-6 border-t border-rule pt-8">
+<h3 id="flux-title" class="flex items-baseline gap-3 text-xl font-bold tracking-tight">
+<span class="figure text-3xl text-ballpoint">5</span>Second tour unifié en flux bruts (% des inscrits)</h3>
+<div class="mt-4 space-y-5">
+<div class="prose-method">
+<p>Le second tour est calculé directement en pourcentage des électeurs inscrits, sans recalibrage post-hoc par camp ni soustraction uniforme sur les électorats de premier tour. Avec une participation au 1er tour <em>P</em> (74,0 % dans ce scénario), une part de blancs et nuls de 2,2 % des votants (1,6 % des inscrits) et <em>E</em>₁ = 72,4 % d’exprimés au 1er tour :</p>
+<p class="font-mono text-sm">V_A = E₁ · Σ x_c · π(c → A) + (100 − E₁) · a · q_A</p>
+<p>
+<strong>Fidélité des finalistes (S3) :</strong> en base historique (par défaut), la fidélité est symétrique et issue des enquêtes « jour du vote » admissibles de 2022 (94,75 % de fidélité, 1,75 % de report croisé, 3,50 % de non-exprimés), sans biais nominal entre finalistes. Les fidélités déclarées d’automne 2026 (Harris : Le Pen 96 %, Mélenchon 92 %, autres 95 % bruts) ne s’appliquent qu’en mode « Déclarations 2027 » ou « Mélange », avec la même correction logit pré-campagne → jour du vote. Un réglage uniforme manuel reste disponible. Les électeurs des petits candidats non qualifiés suivent les électorats de référence documentés et ajustables dans les réglages.</p>
+<p>
+<strong>Non-exprimés du 1er tour (S1 + S2) :</strong> les abstentionnistes (26,0 % des inscrits) et les blancs/nuls (1,6 % des inscrits, non mesurés séparément) forment un réservoir unique de 27,6 % des inscrits, qui revient voter valablement à hauteur de <em>a</em> = 22,5 % (repères : Ifop 2022 déclaratif 14,0 %, Insee 2017–2022 brut 2017 : 24,6 %, 2022 : 25,3 %, soit 21,8 % à 23,2 % en suffrages exprimés, défaut 22,5 %). Par défaut, leur orientation est <strong>endogène neutre</strong> (miroir exact des électeurs du 1er tour exprimés au 2nd tour, soit <strong class="num">48,6 %</strong> dans ce scénario, sans bonus de camp). L’abandon net équivalent (9,1 %) résulte naturellement du bilan comptable.</p>
+</div>
+<div class="overflow-x-auto rounded-lg bg-surface p-1 shadow-(--ballot-shadow)">
+<table class="w-full min-w-136 text-sm">
+<caption class="px-3 pb-1 pt-2 text-left text-ink-3">Repères historiques : participation au 1er tour et abandon net entre les deux tours (2002–2022)</caption>
+<thead>
+<tr class="border-b border-rule">
+<th class="px-3 py-2 text-left font-medium text-ink-3">Scrutin</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3">Duel</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Participation T1</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Abandon net (1 − E₂/E₁)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top num font-medium">2002</td>
+<td class="px-3 py-1.5 align-top">Chirac – Le Pen</td>
+<td class="px-3 py-1.5 align-top num text-right">71,6 %</td>
+<td class="px-3 py-1.5 align-top num text-right">−9,00 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top num font-medium">2007</td>
+<td class="px-3 py-1.5 align-top">Sarkozy – Royal</td>
+<td class="px-3 py-1.5 align-top num text-right">83,8 %</td>
+<td class="px-3 py-1.5 align-top num text-right">2,58 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top num font-medium">2012</td>
+<td class="px-3 py-1.5 align-top">Hollande – Sarkozy</td>
+<td class="px-3 py-1.5 align-top num text-right">79,5 %</td>
+<td class="px-3 py-1.5 align-top num text-right">2,85 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top num font-medium">2017</td>
+<td class="px-3 py-1.5 align-top">Macron – Le Pen</td>
+<td class="px-3 py-1.5 align-top num text-right">77,8 %</td>
+<td class="px-3 py-1.5 align-top num text-right">12,96 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top num font-medium">2022</td>
+<td class="px-3 py-1.5 align-top">Macron – Le Pen</td>
+<td class="px-3 py-1.5 align-top num text-right">73,7 %</td>
+<td class="px-3 py-1.5 align-top num text-right">8,75 %</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="validation" aria-labelledby="validation-title" class="scroll-mt-6 border-t border-rule pt-8">
+<h3 id="validation-title" class="flex items-baseline gap-3 text-xl font-bold tracking-tight">
+<span class="figure text-3xl text-ballpoint">6</span>Incertitude Monte-Carlo et validation historique</h3>
+<div class="mt-4 space-y-5">
+<div class="prose-method">
+<p>À 4 mois du 1er tour, le premier risque d’erreur n’est pas la marge d’échantillonnage d’un sondage (±2 pts), mais l’évolution de la campagne électorale et la variabilité des reports entre les deux tours. Le simulateur exécute 2 000 tirages déterministes (graine 2027) propageant :</p>
+<ul>
+<li>
+<strong>Chocs de campagne au 1er tour (règle écrite) :</strong> distribution Student-t à 8 degrés de liberté en log-ratio. L’écart-type de référence à J−156 est la valeur dont les intervalles [P10 ; P90] des scores de 1er tour de la prévision par défaut couvrent le résultat réel dans 80 % des cas, en moyenne simple des trois présidentielles du backtest (2012, 2017, 2022 ; dates J−150 à J−24 tous les 14 jours ; candidats ≥ 2 %), soit <strong>σ_ref = 0,825</strong> (donnant σ = 0,76 à J−129, décroissant vers un plancher de 0,14 la dernière semaine). La variance est répartie en choc de bloc (50 %), vote utile intra-bloc à somme nulle (30 %) et choc propre par candidat (20 %).</li>
+<li>
+<strong>Incertitude des candidatures (activée par défaut sans alliance forcée) :</strong> chaque tirage échantillonne d’abord une offre parmi 5 configurations testées au centre et à droite (Philippe + Lisnard 40 %, Philippe seul 30 %, Philippe + Attal 15 %, Attal seul 10 %, Lagarde seule 5 %). Désactivable dans les paramètres.</li>
+<li>
+<strong>Incertitude du 2nd tour :</strong> tirage Dirichlet (κ = 40, soit ±5 à 7 pts par ligne de report), choc corrélé sur la position 2022 ↔ 2024 du front républicain (σ = 0,25, borné à ±0,50), <strong>tirage uniforme explicite du report gauche hors LFI → Mélenchon sur [35 % ; 75 %]</strong>, tirage uniforme du report de l’extrême droite hors finaliste entre les deux bornes admissibles 2017 (27 / 30 / 43 %) et 2022 (9,5 / 75,5 / 15 %), participation (±5 pts), mobilisation des non-exprimés (±8,5 pts, couvrant Ifop 14 % et Insee 25,3 %) et orientation (±8 pts centrée sur le partage neutre ou manuel), fidélité (±2,5 pts) et choc commun national (σ = 3,0 pts face au RN, 2,0 pts hors RN).</li>
+<li>
+<strong>Échelles fixes 0–100 % :</strong> toutes les barres de probabilités de victoire (« Issues simulées ») et de scores du 1er tour sont tracées sur une échelle fixe de 0 % à 100 % avec un repère à 50 %.</li>
+</ul>
+<p>
+<strong>Distinction stricte hors échantillon / en échantillon :</strong> les cinq tableaux ci-dessous séparent explicitement les évaluations <em>hors échantillon</em> (aucun paramètre estimé sur l’élection testée : ratio croisé 2017↔2022, vote utile avec cibles de l’autre scrutin, reports 2024 et présidentielle croisée sur 2017 et 2022) des <em>contrôles internes / de calibration</em> (cibles moyennes 2017–2022, ancre 2022 sur 2022, cohérence agrégée des 342 duels 2024, couverture empirique à 80 %). Les élections évaluées sont les présidentielles 2012, 2017 et 2022 (aucune autre élection), en validation croisée « leave-one-out » ; le 2nd tour 2012 (Hollande – Sarkozy, sans RN) est exclu du backtest du front républicain. Poids des scénarios de candidatures (40/30/15/10/5 %) : hypothèse non sourcée.</p>
+<p>
+<strong>Aides à la lecture (v2.2) :</strong> le préréglage « Incertain » du front républicain tire à chaque itération Monte-Carlo une position commune uniforme entre 2022 et 2024 pour les trois électorats (0,5 en affichage déterministe ; défaut inchangé : législatives 2024). Le bloc « Repère » du 2nd tour signale tout écart au sondage moyen supérieur à 2 × le RMSE historique des sondages directs et indique le comportement implicite des sans-intention. Un tableau de sensibilité repliable donne, sans Monte-Carlo, l’effet des réglages non mesurés (front républicain, projection de campagne, fuite inter-blocs, concentration du centre, nouveaux votants, mobilisation des abstentionnistes, fidélité des finalistes, report gauche hors LFI).</p>
+<p>
+<strong>Sondages de l’entre-deux-tours (P4, moyenne 2017–2022 activée par défaut) :</strong> le bloc du 2nd tour affiche deux tableaux distincts, jamais utilisés dans les mesures d’écart historique avant 1er tour (<code>pollBiasGaps</code>, <code>directPollRmse</code>, backtest) : (i) l’ensemble des sondages publiés entre les deux tours jusqu’à l’interdiction légale en 2017 (22 sondages, 23/04 au 05/05/2017) et 2022 (42 sondages, 10/04 au 22/04/2022) pour Macron – Le Pen (2002 exclu) ; l’option (activée par défaut sur la moyenne des écarts « derniers » 2017 et 2022, soit +2,9 pts, et modifiable vers 2022 à +2,4 pts, 2017 à +3,4 pts ou désactivable dans les paramètres de la simulation et les réglages avancés) applique l’écart mesuré entre les derniers sondages avant l’interdiction légale et le résultat officiel — 2022 (+2,3 pts) ou 2017 (+3,4 pts) — au score simulé de l’adversaire du RN sur les duels face au RN (score central et Monte-Carlo, sans effet hors duel RN), avec avertissement explicite sur le risque de double compte lorsque les matrices historiques « jour du vote » sont actives ; (ii) les sondages de circonscription d’entre-deux-tours des législatives 2024 (duels uniquement, triangulaires exclues, stockés dans <code>legislative-duel-polls-2024.json</code>) selon une règle d’identité stricte des partis écrite candidat par candidat (un allié ou une coalition ne compte pas), jamais utilisés dans le calcul. Après inventaire (Wikipédia FR/EN, notices de la Commission des sondages n° 9865 à 9888 et publications d’instituts de juillet 2024), seul un duel de circonscription d’entre-deux-tours a été identifié : la 6e circonscription du Calvados (Ifop-Fiducial pour Sud Radio, 02-03/07/2024, n = 611 inscrits, Renaissance – RN : Élisabeth Borne 54 % contre 56,36 % au résultat officiel), affiché uniquement sur le duel Attal – Le Pen. Aucun sondage de circonscription d’entre-deux-tours n’ayant été identifié pour les autres paires de partis (notamment LFI – RN, Horizons – RN, LR – RN, Place publique – RN), rien n’est affiché pour ces duels.</p>
+</div>
+<div class="grid gap-6 lg:grid-cols-2">
+<div class="overflow-x-auto rounded-lg bg-surface p-1 shadow-(--ballot-shadow)">
+<table class="w-full min-w-136 text-sm">
+<caption class="px-3 pb-1 pt-2 text-left text-ink-3">1er tour — Dernière semaine (hors échantillon sur le ratio croisé 2017 ↔ 2022)</caption>
+<thead>
+<tr class="border-b border-rule">
+<th class="px-3 py-2 text-left font-medium text-ink-3">Année</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Sondages</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">RMSE brut</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Écart max</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">RMSE ratio croisé</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top num font-medium">2012</td>
+<td class="px-3 py-1.5 align-top num text-right">8</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">1,16 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">2,49 pts</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">1,72 pts</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top num font-medium">2017</td>
+<td class="px-3 py-1.5 align-top num text-right">9</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">0,58 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">1,20 pts</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">0,75 pts</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top num font-medium">2022</td>
+<td class="px-3 py-1.5 align-top num text-right">11</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">1,85 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">4,70 pts</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,17 pts</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="overflow-x-auto rounded-lg bg-surface p-1 shadow-(--ballot-shadow)">
+<table class="w-full min-w-136 text-sm">
+<caption class="px-3 pb-1 pt-2 text-left text-ink-3">1er tour en campagne (filtre strict sans mélange d’offres) : RMSE croisé = hors échantillon (cibles de l’autre élection) ; RMSE moy. 17–22 = en échantillon</caption>
+<thead>
+<tr class="border-b border-rule">
+<th class="px-3 py-2 text-left font-medium text-ink-3">Année (horizon)</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Inst.</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">RMSE brut</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">RMSE croisé (hors éch.)</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">RMSE 17–22 (en éch.)</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">RMS logit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">
+<span class="num">2012</span> <span class="block text-xs font-normal text-ink-3">J−33 (20/03/2012) · offre stabilisée</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right">4</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">1,40 pts</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">1,40 pts</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">1,40 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">0,18</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">
+<span class="num">2017</span> <span class="block text-xs font-normal text-ink-3">J−82 (31/01/2017) · offre stabilisée</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right">3</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">4,08 pts</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">4,95 pts</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">5,12 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">0,53</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">
+<span class="num">2022</span> <span class="block text-xs font-normal text-ink-3">J−129 (02/12/2021)</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right">4</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">4,85 pts</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">3,23 pts</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,65 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">0,65</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="overflow-x-auto rounded-lg bg-surface p-1 shadow-(--ballot-shadow)">
+<table class="w-full min-w-136 text-sm">
+<caption class="px-3 pb-1 pt-2 text-left text-ink-3">Contrôle de calibration — Couverture empirique des intervalles Monte-Carlo à 80 % ([P10 ; P90]) sur 2012, 2017 et 2022 (candidats ≥ 2 %, une date par élection, σ_ref actuel)</caption>
+<thead>
+<tr class="border-b border-rule">
+<th class="px-3 py-2 text-left font-medium text-ink-3">Scrutin</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">σ_logit</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">1er tour (brut)</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">1er tour (croisé)</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">2nd tour (IC 80 %, largeur et CRPS vs réel)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">
+<span class="num">2012</span> <span class="text-xs font-normal text-ink-3">(J−33, offre stabilisée)</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right">0,40</td>
+<td class="px-3 py-1.5 align-top num text-right">6 / 6 (100 %)</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">6 / 6 (100 %)</td>
+<td class="px-3 py-1.5 align-top num text-right">
+<span class="text-ink-3">exclu (2nd tour sans RN)</span>
+</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">
+<span class="num">2017</span> <span class="text-xs font-normal text-ink-3">(J−82, offre stabilisée)</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right">0,61</td>
+<td class="px-3 py-1.5 align-top num text-right">3 / 6 (50 %)</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">3 / 6 (50 %)</td>
+<td class="px-3 py-1.5 align-top num text-right">[46,6 % ; 77,2 %] · réel 66,1 % <span class="font-medium text-ballpoint">(couvert)</span>
+<span class="block text-xs font-normal text-ink-3">larg. 30,6 pts · CRPS 2,86</span>
+</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">
+<span class="num">2022</span> <span class="text-xs font-normal text-ink-3">(J−129)</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right">0,76</td>
+<td class="px-3 py-1.5 align-top num text-right">7 / 9 (78 %)</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">6 / 9 (67 %)</td>
+<td class="px-3 py-1.5 align-top num text-right">[42,2 % ; 79,8 %] · réel 58,5 % <span class="font-medium text-ballpoint">(couvert)</span>
+<span class="block text-xs font-normal text-ink-3">larg. 37,6 pts · CRPS 3,82</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="overflow-x-auto rounded-lg bg-surface p-1 shadow-(--ballot-shadow)">
+<table class="w-full min-w-136 text-sm">
+<caption class="px-3 pb-1 pt-2 text-left text-ink-3">Calage de σ_ref : couverture [P10 ; P90] des scores de 1er tour (cible 80 %) et CRPS en diagnostic, 2012, 2017 et 2022 (2 000 tirages, graine 2027, relevé du 23/11/2026) : σ_ref retenu = 0,825</caption>
+<thead>
+<tr class="border-b border-rule">
+<th class="px-3 py-2 text-left font-medium text-ink-3">σ_ref</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Couverture, moyenne par élection</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Couverture, tous points</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">CRPS</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top num ">0,300</td>
+<td class="px-3 py-1.5 align-top num text-right ">68,0 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">50,7 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,172</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top num ">0,395</td>
+<td class="px-3 py-1.5 align-top num text-right ">69,5 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">53,6 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,162</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top num ">0,400</td>
+<td class="px-3 py-1.5 align-top num text-right ">69,5 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">53,6 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,162</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top num ">0,500</td>
+<td class="px-3 py-1.5 align-top num text-right ">71,8 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">57,2 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,173</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top num ">0,600</td>
+<td class="px-3 py-1.5 align-top num text-right ">73,3 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">60,1 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,202</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top num ">0,700</td>
+<td class="px-3 py-1.5 align-top num text-right ">74,4 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">62,3 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,246</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top num ">0,800</td>
+<td class="px-3 py-1.5 align-top num text-right ">77,5 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">66,7 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,303</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top num font-medium">0,825</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">79,8 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">68,8 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,319</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top num ">0,900</td>
+<td class="px-3 py-1.5 align-top num text-right ">81,7 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">71,7 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,372</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top num ">1,000</td>
+<td class="px-3 py-1.5 align-top num text-right ">83,3 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">73,9 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,450</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top num ">1,100</td>
+<td class="px-3 py-1.5 align-top num text-right ">84,8 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">76,1 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,535</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top num ">1,200</td>
+<td class="px-3 py-1.5 align-top num text-right ">88,4 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">79,7 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,628</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="prose-method">
+<ul>
+<li>
+<strong>Règle :</strong> σ_ref est la valeur de la grille 0,30–1,20 (pas 0,005) dont la couverture [P10 ; P90], moyenne simple des trois élections (points candidat-date regroupés au sein de chaque élection), est la plus proche de 80 % ; à égalité, la plus petite. Couverture au σ retenu : 79,8 % en moyenne par élection, mais seulement 95 / 138 (69 %) · IC 95 % [60 % ; 76 %] tous points confondus ; 2012 : 6 / 6 (100 %) · IC 95 % [54 % ; 100 %] ; 2017 : 32 / 42 (76 %) · IC 95 % [61 % ; 88 %] ; 2022 : 57 / 90 (63 %) · IC 95 % [53 % ; 73 %]. Les dates d’une même élection sont corrélées : ces intervalles de confiance sont optimistes.</li>
+<li>
+<strong>Dates retenues :</strong> 2012 : 1 (J−24 à J−24) ; 2017 : 7 (J−108 à J−24) ; 2022 : 10 (J−150 à J−24). Une date n’est retenue que si la moyenne des sondages y est calculable ; en 2012, les sondages antérieurs à mi-mars testaient tous au moins une personnalité finalement non candidate, exclue de l’offre. 2012 ne compte donc que quelques points, tous couverts, ce qui tire la moyenne par élection vers le haut.</li>
+<li>
+<strong>Stabilité hors échantillon</strong> (σ choisi par la même règle sur les deux autres élections, couverture mesurée sur l’élection exclue) : 2012 exclue : σ = 1,115, couverture 100,0 % ; 2017 exclue : σ = 0,720, couverture 64,3 % ; 2022 exclue : σ = 0,300, couverture 42,2 %. Le σ choisi varie fortement selon l’élection exclue : la règle est mal identifiée.</li>
+<li>
+<strong>Par tranche d’horizon</strong> (au σ retenu) : J-150..J-100 : 27 / 42 (64 %) · IC 95 % [48 % ; 78 %] ; J-99..J-50 : 40 / 60 (67 %) · IC 95 % [53 % ; 78 %] ; J-49..J-14 : 28 / 36 (78 %) · IC 95 % [61 % ; 90 %].</li>
+<li>
+<strong>Lecture :</strong> le CRPS est minimal à σ = 0,395 (couverture moyenne 69,5 %) : il récompense la netteté, et quelques erreurs de centrage durables (candidat sur- ou sous-estimé par les moyennes pendant toute la campagne) pèsent plus que le bruit de campagne. Un σ unique ne peut pas être à la fois net et calibré ; une incertitude propre à chaque candidat est à l’étude. Contrôle sans projection de campagne au σ retenu : CRPS 2,460, couverture 98 / 138 (71 %) · IC 95 % [63 % ; 78 %]. Valeurs antérieures (même prévision) : σ = 0,395 (minimum du CRPS (premier amendement du 23/11/2026, abandonné)) → couverture 69,5 %, CRPS 2,162 ; σ = 0,830 (règle de couverture v2.2 sur une date par élection (17/21 couverts)) → couverture 79,8 %, CRPS 2,323 ; σ = 0,595 (plus petit σ de la grille à 16/21 couverts (v2.2, avant recalage)) → couverture 73,3 %, CRPS 2,200.</li>
+</ul>
+</div>
+<div class="overflow-x-auto rounded-lg bg-surface p-1 shadow-(--ballot-shadow)">
+<table class="w-full min-w-136 text-sm">
+<caption class="px-3 pb-1 pt-2 text-left text-ink-3">2nd tour présidentiel (en connaissant le 1er tour réel) : score Macron (% exprimés, moteur P1-bis) — Lég. 2024, Prés. croisée et LOO R2.4 sont hors échantillon ; l’ancre 2022 est en échantillon sur 2022</caption>
+<thead>
+<tr class="border-b border-rule">
+<th class="px-3 py-2 text-left font-medium text-ink-3">Année</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Résultat réel</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Ancre Lég. 2024 (100 %, hors éch.)</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">LOO R2.4 (milieu hors ancre)</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Prés. croisée (hors éch.)</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Ancre Prés. 2022 (0 %)</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Sondages T2 à J−129</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top num font-medium">2017</td>
+<td class="px-3 py-1.5 align-top num text-right font-semibold">66,10 %</td>
+<td class="px-3 py-1.5 align-top num text-right">65,52 % (−0,6 pt)</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">63,71 % (−2,4 pts)<span class="block text-xs font-normal text-ink-3">ancres 2022 ↔ 2024</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right">59,51 % (−6,6 pts)</td>
+<td class="px-3 py-1.5 align-top num text-right">59,51 % (−6,6 pts)</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">62,0 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top num font-medium">2022</td>
+<td class="px-3 py-1.5 align-top num text-right font-semibold">58,55 %</td>
+<td class="px-3 py-1.5 align-top num text-right">64,99 % (+6,4 pts)</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">63,70 % (+5,2 pts)<span class="block text-xs font-normal text-ink-3">ancres 2017 ↔ 2024</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right">64,14 % (+5,6 pts)</td>
+<td class="px-3 py-1.5 align-top num text-right">57,00 % (−1,5 pt)<span class="block text-xs font-normal text-ink-3">(en échantillon)</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">56,0 %</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="prose-method">
+<p>
+<strong>Audit du moteur du 2nd tour (P1, 24/11/2026 — rejeté ; puis v2.3 P1-bis + P2, 26/11/2026) :</strong> afin d’examiner l’écart en échantillon du moteur v2.2 sur 2017 et 2022, les matrices brutes des quatre enquêtes Ipsos Sopra Steria et Ifop-Fiducial ont été archivées et éprouvées selon des règles pré-enregistrées dans le journal méthodologique. Le premier essai P1 a échoué aux critères R1.2 et R1.4 (tableaux archivés ci-dessous) et a été rejeté. Le diagnostic des 5 causes structurelles a conduit à la refonte <strong>P1-bis (S1–S5)</strong> et à l’ajout de l’ancre 2017 (<strong>P2</strong>, <em>s</em>₂₀₁₇ = 0,5502 sous R2.5 + ED mesurée 2017), adoptés en <strong>v2.3 le 26/11/2026 par décision explicite du propriétaire du projet</strong> (en maintenant <code>leg2024</code> par défaut ; détail complet et écarts par rapport aux critères stricts dans <code>docs/changelog-methode.md</code>).</p>
+<p>
+<strong>Classement historique des petits candidats dans le backtest</strong> (hypothèse documentée, faute de mesure publiée pour ces candidats) : <em>gauche</em> (Arthaud, Poutou, Roussel, Hidalgo, Mélenchon, Hamon, Jadot, Joly, Hollande, Montebourg, Taubira, Valls, Duflot, Peillon, Pinel), <em>droite</em> (Fillon, Pécresse, Lassalle, Bertrand, Juppé, Sarkozy), <em>extrême droite</em> (Le Pen, Zemmour, Dupont-Aignan, Asselineau, Philippot) et <em>centre</em> par défaut (Macron, Bayrou, Cheminade). Borne maximale d’effet des candidats sans ligne (voix / exprimés du 2nd tour) : <strong>4,65 pts</strong> en 2017 et <strong>11,58 pts</strong> en 2022.</p>
+</div>
+<div class="overflow-x-auto rounded-lg bg-surface p-1 shadow-(--ballot-shadow)">
+<table class="w-full min-w-136 text-sm">
+<caption class="px-3 pb-1 pt-2 text-left text-ink-3">Audit P1, étape 1 — Reproduction partielle en voix, variantes et contrôle du résidu (R1.8) sur 2017 et 2022</caption>
+<thead>
+<tr class="border-b border-rule">
+<th class="px-3 py-2 text-left font-medium text-ink-3">Scrutin · variante</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Résidu Macron</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Résidu Le Pen</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Part expr. du résidu</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3">Contrôle R1.8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">
+<span class="num">2017</span> · R1.1 (moyenne Ipsos/Ifop)</td>
+<td class="px-3 py-1.5 align-top num text-right">2 636 270</td>
+<td class="px-3 py-1.5 align-top num text-right">472 994</td>
+<td class="px-3 py-1.5 align-top num text-right">23,94 %</td>
+<td class="px-3 py-1.5 align-top text-ballpoint">Réalisable</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top text-ink-3">
+<span class="num">2017</span> · R1.6 — Ipsos seul<span class="block text-xs font-normal text-ink-3">repli Ifop : macron, lepen</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right">2 898 241</td>
+<td class="px-3 py-1.5 align-top num text-right">986 800</td>
+<td class="px-3 py-1.5 align-top num text-right">29,91 %</td>
+<td class="px-3 py-1.5 align-top text-ballpoint">Réalisable</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top text-ink-3">
+<span class="num">2017</span> · R1.6 — Ifop seul (publié)</td>
+<td class="px-3 py-1.5 align-top num text-right">2 374 299</td>
+<td class="px-3 py-1.5 align-top num text-right">-40 812</td>
+<td class="px-3 py-1.5 align-top num text-right">17,97 %</td>
+<td class="px-3 py-1.5 align-top font-medium text-hypo">Non réalisable</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top text-ink-3">
+<span class="num">2017</span> · R1.7 sur R1.1</td>
+<td class="px-3 py-1.5 align-top num text-right">3 129 590</td>
+<td class="px-3 py-1.5 align-top num text-right">867 592</td>
+<td class="px-3 py-1.5 align-top num text-right">30,78 %</td>
+<td class="px-3 py-1.5 align-top text-ballpoint">Réalisable</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top text-ink-3">
+<span class="num">2017</span> · R1.7 sur Ifop seul</td>
+<td class="px-3 py-1.5 align-top num text-right">3 009 427</td>
+<td class="px-3 py-1.5 align-top num text-right">369 716</td>
+<td class="px-3 py-1.5 align-top num text-right">26,02 %</td>
+<td class="px-3 py-1.5 align-top text-ballpoint">Réalisable</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">
+<span class="num">2022</span> · R1.1 (moyenne Ipsos/Ifop)</td>
+<td class="px-3 py-1.5 align-top num text-right">3 668 931</td>
+<td class="px-3 py-1.5 align-top num text-right">2 225 810</td>
+<td class="px-3 py-1.5 align-top num text-right">34,02 %</td>
+<td class="px-3 py-1.5 align-top text-ballpoint">Réalisable</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top text-ink-3">
+<span class="num">2022</span> · R1.6 — Ipsos seul</td>
+<td class="px-3 py-1.5 align-top num text-right">3 501 471</td>
+<td class="px-3 py-1.5 align-top num text-right">2 263 837</td>
+<td class="px-3 py-1.5 align-top num text-right">33,27 %</td>
+<td class="px-3 py-1.5 align-top text-ballpoint">Réalisable</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top text-ink-3">
+<span class="num">2022</span> · R1.6 — Ifop seul (publié)</td>
+<td class="px-3 py-1.5 align-top num text-right">3 836 392</td>
+<td class="px-3 py-1.5 align-top num text-right">2 187 783</td>
+<td class="px-3 py-1.5 align-top num text-right">34,77 %</td>
+<td class="px-3 py-1.5 align-top text-ballpoint">Réalisable</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top text-ink-3">
+<span class="num">2022</span> · R1.7 sur R1.1</td>
+<td class="px-3 py-1.5 align-top num text-right">3 921 650</td>
+<td class="px-3 py-1.5 align-top num text-right">2 604 619</td>
+<td class="px-3 py-1.5 align-top num text-right">37,67 %</td>
+<td class="px-3 py-1.5 align-top text-ballpoint">Réalisable</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top text-ink-3">
+<span class="num">2022</span> · R1.7 sur Ifop seul</td>
+<td class="px-3 py-1.5 align-top num text-right">4 341 829</td>
+<td class="px-3 py-1.5 align-top num text-right">2 945 400</td>
+<td class="px-3 py-1.5 align-top num text-right">42,06 %</td>
+<td class="px-3 py-1.5 align-top text-ballpoint">Réalisable</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="overflow-x-auto rounded-lg bg-surface p-1 shadow-(--ballot-shadow)">
+<table class="w-full min-w-136 text-sm">
+<caption class="px-3 pb-1 pt-2 text-left text-ink-3">Audit P1, étape 2 — Décomposition des simplifications (pts d’exprimés sur Macron) ; référence R1.1 hors tolérance R1.2 (−2,04 pts en 2017 ; volumes −2,25 / −1,00 pt en 2022)</caption>
+<thead>
+<tr class="border-b border-rule">
+<th class="px-3 py-2 text-left font-medium text-ink-3">Simplification</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">2017 ajouté à réf.</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">2017 retiré de l’actuel</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">2022 ajouté à réf.</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">2022 retiré de l’actuel</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top ">(a) Lignes de bloc du dépôt (gauche, droite) au lieu de R1.1 par candidat</td>
+<td class="px-3 py-1.5 align-top num text-right">−0,49 pt</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">+0,47 pt</td>
+<td class="px-3 py-1.5 align-top num text-right">−0,13 pt</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">+0,10 pt</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">(b) Extrême droite hors finaliste alignée sur fidélité RN (0/96/4)</td>
+<td class="px-3 py-1.5 align-top num text-right">−3,01 pts</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">+2,92 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">−1,65 pt</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">+1,58 pt</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top ">(d) Nouveaux votants par défaut (a = 0,20, q = 0,55) au lieu de R1.13 (0,14 / 0,59)</td>
+<td class="px-3 py-1.5 align-top num text-right">−0,37 pt</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">+0,27 pt</td>
+<td class="px-3 py-1.5 align-top num text-right">−0,30 pt</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">+0,23 pt</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top ">(f) Fidélités 2027 des finalistes (95/1,5/3,5 ; 96/1/3) [diagnostic, R1.11]</td>
+<td class="px-3 py-1.5 align-top num text-right">−1,09 pt</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">+1,05 pt</td>
+<td class="px-3 py-1.5 align-top num text-right">−1,07 pt</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">+1,02 pt</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="overflow-x-auto rounded-lg bg-surface p-1 shadow-(--ballot-shadow)">
+<table class="w-full min-w-136 text-sm">
+<caption class="px-3 pb-1 pt-2 text-left text-ink-3">Audit P1, étape 3 — Évaluation R1.4 pour la seule correction passant R1.3 : (b) extrême droite hors finaliste (ligne R1.14 : 18,0 / 56,75 / 25,25) ; référence croisée actuelle : 4,687 pts</caption>
+<thead>
+<tr class="border-b border-rule">
+<th class="px-3 py-2 text-left font-medium text-ink-3">Variante</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Éch. 2017</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Éch. 2022</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Croisé 2017</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Croisé 2022</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Moy. |err| croisée</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3">Verdict R1.4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">R1.1 (moyenne Ipsos/Ifop)</td>
+<td class="px-3 py-1.5 align-top num text-right">−3,96 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">−2,01 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">−7,17 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">+3,38 pts</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">5,276</td>
+<td class="px-3 py-1.5 align-top font-medium text-hypo">Rejeté (éch. &amp; croisé)</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top text-ink-3">R1.6 — Ipsos seul</td>
+<td class="px-3 py-1.5 align-top num text-right">−3,62 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">−1,85 pt</td>
+<td class="px-3 py-1.5 align-top num text-right">−7,07 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">+3,91 pts</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">5,486</td>
+<td class="px-3 py-1.5 align-top font-medium text-hypo">Rejeté (éch. &amp; croisé)</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top text-ink-3">R1.6 — Ifop seul (publié)</td>
+<td class="px-3 py-1.5 align-top num text-right">−4,29 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">−2,18 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">−7,28 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">+2,86 pts</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">5,069</td>
+<td class="px-3 py-1.5 align-top font-medium text-hypo">Rejeté (éch. &amp; croisé)</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top text-ink-3">R1.7 sur R1.1</td>
+<td class="px-3 py-1.5 align-top num text-right">−3,95 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">−1,97 pt</td>
+<td class="px-3 py-1.5 align-top num text-right">−7,14 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">+3,39 pts</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">5,266</td>
+<td class="px-3 py-1.5 align-top font-medium text-hypo">Rejeté (éch. &amp; croisé)</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top text-ink-3">R1.7 sur Ifop seul</td>
+<td class="px-3 py-1.5 align-top num text-right">−4,27 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">−2,09 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">−7,22 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">+2,88 pts</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">5,051</td>
+<td class="px-3 py-1.5 align-top font-medium text-hypo">Rejeté (éch. &amp; croisé)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="prose-method">
+<p>
+<strong>Audit P3 — Budget d’incertitude du 2nd tour et calage de σ_η (26/11/2026 — σ_η inchangé) :</strong> l’évaluation conditionnelle à 1er tour réel fixé en leave-one-out R2.4 (finalistes mesurés R2.5, 2 000 tirages, graine 2027) a balayé σ_η de 0 à 5 points (pas 0,25). Contrairement à l’hypothèse initiale d’un surdimensionnement, σ_η = 3,0 pts ne couvre pas 2022 en LOO (2022 à 58,55 % se situe hors de l’enveloppe des ancres restantes [2017, 2024]) et toute baisse sous 3,0 pts dégrade strictement le CRPS. La règle CRPS + couverture 2/2 désigne <strong>σ_η = 4,75 pts</strong> en primaire (4,50 pts en mode <em>Incertain</em> LOO ; 4,00 pts en comparaison S3 neutre ; contrôles à 10 000 tirages : 4,75 et 4,25 pts), ce qui améliore le CRPS (−2,54 pts %) mais <strong>augmente la largeur moyenne</strong> de 9,69 à 13,55 pts. Le critère pré-enregistré de baisse de largeur (§5.3) n’étant pas satisfait, la modification de σ_η est <strong>rejetée</strong> : σ_η reste fixé à <strong>3,0 pts face au RN</strong> et <strong>2,0 pts hors RN</strong> (non recalé sur 2012 car les matrices hors RN proviennent de 2007–2012).</p>
+</div>
+<div class="overflow-x-auto rounded-lg bg-surface p-1 shadow-(--ballot-shadow)">
+<table class="w-full min-w-136 text-sm">
+<caption class="px-3 pb-1 pt-2 text-left text-ink-3">Audit P3 — Décomposition de variance du 2nd tour à 1er tour fixé (% de variance T2 perdue en coupant chaque aléa, N = 2 000)</caption>
+<thead>
+<tr class="border-b border-rule">
+<th class="px-3 py-2 text-left font-medium text-ink-3">Scénario (1er tour fixé)</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Larg. [P10 ; P90]</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">η</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Dirichlet</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">rfShock</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">edU</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">q / fid. / mob</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">2017 Macron–Le Pen (1er tour réel, LOO [2022,2024], défaut leg2024)</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">9,68 pts</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">65,0 %</td>
+<td class="px-3 py-1.5 align-top num text-right">30,6 %</td>
+<td class="px-3 py-1.5 align-top num text-right">5,2 %</td>
+<td class="px-3 py-1.5 align-top num text-right">2,4 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">3,0 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">2022 Macron–Le Pen (1er tour réel, LOO [2017,2024], défaut leg2024)</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">9,70 pts</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">64,7 %</td>
+<td class="px-3 py-1.5 align-top num text-right">19,5 %</td>
+<td class="px-3 py-1.5 align-top num text-right">8,8 %</td>
+<td class="px-3 py-1.5 align-top num text-right">7,0 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">3,4 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">2012 Hollande–Sarkozy (1er tour réel, hors RN)</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">6,62 pts</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">54,8 %</td>
+<td class="px-3 py-1.5 align-top num text-right">38,5 %</td>
+<td class="px-3 py-1.5 align-top num text-right">—</td>
+<td class="px-3 py-1.5 align-top num text-right">—</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">4,2 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">2027 Le Pen–Mélenchon (1er tour projeté fixe, défaut leg2024)</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">10,10 pts</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">60,0 %</td>
+<td class="px-3 py-1.5 align-top num text-right">24,9 %</td>
+<td class="px-3 py-1.5 align-top num text-right">12,0 %</td>
+<td class="px-3 py-1.5 align-top num text-right">1,5 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">1,8 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">2027 Le Pen–Philippe (1er tour projeté fixe, défaut leg2024)</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">9,48 pts</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">65,6 %</td>
+<td class="px-3 py-1.5 align-top num text-right">24,7 %</td>
+<td class="px-3 py-1.5 align-top num text-right">9,8 %</td>
+<td class="px-3 py-1.5 align-top num text-right">−0,5 %</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,1 %</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="overflow-x-auto rounded-lg bg-surface p-1 shadow-(--ballot-shadow)">
+<table class="w-full min-w-136 text-sm">
+<caption class="px-3 pb-1 pt-2 text-left text-ink-3">Audit P3 — Source d’incertitude distincte de chaque aléa du 2nd tour et contrôle de double emploi</caption>
+<thead>
+<tr class="border-b border-rule">
+<th class="px-3 py-2 text-left font-medium text-ink-3">Aléa</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3">Source représentée</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3">Chevauchement avec η</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">rfShock (front républicain)</td>
+<td class="px-3 py-1.5 align-top">Déplacement corrélé le long de l’axe mesuré 2022 ↔ 2017 ↔ 2024 (borné à [0 ; 1]).</td>
+<td class="px-3 py-1.5 align-top text-ink-2">Partiel avec η, mais strictement borné à l’enveloppe des ancres.</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">dirichlet (κ = 40)</td>
+<td class="px-3 py-1.5 align-top">Aléa indépendant par électorat éliminé (erreur d’enquête + spécificité d’un bloc).</td>
+<td class="px-3 py-1.5 align-top text-ink-2">Non : erreurs indépendantes par bloc, à la différence du choc commun national η.</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">edU (ED 2017 ↔ 2022)</td>
+<td class="px-3 py-1.5 align-top">Hétérogénéité structurelle de l’extrême droite hors RN (Dupont-Aignan vs Zemmour).</td>
+<td class="px-3 py-1.5 align-top text-ink-2">Non : propre à un seul électorat.</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">lfiLeftU (35–75 %)</td>
+<td class="px-3 py-1.5 align-top">Report non mesuré gauche hors LFI → Mélenchon (profil lfi_rn uniquement).</td>
+<td class="px-3 py-1.5 align-top text-ink-2">Non : propre à lfi_rn (amortit même la corrélation avec rfShock en mode incertain).</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">fidelity, qDelta, mob, turnout</td>
+<td class="px-3 py-1.5 align-top">Tolérances mécaniques mineures (&lt; 2 % de variance chacun ; mob et turnout ≈ 0 % sous S2).</td>
+<td class="px-3 py-1.5 align-top text-ink-2">Négligeable.</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top font-medium">η (σ = 3,0 pts RN / 2,0 hors RN)</td>
+<td class="px-3 py-1.5 align-top">Choc national commun d’entre-deux-tours et erreur structurelle hors enveloppe des ancres.</td>
+<td class="px-3 py-1.5 align-top text-ink-2">À σ_η = 0, la largeur (5,7–6,5 pts) ne couvre pas 2022 en LOO R2.4.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="overflow-x-auto rounded-lg bg-surface p-1 shadow-(--ballot-shadow)">
+<table class="w-full min-w-136 text-sm">
+<caption class="px-3 pb-1 pt-2 text-left text-ink-3">Audit P3 — Courbe CRPS conditionnelle complète en fonction de σ_η (1er tour réel fixé, LOO R2.4, relevé du 26/11/2026) ; σ_η conservé à 3,00 pts</caption>
+<thead>
+<tr class="border-b border-rule">
+<th class="px-3 py-2 text-left font-medium text-ink-3">σ_η</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Primaire `leg2024` + R2.5 : 2017 / 2022</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Larg. moy.</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">CRPS moy. (prim.)</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">CRPS moy. (Incert. R2.5)</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">CRPS moy. (comp. S3)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-rule/60 ">
+<td class="px-3 py-1.5 align-top num">0,00</td>
+<td class="px-3 py-1.5 align-top num text-right">OK / KO<span class="ml-1.5 text-xs font-normal text-ink-3">(2022 : [62,4 ; 68,0])</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right">5,68 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">3,039</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-2">2,883</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,644</td>
+</tr>
+<tr class="border-b border-rule/60 ">
+<td class="px-3 py-1.5 align-top num">0,25</td>
+<td class="px-3 py-1.5 align-top num text-right">OK / KO<span class="ml-1.5 text-xs font-normal text-ink-3">(2022 : [62,4 ; 68,1])</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right">5,73 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">3,038</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-2">2,878</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,641</td>
+</tr>
+<tr class="border-b border-rule/60 ">
+<td class="px-3 py-1.5 align-top num">0,50</td>
+<td class="px-3 py-1.5 align-top num text-right">OK / KO<span class="ml-1.5 text-xs font-normal text-ink-3">(2022 : [62,4 ; 68,2])</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right">5,86 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">3,031</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-2">2,868</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,634</td>
+</tr>
+<tr class="border-b border-rule/60 ">
+<td class="px-3 py-1.5 align-top num">0,75</td>
+<td class="px-3 py-1.5 align-top num text-right">OK / KO<span class="ml-1.5 text-xs font-normal text-ink-3">(2022 : [62,3 ; 68,3])</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right">6,01 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">3,019</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-2">2,852</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,622</td>
+</tr>
+<tr class="border-b border-rule/60 ">
+<td class="px-3 py-1.5 align-top num">1,00</td>
+<td class="px-3 py-1.5 align-top num text-right">OK / KO<span class="ml-1.5 text-xs font-normal text-ink-3">(2022 : [62,3 ; 68,4])</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right">6,23 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">3,002</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-2">2,833</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,609</td>
+</tr>
+<tr class="border-b border-rule/60 ">
+<td class="px-3 py-1.5 align-top num">1,25</td>
+<td class="px-3 py-1.5 align-top num text-right">OK / KO<span class="ml-1.5 text-xs font-normal text-ink-3">(2022 : [62,1 ; 68,5])</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right">6,53 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">2,984</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-2">2,811</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,592</td>
+</tr>
+<tr class="border-b border-rule/60 ">
+<td class="px-3 py-1.5 align-top num">1,50</td>
+<td class="px-3 py-1.5 align-top num text-right">OK / KO<span class="ml-1.5 text-xs font-normal text-ink-3">(2022 : [62,0 ; 68,8])</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right">6,90 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">2,965</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-2">2,786</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,574</td>
+</tr>
+<tr class="border-b border-rule/60 ">
+<td class="px-3 py-1.5 align-top num">1,75</td>
+<td class="px-3 py-1.5 align-top num text-right">OK / KO<span class="ml-1.5 text-xs font-normal text-ink-3">(2022 : [61,8 ; 69,0])</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right">7,28 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">2,944</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-2">2,758</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,556</td>
+</tr>
+<tr class="border-b border-rule/60 ">
+<td class="px-3 py-1.5 align-top num">2,00</td>
+<td class="px-3 py-1.5 align-top num text-right">OK / KO<span class="ml-1.5 text-xs font-normal text-ink-3">(2022 : [61,5 ; 69,2])</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right">7,71 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">2,923</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-2">2,729</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,539</td>
+</tr>
+<tr class="border-b border-rule/60 ">
+<td class="px-3 py-1.5 align-top num">2,25</td>
+<td class="px-3 py-1.5 align-top num text-right">OK / KO<span class="ml-1.5 text-xs font-normal text-ink-3">(2022 : [61,2 ; 69,5])</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right">8,21 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">2,902</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-2">2,700</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,521</td>
+</tr>
+<tr class="border-b border-rule/60 ">
+<td class="px-3 py-1.5 align-top num">2,50</td>
+<td class="px-3 py-1.5 align-top num text-right">OK / KO<span class="ml-1.5 text-xs font-normal text-ink-3">(2022 : [61,0 ; 69,7])</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right">8,71 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">2,880</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-2">2,672</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,503</td>
+</tr>
+<tr class="border-b border-rule/60 ">
+<td class="px-3 py-1.5 align-top num">2,75</td>
+<td class="px-3 py-1.5 align-top num text-right">OK / KO<span class="ml-1.5 text-xs font-normal text-ink-3">(2022 : [60,7 ; 69,9])</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right">9,19 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">2,860</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-2">2,647</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,487</td>
+</tr>
+<tr class="border-b border-rule/60 bg-ballpoint-soft/30 font-medium">
+<td class="px-3 py-1.5 align-top num">3,00 (actuel)</td>
+<td class="px-3 py-1.5 align-top num text-right">OK / KO<span class="ml-1.5 text-xs font-normal text-ink-3">(2022 : [60,5 ; 70,2])</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right">9,69 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">2,840</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-2">2,624</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,472</td>
+</tr>
+<tr class="border-b border-rule/60 ">
+<td class="px-3 py-1.5 align-top num">3,25</td>
+<td class="px-3 py-1.5 align-top num text-right">OK / KO<span class="ml-1.5 text-xs font-normal text-ink-3">(2022 : [60,2 ; 70,5])</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right">10,22 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">2,822</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-2">2,603</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,459</td>
+</tr>
+<tr class="border-b border-rule/60 ">
+<td class="px-3 py-1.5 align-top num">3,50</td>
+<td class="px-3 py-1.5 align-top num text-right">OK / KO<span class="ml-1.5 text-xs font-normal text-ink-3">(2022 : [60,0 ; 70,7])</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right">10,73 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">2,805</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-2">2,587</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,450</td>
+</tr>
+<tr class="border-b border-rule/60 ">
+<td class="px-3 py-1.5 align-top num">3,75</td>
+<td class="px-3 py-1.5 align-top num text-right">OK / KO<span class="ml-1.5 text-xs font-normal text-ink-3">(2022 : [59,7 ; 71,1])</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right">11,31 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">2,790</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-2">2,576</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,445</td>
+</tr>
+<tr class="border-b border-rule/60 ">
+<td class="px-3 py-1.5 align-top num">4,00</td>
+<td class="px-3 py-1.5 align-top num text-right">OK / KO<span class="ml-1.5 text-xs font-normal text-ink-3">(2022 : [59,4 ; 71,3])</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right">11,86 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">2,779</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-2">2,570</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,444</td>
+</tr>
+<tr class="border-b border-rule/60 ">
+<td class="px-3 py-1.5 align-top num">4,25</td>
+<td class="px-3 py-1.5 align-top num text-right">OK / KO<span class="ml-1.5 text-xs font-normal text-ink-3">(2022 : [59,2 ; 71,5])</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right">12,34 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">2,772</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-2">2,567</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,446</td>
+</tr>
+<tr class="border-b border-rule/60 ">
+<td class="px-3 py-1.5 align-top num">4,50</td>
+<td class="px-3 py-1.5 align-top num text-right">OK / KO<span class="ml-1.5 text-xs font-normal text-ink-3">(2022 : [58,8 ; 71,8])</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right">13,00 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">2,768</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-2">2,566</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,450</td>
+</tr>
+<tr class="border-b border-rule/60 ">
+<td class="px-3 py-1.5 align-top num">4,75 (min R2.5)</td>
+<td class="px-3 py-1.5 align-top num text-right">OK / OK<span class="ml-1.5 text-xs font-normal text-ink-3">(2022 : [58,5 ; 72,1])</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right">13,55 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">2,768</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-2">2,568</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,458</td>
+</tr>
+<tr class="border-b border-rule/60 ">
+<td class="px-3 py-1.5 align-top num">5,00</td>
+<td class="px-3 py-1.5 align-top num text-right">OK / OK<span class="ml-1.5 text-xs font-normal text-ink-3">(2022 : [58,3 ; 72,4])</span>
+</td>
+<td class="px-3 py-1.5 align-top num text-right">14,14 pts</td>
+<td class="px-3 py-1.5 align-top num text-right">2,770</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-2">2,574</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,467</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="overflow-x-auto rounded-lg bg-surface p-1 shadow-(--ballot-shadow)">
+<table class="w-full min-w-136 text-sm">
+<caption class="px-3 pb-1 pt-2 text-left text-ink-3">Contrôle interne (en échantillon) sur les 342 duels agrégés des législatives 2024 (Ipsos-Talan brute vs urnes)</caption>
+<thead>
+<tr class="border-b border-rule">
+<th class="px-3 py-2 text-left font-medium text-ink-3">Type de duel</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Circos</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Finaliste réel</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Prédit (Ipsos brut)</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Écart</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Abandon net réel</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">RN contre un candidat LFI</td>
+<td class="px-3 py-1.5 align-top num text-right">48</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">51,09 %</td>
+<td class="px-3 py-1.5 align-top num text-right">49,57 %</td>
+<td class="px-3 py-1.5 align-top num text-right">−1,52 pt</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">8,44 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">RN contre un autre candidat de gauche (PS, écologistes, PCF…)</td>
+<td class="px-3 py-1.5 align-top num text-right">104</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">53,71 %</td>
+<td class="px-3 py-1.5 align-top num text-right">52,65 %</td>
+<td class="px-3 py-1.5 align-top num text-right">−1,05 pt</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">5,22 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">RN contre un candidat du centre (ENS, HOR, DVC, UDI)</td>
+<td class="px-3 py-1.5 align-top num text-right">132</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">57,34 %</td>
+<td class="px-3 py-1.5 align-top num text-right">56,90 %</td>
+<td class="px-3 py-1.5 align-top num text-right">−0,44 pt</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">2,37 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="px-3 py-1.5 align-top">RN contre un candidat de droite (LR, DVD)</td>
+<td class="px-3 py-1.5 align-top num text-right">58</td>
+<td class="px-3 py-1.5 align-top num text-right font-medium">56,47 %</td>
+<td class="px-3 py-1.5 align-top num text-right">56,38 %</td>
+<td class="px-3 py-1.5 align-top num text-right">−0,09 pt</td>
+<td class="px-3 py-1.5 align-top num text-right text-ink-3">1,45 %</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="limites" aria-labelledby="limites-title" class="scroll-mt-6 border-t border-rule pt-8">
+<h3 id="limites-title" class="text-xl font-bold tracking-tight">Limites, non-réponses et sources</h3>
+<div class="prose-method mt-4">
+<p>
+<strong>Principales limites :</strong> l’offre de candidatures 2027 n’est pas arrêtée (des candidats peuvent se retirer, fusionner ou apparaître ; l’option « incertitude des candidatures » permet d’en mesurer l’impact) ; la projection temporelle reste conditionnelle et ne peut anticiper un événement exogène de campagne ; le niveau réel du front républicain en mai 2027 et surtout le report de la gauche hors LFI vers Jean-Luc Mélenchon n’ont pas été observés à une présidentielle (d’où les curseurs dédiés, l’analyse de sensibilité et les tirages Monte-Carlo) ; enfin, le devenir au 2nd tour des votants blancs et nuls du 1er tour n’est mesuré par aucune enquête publique.</p>
+<p>
+<strong>Incertitude du choix au 1er tour (affichage descriptif) :</strong> certains instituts mesurent dans leurs vagues la part des électeurs exprimant une intention de vote qui déclarent pouvoir encore changer d’avis (« sûreté du choix », complément à 100 % des électeurs « sûrs de leur choix » ; actuellement Ifop-Fiducial et Elabe ; extraite chaque jour par la synchronisation du rapport PDF de l’institut, vague par vague, avec des contrôles stricts (dates de terrain, lignes à 100 %, candidats connus), et ajoutée à <code>src/data/choice-uncertainty-2027.json</code>). Le simulateur présente ces résultats par candidat en moyenne simple parmi les seuls sondeurs qui évaluent cet indicateur, à titre purement descriptif et sans les utiliser dans les tirages Monte-Carlo ni dans les scores simulés.</p>
+</div>
+<div class="prose-method mt-6">
+<h4 class="font-semibold text-ink">Sources principales</h4>
+<ul>
+<li>
+<a href="https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027" target="_blank" rel="noreferrer" class="link">Wikipedia – Liste de sondages sur l’élection présidentielle française de 2027</a>
+</li>
+<li>
+<a href="https://www.commission-des-sondages.fr/notices/" target="_blank" rel="noreferrer" class="link">Commission des sondages – notices</a>
+</li>
+<li>
+<strong>Historique des vagues 2025–2027 (66 sondages archivés)</strong> — Historique des vagues de sondages de 1er tour 2025–2027 (une seule hypothèse cohérente retenue par vague depuis la page Wikipedia « Liste de sondages sur l’élection présidentielle française de 2027 », exigeant la présence simultanée de Marine Le Pen et Jean-Luc Mélenchon et ≥ 75 % de masse simulée).</li>
+<li>
+<a href="https://www.franceinfo.fr/elections/legislatives/legislatives-2024-comment-les-reports-de-voix-du-front-republicain-ont-joue-contre-le-rn-selon-notre-sondage_6652164.html" target="_blank" rel="noreferrer" class="link">franceinfo / Ipsos-Talan</a> — « Législatives 2024 : comment les reports de voix du "front républicain" ont joué contre le RN, selon notre sondage », franceinfo, 07/07/2024. Enquête Ipsos-Talan pour Radio France, France Télévisions, France 24-RFI et LCP-Assemblée nationale. Source de référence par défaut pour les duels face au RN.</li>
+<li>
+<a href="https://www.publicsenat.fr/actualites/politique/legislatives-2024-le-front-republicain-grand-vainqueur-des-elections" target="_blank" rel="noreferrer" class="link">Public Sénat / Ipsos-Talan</a> — « Législatives 2024 : le "front républicain", grand vainqueur des élections », Public Sénat, 07/07/2024. Reprend la même enquête Ipsos-Talan et précise des parts de vote RN et d'abstention absentes de l'article franceinfo.</li>
+<li>
+<a href="https://lcp.fr/actualites/legislatives-2024-la-france-politique-en-cartes-et-en-infographies-a-l-issue-des" target="_blank" rel="noreferrer" class="link">LCP / Ipsos-Talan</a> — « Législatives 2024 : la France politique en cartes et en infographies à l'issue des élections », LCP-Assemblée nationale, 14/07/2024. Reprend la même enquête Ipsos-Talan.</li>
+<li>
+<a href="https://www.ipsos.com/fr-fr/presidentielle-2022/second-tour-profil-des-abstentionnistes-et-sociologie-des-electorats" target="_blank" rel="noreferrer" class="link">Présidentielles 2017 et 2022 (Ipsos / Ifop)</a> — Enquêtes « jour du vote » admissibles R1.8 des seconds tours présidentiels Macron – Le Pen de 2017 (Ipsos) et 2022 (Ipsos / Ifop). Elles forment les ancres 0 % (2022) et 55 % (2017, s_2017 = 0,5502) de l'interpolation logit linéaire par morceaux à 3 ancres 2022 ↔ 2017 ↔ 2024 (P2).</li>
+<li>
+<a href="https://www.ipsos.com/fr-fr/2nd-tour-de-lelection-presidentielle-comprendre-le-vote-des-francais" target="_blank" rel="noreferrer" class="link">Présidentielles 2007 et 2012 (Ipsos / Ifop)</a> — Moyenne des enquêtes « jour du vote » des seconds tours présidentiels sans RN : 2007 (Sarkozy – Royal) et 2012 (Hollande – Sarkozy).</li>
+<li>
+<a href="https://www.commission-des-sondages.fr/notices/" target="_blank" rel="noreferrer" class="link">Déclarations 2027 corrigées (Harris / Odoxa)</a> — Reports déclarés dans les sondages de 2027 (Harris Interactive notices 10263 à 10362, Odoxa oct. 2026), corrigés en logit de l'écart mesuré entre déclarations de campagne et jour du vote en 2017 et 2022 (option activable, désactivée par défaut).</li>
+<li>
+<a href="https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf" target="_blank" rel="noreferrer" class="link">Toluna Harris Interactive (M6 / RTL), notices nos 10263–10362 (sept.–nov. 2026)</a>
+</li>
+<li>
+<a href="https://www.odoxa.fr/wp-content/uploads/2026/10/Odoxa-Backbone-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-IV-a-lelection-presidentielle-de-2027.pdf" target="_blank" rel="noreferrer" class="link">Odoxa-Backbone (Presse régionale / Public Sénat / Le Nouvel Obs), 24/09–07/10/2026</a>
+</li>
+</ul>
+</div>
+</section>
+</div>
+</article>

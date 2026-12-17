@@ -1,0 +1,21 @@
+{
+  "toEnter": [],
+  "toEnterNothingChanged": [],
+  "toEnterOldEntryOnly": [
+    {
+      "label": "Ifop-Fiducial, terrain du 2026-11-27 au 2026-11-30",
+      "url": "https://www.ifopgroup.com/article/barometre-de-lelection-presidentielle-vague-8-2"
+    }
+  ],
+  "toExtract": [
+    "ifop-fiducial-20261130"
+  ],
+  "toExtractNone": [
+    "ifop-fiducial-20261130",
+    "elabe-20261113"
+  ],
+  "waiting": [
+    "ifop-fiducial-20261130"
+  ],
+  "waitingAll": []
+}

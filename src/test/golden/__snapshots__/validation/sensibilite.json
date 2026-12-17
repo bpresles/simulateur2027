@@ -1,0 +1,415 @@
+{
+  "defaut": [
+    {
+      "active": "100 / 100 / 100 %",
+      "id": "front",
+      "label": "Front républicain (3 électorats ensemble)",
+      "variants": [
+        {
+          "delta": 7.362931453,
+          "label": "Présidentielle 2022 (0 %)",
+          "scoreA": 55.82225589
+        },
+        {
+          "delta": 5.038407058,
+          "label": "Position médiane (50 %)",
+          "scoreA": 53.4977315
+        }
+      ]
+    },
+    {
+      "active": "activée (défaut)",
+      "id": "projection",
+      "label": "Projection de campagne vers le 1er tour",
+      "variants": [
+        {
+          "delta": 0.1092015251,
+          "label": "Désactivée",
+          "scoreA": 48.56852597
+        }
+      ]
+    },
+    {
+      "active": "0,12",
+      "id": "leak",
+      "label": "Fuite inter-blocs du vote utile",
+      "variants": [
+        {
+          "delta": -0.1539694331,
+          "label": "0,06",
+          "scoreA": 48.30535501
+        },
+        {
+          "delta": 0.1764162961,
+          "label": "0,18",
+          "scoreA": 48.63574074
+        }
+      ]
+    },
+    {
+      "active": "0,75",
+      "id": "centre",
+      "label": "Concentration du centre au vote utile",
+      "variants": [
+        {
+          "delta": -0.07117966683,
+          "label": "0,65",
+          "scoreA": 48.38814477
+        },
+        {
+          "delta": 0.0597088466,
+          "label": "0,85",
+          "scoreA": 48.51903329
+        }
+      ]
+    },
+    {
+      "active": "miroir des exprimés (48,6 %, défaut neutre)",
+      "id": "abstainers",
+      "label": "Nouveaux votants allant à l’adversaire du RN",
+      "variants": [
+        {
+          "delta": -0.9785416772,
+          "label": "59 % (repère Ifop 2022)",
+          "scoreA": 47.48078276
+        },
+        {
+          "delta": -0.1277173452,
+          "label": "50 % (partage égal)",
+          "scoreA": 48.3316071
+        }
+      ]
+    },
+    {
+      "active": "22,5 %",
+      "id": "mobilization",
+      "label": "Mobilisation des non-exprimés du 1er tour",
+      "variants": [
+        {
+          "delta": -1.421085472e-14,
+          "label": "14 % (repère bas Ifop)",
+          "scoreA": 48.45932444
+        },
+        {
+          "delta": -1.421085472e-14,
+          "label": "25,3 % (repère haut Insee)",
+          "scoreA": 48.45932444
+        }
+      ]
+    },
+    {
+      "active": "symétrique 94,75 / 1,75 / 3,5 % (neutre)",
+      "id": "fidelity",
+      "label": "Fidélité des électorats finalistes",
+      "variants": [
+        {
+          "delta": -0.04060528668,
+          "label": "Déclarations Harris 2026 corrigées en logit",
+          "scoreA": 48.41871915
+        }
+      ]
+    },
+    {
+      "active": "moy. 2017–2022 (+2,9 pts, défaut)",
+      "id": "between-rounds-bias",
+      "label": "Écart derniers sondages avant T2 → résultat",
+      "variants": [
+        {
+          "delta": 2.891666667,
+          "label": "Désactivé",
+          "scoreA": 51.35099111
+        },
+        {
+          "delta": 0.5416666667,
+          "label": "Écart 2022 (+2,3 pts)",
+          "scoreA": 49.00099111
+        },
+        {
+          "delta": -0.5416666667,
+          "label": "Écart 2017 (+3,4 pts)",
+          "scoreA": 47.91765777
+        }
+      ]
+    },
+    {
+      "active": "72 %",
+      "id": "lfi-left",
+      "label": "Report gauche hors LFI → Mélenchon",
+      "variants": [
+        {
+          "delta": 2.883581779,
+          "label": "35 %",
+          "scoreA": 51.34290622
+        },
+        {
+          "delta": -0.2252048197,
+          "label": "75 %",
+          "scoreA": 48.23411962
+        }
+      ]
+    }
+  ],
+  "duelImpose": [
+    {
+      "active": "100 / 100 / 100 %",
+      "id": "front",
+      "label": "Front républicain (3 électorats ensemble)",
+      "variants": [
+        {
+          "delta": 6.453792821,
+          "label": "Présidentielle 2022 (0 %)",
+          "scoreA": 47.74862177
+        },
+        {
+          "delta": 3.70365358,
+          "label": "Position médiane (50 %)",
+          "scoreA": 44.99848253
+        }
+      ]
+    },
+    {
+      "active": "activée (défaut)",
+      "id": "projection",
+      "label": "Projection de campagne vers le 1er tour",
+      "variants": [
+        {
+          "delta": 0.4156095954,
+          "label": "Désactivée",
+          "scoreA": 41.71043855
+        }
+      ]
+    },
+    {
+      "active": "0,12",
+      "id": "leak",
+      "label": "Fuite inter-blocs du vote utile",
+      "variants": [
+        {
+          "delta": -0.1219352365,
+          "label": "0,06",
+          "scoreA": 41.17289371
+        },
+        {
+          "delta": 0.1387207563,
+          "label": "0,18",
+          "scoreA": 41.43354971
+        }
+      ]
+    },
+    {
+      "active": "0,75",
+      "id": "centre",
+      "label": "Concentration du centre au vote utile",
+      "variants": [
+        {
+          "delta": 0.1568758853,
+          "label": "0,65",
+          "scoreA": 41.45170484
+        },
+        {
+          "delta": -0.1400194313,
+          "label": "0,85",
+          "scoreA": 41.15480952
+        }
+      ]
+    },
+    {
+      "active": "miroir des exprimés (55,8 %, défaut neutre)",
+      "id": "abstainers",
+      "label": "Nouveaux votants allant à l’adversaire du RN",
+      "variants": [
+        {
+          "delta": -0.2940029198,
+          "label": "59 % (repère Ifop 2022)",
+          "scoreA": 41.00082603
+        },
+        {
+          "delta": 0.5363846268,
+          "label": "50 % (partage égal)",
+          "scoreA": 41.83121358
+        }
+      ]
+    },
+    {
+      "active": "22,5 %",
+      "id": "mobilization",
+      "label": "Mobilisation des non-exprimés du 1er tour",
+      "variants": [
+        {
+          "delta": 1.421085472e-14,
+          "label": "14 % (repère bas Ifop)",
+          "scoreA": 41.29482895
+        },
+        {
+          "delta": 0,
+          "label": "25,3 % (repère haut Insee)",
+          "scoreA": 41.29482895
+        }
+      ]
+    },
+    {
+      "active": "symétrique 94,75 / 1,75 / 3,5 % (neutre)",
+      "id": "fidelity",
+      "label": "Fidélité des électorats finalistes",
+      "variants": [
+        {
+          "delta": -0.2021795771,
+          "label": "Déclarations Harris 2026 corrigées en logit",
+          "scoreA": 41.09264937
+        }
+      ]
+    },
+    {
+      "active": "moy. 2017–2022 (+2,9 pts, défaut)",
+      "id": "between-rounds-bias",
+      "label": "Écart derniers sondages avant T2 → résultat",
+      "variants": [
+        {
+          "delta": 2.891666667,
+          "label": "Désactivé",
+          "scoreA": 44.18649562
+        },
+        {
+          "delta": 0.5416666667,
+          "label": "Écart 2022 (+2,3 pts)",
+          "scoreA": 41.83649562
+        },
+        {
+          "delta": -0.5416666667,
+          "label": "Écart 2017 (+3,4 pts)",
+          "scoreA": 40.75316228
+        }
+      ]
+    }
+  ],
+  "front2022SansProjection": [
+    {
+      "active": "0 / 0 / 0 %",
+      "id": "front",
+      "label": "Front républicain (3 électorats ensemble)",
+      "variants": [
+        {
+          "delta": -2.84568958,
+          "label": "Position médiane (50 %)",
+          "scoreA": 54.10877912
+        },
+        {
+          "delta": -8.385942738,
+          "label": "Législatives 2024 (100 %)",
+          "scoreA": 48.56852597
+        }
+      ]
+    },
+    {
+      "active": "désactivée",
+      "id": "projection",
+      "label": "Projection de campagne vers le 1er tour",
+      "variants": [
+        {
+          "delta": -1.13221281,
+          "label": "Activée (défaut)",
+          "scoreA": 55.82225589
+        }
+      ]
+    },
+    {
+      "active": "0,12",
+      "id": "leak",
+      "inactive": "sans effet : projection désactivée",
+      "label": "Fuite inter-blocs du vote utile",
+      "variants": []
+    },
+    {
+      "active": "0,75",
+      "id": "centre",
+      "inactive": "sans effet : projection désactivée",
+      "label": "Concentration du centre au vote utile",
+      "variants": []
+    },
+    {
+      "active": "miroir des exprimés (40,2 %, défaut neutre)",
+      "id": "abstainers",
+      "label": "Nouveaux votants allant à l’adversaire du RN",
+      "variants": [
+        {
+          "delta": -1.903596423,
+          "label": "59 % (repère Ifop 2022)",
+          "scoreA": 55.05087228
+        },
+        {
+          "delta": -0.9945311175,
+          "label": "50 % (partage égal)",
+          "scoreA": 55.95993759
+        }
+      ]
+    },
+    {
+      "active": "22,5 %",
+      "id": "mobilization",
+      "label": "Mobilisation des non-exprimés du 1er tour",
+      "variants": [
+        {
+          "delta": 0,
+          "label": "14 % (repère bas Ifop)",
+          "scoreA": 56.9544687
+        },
+        {
+          "delta": 0,
+          "label": "25,3 % (repère haut Insee)",
+          "scoreA": 56.9544687
+        }
+      ]
+    },
+    {
+      "active": "symétrique 94,75 / 1,75 / 3,5 % (neutre)",
+      "id": "fidelity",
+      "label": "Fidélité des électorats finalistes",
+      "variants": [
+        {
+          "delta": -0.01674192722,
+          "label": "Déclarations Harris 2026 corrigées en logit",
+          "scoreA": 56.93772678
+        }
+      ]
+    },
+    {
+      "active": "moy. 2017–2022 (+2,9 pts, défaut)",
+      "id": "between-rounds-bias",
+      "label": "Écart derniers sondages avant T2 → résultat",
+      "variants": [
+        {
+          "delta": 2.891666667,
+          "label": "Désactivé",
+          "scoreA": 59.84613537
+        },
+        {
+          "delta": 0.5416666667,
+          "label": "Écart 2022 (+2,3 pts)",
+          "scoreA": 57.49613537
+        },
+        {
+          "delta": -0.5416666667,
+          "label": "Écart 2017 (+3,4 pts)",
+          "scoreA": 56.41280204
+        }
+      ]
+    },
+    {
+      "active": "46 %",
+      "id": "lfi-left",
+      "label": "Report gauche hors LFI → Mélenchon",
+      "variants": [
+        {
+          "delta": 1.128863895,
+          "label": "35 %",
+          "scoreA": 58.0833326
+        },
+        {
+          "delta": -4.04647004,
+          "label": "75 %",
+          "scoreA": 52.90799866
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "abstainers2022": 12824169,
+  "bnShare": 0.02201220492,
+  "finalistVotesFromAbstainers": 1790552.64,
+  "insee": [
+    {
+      "abstainers": 19.5,
+      "secondOnly": 4.8,
+      "share": 24.61538462,
+      "year": 2017
+    },
+    {
+      "abstainers": 22.1,
+      "secondOnly": 5.6,
+      "share": 25.33936652,
+      "year": 2022
+    }
+  ],
+  "rAbs": 0.1396232879,
+  "rAbsRange": {
+    "max": 0.1521220802,
+    "min": 0.1271244956
+  },
+  "turnout2022": 73.69286613
+}

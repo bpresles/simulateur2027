@@ -1,0 +1,372 @@
+{
+  "others": [
+    {
+      "id": "ruffin",
+      "name": "François Ruffin"
+    },
+    {
+      "id": "polony",
+      "name": "Natacha Polony"
+    },
+    {
+      "id": "bouamrane",
+      "name": "Karim Bouamrane"
+    },
+    {
+      "id": "hollande",
+      "name": "François Hollande"
+    },
+    {
+      "id": "villepin",
+      "name": "Dominique de Villepin"
+    },
+    {
+      "id": "lisnard",
+      "name": "David Lisnard"
+    },
+    {
+      "id": "faure",
+      "name": "Olivier Faure"
+    },
+    {
+      "id": "bardella",
+      "name": "Jordan Bardella"
+    }
+  ],
+  "page": {
+    "history": [
+      {
+        "fieldwork": {
+          "end": "2026-10-15",
+          "start": "2026-10-12"
+        },
+        "id": "yougov-20261015",
+        "institute": "YouGov",
+        "sampleSize": 1094,
+        "scores": {
+          "glucksmann": 16.2,
+          "lepen": 41.9,
+          "melenchon": 20.9,
+          "philippe": 20.9
+        }
+      },
+      {
+        "fieldwork": {
+          "end": "2026-10-14",
+          "start": "2026-10-12"
+        },
+        "id": "ifop-fiducial-20261014",
+        "institute": "Ifop-Fiducial",
+        "sampleSize": 1390,
+        "scores": {
+          "glucksmann": 12.5,
+          "lepen": 41.7,
+          "melenchon": 20.8,
+          "philippe": 25
+        }
+      },
+      {
+        "fieldwork": {
+          "end": "2026-10-14",
+          "start": "2026-10-13"
+        },
+        "id": "opinionway-20261014",
+        "institute": "OpinionWay",
+        "sampleSize": 1043,
+        "scores": {
+          "glucksmann": 15,
+          "lepen": 40,
+          "melenchon": 20,
+          "philippe": 25
+        }
+      },
+      {
+        "fieldwork": {
+          "end": "2026-10-07",
+          "start": "2026-09-24"
+        },
+        "id": "odoxa-20261007",
+        "institute": "Odoxa",
+        "sampleSize": 12005,
+        "scores": {
+          "glucksmann": 12,
+          "lepen": 45,
+          "melenchon": 18,
+          "philippe": 25
+        }
+      },
+      {
+        "fieldwork": {
+          "end": "2026-10-07",
+          "start": "2026-10-06"
+        },
+        "id": "opinionway-20261007",
+        "institute": "OpinionWay",
+        "sampleSize": 1001,
+        "scores": {
+          "glucksmann": 15,
+          "lepen": 40,
+          "melenchon": 20,
+          "philippe": 25
+        }
+      },
+      {
+        "fieldwork": {
+          "end": "2026-09-16",
+          "start": "2026-09-15"
+        },
+        "id": "cluster17-20260916",
+        "institute": "Cluster17",
+        "sampleSize": 1943,
+        "scores": {
+          "glucksmann": 15,
+          "lepen": 40,
+          "melenchon": 20,
+          "philippe": 25
+        }
+      }
+    ],
+    "officialList": false,
+    "period": {
+      "label": "Octobre-décembre 2026",
+      "start": "2026-10-01"
+    },
+    "polls": [
+      {
+        "fieldwork": {
+          "end": "2026-10-15",
+          "start": "2026-10-12"
+        },
+        "hypotheses": [
+          {
+            "id": "H1",
+            "label": "Glucksmann, Lisnard, Bouamrane",
+            "scores": {
+              "bouamrane": 0.5,
+              "glucksmann": 15.5,
+              "lepen": 40,
+              "lisnard": 4,
+              "melenchon": 20,
+              "philippe": 20
+            }
+          },
+          {
+            "id": "H2",
+            "label": "Hollande",
+            "replacing": {
+              "hollande": "glucksmann"
+            },
+            "scores": {
+              "hollande": 9,
+              "lepen": 45,
+              "melenchon": 21,
+              "philippe": 25
+            }
+          }
+        ],
+        "id": "yougov-20261015",
+        "institute": "YouGov",
+        "note": "Repris de Wikipedia : chiffres non revérifiés.",
+        "origin": "wikipedia",
+        "sampleSize": 1094,
+        "sources": [
+          {
+            "label": "Notice (Commission des sondages)",
+            "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf"
+          },
+          {
+            "label": "Wikipedia – liste des sondages",
+            "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+          }
+        ],
+        "sponsor": "Le HuffPost"
+      },
+      {
+        "fieldwork": {
+          "end": "2026-10-14",
+          "start": "2026-10-13"
+        },
+        "hypotheses": [
+          {
+            "id": "H1",
+            "scores": {
+              "glucksmann": 15,
+              "lepen": 40,
+              "melenchon": 20,
+              "philippe": 25
+            }
+          }
+        ],
+        "id": "opinionway-20261014",
+        "institute": "OpinionWay",
+        "note": "Repris de Wikipedia : chiffres non revérifiés.",
+        "origin": "wikipedia",
+        "sampleSize": 1043,
+        "sources": [
+          {
+            "label": "Notice (Commission des sondages)",
+            "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10319-pres-iv-opinionway-cnews-15-octobre.pdf"
+          },
+          {
+            "label": "Wikipedia – liste des sondages",
+            "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+          }
+        ],
+        "sponsor": "CNews"
+      },
+      {
+        "fieldwork": {
+          "end": "2026-10-14",
+          "start": "2026-10-13"
+        },
+        "hypotheses": [
+          {
+            "id": "H1",
+            "scores": {
+              "glucksmann": 14,
+              "lepen": 40,
+              "melenchon": 22,
+              "philippe": 24
+            }
+          }
+        ],
+        "id": "opinionway-20261014",
+        "institute": "OpinionWay",
+        "note": "Repris de Wikipedia : chiffres non revérifiés.",
+        "origin": "wikipedia",
+        "sampleSize": 1043,
+        "sources": [
+          {
+            "label": "Notice (Commission des sondages)",
+            "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10318-pres-presitrack-v3-opinionway-15-octobre.pdf"
+          },
+          {
+            "label": "Wikipedia – liste des sondages",
+            "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+          }
+        ],
+        "sponsor": "Non indiqué"
+      },
+      {
+        "fieldwork": {
+          "end": "2026-10-07",
+          "start": "2026-10-06"
+        },
+        "hypotheses": [
+          {
+            "id": "H1",
+            "scores": {
+              "glucksmann": 15,
+              "lepen": 40,
+              "melenchon": 20,
+              "philippe": 25
+            }
+          }
+        ],
+        "id": "opinionway-20261007",
+        "institute": "OpinionWay",
+        "note": "Repris de Wikipedia : chiffres non revérifiés.",
+        "origin": "wikipedia",
+        "sampleSize": 1001,
+        "sources": [
+          {
+            "label": "Publication",
+            "url": "https://example.org"
+          },
+          {
+            "label": "Wikipedia – liste des sondages",
+            "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+          }
+        ],
+        "sponsor": "Non indiqué"
+      },
+      {
+        "fieldwork": {
+          "end": "2026-10-07",
+          "start": "2026-09-24"
+        },
+        "hypotheses": [
+          {
+            "id": "H1",
+            "scores": {
+              "glucksmann": 12,
+              "lepen": 45,
+              "melenchon": 18,
+              "philippe": 25
+            }
+          }
+        ],
+        "id": "odoxa-20261007",
+        "institute": "Odoxa",
+        "note": "Repris de Wikipedia : chiffres non revérifiés.",
+        "origin": "wikipedia",
+        "sampleSize": 12005,
+        "sources": [
+          {
+            "label": "Publication",
+            "url": "https://www.odoxa.fr/sondage"
+          },
+          {
+            "label": "Wikipedia – liste des sondages",
+            "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+          }
+        ],
+        "sponsor": "Non indiqué"
+      },
+      {
+        "fieldwork": {
+          "end": "2026-10-14",
+          "start": "2026-10-12"
+        },
+        "hypotheses": [
+          {
+            "id": "H1",
+            "scores": {
+              "faure": 4,
+              "glucksmann": 12,
+              "lepen": 40,
+              "melenchon": 20,
+              "philippe": 24
+            }
+          }
+        ],
+        "id": "ifop-fiducial-20261014",
+        "institute": "Ifop-Fiducial",
+        "note": "Repris de Wikipedia : chiffres non revérifiés.",
+        "origin": "wikipedia",
+        "sampleSize": 1390,
+        "sources": [
+          {
+            "label": "Publication",
+            "url": "https://example.org"
+          },
+          {
+            "label": "Wikipedia – liste des sondages",
+            "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+          }
+        ],
+        "sponsor": "Non indiqué"
+      }
+    ],
+    "secondRound": [
+      {
+        "fieldwork": {
+          "end": "2026-10-15",
+          "start": "2026-10-12"
+        },
+        "institute": "YouGov",
+        "origin": "wikipedia",
+        "sampleSize": 1094,
+        "scores": {
+          "lepen": 52,
+          "philippe": 48
+        },
+        "sponsor": "Le HuffPost",
+        "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf"
+      }
+    ],
+    "skipped": [
+      "Elabe (11/10/2026) : total de 120 %"
+    ]
+  }
+}

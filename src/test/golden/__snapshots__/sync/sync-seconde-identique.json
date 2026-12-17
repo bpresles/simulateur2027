@@ -1,0 +1,127 @@
+{
+  "added": [],
+  "asOf": "2026-10-20",
+  "changed": false,
+  "choiceUncertaintyToEnter": [],
+  "history": [
+    {
+      "fieldwork": {
+        "end": "2026-10-15",
+        "start": "2026-10-12"
+      },
+      "id": "yougov-20261015",
+      "institute": "YouGov",
+      "sampleSize": 1094,
+      "scores": {
+        "glucksmann": 16.2,
+        "lepen": 41.9,
+        "melenchon": 20.9,
+        "philippe": 20.9
+      }
+    },
+    {
+      "fieldwork": {
+        "end": "2026-10-14",
+        "start": "2026-10-12"
+      },
+      "id": "ifop-fiducial-20261014",
+      "institute": "Ifop-Fiducial",
+      "sampleSize": 1390,
+      "scores": {
+        "glucksmann": 12.5,
+        "lepen": 41.7,
+        "melenchon": 20.8,
+        "philippe": 25
+      }
+    },
+    {
+      "fieldwork": {
+        "end": "2026-10-14",
+        "start": "2026-10-13"
+      },
+      "id": "opinionway-20261014",
+      "institute": "OpinionWay",
+      "sampleSize": 1043,
+      "scores": {
+        "glucksmann": 15,
+        "lepen": 40,
+        "melenchon": 20,
+        "philippe": 25
+      }
+    },
+    {
+      "fieldwork": {
+        "end": "2026-10-07",
+        "start": "2026-09-24"
+      },
+      "id": "odoxa-20261007",
+      "institute": "Odoxa",
+      "sampleSize": 12005,
+      "scores": {
+        "glucksmann": 12,
+        "lepen": 45,
+        "melenchon": 18,
+        "philippe": 25
+      }
+    },
+    {
+      "fieldwork": {
+        "end": "2026-10-07",
+        "start": "2026-10-06"
+      },
+      "id": "opinionway-20261007",
+      "institute": "OpinionWay",
+      "sampleSize": 1001,
+      "scores": {
+        "glucksmann": 15,
+        "lepen": 40,
+        "melenchon": 20,
+        "philippe": 25
+      }
+    },
+    {
+      "fieldwork": {
+        "end": "2026-09-16",
+        "start": "2026-09-15"
+      },
+      "id": "cluster17-20260916",
+      "institute": "Cluster17",
+      "sampleSize": 1943,
+      "scores": {
+        "glucksmann": 15,
+        "lepen": 40,
+        "melenchon": 20,
+        "philippe": 25
+      }
+    }
+  ],
+  "missingNoIntention": [
+    "YouGov 2026-10-15 (philippe-lepen)"
+  ],
+  "missingNoIntentionNotices": [
+    {
+      "label": "YouGov 2026-10-15 (philippe-lepen)",
+      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf"
+    }
+  ],
+  "newCandidates": [],
+  "newLinks": [],
+  "officialList": false,
+  "period": "Octobre-décembre 2026",
+  "promoted": [],
+  "removed": [],
+  "replaced": [],
+  "secondRound": 1,
+  "skipped": [
+    "Elabe (11/10/2026) : total de 120 %"
+  ],
+  "structuralAlerts": [
+    "Candidat principal absent de plus de la moitié des sondages récents : Nathalie Arthaud (2/6 instituts) — retrait ou remplacement ?",
+    "Candidat principal absent de plus de la moitié des sondages récents : Fabien Roussel (2/6 instituts) — retrait ou remplacement ?",
+    "Candidat principal absent de plus de la moitié des sondages récents : Marine Tondelier (2/6 instituts) — retrait ou remplacement ?",
+    "Candidat principal absent de plus de la moitié des sondages récents : Gabriel Attal (2/6 instituts) — retrait ou remplacement ?",
+    "Candidat principal absent de plus de la moitié des sondages récents : Bruno Retailleau (2/6 instituts) — retrait ou remplacement ?",
+    "Candidat principal absent de plus de la moitié des sondages récents : Nicolas Dupont-Aignan (2/6 instituts) — retrait ou remplacement ?",
+    "Candidat principal absent de plus de la moitié des sondages récents : Éric Zemmour (2/6 instituts) — retrait ou remplacement ?"
+  ]
+}

@@ -1,0 +1,799 @@
+{
+  "2017": {
+    "boundC": {
+      "maxEffectPts": 4.653436601,
+      "secondRoundExpressed": 31381603,
+      "uncoveredVotes": 1460323
+    },
+    "currentEngine": {
+      "actual": {
+        "antiRnPct": 66.09964443,
+        "antiRnVolumePct": 43.60668055,
+        "expressed2VolumePct": 65.97112727,
+        "rnVolumePct": 22.36444672
+      },
+      "antiRnPct": 59.22848921,
+      "antiRnShare": 0.55,
+      "blankNull1": 1.995145956,
+      "expressed2": 67.32706265,
+      "flags": {
+        "a": true,
+        "b": true,
+        "d": true,
+        "f": true
+      },
+      "mobilization": 0.2,
+      "r12": {
+        "errAntiRnPct": -6.871155224,
+        "errAntiRnVolumePct": -3.729878516,
+        "errRnVolumePct": 5.085813898,
+        "passed": false,
+        "tolerancePts": 1,
+        "violations": [
+          "part opposant au RN (−6.87 pt)",
+          "volume opposant au RN (−3.73 pt d’inscrits)",
+          "volume RN (+5.09 pt d’inscrits)"
+        ]
+      },
+      "residualBreakdown": {
+        "actualResidualA": 7.487552034,
+        "actualResidualB": -2.075367047,
+        "newVotersA": 2.445516319,
+        "newVotersB": 2.000876988,
+        "predictedResidualA": 3.757673518,
+        "predictedResidualB": 3.010446852,
+        "smallCandidatesA": 1.3121572,
+        "smallCandidatesB": 1.009569864
+      },
+      "totals": {
+        "a": 39.87680204,
+        "b": 27.45026062,
+        "nonExpressed": 30.67779139
+      },
+      "variant": "r1_1",
+      "year": "2017"
+    },
+    "degradations": [
+      {
+        "addedToReferencePts": -0.488855145,
+        "contributionAtCurrentPts": -0.4699297134,
+        "diagnosticOnly": false,
+        "key": "a",
+        "label": "(a) Lignes de bloc du dépôt (gauche, droite) au lieu de R1.1 par candidat",
+        "removedFromCurrentGainPts": 0.4699297134
+      },
+      {
+        "addedToReferencePts": -3.014955234,
+        "contributionAtCurrentPts": -2.916134075,
+        "diagnosticOnly": false,
+        "key": "b",
+        "label": "(b) Extrême droite hors finaliste alignée sur fidélité RN (0/96/4)",
+        "removedFromCurrentGainPts": 2.916134075
+      },
+      {
+        "addedToReferencePts": -0.3720204757,
+        "contributionAtCurrentPts": -0.2741248229,
+        "diagnosticOnly": false,
+        "key": "d",
+        "label": "(d) Nouveaux votants par défaut (a = 0,20, q = 0,55) au lieu de R1.13 (0,14 / 0,59)",
+        "removedFromCurrentGainPts": 0.2741248229
+      },
+      {
+        "addedToReferencePts": -1.090860044,
+        "contributionAtCurrentPts": -1.046029328,
+        "diagnosticOnly": true,
+        "key": "f",
+        "label": "(f) Fidélités 2027 des finalistes (95/1,5/3,5 ; 96/1/3) [diagnostic, R1.11]",
+        "removedFromCurrentGainPts": 1.046029328
+      }
+    ],
+    "r19BlocRows": {
+      "centre": {
+        "antiRn": 79,
+        "nonExpressed": 14,
+        "rn": 7
+      },
+      "droite": {
+        "antiRn": 49.5,
+        "nonExpressed": 29,
+        "rn": 21.5
+      },
+      "extreme_droite": {
+        "antiRn": 26.5,
+        "nonExpressed": 35.5,
+        "rn": 38
+      },
+      "gauche": {
+        "antiRn": 58.39055156,
+        "nonExpressed": 32.94713647,
+        "rn": 8.662311967
+      }
+    },
+    "reference": {
+      "actual": {
+        "antiRnPct": 66.09964443,
+        "antiRnVolumePct": 43.60668055,
+        "expressed2VolumePct": 65.97112727,
+        "rnVolumePct": 22.36444672
+      },
+      "antiRnPct": 64.06428754,
+      "antiRnShare": 0.59,
+      "blankNull1": 1.995145956,
+      "expressed2": 64.63265938,
+      "flags": {
+        "a": false,
+        "b": false,
+        "d": false,
+        "f": false
+      },
+      "mobilization": 0.14,
+      "r12": {
+        "errAntiRnPct": -2.03535689,
+        "errAntiRnVolumePct": -2.2002278,
+        "errRnVolumePct": 0.8617599134,
+        "passed": false,
+        "tolerancePts": 1,
+        "violations": [
+          "part opposant au RN (−2.04 pt)",
+          "volume opposant au RN (−2.20 pt d’inscrits)"
+        ]
+      },
+      "residualBreakdown": {
+        "actualResidualA": 5.55281929,
+        "actualResidualB": 1.000397174,
+        "newVotersA": 1.836360436,
+        "newVotersB": 1.276114879,
+        "predictedResidualA": 3.35259149,
+        "predictedResidualB": 1.862157087,
+        "smallCandidatesA": 1.516231054,
+        "smallCandidatesB": 0.586042208
+      },
+      "totals": {
+        "a": 41.40645275,
+        "b": 23.22620663,
+        "nonExpressed": 33.37219466
+      },
+      "variant": "r1_1",
+      "year": "2017"
+    },
+    "referenceVariants": {
+      "ifop_only": {
+        "actual": {
+          "antiRnPct": 66.09964443,
+          "antiRnVolumePct": 43.60668055,
+          "expressed2VolumePct": 65.97112727,
+          "rnVolumePct": 22.36444672
+        },
+        "antiRnPct": 63.23447637,
+        "antiRnShare": 0.59,
+        "blankNull1": 1.995145956,
+        "expressed2": 66.40381629,
+        "flags": {
+          "a": false,
+          "b": false,
+          "d": false,
+          "f": false
+        },
+        "mobilization": 0.14,
+        "r12": {
+          "errAntiRnPct": -2.865168058,
+          "errAntiRnVolumePct": -1.616575027,
+          "errRnVolumePct": 2.049264051,
+          "passed": false,
+          "tolerancePts": 1,
+          "violations": [
+            "part opposant au RN (−2.87 pt)",
+            "volume opposant au RN (−1.62 pt d’inscrits)",
+            "volume RN (+2.05 pt d’inscrits)"
+          ]
+        },
+        "residualBreakdown": {
+          "actualResidualA": 5.002254061,
+          "actualResidualB": -0.0794315724,
+          "newVotersA": 1.836360436,
+          "newVotersB": 1.276114879,
+          "predictedResidualA": 3.385679033,
+          "predictedResidualB": 1.969832479,
+          "smallCandidatesA": 1.549318598,
+          "smallCandidatesB": 0.6937175998
+        },
+        "totals": {
+          "a": 41.99010553,
+          "b": 24.41371077,
+          "nonExpressed": 31.60103775
+        },
+        "variant": "ifop_only",
+        "year": "2017"
+      },
+      "ipsos_only": {
+        "actual": {
+          "antiRnPct": 66.09964443,
+          "antiRnVolumePct": 43.60668055,
+          "expressed2VolumePct": 65.97112727,
+          "rnVolumePct": 22.36444672
+        },
+        "antiRnPct": 64.94085947,
+        "antiRnShare": 0.59,
+        "blankNull1": 1.995145956,
+        "expressed2": 62.86150247,
+        "flags": {
+          "a": false,
+          "b": false,
+          "d": false,
+          "f": false
+        },
+        "mobilization": 0.14,
+        "r12": {
+          "errAntiRnPct": -1.158784964,
+          "errAntiRnVolumePct": -2.783880574,
+          "errRnVolumePct": -0.3257442244,
+          "passed": false,
+          "tolerancePts": 1,
+          "violations": [
+            "part opposant au RN (−1.16 pt)",
+            "volume opposant au RN (−2.78 pt d’inscrits)"
+          ]
+        },
+        "residualBreakdown": {
+          "actualResidualA": 6.103384519,
+          "actualResidualB": 2.08022592,
+          "newVotersA": 1.836360436,
+          "newVotersB": 1.276114879,
+          "predictedResidualA": 3.319503946,
+          "predictedResidualB": 1.754481695,
+          "smallCandidatesA": 1.48314351,
+          "smallCandidatesB": 0.4783668162
+        },
+        "totals": {
+          "a": 40.82279998,
+          "b": 22.03870249,
+          "nonExpressed": 35.14335157
+        },
+        "variant": "ipsos_only",
+        "year": "2017"
+      },
+      "r1_1": {
+        "actual": {
+          "antiRnPct": 66.09964443,
+          "antiRnVolumePct": 43.60668055,
+          "expressed2VolumePct": 65.97112727,
+          "rnVolumePct": 22.36444672
+        },
+        "antiRnPct": 64.06428754,
+        "antiRnShare": 0.59,
+        "blankNull1": 1.995145956,
+        "expressed2": 64.63265938,
+        "flags": {
+          "a": false,
+          "b": false,
+          "d": false,
+          "f": false
+        },
+        "mobilization": 0.14,
+        "r12": {
+          "errAntiRnPct": -2.03535689,
+          "errAntiRnVolumePct": -2.2002278,
+          "errRnVolumePct": 0.8617599134,
+          "passed": false,
+          "tolerancePts": 1,
+          "violations": [
+            "part opposant au RN (−2.04 pt)",
+            "volume opposant au RN (−2.20 pt d’inscrits)"
+          ]
+        },
+        "residualBreakdown": {
+          "actualResidualA": 5.55281929,
+          "actualResidualB": 1.000397174,
+          "newVotersA": 1.836360436,
+          "newVotersB": 1.276114879,
+          "predictedResidualA": 3.35259149,
+          "predictedResidualB": 1.862157087,
+          "smallCandidatesA": 1.516231054,
+          "smallCandidatesB": 0.586042208
+        },
+        "totals": {
+          "a": 41.40645275,
+          "b": 23.22620663,
+          "nonExpressed": 33.37219466
+        },
+        "variant": "r1_1",
+        "year": "2017"
+      },
+      "r1_7_ifop_only": {
+        "actual": {
+          "antiRnPct": 66.09964443,
+          "antiRnVolumePct": 43.60668055,
+          "expressed2VolumePct": 65.97112727,
+          "rnVolumePct": 22.36444672
+        },
+        "antiRnPct": 63.30322631,
+        "antiRnShare": 0.59,
+        "blankNull1": 1.995145956,
+        "expressed2": 64.15515989,
+        "flags": {
+          "a": false,
+          "b": false,
+          "d": false,
+          "f": false
+        },
+        "mobilization": 0.14,
+        "r12": {
+          "errAntiRnPct": -2.796418127,
+          "errAntiRnVolumePct": -2.994394502,
+          "errRnVolumePct": 1.178427121,
+          "passed": false,
+          "tolerancePts": 1,
+          "violations": [
+            "part opposant au RN (−2.80 pt)",
+            "volume opposant au RN (−2.99 pt d’inscrits)",
+            "volume RN (+1.18 pt d’inscrits)"
+          ]
+        },
+        "residualBreakdown": {
+          "actualResidualA": 6.337056154,
+          "actualResidualB": 0.7833466555,
+          "newVotersA": 1.836360436,
+          "newVotersB": 1.276114879,
+          "predictedResidualA": 3.342661652,
+          "predictedResidualB": 1.961773777,
+          "smallCandidatesA": 1.506301216,
+          "smallCandidatesB": 0.6856588977
+        },
+        "totals": {
+          "a": 40.61228605,
+          "b": 23.54287384,
+          "nonExpressed": 33.84969415
+        },
+        "variant": "r1_7_ifop_only",
+        "year": "2017"
+      },
+      "r1_7_r1_1": {
+        "actual": {
+          "antiRnPct": 66.09964443,
+          "antiRnVolumePct": 43.60668055,
+          "expressed2VolumePct": 65.97112727,
+          "rnVolumePct": 22.36444672
+        },
+        "antiRnPct": 64.30904461,
+        "antiRnShare": 0.59,
+        "blankNull1": 1.995145956,
+        "expressed2": 62.74104988,
+        "flags": {
+          "a": false,
+          "b": false,
+          "d": false,
+          "f": false
+        },
+        "mobilization": 0.14,
+        "r12": {
+          "errAntiRnPct": -1.790599823,
+          "errAntiRnVolumePct": -3.258510801,
+          "errRnVolumePct": 0.0284334059,
+          "passed": false,
+          "tolerancePts": 1,
+          "violations": [
+            "part opposant au RN (−1.79 pt)",
+            "volume opposant au RN (−3.26 pt d’inscrits)"
+          ]
+        },
+        "residualBreakdown": {
+          "actualResidualA": 6.5895936,
+          "actualResidualB": 1.82969433,
+          "newVotersA": 1.836360436,
+          "newVotersB": 1.276114879,
+          "predictedResidualA": 3.331082799,
+          "predictedResidualB": 1.858127736,
+          "smallCandidatesA": 1.494722363,
+          "smallCandidatesB": 0.582012857
+        },
+        "totals": {
+          "a": 40.34816975,
+          "b": 22.39288012,
+          "nonExpressed": 35.26380417
+        },
+        "variant": "r1_7_r1_1",
+        "year": "2017"
+      }
+    },
+    "sumAddedToReferencePts": -4.966690898,
+    "totalDegradationPts": -4.835798333,
+    "year": "2017"
+  },
+  "2022": {
+    "boundC": {
+      "maxEffectPts": 11.57757548,
+      "secondRoundExpressed": 32057325,
+      "uncoveredVotes": 3711461
+    },
+    "currentEngine": {
+      "actual": {
+        "antiRnPct": 58.54711521,
+        "antiRnVolumePct": 38.4979252,
+        "expressed2VolumePct": 65.75546047,
+        "rnVolumePct": 27.25753527
+      },
+      "antiRnPct": 54.95086318,
+      "antiRnShare": 0.55,
+      "blankNull1": 1.62214247,
+      "expressed2": 65.46136974,
+      "flags": {
+        "a": true,
+        "b": true,
+        "d": true,
+        "f": true
+      },
+      "mobilization": 0.2,
+      "r12": {
+        "errAntiRnPct": -3.596252022,
+        "errAntiRnVolumePct": -2.526337471,
+        "errRnVolumePct": 2.232246742,
+        "passed": false,
+        "tolerancePts": 1,
+        "violations": [
+          "part opposant au RN (−3.60 pt)",
+          "volume opposant au RN (−2.53 pt d’inscrits)",
+          "volume RN (+2.23 pt d’inscrits)"
+        ]
+      },
+      "residualBreakdown": {
+        "actualResidualA": 8.434893897,
+        "actualResidualB": 2.550173994,
+        "newVotersA": 2.893784726,
+        "newVotersB": 2.367642049,
+        "predictedResidualA": 5.908556426,
+        "predictedResidualB": 4.782420736,
+        "smallCandidatesA": 3.0147717,
+        "smallCandidatesB": 2.414778687
+      },
+      "totals": {
+        "a": 35.97158773,
+        "b": 29.48978202,
+        "nonExpressed": 32.91648779
+      },
+      "variant": "r1_1",
+      "year": "2022"
+    },
+    "degradations": [
+      {
+        "addedToReferencePts": -0.1291355531,
+        "contributionAtCurrentPts": -0.09670471988,
+        "diagnosticOnly": false,
+        "key": "a",
+        "label": "(a) Lignes de bloc du dépôt (gauche, droite) au lieu de R1.1 par candidat",
+        "removedFromCurrentGainPts": 0.09670471988
+      },
+      {
+        "addedToReferencePts": -1.653862991,
+        "contributionAtCurrentPts": -1.581360781,
+        "diagnosticOnly": false,
+        "key": "b",
+        "label": "(b) Extrême droite hors finaliste alignée sur fidélité RN (0/96/4)",
+        "removedFromCurrentGainPts": 1.581360781
+      },
+      {
+        "addedToReferencePts": -0.3036346001,
+        "contributionAtCurrentPts": -0.2293951351,
+        "diagnosticOnly": false,
+        "key": "d",
+        "label": "(d) Nouveaux votants par défaut (a = 0,20, q = 0,55) au lieu de R1.13 (0,14 / 0,59)",
+        "removedFromCurrentGainPts": 0.2293951351
+      },
+      {
+        "addedToReferencePts": -1.072279456,
+        "contributionAtCurrentPts": -1.023425748,
+        "diagnosticOnly": true,
+        "key": "f",
+        "label": "(f) Fidélités 2027 des finalistes (95/1,5/3,5 ; 96/1/3) [diagnostic, R1.11]",
+        "removedFromCurrentGainPts": 1.023425748
+      }
+    ],
+    "r19BlocRows": {
+      "centre": {
+        "antiRn": 79,
+        "nonExpressed": 14,
+        "rn": 7
+      },
+      "droite": {
+        "antiRn": 52.5,
+        "nonExpressed": 29.5,
+        "rn": 18
+      },
+      "extreme_droite": {
+        "antiRn": 9.5,
+        "nonExpressed": 15,
+        "rn": 75.5
+      },
+      "gauche": {
+        "antiRn": 45.92133082,
+        "nonExpressed": 40.56006082,
+        "rn": 13.51860836
+      }
+    },
+    "reference": {
+      "actual": {
+        "antiRnPct": 58.54711521,
+        "antiRnVolumePct": 38.4979252,
+        "expressed2VolumePct": 65.75546047,
+        "rnVolumePct": 27.25753527
+      },
+      "antiRnPct": 57.99462646,
+      "antiRnShare": 0.59,
+      "blankNull1": 1.62214247,
+      "expressed2": 62.50780361,
+      "flags": {
+        "a": false,
+        "b": false,
+        "d": false,
+        "f": false
+      },
+      "mobilization": 0.14,
+      "r12": {
+        "errAntiRnPct": -0.5524887496,
+        "errAntiRnVolumePct": -2.246757986,
+        "errRnVolumePct": -1.000898874,
+        "passed": false,
+        "tolerancePts": 1,
+        "violations": [
+          "volume opposant au RN (−2.25 pt d’inscrits)",
+          "volume RN (−1.00 pt d’inscrits)"
+        ]
+      },
+      "residualBreakdown": {
+        "actualResidualA": 7.522816579,
+        "actualResidualB": 4.563468081,
+        "newVotersA": 2.172969258,
+        "newVotersB": 1.510029484,
+        "predictedResidualA": 5.276058593,
+        "predictedResidualB": 3.562569206,
+        "smallCandidatesA": 3.103089335,
+        "smallCandidatesB": 2.052539722
+      },
+      "totals": {
+        "a": 36.25116721,
+        "b": 26.2566364,
+        "nonExpressed": 35.87005392
+      },
+      "variant": "r1_1",
+      "year": "2022"
+    },
+    "referenceVariants": {
+      "ifop_only": {
+        "actual": {
+          "antiRnPct": 58.54711521,
+          "antiRnVolumePct": 38.4979252,
+          "expressed2VolumePct": 65.75546047,
+          "rnVolumePct": 27.25753527
+        },
+        "antiRnPct": 57.6966806,
+        "antiRnShare": 0.59,
+        "blankNull1": 1.62214247,
+        "expressed2": 62.19688851,
+        "flags": {
+          "a": false,
+          "b": false,
+          "d": false,
+          "f": false
+        },
+        "mobilization": 0.14,
+        "r12": {
+          "errAntiRnPct": -0.8504346092,
+          "errAntiRnVolumePct": -2.612385092,
+          "errRnVolumePct": -0.9461868696,
+          "passed": false,
+          "tolerancePts": 1,
+          "violations": [
+            "volume opposant au RN (−2.61 pt d’inscrits)"
+          ]
+        },
+        "residualBreakdown": {
+          "actualResidualA": 7.866339484,
+          "actualResidualB": 4.485460713,
+          "newVotersA": 2.172969258,
+          "newVotersB": 1.510029484,
+          "predictedResidualA": 5.253954393,
+          "predictedResidualB": 3.539273843,
+          "smallCandidatesA": 3.080985135,
+          "smallCandidatesB": 2.029244359
+        },
+        "totals": {
+          "a": 35.88554011,
+          "b": 26.3113484,
+          "nonExpressed": 36.18096902
+        },
+        "variant": "ifop_only",
+        "year": "2022"
+      },
+      "ipsos_only": {
+        "actual": {
+          "antiRnPct": 58.54711521,
+          "antiRnVolumePct": 38.4979252,
+          "expressed2VolumePct": 65.75546047,
+          "rnVolumePct": 27.25753527
+        },
+        "antiRnPct": 58.28962301,
+        "antiRnShare": 0.59,
+        "blankNull1": 1.62214247,
+        "expressed2": 62.81871871,
+        "flags": {
+          "a": false,
+          "b": false,
+          "d": false,
+          "f": false
+        },
+        "mobilization": 0.14,
+        "r12": {
+          "errAntiRnPct": -0.2574921978,
+          "errAntiRnVolumePct": -1.88113088,
+          "errRnVolumePct": -1.055610879,
+          "passed": false,
+          "tolerancePts": 1,
+          "violations": [
+            "volume opposant au RN (−1.88 pt d’inscrits)",
+            "volume RN (−1.06 pt d’inscrits)"
+          ]
+        },
+        "residualBreakdown": {
+          "actualResidualA": 7.179293673,
+          "actualResidualB": 4.641475448,
+          "newVotersA": 2.172969258,
+          "newVotersB": 1.510029484,
+          "predictedResidualA": 5.298162793,
+          "predictedResidualB": 3.58586457,
+          "smallCandidatesA": 3.125193535,
+          "smallCandidatesB": 2.075835085
+        },
+        "totals": {
+          "a": 36.61679432,
+          "b": 26.2019244,
+          "nonExpressed": 35.55913882
+        },
+        "variant": "ipsos_only",
+        "year": "2022"
+      },
+      "r1_1": {
+        "actual": {
+          "antiRnPct": 58.54711521,
+          "antiRnVolumePct": 38.4979252,
+          "expressed2VolumePct": 65.75546047,
+          "rnVolumePct": 27.25753527
+        },
+        "antiRnPct": 57.99462646,
+        "antiRnShare": 0.59,
+        "blankNull1": 1.62214247,
+        "expressed2": 62.50780361,
+        "flags": {
+          "a": false,
+          "b": false,
+          "d": false,
+          "f": false
+        },
+        "mobilization": 0.14,
+        "r12": {
+          "errAntiRnPct": -0.5524887496,
+          "errAntiRnVolumePct": -2.246757986,
+          "errRnVolumePct": -1.000898874,
+          "passed": false,
+          "tolerancePts": 1,
+          "violations": [
+            "volume opposant au RN (−2.25 pt d’inscrits)",
+            "volume RN (−1.00 pt d’inscrits)"
+          ]
+        },
+        "residualBreakdown": {
+          "actualResidualA": 7.522816579,
+          "actualResidualB": 4.563468081,
+          "newVotersA": 2.172969258,
+          "newVotersB": 1.510029484,
+          "predictedResidualA": 5.276058593,
+          "predictedResidualB": 3.562569206,
+          "smallCandidatesA": 3.103089335,
+          "smallCandidatesB": 2.052539722
+        },
+        "totals": {
+          "a": 36.25116721,
+          "b": 26.2566364,
+          "nonExpressed": 35.87005392
+        },
+        "variant": "r1_1",
+        "year": "2022"
+      },
+      "r1_7_ifop_only": {
+        "actual": {
+          "antiRnPct": 58.54711521,
+          "antiRnVolumePct": 38.4979252,
+          "expressed2VolumePct": 65.75546047,
+          "rnVolumePct": 27.25753527
+        },
+        "antiRnPct": 58.5143682,
+        "antiRnShare": 0.59,
+        "blankNull1": 1.62214247,
+        "expressed2": 59.68889295,
+        "flags": {
+          "a": false,
+          "b": false,
+          "d": false,
+          "f": false
+        },
+        "mobilization": 0.14,
+        "r12": {
+          "errAntiRnPct": -0.03274700371,
+          "errAntiRnVolumePct": -3.5713466,
+          "errRnVolumePct": -2.495220922,
+          "passed": false,
+          "tolerancePts": 1,
+          "violations": [
+            "volume opposant au RN (−3.57 pt d’inscrits)",
+            "volume RN (−2.50 pt d’inscrits)"
+          ]
+        },
+        "residualBreakdown": {
+          "actualResidualA": 8.903179788,
+          "actualResidualB": 6.039613564,
+          "newVotersA": 2.172969258,
+          "newVotersB": 1.510029484,
+          "predictedResidualA": 5.331833187,
+          "predictedResidualB": 3.544392642,
+          "smallCandidatesA": 3.158863929,
+          "smallCandidatesB": 2.034363158
+        },
+        "totals": {
+          "a": 34.9265786,
+          "b": 24.76231435,
+          "nonExpressed": 38.68896458
+        },
+        "variant": "r1_7_ifop_only",
+        "year": "2022"
+      },
+      "r1_7_r1_1": {
+        "actual": {
+          "antiRnPct": 58.54711521,
+          "antiRnVolumePct": 38.4979252,
+          "expressed2VolumePct": 65.75546047,
+          "rnVolumePct": 27.25753527
+        },
+        "antiRnPct": 58.39912471,
+        "antiRnShare": 0.59,
+        "blankNull1": 1.62214247,
+        "expressed2": 61.25380583,
+        "flags": {
+          "a": false,
+          "b": false,
+          "d": false,
+          "f": false
+        },
+        "mobilization": 0.14,
+        "r12": {
+          "errAntiRnPct": -0.147990497,
+          "errAntiRnVolumePct": -2.72623874,
+          "errRnVolumePct": -1.7754159,
+          "passed": false,
+          "tolerancePts": 1,
+          "violations": [
+            "volume opposant au RN (−2.73 pt d’inscrits)",
+            "volume RN (−1.78 pt d’inscrits)"
+          ]
+        },
+        "residualBreakdown": {
+          "actualResidualA": 8.04123673,
+          "actualResidualB": 5.340544506,
+          "newVotersA": 2.172969258,
+          "newVotersB": 1.510029484,
+          "predictedResidualA": 5.31499799,
+          "predictedResidualB": 3.565128606,
+          "smallCandidatesA": 3.142028732,
+          "smallCandidatesB": 2.055099122
+        },
+        "totals": {
+          "a": 35.77168646,
+          "b": 25.48211937,
+          "nonExpressed": 37.1240517
+        },
+        "variant": "r1_7_r1_1",
+        "year": "2022"
+      }
+    },
+    "sumAddedToReferencePts": -3.1589126,
+    "totalDegradationPts": -3.043763272,
+    "year": "2022"
+  }
+}

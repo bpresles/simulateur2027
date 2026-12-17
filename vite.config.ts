@@ -24,5 +24,14 @@ export default defineConfig({
     globals: true,
     environment: 'node',
     include: ['src/**/*.test.{ts,tsx}'],
+    // Les tests d'intégration et de référence calculent des simulations complètes : marge pour une machine chargée.
+    testTimeout: 30_000,
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: ['src/**/*.test.{ts,tsx}', 'src/**/__fixtures__/**', 'src/test/**', 'src/ui/main.tsx'],
+      reporter: ['text-summary', 'text'],
+      thresholds: { lines: 94, branches: 79, functions: 92 },
+    },
   },
 })

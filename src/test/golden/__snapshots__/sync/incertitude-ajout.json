@@ -1,0 +1,84 @@
+{
+  "appended": {
+    "added": [
+      {
+        "byCandidate": {
+          "attal": 56,
+          "dupont-aignan": 77,
+          "glucksmann": 55,
+          "lepen": 15,
+          "lisnard": 54,
+          "melenchon": 22,
+          "philippe": 53,
+          "retailleau": 65,
+          "roussel": 59,
+          "tondelier": 48,
+          "villepin": 60,
+          "zemmour": 23
+        },
+        "fieldworkEnd": "2027-01-02",
+        "institute": "Ifop-Fiducial",
+        "note": "Base : électeurs ayant exprimé l’intention de vote pour un candidat (hypothèse à quatre candidats de la droite et du centre, N = 1 377). Question : « Diriez-vous que vous êtes sûr(e) de votre choix ou que vous pouvez encore changer d’avis ? »",
+        "overall": 11,
+        "source": {
+          "label": "Rapport Ifop-Fiducial vague 8 (p. 9)",
+          "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf"
+        }
+      }
+    ],
+    "data": {
+      "description": "Saisies d'incertitude du choix figées au 10/12/2026 pour les tests.",
+      "entries": [
+        {
+          "byCandidate": {
+            "attal": 56,
+            "dupont-aignan": 77,
+            "glucksmann": 55,
+            "lepen": 15,
+            "lisnard": 54,
+            "melenchon": 22,
+            "philippe": 53,
+            "retailleau": 65,
+            "roussel": 59,
+            "tondelier": 48,
+            "villepin": 60,
+            "zemmour": 23
+          },
+          "fieldworkEnd": "2026-11-30",
+          "institute": "Ifop-Fiducial",
+          "note": "Base : électeurs ayant exprimé l’intention de vote pour un candidat (hypothèse à quatre candidats de la droite et du centre, N = 1 377). Question : « Diriez-vous que vous êtes sûr(e) de votre choix ou que vous pouvez encore changer d’avis ? »",
+          "overall": 35,
+          "source": {
+            "label": "Rapport Ifop-Fiducial vague 8 (p. 9)",
+            "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf"
+          }
+        },
+        {
+          "byCandidate": {
+            "attal": 56,
+            "dupont-aignan": 77,
+            "glucksmann": 55,
+            "lepen": 15,
+            "lisnard": 54,
+            "melenchon": 22,
+            "philippe": 53,
+            "retailleau": 65,
+            "roussel": 59,
+            "tondelier": 48,
+            "villepin": 60,
+            "zemmour": 23
+          },
+          "fieldworkEnd": "2027-01-02",
+          "institute": "Ifop-Fiducial",
+          "note": "Base : électeurs ayant exprimé l’intention de vote pour un candidat (hypothèse à quatre candidats de la droite et du centre, N = 1 377). Question : « Diriez-vous que vous êtes sûr(e) de votre choix ou que vous pouvez encore changer d’avis ? »",
+          "overall": 11,
+          "source": {
+            "label": "Rapport Ifop-Fiducial vague 8 (p. 9)",
+            "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf"
+          }
+        }
+      ]
+    }
+  },
+  "nothing": []
+}

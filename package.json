@@ -9,10 +9,12 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
     "lint": "eslint .",
     "typecheck": "tsc -b --noEmit",
     "sync-polls": "bun scripts/sync-polls.ts",
-    "check-notices": "bun scripts/check-notices.ts"
+    "check-notices": "bun scripts/check-notices.ts",
+    "bench": "bun scripts/bench-simulate.ts"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.3.1",
@@ -36,6 +38,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
+    "@vitest/coverage-v8": "5.0.5",
     "eslint": "^10.13.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.7",

@@ -1,0 +1,2705 @@
+<div class="max-w-full pb-8 pt-10 sm:pt-14">
+<h1 class="wide text-[2rem] font-extrabold leading-[1.05] tracking-tight sm:text-[2.75rem]">Présidentielle 2027</h1>
+<h2 class="text-[1.7rem]">Simulateur probabiliste des résultats de second tour</h2>
+<div class="mt-3 space-y-[1lh] text-[1.05rem] leading-relaxed text-ink-2">
+<p>Dans les sondages directs de second tour, une part importante des personnes interrogées n’expriment aucun choix entre les deux candidats (indécis, blanc, nul ou abstention), ce qui fragilise leur lecture directe.</p>
+<p>Ce simulateur reconstruit le second tour de 2027 selon une méthode sobre et testable :</p>
+<ul class="list-disc space-y-1 pl-5">
+<li>
+<strong>1er tour pondéré</strong> : dernier sondage de chaque institut pondéré par sa fraîcheur (demi-vie de 14 jours) et sa taille d’échantillon (plafonnée à 2 000), avec l’option de projection d’offre par paires propres intra-institut (activée par défaut) et aucune correction déterministe fondée sur 2017–2022.</li>
+<li>
+<strong>Alliances testées uniquement</strong> : seules les configurations effectivement posées aux sondés par au moins un institut sont proposées.</li>
+<li>
+<strong>2nd tour en flux bruts (% des inscrits)</strong> : interpolation logit directe entre deux repères mesurés — présidentielle 2022 (0 %) et législatives 2024 (100 %) — sur les 4 types de duels face au RN, curseur dédié et analyse de sensibilité pour le report gauche hors LFI → Mélenchon (non mesuré en présidentielle), présidentielles 2007–2012 pour les duels hors RN, option activable pour les déclarations 2027 corrigées en logit, et option d’écart entre-deux-tours (activée par défaut sur la moyenne 2017–2022 des derniers sondages avant le 2nd tour vs résultat réel, désactivable ou réglable sur 2022 ou 2017).</li>
+<li>
+<strong>Projection temporelle (option activée par défaut)</strong> : projection vers avril 2027 centrée sur le vote utile par bloc (réglable dans les réglages avancés ; amortissement et tendance récente désactivés par défaut à 0 %), avec bascule en un clic vers la photographie actuelle (« Aujourd’hui »).</li>
+<li>
+<strong>Incertitude explicite</strong> : 2 000 simulations Monte-Carlo propageant la volatilité historique des campagnes (1995–2022), l’incertitude des reports (dont la plage gauche hors LFI → Mélenchon) et, en option activée par défaut (hors alliance forcée), l’incertitude sur les candidatures au centre et à droite.</li>
+</ul>
+<p>À cet horizon, les rapports de force évoluent encore fortement : cet outil permet d’explorer des scénarios et leurs marges d’incertitude, pas de prédire l’issue de 2027. <a href="/methodologie" class="link">Voir la méthodologie et la validation historique</a>
+</p>
+</div>
+</div>
+<section aria-labelledby="scenario-title" class="rounded-xl bg-surface shadow-[var(--ballot-shadow)]">
+<details class="group">
+<summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-4 hover:bg-sunken/50 [&amp;::-webkit-details-marker]:hidden">
+<h2 id="scenario-title" class="text-lg font-semibold tracking-tight">Paramètres de la simulation<span class="ml-2 rounded-full bg-ballpoint-soft px-2.5 py-0.5 text-xs font-medium text-ballpoint">Projection avril 2027</span>
+</h2>
+<svg viewBox="0 0 16 16" aria-hidden="true" class="h-4 w-4 shrink-0 text-ink-3 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="m4 6 4 4 4-4">
+</path>
+</svg>
+</summary>
+<div class="grid gap-6 px-5 pb-5 pt-1 md:grid-cols-[auto_1fr] md:gap-x-10">
+<div>
+<p class="mb-2 text-lg font-medium text-ink-2">Sondages de 1er tour</p>
+<p class="max-w-[26rem] text-sm text-ink-3">Édouard Philippe et Gabriel Attal tous deux candidats, Raphaël Glucksmann pour le PS. (moyenne pondérée de 8 instituts, dont 1 projeté)</p>
+<fieldset class="mt-4">
+<legend class="text-[0.95rem] font-medium text-ink">Sondages retenus</legend>
+<p class="mt-0.5 text-sm text-ink-3">Un seul coché : sondage seul ; deux ou plus : moyenne pondérée</p>
+<div class="mt-2 space-y-1.5">
+<div class="flex items-start gap-2">
+<div class="flex items-start gap-2.5">
+<input id="poll-harris-interactive-toluna-20261203" class="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-ballpoint disabled:cursor-not-allowed" type="checkbox" checked="">
+<label for="poll-harris-interactive-toluna-20261203" class="select-none leading-tight cursor-pointer">
+<span class="text-[0.95rem] font-medium text-ink">Harris Interactive (Toluna)</span>
+<span class="ml-1.5 text-sm text-ink-3">02-03/12/2026 · poids 19 %</span>
+</label>
+</div>
+<span class="mt-0.5 flex shrink-0 items-center gap-2">
+<a href="https://tolunacorporate.com/fr/intentions-de-vote-a-lelection-presidentielle-2027-vague-11/" target="_blank" rel="noreferrer" title="Synthèse de l’institut" aria-label="Synthèse de l’institut : sondage Harris Interactive (Toluna) (nouvel onglet)" class="rounded text-ink-3 transition-colors hover:text-ballpoint">
+<svg viewBox="0 0 16 16" aria-hidden="true" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M9.5 2.5h4v4M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3">
+</path>
+</svg>
+</a>
+<a href="https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf" target="_blank" rel="noreferrer" title="Notice déposée à la Commission des sondages" aria-label="Note technique du sondage Harris Interactive (Toluna), Commission des sondages (nouvel onglet)" class="link text-xs">note technique</a>
+</span>
+</div>
+<div class="flex items-start gap-2">
+<div class="flex items-start gap-2.5">
+<input id="poll-odoxa-20261203" class="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-ballpoint disabled:cursor-not-allowed" type="checkbox" checked="">
+<label for="poll-odoxa-20261203" class="select-none leading-tight cursor-pointer">
+<span class="text-[0.95rem] font-medium text-ink">Odoxa</span>
+<span class="ml-1.5 text-sm text-ink-3">02-03/12/2026 · poids 14 % · projeté +Attal, +Retailleau</span>
+</label>
+</div>
+<span class="mt-0.5 flex shrink-0 items-center gap-2">
+<a href="https://www.odoxa.fr/sondage/la-transmission-un-sujet-cle-pour-les-francais-mais-aussi-pour-les-candidats-a-la-presidentielle/" target="_blank" rel="noreferrer" title="Synthèse de l’institut" aria-label="Synthèse de l’institut : sondage Odoxa (nouvel onglet)" class="rounded text-ink-3 transition-colors hover:text-ballpoint">
+<svg viewBox="0 0 16 16" aria-hidden="true" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M9.5 2.5h4v4M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3">
+</path>
+</svg>
+</a>
+</span>
+</div>
+<div class="flex items-start gap-2">
+<div class="flex items-start gap-2.5">
+<input id="poll-ipsos-bva-20261203" class="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-ballpoint disabled:cursor-not-allowed" type="checkbox" checked="">
+<label for="poll-ipsos-bva-20261203" class="select-none leading-tight cursor-pointer">
+<span class="text-[0.95rem] font-medium text-ink">Ipsos BVA</span>
+<span class="ml-1.5 text-sm text-ink-3">26/11-03/12/2026 · poids 19 %</span>
+</label>
+</div>
+<span class="mt-0.5 flex shrink-0 items-center gap-2">
+<a href="https://www.commission-des-sondages.fr/files/notices/2026/decembre/10415-pres-enquete-electorale-v4-ipsos-bva-6-decembre.pdf" target="_blank" rel="noreferrer" title="Notice déposée à la Commission des sondages" aria-label="Note technique du sondage Ipsos BVA, Commission des sondages (nouvel onglet)" class="link text-xs">note technique</a>
+</span>
+</div>
+<div class="flex items-start gap-2">
+<div class="flex items-start gap-2.5">
+<input id="poll-ifop-fiducial-20261130" class="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-ballpoint disabled:cursor-not-allowed" type="checkbox" checked="">
+<label for="poll-ifop-fiducial-20261130" class="select-none leading-tight cursor-pointer">
+<span class="text-[0.95rem] font-medium text-ink">Ifop-Fiducial</span>
+<span class="ml-1.5 text-sm text-ink-3">27-30/11/2026 · poids 15 %</span>
+</label>
+</div>
+<span class="mt-0.5 flex shrink-0 items-center gap-2">
+<a href="https://www.ifopgroup.com/article/barometre-de-lelection-presidentielle-vague-8-2" target="_blank" rel="noreferrer" title="Synthèse de l’institut" aria-label="Synthèse de l’institut : sondage Ifop-Fiducial (nouvel onglet)" class="rounded text-ink-3 transition-colors hover:text-ballpoint">
+<svg viewBox="0 0 16 16" aria-hidden="true" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M9.5 2.5h4v4M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3">
+</path>
+</svg>
+</a>
+<a href="https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf" target="_blank" rel="noreferrer" title="Notice déposée à la Commission des sondages" aria-label="Note technique du sondage Ifop-Fiducial, Commission des sondages (nouvel onglet)" class="link text-xs">note technique</a>
+</span>
+</div>
+<div class="flex items-start gap-2">
+<div class="flex items-start gap-2.5">
+<input id="poll-opinionway-20261126" class="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-ballpoint disabled:cursor-not-allowed" type="checkbox" checked="">
+<label for="poll-opinionway-20261126" class="select-none leading-tight cursor-pointer">
+<span class="text-[0.95rem] font-medium text-ink">OpinionWay</span>
+<span class="ml-1.5 text-sm text-ink-3">25-26/11/2026 · poids 9 %</span>
+</label>
+</div>
+<span class="mt-0.5 flex shrink-0 items-center gap-2">
+<a href="https://www.opinion-way.com/fr/publications/les-intentions-de-vote-a-lelection-presidentielle-de-2027-5-2026-24860/" target="_blank" rel="noreferrer" title="Synthèse de l’institut" aria-label="Synthèse de l’institut : sondage OpinionWay (nouvel onglet)" class="rounded text-ink-3 transition-colors hover:text-ballpoint">
+<svg viewBox="0 0 16 16" aria-hidden="true" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M9.5 2.5h4v4M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3">
+</path>
+</svg>
+</a>
+<a href="https://www.commission-des-sondages.fr/files/notices/2026/decembre/10406-pres-barometre-de-l-election-vague-1-opinionway-2-decembre.pdf" target="_blank" rel="noreferrer" title="Notice déposée à la Commission des sondages" aria-label="Note technique du sondage OpinionWay, Commission des sondages (nouvel onglet)" class="link text-xs">note technique</a>
+</span>
+</div>
+<div class="flex items-start gap-2">
+<div class="flex items-start gap-2.5">
+<input id="poll-cluster17-20261126" class="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-ballpoint disabled:cursor-not-allowed" type="checkbox" checked="">
+<label for="poll-cluster17-20261126" class="select-none leading-tight cursor-pointer">
+<span class="text-[0.95rem] font-medium text-ink">Cluster17</span>
+<span class="ml-1.5 text-sm text-ink-3">24-26/11/2026 · poids 12 %</span>
+</label>
+</div>
+<span class="mt-0.5 flex shrink-0 items-center gap-2">
+<a href="https://cluster17.com/sondage-exclusif-pour-politico-presidentielle-2027-david-lisnard-se-place-en-troisieme-homme-devant-edouard-philippe/" target="_blank" rel="noreferrer" title="Synthèse de l’institut" aria-label="Synthèse de l’institut : sondage Cluster17 (nouvel onglet)" class="rounded text-ink-3 transition-colors hover:text-ballpoint">
+<svg viewBox="0 0 16 16" aria-hidden="true" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M9.5 2.5h4v4M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3">
+</path>
+</svg>
+</a>
+<a href="https://www.commission-des-sondages.fr/files/notices/2026/novembre/10404-pres-iv-cluster17-politico-30-novembre.pdf" target="_blank" rel="noreferrer" title="Notice déposée à la Commission des sondages" aria-label="Note technique du sondage Cluster17, Commission des sondages (nouvel onglet)" class="link text-xs">note technique</a>
+</span>
+</div>
+<div class="flex items-start gap-2">
+<div class="flex items-start gap-2.5">
+<input id="poll-yougov-20261117" class="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-ballpoint disabled:cursor-not-allowed" type="checkbox" checked="">
+<label for="poll-yougov-20261117" class="select-none leading-tight cursor-pointer">
+<span class="text-[0.95rem] font-medium text-ink">YouGov</span>
+<span class="ml-1.5 text-sm text-ink-3">12-17/11/2026 · poids 6 %</span>
+</label>
+</div>
+<span class="mt-0.5 flex shrink-0 items-center gap-2">
+<a href="http://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf" target="_blank" rel="noreferrer" title="Notice déposée à la Commission des sondages" aria-label="Note technique du sondage YouGov, Commission des sondages (nouvel onglet)" class="link text-xs">note technique</a>
+</span>
+</div>
+<div class="flex items-start gap-2">
+<div class="flex items-start gap-2.5">
+<input id="poll-elabe-20261113" class="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-ballpoint disabled:cursor-not-allowed" type="checkbox" checked="">
+<label for="poll-elabe-20261113" class="select-none leading-tight cursor-pointer">
+<span class="text-[0.95rem] font-medium text-ink">Elabe</span>
+<span class="ml-1.5 text-sm text-ink-3">12-13/11/2026 · poids 6 %</span>
+</label>
+</div>
+<span class="mt-0.5 flex shrink-0 items-center gap-2">
+<a href="https://elabe.fr/presidentielle-2027-novembre/" target="_blank" rel="noreferrer" title="Synthèse de l’institut" aria-label="Synthèse de l’institut : sondage Elabe (nouvel onglet)" class="rounded text-ink-3 transition-colors hover:text-ballpoint">
+<svg viewBox="0 0 16 16" aria-hidden="true" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M9.5 2.5h4v4M13.5 2.5 7 9M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3">
+</path>
+</svg>
+</a>
+<a href="https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf" target="_blank" rel="noreferrer" title="Notice déposée à la Commission des sondages" aria-label="Note technique du sondage Elabe, Commission des sondages (nouvel onglet)" class="link text-xs">note technique</a>
+</span>
+</div>
+</div>
+</fieldset>
+</div>
+<fieldset class="md:col-start-2 md:row-start-1">
+<legend class="mb-2 text-lg font-medium text-ink-2">Hypothèses du modèle</legend>
+<div class="space-y-5">
+<div class="rounded-lg border border-rule bg-paper/60 p-3.5">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<p class="text-[0.95rem] font-medium text-ink">Horizon temporel</p>
+<div dir="ltr" role="radiogroup" aria-label="Horizon temporel" class="inline-flex rounded-lg bg-sunken p-1 data-[disabled]:opacity-50" tabindex="0" style="outline: none;">
+<button type="button" data-state="off" role="radio" aria-checked="false" class="rounded-md px-3 py-1.5 text-sm font-medium text-ink-2 transition-colors hover:text-ink disabled:cursor-not-allowed data-[state=on]:bg-surface data-[state=on]:text-ink data-[state=on]:shadow-sm" tabindex="-1" data-radix-collection-item="">Aujourd’hui</button>
+<button type="button" data-state="on" role="radio" aria-checked="true" class="rounded-md px-3 py-1.5 text-sm font-medium text-ink-2 transition-colors hover:text-ink disabled:cursor-not-allowed data-[state=on]:bg-surface data-[state=on]:text-ink data-[state=on]:shadow-sm" tabindex="-1" data-radix-collection-item="">Projection avril 2027</button>
+</div>
+</div>
+<p class="mt-1.5 text-xs text-ink-3">Projette le vote utile par bloc d’ici au 1er tour (J−129) : 4 blocs séparés.</p>
+<button type="button" class="link mt-2 block text-xs">Régler finement le vote utile par bloc et la projection (réglages avancés)</button>
+</div>
+<div class="flex items-start gap-3 ">
+<button type="button" role="switch" aria-checked="true" data-state="checked" value="on" id="offer-projection" class="relative mt-0.5 h-5 w-9 shrink-0 rounded-full bg-rule transition-colors data-[state=checked]:bg-ballpoint disabled:cursor-not-allowed">
+<span data-state="checked" class="block h-4 w-4 translate-x-0.5 rounded-full bg-surface shadow transition-transform data-[state=checked]:translate-x-[18px]">
+</span>
+</button>
+<label for="offer-projection" class="select-none leading-tight cursor-pointer">
+<span class="block text-[0.95rem] font-medium text-ink">Projeter les sondages à offre proche (paires propres)</span>
+<span class="mt-0.5 block text-sm text-ink-3">Intègre les instituts qui ne testent pas un candidat (ex. Attal dans Odoxa ou Cluster17) en appliquant 100 % des transferts mesurés sur paires exactes intra-institut.</span>
+</label>
+</div>
+<div class="flex items-start gap-3 ">
+<button type="button" role="switch" aria-checked="true" data-state="checked" value="on" id="candidacy-uncertainty" class="relative mt-0.5 h-5 w-9 shrink-0 rounded-full bg-rule transition-colors data-[state=checked]:bg-ballpoint disabled:cursor-not-allowed">
+<span data-state="checked" class="block h-4 w-4 translate-x-0.5 rounded-full bg-surface shadow transition-transform data-[state=checked]:translate-x-[18px]">
+</span>
+</button>
+<label for="candidacy-uncertainty" class="select-none leading-tight cursor-pointer">
+<span class="block text-[0.95rem] font-medium text-ink">Intégrer l’incertitude des candidatures (Monte-Carlo)</span>
+<span class="mt-0.5 block text-sm text-ink-3">Tire à chaque simulation parmi 5 offres testées au centre et à droite (Philippe + Lisnard 40 %, Philippe seul 30 %, Philippe + Attal 15 %, Attal seul 10 %, Lagarde seule 5 %).</span>
+</label>
+</div>
+<div class="space-y-4 rounded-lg border border-rule bg-paper/60 p-3.5">
+<div class="space-y-2">
+<p class="text-[0.95rem] font-medium text-ink">Source des reports de voix (duels face au RN)</p>
+<div aria-disabled="false" class="space-y-2">
+<div dir="ltr" role="radiogroup" aria-label="Source des reports au second tour" class="inline-flex rounded-lg bg-sunken p-1 data-[disabled]:opacity-50" tabindex="0" style="outline: none;">
+<button type="button" data-state="on" role="radio" aria-checked="true" title="Défaut : interpolation logit entre présidentielle 2022 (0 %) et législatives 2024 (100 %)" class="rounded-md px-3 py-1.5 text-sm font-medium text-ink-2 transition-colors hover:text-ink disabled:cursor-not-allowed data-[state=on]:bg-surface data-[state=on]:text-ink data-[state=on]:shadow-sm" tabindex="-1" data-radix-collection-item="">Base historique</button>
+<button type="button" data-state="off" role="radio" aria-checked="false" title="Moyenne pondérée entre base historique et déclarations 2027 corrigées en logit" class="rounded-md px-3 py-1.5 text-sm font-medium text-ink-2 transition-colors hover:text-ink disabled:cursor-not-allowed data-[state=on]:bg-surface data-[state=on]:text-ink data-[state=on]:shadow-sm" tabindex="-1" data-radix-collection-item="">Mélange hist. / 2027</button>
+<button type="button" data-state="off" role="radio" aria-checked="false" title="Option : reports déclarés Harris/Odoxa 2026 corrigés en logit (désactive le front républicain 2022 ↔ 2024)" class="rounded-md px-3 py-1.5 text-sm font-medium text-ink-2 transition-colors hover:text-ink disabled:cursor-not-allowed data-[state=on]:bg-surface data-[state=on]:text-ink data-[state=on]:shadow-sm" tabindex="-1" data-radix-collection-item="">Déclarations 2027</button>
+</div>
+<p class="text-xs text-ink-3">Interpolation logit linéaire par morceaux sur 3 ancres mesurées : présidentielle 2022 (0 %), présidentielle 2017 (55 %) et législatives 2024 (Ipsos-Talan par paire exacte de finalistes, 100 %), réglée ci-dessous.</p>
+</div>
+</div>
+<div class="space-y-3 border-t border-rule/80 pt-3">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<p class="text-[0.95rem] font-medium text-ink">Front républicain par électorat qui se reporte (2022 ↔ 2024)</p>
+</div>
+<p class="text-xs text-ink-3">Chaque curseur règle la tenue du barrage anti-RN des électeurs éliminés de ce camp sur 3 ancres mesurées : 0 % = présidentielle 2022, 55 % = présidentielle 2017, 100 % = législatives 2024.</p>
+<div aria-disabled="false" class="space-y-3">
+<div role="group" aria-label="Préréglages du front républicain" class="flex flex-wrap gap-1.5">
+<button type="button" title="0 % : niveau des enquêtes « jour du vote » de la présidentielle 2022" aria-pressed="false" class="rounded-md px-2.5 py-1 text-xs font-medium transition-colors disabled:cursor-not-allowed bg-surface text-ink-2 ring-1 ring-rule hover:bg-sunken hover:text-ink">Présidentielle 2022</button>
+<button type="button" title="50 % : position intermédiaire entre présidentielle 2022 (0 %), présidentielle 2017 (55 %) et législatives 2024 (100 %)" aria-pressed="false" class="rounded-md px-2.5 py-1 text-xs font-medium transition-colors disabled:cursor-not-allowed bg-surface text-ink-2 ring-1 ring-rule hover:bg-sunken hover:text-ink">Mi-chemin</button>
+<button type="button" title="100 % : enquête Ipsos-Talan des législatives 2024 par paire exacte de finalistes (défaut)" aria-pressed="true" class="rounded-md px-2.5 py-1 text-xs font-medium transition-colors disabled:cursor-not-allowed bg-ballpoint text-surface shadow-xs">Législatives 2024</button>
+<button type="button" title="50 % à l’affichage ; dans Monte-Carlo, position tirée uniformément sur l’étendue des 3 ancres (2022, 2017 à 55 %, 2024), commune aux 3 électorats" aria-pressed="false" class="rounded-md px-2.5 py-1 text-xs font-medium transition-colors disabled:cursor-not-allowed bg-surface text-ink-2 ring-1 ring-rule hover:bg-sunken hover:text-ink">Incertain</button>
+</div>
+<div class="rounded-md bg-surface px-3 py-2 text-xs shadow-xs">
+<div class="mb-1.5 flex items-center justify-between gap-2">
+<span class="font-semibold text-ink">Position globale (2022 → 2024)</span>
+<span class="num font-medium text-ink">100 %</span>
+</div>
+<span dir="ltr" data-orientation="horizontal" aria-disabled="false" class="relative flex h-5 w-full touch-none select-none items-center data-[disabled]:opacity-40" style="--radix-slider-thumb-transform: translateX(-50%);">
+<span data-orientation="horizontal" class="relative h-1 grow rounded-full bg-rule">
+<span data-orientation="horizontal" class="absolute h-full rounded-full bg-ballpoint" style="left: 0%; right: 0%;">
+</span>
+</span>
+<span style="transform: var(--radix-slider-thumb-transform); position: absolute; left: calc(100% + 0px);">
+<span role="slider" aria-label="Intensité globale du front républicain" aria-valuemin="0" aria-valuemax="100" aria-orientation="horizontal" data-orientation="horizontal" tabindex="0" class="block h-4 w-4 rounded-full border-2 border-ballpoint bg-surface shadow" style="" data-radix-collection-item="" aria-valuenow="100">
+</span>
+</span>
+</span>
+</div>
+<div class="grid gap-2 sm:grid-cols-3">
+<div class="rounded-md bg-surface px-2.5 py-2 text-xs shadow-xs ring-1 ring-ballpoint/45">
+<div class="mb-1 flex items-baseline justify-between gap-1">
+<span class="font-medium leading-snug text-ink">Électeurs de gauche (hors LFI)</span>
+<span class="num shrink-0 font-semibold text-ink">100 %</span>
+</div>
+<span dir="ltr" data-orientation="horizontal" aria-disabled="false" class="relative flex h-5 w-full touch-none select-none items-center data-[disabled]:opacity-40" style="--radix-slider-thumb-transform: translateX(-50%);">
+<span data-orientation="horizontal" class="relative h-1 grow rounded-full bg-rule">
+<span data-orientation="horizontal" class="absolute h-full rounded-full bg-ballpoint" style="left: 0%; right: 0%;">
+</span>
+</span>
+<span style="transform: var(--radix-slider-thumb-transform); position: absolute; left: calc(100% + 0px);">
+<span role="slider" aria-label="Front républicain : Électeurs de gauche (hors LFI)" aria-valuemin="0" aria-valuemax="100" aria-orientation="horizontal" data-orientation="horizontal" tabindex="0" class="block h-4 w-4 rounded-full border-2 border-ballpoint bg-surface shadow" style="" data-radix-collection-item="" aria-valuenow="100">
+</span>
+</span>
+</span>
+<span class="mt-1 block truncate text-[0.7rem] font-medium text-ballpoint" title="→ 72 % Mélenchon · 3 % RN">→ 72 % Mélenchon · 3 % RN</span>
+</div>
+<div class="rounded-md bg-surface px-2.5 py-2 text-xs shadow-xs ring-1 ring-ballpoint/45">
+<div class="mb-1 flex items-baseline justify-between gap-1">
+<span class="font-medium leading-snug text-ink">Électeurs du centre</span>
+<span class="num shrink-0 font-semibold text-ink">100 %</span>
+</div>
+<span dir="ltr" data-orientation="horizontal" aria-disabled="false" class="relative flex h-5 w-full touch-none select-none items-center data-[disabled]:opacity-40" style="--radix-slider-thumb-transform: translateX(-50%);">
+<span data-orientation="horizontal" class="relative h-1 grow rounded-full bg-rule">
+<span data-orientation="horizontal" class="absolute h-full rounded-full bg-ballpoint" style="left: 0%; right: 0%;">
+</span>
+</span>
+<span style="transform: var(--radix-slider-thumb-transform); position: absolute; left: calc(100% + 0px);">
+<span role="slider" aria-label="Front républicain : Électeurs du centre" aria-valuemin="0" aria-valuemax="100" aria-orientation="horizontal" data-orientation="horizontal" tabindex="0" class="block h-4 w-4 rounded-full border-2 border-ballpoint bg-surface shadow" style="" data-radix-collection-item="" aria-valuenow="100">
+</span>
+</span>
+</span>
+<span class="mt-1 block truncate text-[0.7rem] font-medium text-ballpoint" title="→ 43 % Mélenchon · 19 % RN">→ 43 % Mélenchon · 19 % RN</span>
+</div>
+<div class="rounded-md bg-surface px-2.5 py-2 text-xs shadow-xs ring-1 ring-ballpoint/45">
+<div class="mb-1 flex items-baseline justify-between gap-1">
+<span class="font-medium leading-snug text-ink">Électeurs de droite</span>
+<span class="num shrink-0 font-semibold text-ink">100 %</span>
+</div>
+<span dir="ltr" data-orientation="horizontal" aria-disabled="false" class="relative flex h-5 w-full touch-none select-none items-center data-[disabled]:opacity-40" style="--radix-slider-thumb-transform: translateX(-50%);">
+<span data-orientation="horizontal" class="relative h-1 grow rounded-full bg-rule">
+<span data-orientation="horizontal" class="absolute h-full rounded-full bg-ballpoint" style="left: 0%; right: 0%;">
+</span>
+</span>
+<span style="transform: var(--radix-slider-thumb-transform); position: absolute; left: calc(100% + 0px);">
+<span role="slider" aria-label="Front républicain : Électeurs de droite" aria-valuemin="0" aria-valuemax="100" aria-orientation="horizontal" data-orientation="horizontal" tabindex="0" class="block h-4 w-4 rounded-full border-2 border-ballpoint bg-surface shadow" style="" data-radix-collection-item="" aria-valuenow="100">
+</span>
+</span>
+</span>
+<span class="mt-1 block truncate text-[0.7rem] font-medium text-ballpoint" title="→ 26 % Mélenchon · 38 % RN">→ 26 % Mélenchon · 38 % RN</span>
+</div>
+</div>
+<p class="text-[0.72rem] leading-snug text-ink-3">Sur un duel LFI – RN, <strong>Électeurs de gauche (hors LFI)</strong> pilote les reports de Glucksmann, Tondelier et Roussel (100 % = 72 % repère NFP 2024, 55 % = 56,6 % repère Prés. 2017, 0 % = 45,9 % niveau Prés. 2022 ; incertitude tirée dans Monte-Carlo sur <span class="num font-medium">35–75 %</span>).</p>
+</div>
+</div>
+<div class="border-t border-rule/80 pt-2.5">
+<button type="button" class="link block text-xs">Ajuster les reports, les plages d’incertitude, la fidélité et la participation</button>
+</div>
+</div>
+<div class="space-y-3 rounded-lg border border-rule bg-paper/60 p-3.5">
+<div class="flex items-start gap-3 ">
+<button type="button" role="switch" aria-checked="true" data-state="checked" value="on" id="scenario-between-rounds-bias" class="relative mt-0.5 h-5 w-9 shrink-0 rounded-full bg-rule transition-colors data-[state=checked]:bg-ballpoint disabled:cursor-not-allowed">
+<span data-state="checked" class="block h-4 w-4 translate-x-0.5 rounded-full bg-surface shadow transition-transform data-[state=checked]:translate-x-[18px]">
+</span>
+</button>
+<label for="scenario-between-rounds-bias" class="select-none leading-tight cursor-pointer">
+<span class="block text-[0.95rem] font-medium text-ink">Tenir compte des écarts entre les derniers sondages avant le 2nd tour et les résultats réels</span>
+<span class="mt-0.5 block text-sm text-ink-3">Applique la moyenne des écarts 2017 et 2022 (+2,9 pts : moyenne de +2,3 pts en 2022 et +3,4 pts en 2017) en faveur de l’adversaire du RN sur les duels face au RN (score central et Monte-Carlo).</span>
+</label>
+</div>
+<div class="space-y-2 pl-12">
+<div class="flex flex-wrap items-center gap-2">
+<span class="text-xs font-medium text-ink-2">Scrutin de référence :</span>
+<div dir="ltr" role="radiogroup" aria-label="Scrutin de référence pour l’écart entre-deux-tours" class="inline-flex rounded-lg bg-sunken p-1 data-[disabled]:opacity-50" tabindex="0" style="outline: none;">
+<button type="button" data-state="on" role="radio" aria-checked="true" title="Moyenne des écarts « derniers » 2022 (+2,3 pts) et 2017 (+3,4 pts)" class="rounded-md px-3 py-1.5 text-sm font-medium text-ink-2 transition-colors hover:text-ink disabled:cursor-not-allowed data-[state=on]:bg-surface data-[state=on]:text-ink data-[state=on]:shadow-sm" tabindex="-1" data-radix-collection-item="">Moy. 2017–2022 (+2,9 pts)</button>
+<button type="button" data-state="off" role="radio" aria-checked="false" title="Derniers sondages du 22/04/2022 : 56,2 % vs 58,55 %" class="rounded-md px-3 py-1.5 text-sm font-medium text-ink-2 transition-colors hover:text-ink disabled:cursor-not-allowed data-[state=on]:bg-surface data-[state=on]:text-ink data-[state=on]:shadow-sm" tabindex="-1" data-radix-collection-item="">2022 (+2,3 pts)</button>
+<button type="button" data-state="off" role="radio" aria-checked="false" title="Derniers sondages du 05/05/2017 : 62,7 % vs 66,10 %" class="rounded-md px-3 py-1.5 text-sm font-medium text-ink-2 transition-colors hover:text-ink disabled:cursor-not-allowed data-[state=on]:bg-surface data-[state=on]:text-ink data-[state=on]:shadow-sm" tabindex="-1" data-radix-collection-item="">2017 (+3,4 pts)</button>
+</div>
+</div>
+<p class="text-xs text-ink-3">Attention : en base historique, les matrices de reports proviennent déjà d’enquêtes « jour du vote » (et non des sondages directs T2) ; activer ce décalage peut donc introduire un double compte.</p>
+</div>
+</div>
+</div>
+</fieldset>
+<details class="group/alliances rounded-lg border border-rule md:col-span-2">
+<summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg px-4 py-3 hover:bg-sunken/50 [&amp;::-webkit-details-marker]:hidden">
+<span class="text-lg font-medium text-ink-2">Alliances testées par les sondeurs</span>
+<svg viewBox="0 0 16 16" aria-hidden="true" class="h-4 w-4 shrink-0 text-ink-3 transition-transform group-open/alliances:rotate-180" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+<path d="m4 6 4 4 4-4">
+</path>
+</svg>
+</summary>
+<fieldset class="px-4 pb-4 pt-2">
+<legend class="sr-only">Alliances testées par les sondeurs</legend>
+<div class="grid gap-x-8 gap-y-3 sm:grid-cols-2">
+<div class="flex items-start gap-3 ">
+<button type="button" role="switch" aria-checked="false" data-state="unchecked" value="on" id="alliance-attal-philippe" class="relative mt-0.5 h-5 w-9 shrink-0 rounded-full bg-rule transition-colors data-[state=checked]:bg-ballpoint disabled:cursor-not-allowed">
+<span data-state="unchecked" class="block h-4 w-4 translate-x-0.5 rounded-full bg-surface shadow transition-transform data-[state=checked]:translate-x-[18px]">
+</span>
+</button>
+<label for="alliance-attal-philippe" class="select-none leading-tight cursor-pointer">
+<span class="block text-[0.95rem] font-medium text-ink">
+<span class="inline-flex items-center gap-2">
+<span class="inline-flex gap-1" aria-hidden="true">
+<span style="--c: #2492c4; --c-dark: #2197c9;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+<span style="--c: #d98f1f; --c-dark: #c4862a;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+</span>Attal rejoint Philippe</span>
+</span>
+</label>
+</div>
+<div class="flex items-start gap-3 ">
+<button type="button" role="switch" aria-checked="false" data-state="unchecked" value="on" id="alliance-philippe-attal" class="relative mt-0.5 h-5 w-9 shrink-0 rounded-full bg-rule transition-colors data-[state=checked]:bg-ballpoint disabled:cursor-not-allowed">
+<span data-state="unchecked" class="block h-4 w-4 translate-x-0.5 rounded-full bg-surface shadow transition-transform data-[state=checked]:translate-x-[18px]">
+</span>
+</button>
+<label for="alliance-philippe-attal" class="select-none leading-tight cursor-pointer">
+<span class="block text-[0.95rem] font-medium text-ink">
+<span class="inline-flex items-center gap-2">
+<span class="inline-flex gap-1" aria-hidden="true">
+<span style="--c: #d98f1f; --c-dark: #c4862a;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+<span style="--c: #2492c4; --c-dark: #2197c9;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+</span>Philippe rejoint Attal</span>
+</span>
+</label>
+</div>
+<div class="flex items-start gap-3 ">
+<button type="button" role="switch" aria-checked="false" data-state="unchecked" value="on" id="alliance-retailleau-philippe" class="relative mt-0.5 h-5 w-9 shrink-0 rounded-full bg-rule transition-colors data-[state=checked]:bg-ballpoint disabled:cursor-not-allowed">
+<span data-state="unchecked" class="block h-4 w-4 translate-x-0.5 rounded-full bg-surface shadow transition-transform data-[state=checked]:translate-x-[18px]">
+</span>
+</button>
+<label for="alliance-retailleau-philippe" class="select-none leading-tight cursor-pointer">
+<span class="block text-[0.95rem] font-medium text-ink">
+<span class="inline-flex items-center gap-2">
+<span class="inline-flex gap-1" aria-hidden="true">
+<span style="--c: #2492c4; --c-dark: #2197c9;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+<span style="--c: #2f5fb3; --c-dark: #4a78d0;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+</span>Retailleau rejoint Philippe</span>
+</span>
+<span class="mt-0.5 block text-sm text-ink-3">Active aussi « Attal rejoint Philippe » : seule combinaison testée</span>
+</label>
+</div>
+<div class="flex items-start gap-3 ">
+<button type="button" role="switch" aria-checked="false" data-state="unchecked" value="on" id="alliance-retailleau-attal" class="relative mt-0.5 h-5 w-9 shrink-0 rounded-full bg-rule transition-colors data-[state=checked]:bg-ballpoint disabled:cursor-not-allowed">
+<span data-state="unchecked" class="block h-4 w-4 translate-x-0.5 rounded-full bg-surface shadow transition-transform data-[state=checked]:translate-x-[18px]">
+</span>
+</button>
+<label for="alliance-retailleau-attal" class="select-none leading-tight cursor-pointer">
+<span class="block text-[0.95rem] font-medium text-ink">
+<span class="inline-flex items-center gap-2">
+<span class="inline-flex gap-1" aria-hidden="true">
+<span style="--c: #d98f1f; --c-dark: #c4862a;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+<span style="--c: #2f5fb3; --c-dark: #4a78d0;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+</span>Retailleau rejoint Attal</span>
+</span>
+<span class="mt-0.5 block text-sm text-ink-3">Active aussi « Philippe rejoint Attal » : seule combinaison testée</span>
+</label>
+</div>
+<div class="flex items-start gap-3 ">
+<button type="button" role="switch" aria-checked="false" data-state="unchecked" value="on" id="alliance-villepin-philippe" class="relative mt-0.5 h-5 w-9 shrink-0 rounded-full bg-rule transition-colors data-[state=checked]:bg-ballpoint disabled:cursor-not-allowed">
+<span data-state="unchecked" class="block h-4 w-4 translate-x-0.5 rounded-full bg-surface shadow transition-transform data-[state=checked]:translate-x-[18px]">
+</span>
+</button>
+<label for="alliance-villepin-philippe" class="select-none leading-tight cursor-pointer">
+<span class="block text-[0.95rem] font-medium text-ink">
+<span class="inline-flex items-center gap-2">
+<span class="inline-flex gap-1" aria-hidden="true">
+<span style="--c: #2492c4; --c-dark: #2197c9;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+<span style="--c: #25c2c0; --c-dark: #33cccc;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+</span>Villepin rejoint Philippe</span>
+</span>
+<span class="mt-0.5 block text-sm text-ink-3">Active aussi « Attal rejoint Philippe » : seule combinaison testée</span>
+</label>
+</div>
+<div class="flex items-start gap-3 ">
+<button type="button" role="switch" aria-checked="false" data-state="unchecked" value="on" id="alliance-polony-philippe" class="relative mt-0.5 h-5 w-9 shrink-0 rounded-full bg-rule transition-colors data-[state=checked]:bg-ballpoint disabled:cursor-not-allowed">
+<span data-state="unchecked" class="block h-4 w-4 translate-x-0.5 rounded-full bg-surface shadow transition-transform data-[state=checked]:translate-x-[18px]">
+</span>
+</button>
+<label for="alliance-polony-philippe" class="select-none leading-tight cursor-pointer">
+<span class="block text-[0.95rem] font-medium text-ink">
+<span class="inline-flex items-center gap-2">
+<span class="inline-flex gap-1" aria-hidden="true">
+<span style="--c: #2492c4; --c-dark: #2197c9;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+<span style="--c: #e4572e; --c-dark: #e0592f;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+</span>Polony rejoint Philippe</span>
+</span>
+<span class="mt-0.5 block text-sm text-ink-3">Active aussi « Attal rejoint Philippe » : seule combinaison testée</span>
+</label>
+</div>
+<div class="flex items-start gap-3 ">
+<button type="button" role="switch" aria-checked="false" data-state="unchecked" value="on" id="alliance-lisnard-retailleau" class="relative mt-0.5 h-5 w-9 shrink-0 rounded-full bg-rule transition-colors data-[state=checked]:bg-ballpoint disabled:cursor-not-allowed">
+<span data-state="unchecked" class="block h-4 w-4 translate-x-0.5 rounded-full bg-surface shadow transition-transform data-[state=checked]:translate-x-[18px]">
+</span>
+</button>
+<label for="alliance-lisnard-retailleau" class="select-none leading-tight cursor-pointer">
+<span class="block text-[0.95rem] font-medium text-ink">
+<span class="inline-flex items-center gap-2">
+<span class="inline-flex gap-1" aria-hidden="true">
+<span style="--c: #2f5fb3; --c-dark: #4a78d0;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+<span style="--c: #2a7bff; --c-dark: #58a6ff;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+</span>Lisnard rejoint Retailleau</span>
+</span>
+</label>
+</div>
+<div class="flex items-start gap-3 ">
+<button type="button" role="switch" aria-checked="false" data-state="unchecked" value="on" id="alliance-retailleau-lisnard" class="relative mt-0.5 h-5 w-9 shrink-0 rounded-full bg-rule transition-colors data-[state=checked]:bg-ballpoint disabled:cursor-not-allowed">
+<span data-state="unchecked" class="block h-4 w-4 translate-x-0.5 rounded-full bg-surface shadow transition-transform data-[state=checked]:translate-x-[18px]">
+</span>
+</button>
+<label for="alliance-retailleau-lisnard" class="select-none leading-tight cursor-pointer">
+<span class="block text-[0.95rem] font-medium text-ink">
+<span class="inline-flex items-center gap-2">
+<span class="inline-flex gap-1" aria-hidden="true">
+<span style="--c: #2a7bff; --c-dark: #58a6ff;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+<span style="--c: #2f5fb3; --c-dark: #4a78d0;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+</span>Retailleau rejoint Lisnard</span>
+</span>
+<span class="mt-0.5 block text-sm text-ink-3">Active aussi « Attal rejoint Philippe » : seule combinaison testée</span>
+</label>
+</div>
+<div class="flex items-start gap-3 ">
+<button type="button" role="switch" aria-checked="false" data-state="unchecked" value="on" id="alliance-lisnard-attal" class="relative mt-0.5 h-5 w-9 shrink-0 rounded-full bg-rule transition-colors data-[state=checked]:bg-ballpoint disabled:cursor-not-allowed">
+<span data-state="unchecked" class="block h-4 w-4 translate-x-0.5 rounded-full bg-surface shadow transition-transform data-[state=checked]:translate-x-[18px]">
+</span>
+</button>
+<label for="alliance-lisnard-attal" class="select-none leading-tight cursor-pointer">
+<span class="block text-[0.95rem] font-medium text-ink">
+<span class="inline-flex items-center gap-2">
+<span class="inline-flex gap-1" aria-hidden="true">
+<span style="--c: #d98f1f; --c-dark: #c4862a;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+<span style="--c: #2a7bff; --c-dark: #58a6ff;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+</span>Lisnard rejoint Attal</span>
+</span>
+<span class="mt-0.5 block text-sm text-ink-3">Active aussi « Philippe rejoint Attal » : seule combinaison testée</span>
+</label>
+</div>
+<div class="flex items-start gap-3 ">
+<button type="button" role="switch" aria-checked="false" data-state="unchecked" value="on" id="alliance-lagarde-philippe" class="relative mt-0.5 h-5 w-9 shrink-0 rounded-full bg-rule transition-colors data-[state=checked]:bg-ballpoint disabled:cursor-not-allowed">
+<span data-state="unchecked" class="block h-4 w-4 translate-x-0.5 rounded-full bg-surface shadow transition-transform data-[state=checked]:translate-x-[18px]">
+</span>
+</button>
+<label for="alliance-lagarde-philippe" class="select-none leading-tight cursor-pointer">
+<span class="block text-[0.95rem] font-medium text-ink">
+<span class="inline-flex items-center gap-2">
+<span class="inline-flex gap-1" aria-hidden="true">
+<span style="--c: #2492c4; --c-dark: #2197c9;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+<span style="--c: #6a85c5; --c-dark: #7a92cf;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+</span>Lagarde rejoint Philippe</span>
+</span>
+<span class="mt-0.5 block text-sm text-ink-3">Active aussi « Attal rejoint Philippe » : seule combinaison testée</span>
+</label>
+</div>
+<div class="flex items-start gap-3 ">
+<button type="button" role="switch" aria-checked="false" data-state="unchecked" value="on" id="alliance-lagarde-attal" class="relative mt-0.5 h-5 w-9 shrink-0 rounded-full bg-rule transition-colors data-[state=checked]:bg-ballpoint disabled:cursor-not-allowed">
+<span data-state="unchecked" class="block h-4 w-4 translate-x-0.5 rounded-full bg-surface shadow transition-transform data-[state=checked]:translate-x-[18px]">
+</span>
+</button>
+<label for="alliance-lagarde-attal" class="select-none leading-tight cursor-pointer">
+<span class="block text-[0.95rem] font-medium text-ink">
+<span class="inline-flex items-center gap-2">
+<span class="inline-flex gap-1" aria-hidden="true">
+<span style="--c: #d98f1f; --c-dark: #c4862a;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+<span style="--c: #6a85c5; --c-dark: #7a92cf;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+</span>Lagarde rejoint Attal</span>
+</span>
+<span class="mt-0.5 block text-sm text-ink-3">Active aussi « Philippe rejoint Attal » : seule combinaison testée</span>
+</label>
+</div>
+<div class="flex items-start gap-3 ">
+<button type="button" role="switch" aria-checked="false" data-state="unchecked" value="on" id="alliance-lagarde-retailleau" class="relative mt-0.5 h-5 w-9 shrink-0 rounded-full bg-rule transition-colors data-[state=checked]:bg-ballpoint disabled:cursor-not-allowed">
+<span data-state="unchecked" class="block h-4 w-4 translate-x-0.5 rounded-full bg-surface shadow transition-transform data-[state=checked]:translate-x-[18px]">
+</span>
+</button>
+<label for="alliance-lagarde-retailleau" class="select-none leading-tight cursor-pointer">
+<span class="block text-[0.95rem] font-medium text-ink">
+<span class="inline-flex items-center gap-2">
+<span class="inline-flex gap-1" aria-hidden="true">
+<span style="--c: #2f5fb3; --c-dark: #4a78d0;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+<span style="--c: #6a85c5; --c-dark: #7a92cf;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+</span>Lagarde rejoint Retailleau</span>
+</span>
+</label>
+</div>
+<div class="flex items-start gap-3 ">
+<button type="button" role="switch" aria-checked="false" data-state="unchecked" value="on" id="alliance-riner-attal" class="relative mt-0.5 h-5 w-9 shrink-0 rounded-full bg-rule transition-colors data-[state=checked]:bg-ballpoint disabled:cursor-not-allowed">
+<span data-state="unchecked" class="block h-4 w-4 translate-x-0.5 rounded-full bg-surface shadow transition-transform data-[state=checked]:translate-x-[18px]">
+</span>
+</button>
+<label for="alliance-riner-attal" class="select-none leading-tight cursor-pointer">
+<span class="block text-[0.95rem] font-medium text-ink">
+<span class="inline-flex items-center gap-2">
+<span class="inline-flex gap-1" aria-hidden="true">
+<span style="--c: #d98f1f; --c-dark: #c4862a;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+<span style="--c: #f77602; --c-dark: #fd7c0e;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+</span>Riner rejoint Attal</span>
+</span>
+<span class="mt-0.5 block text-sm text-ink-3">Active aussi « Philippe rejoint Attal » : seule combinaison testée</span>
+</label>
+</div>
+<div class="flex items-start gap-3 ">
+<button type="button" role="switch" aria-checked="false" data-state="unchecked" value="on" id="alliance-riner-philippe" class="relative mt-0.5 h-5 w-9 shrink-0 rounded-full bg-rule transition-colors data-[state=checked]:bg-ballpoint disabled:cursor-not-allowed">
+<span data-state="unchecked" class="block h-4 w-4 translate-x-0.5 rounded-full bg-surface shadow transition-transform data-[state=checked]:translate-x-[18px]">
+</span>
+</button>
+<label for="alliance-riner-philippe" class="select-none leading-tight cursor-pointer">
+<span class="block text-[0.95rem] font-medium text-ink">
+<span class="inline-flex items-center gap-2">
+<span class="inline-flex gap-1" aria-hidden="true">
+<span style="--c: #2492c4; --c-dark: #2197c9;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+<span style="--c: #f77602; --c-dark: #fd7c0e;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+</span>Riner rejoint Philippe</span>
+</span>
+<span class="mt-0.5 block text-sm text-ink-3">Active aussi « Attal rejoint Philippe » : seule combinaison testée</span>
+</label>
+</div>
+<p class="pt-1 text-xs font-medium uppercase tracking-wide text-ink-3 sm:col-span-2">Combinaisons testées par les sondeurs</p>
+<div class="flex items-start gap-3 ">
+<button type="button" role="switch" aria-checked="false" data-state="unchecked" value="on" id="alliance-teste-attal-philippe-lisnard-retailleau" class="relative mt-0.5 h-5 w-9 shrink-0 rounded-full bg-rule transition-colors data-[state=checked]:bg-ballpoint disabled:cursor-not-allowed">
+<span data-state="unchecked" class="block h-4 w-4 translate-x-0.5 rounded-full bg-surface shadow transition-transform data-[state=checked]:translate-x-[18px]">
+</span>
+</button>
+<label for="alliance-teste-attal-philippe-lisnard-retailleau" class="select-none leading-tight cursor-pointer">
+<span class="block text-[0.95rem] font-medium text-ink">
+<span class="inline-flex items-center gap-2">
+<span class="inline-flex gap-1" aria-hidden="true">
+<span style="--c: #2492c4; --c-dark: #2197c9;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+<span style="--c: #d98f1f; --c-dark: #c4862a;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+<span style="--c: #2f5fb3; --c-dark: #4a78d0;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+<span style="--c: #2a7bff; --c-dark: #58a6ff;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+</span>Derrière Philippe : Attal ; derrière Retailleau : Lisnard</span>
+</span>
+<span class="mt-0.5 block text-sm text-ink-3">Candidats : Arthaud, Mélenchon, Roussel, Tondelier, Glucksmann, Philippe, Retailleau, Dupont-Aignan, Le Pen, Zemmour ; selon les sondages, aussi : Villepin, Riner. Testée par : Ipsos BVA (hypothèse « Philippe, Retailleau »), Elabe (hypothèse « Tondelier, Philippe, Villepin »)</span>
+</label>
+</div>
+<div class="flex items-start gap-3 ">
+<button type="button" role="switch" aria-checked="false" data-state="unchecked" value="on" id="alliance-teste-attal-philippe-retailleau-lisnard" class="relative mt-0.5 h-5 w-9 shrink-0 rounded-full bg-rule transition-colors data-[state=checked]:bg-ballpoint disabled:cursor-not-allowed">
+<span data-state="unchecked" class="block h-4 w-4 translate-x-0.5 rounded-full bg-surface shadow transition-transform data-[state=checked]:translate-x-[18px]">
+</span>
+</button>
+<label for="alliance-teste-attal-philippe-retailleau-lisnard" class="select-none leading-tight cursor-pointer">
+<span class="block text-[0.95rem] font-medium text-ink">
+<span class="inline-flex items-center gap-2">
+<span class="inline-flex gap-1" aria-hidden="true">
+<span style="--c: #2492c4; --c-dark: #2197c9;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+<span style="--c: #d98f1f; --c-dark: #c4862a;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+<span style="--c: #2a7bff; --c-dark: #58a6ff;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+<span style="--c: #2f5fb3; --c-dark: #4a78d0;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+</span>Philippe au centre, Lisnard seul à droite</span>
+</span>
+<span class="mt-0.5 block text-sm text-ink-3">Candidats : Arthaud, Mélenchon, Roussel, Tondelier, Glucksmann, Philippe, Dupont-Aignan, Le Pen, Zemmour, Lisnard ; selon les sondages, aussi : Villepin, Riner. Testée par : Ipsos BVA (hypothèse « Philippe, Lisnard »), Odoxa (hypothèse « Philippe, Lisnard »), Ifop-Fiducial (hypothèse « Tondelier, Philippe, Villepin, Lisnard »), Cluster17 (hypothèse « Philippe, Lisnard »)</span>
+</label>
+</div>
+<div class="flex items-start gap-3 ">
+<button type="button" role="switch" aria-checked="false" data-state="unchecked" value="on" id="alliance-teste-lisnard-retailleau-philippe-attal" class="relative mt-0.5 h-5 w-9 shrink-0 rounded-full bg-rule transition-colors data-[state=checked]:bg-ballpoint disabled:cursor-not-allowed">
+<span data-state="unchecked" class="block h-4 w-4 translate-x-0.5 rounded-full bg-surface shadow transition-transform data-[state=checked]:translate-x-[18px]">
+</span>
+</button>
+<label for="alliance-teste-lisnard-retailleau-philippe-attal" class="select-none leading-tight cursor-pointer">
+<span class="block text-[0.95rem] font-medium text-ink">
+<span class="inline-flex items-center gap-2">
+<span class="inline-flex gap-1" aria-hidden="true">
+<span style="--c: #d98f1f; --c-dark: #c4862a;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+<span style="--c: #2492c4; --c-dark: #2197c9;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+<span style="--c: #2f5fb3; --c-dark: #4a78d0;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+<span style="--c: #2a7bff; --c-dark: #58a6ff;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+</span>Derrière Attal : Philippe ; derrière Retailleau : Lisnard</span>
+</span>
+<span class="mt-0.5 block text-sm text-ink-3">Candidats : Arthaud, Mélenchon, Roussel, Tondelier, Glucksmann, Attal, Retailleau, Dupont-Aignan, Le Pen, Zemmour ; selon les sondages, aussi : Villepin, Riner. Testée par : Ipsos BVA (hypothèse « Attal, Retailleau »), Elabe (hypothèse « Tondelier, Attal, Villepin »)</span>
+</label>
+</div>
+<div class="flex items-start gap-3 ">
+<button type="button" role="switch" aria-checked="false" data-state="unchecked" value="on" id="alliance-teste-philippe-attal-retailleau-lisnard" class="relative mt-0.5 h-5 w-9 shrink-0 rounded-full bg-rule transition-colors data-[state=checked]:bg-ballpoint disabled:cursor-not-allowed">
+<span data-state="unchecked" class="block h-4 w-4 translate-x-0.5 rounded-full bg-surface shadow transition-transform data-[state=checked]:translate-x-[18px]">
+</span>
+</button>
+<label for="alliance-teste-philippe-attal-retailleau-lisnard" class="select-none leading-tight cursor-pointer">
+<span class="block text-[0.95rem] font-medium text-ink">
+<span class="inline-flex items-center gap-2">
+<span class="inline-flex gap-1" aria-hidden="true">
+<span style="--c: #d98f1f; --c-dark: #c4862a;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+<span style="--c: #2492c4; --c-dark: #2197c9;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+<span style="--c: #2a7bff; --c-dark: #58a6ff;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+<span style="--c: #2f5fb3; --c-dark: #4a78d0;" class="cand-fill h-2.5 w-2.5 rounded-full">
+</span>
+</span>Derrière Attal : Philippe ; derrière Lisnard : Retailleau</span>
+</span>
+<span class="mt-0.5 block text-sm text-ink-3">Candidats : Arthaud, Mélenchon, Roussel, Tondelier, Glucksmann, Attal, Dupont-Aignan, Le Pen, Zemmour, Lisnard ; selon les sondages, aussi : Villepin, Riner. Testée par : Ipsos BVA (hypothèse « Attal, Lisnard »)</span>
+</label>
+</div>
+</div>
+</fieldset>
+</details>
+<div>
+<button type="button" class="link text-sm">Réinitialiser tous les paramètres</button>
+</div>
+</div>
+</details>
+</section>
+<section aria-labelledby="retained-polls-title" class="mt-10">
+<h2 id="retained-polls-title" class="text-2xl font-bold tracking-tight">Sondages retenus pour la simulation</h2>
+<p class="mt-2 text-ink-2">Moyenne pondérée des 8 instituts suivants (demi-vie 14 jours, échantillon plafonné à 2 000) :</p>
+<ul class="mt-3 grid gap-x-8 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
+<li class="text-sm">
+<a href="https://tolunacorporate.com/fr/intentions-de-vote-a-lelection-presidentielle-2027-vague-11/" target="_blank" rel="noreferrer" class="link font-medium">Harris Interactive (Toluna)</a>
+<span class="text-ink-3">, <span class="num">02-03/12/2026</span>, <span class="num">2 103</span> pers. · <span class="num font-medium text-ink-2">19 %</span>
+</span>
+</li>
+<li class="text-sm">
+<a href="https://www.odoxa.fr/sondage/la-transmission-un-sujet-cle-pour-les-francais-mais-aussi-pour-les-candidats-a-la-presidentielle/" target="_blank" rel="noreferrer" class="link font-medium">Odoxa</a>
+<span class="text-ink-3">, <span class="num">02-03/12/2026</span>, <span class="num">1 032</span> pers. · <span class="num font-medium text-ink-2">14 %</span>
+</span>
+<span class="ml-1.5 inline-block rounded bg-sunken px-1.5 py-0.5 text-xs text-ink-2" title="Hypothèse projetée vers l'offre cible via paires propres intra-institut">projeté +Attal, +Retailleau</span>
+</li>
+<li class="text-sm">
+<a href="https://www.commission-des-sondages.fr/files/notices/2026/decembre/10415-pres-enquete-electorale-v4-ipsos-bva-6-decembre.pdf" target="_blank" rel="noreferrer" class="link font-medium">Ipsos BVA</a>
+<span class="text-ink-3">, <span class="num">26/11-03/12/2026</span>, <span class="num">12 490</span> pers. · <span class="num font-medium text-ink-2">19 %</span>
+</span>
+</li>
+<li class="text-sm">
+<a href="https://www.ifopgroup.com/article/barometre-de-lelection-presidentielle-vague-8-2" target="_blank" rel="noreferrer" class="link font-medium">Ifop-Fiducial</a>
+<span class="text-ink-3">, <span class="num">27-30/11/2026</span>, <span class="num">1 694</span> pers. · <span class="num font-medium text-ink-2">15 %</span>
+</span>
+</li>
+<li class="text-sm">
+<a href="https://www.opinion-way.com/fr/publications/les-intentions-de-vote-a-lelection-presidentielle-de-2027-5-2026-24860/" target="_blank" rel="noreferrer" class="link font-medium">OpinionWay</a>
+<span class="text-ink-3">, <span class="num">25-26/11/2026</span>, <span class="num">912</span> pers. · <span class="num font-medium text-ink-2">9 %</span>
+</span>
+</li>
+<li class="text-sm">
+<a href="https://cluster17.com/sondage-exclusif-pour-politico-presidentielle-2027-david-lisnard-se-place-en-troisieme-homme-devant-edouard-philippe/" target="_blank" rel="noreferrer" class="link font-medium">Cluster17</a>
+<span class="text-ink-3">, <span class="num">24-26/11/2026</span>, <span class="num">1 534</span> pers. · <span class="num font-medium text-ink-2">12 %</span>
+</span>
+</li>
+<li class="text-sm">
+<a href="http://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf" target="_blank" rel="noreferrer" class="link font-medium">YouGov</a>
+<span class="text-ink-3">, <span class="num">12-17/11/2026</span>, <span class="num">952</span> pers. · <span class="num font-medium text-ink-2">6 %</span>
+</span>
+</li>
+<li class="text-sm">
+<a href="https://elabe.fr/presidentielle-2027-novembre/" target="_blank" rel="noreferrer" class="link font-medium">Elabe</a>
+<span class="text-ink-3">, <span class="num">12-13/11/2026</span>, <span class="num">1 500</span> pers. · <span class="num font-medium text-ink-2">6 %</span>
+</span>
+</li>
+</ul>
+</section>
+<div class="mt-10">
+<section aria-labelledby="second-round-title">
+<h2 id="second-round-title" class="text-2xl font-bold tracking-tight">Second tour projeté (mai 2027)</h2>
+<p class="mt-1 text-ink-2">Les deux premiers du 1er tour projeté : Le Pen (30,9 %) et Mélenchon (21,2 %).</p>
+<div class="min-w-0 max-w-auto lg:mt-5">
+<div class="mt-5 grid grid-cols-2 gap-3 sm:gap-5 lg:mt-0">
+<article class="relative flex flex-col overflow-hidden rounded-md bg-surface px-3 pb-4 pt-5 text-center shadow-(--ballot-shadow) sm:px-5 " aria-label="Marine Le Pen : 48,5 %">
+<div class="min-h-17">
+<p class="text-[0.95rem] leading-tight text-ink-2 sm:text-base">Marine</p>
+<p class="wide text-lg font-extrabold uppercase leading-tight tracking-wide sm:text-xl">Le Pen</p>
+<p class="mt-1 text-sm text-ink-3">RN</p>
+</div>
+<div style="--c: #22397f; --c-dark: #4a5bc0;" class="cand-fill mx-auto my-3 h-1 w-12 rounded-full">
+</div>
+<span class="figure block text-[3rem] sm:text-[4rem]" aria-label="48,5 %">48,5 %</span>
+<p class="num mt-1 text-xs text-ink-3">IC 80 % : 28,7 % – 69,0 %</p>
+<p class="num mt-1.5 text-sm font-medium text-ink-2">Victoire : 49 %</p>
+</article>
+<article class="relative flex flex-col overflow-hidden rounded-md bg-surface px-3 pb-4 pt-5 text-center shadow-(--ballot-shadow) sm:px-5 ring-2 ring-ballpoint" aria-label="Jean-Luc Mélenchon : 51,5 %">
+<div class="min-h-17">
+<p class="text-[0.95rem] leading-tight text-ink-2 sm:text-base">Jean-Luc</p>
+<p class="wide text-lg font-extrabold uppercase leading-tight tracking-wide sm:text-xl">Mélenchon</p>
+<p class="mt-1 text-sm text-ink-3">LFI</p>
+</div>
+<div style="--c: #c9254b; --c-dark: #d8395f;" class="cand-fill mx-auto my-3 h-1 w-12 rounded-full">
+</div>
+<span class="figure block text-[3rem] sm:text-[4rem]" aria-label="51,5 %">51,5 %</span>
+<p class="num mt-1 text-xs text-ink-3">IC 80 % : 31,0 % – 71,3 %</p>
+<p class="num mt-1.5 text-sm font-medium text-ballpoint">Victoire : 51 %</p>
+</article>
+</div>
+<div class="mt-5" aria-hidden="true">
+<div class="relative flex h-3.5 gap-0.5">
+<div class="cand-fill h-full rounded-l-sm" style="--c: #22397f; --c-dark: #4a5bc0;">
+</div>
+<div style="--c: #c9254b; --c-dark: #d8395f;" class="cand-fill h-full flex-1 rounded-r-sm">
+</div>
+<div class="pointer-events-none absolute -bottom-1 -top-1 rounded border border-ink/40 bg-surface/40">
+</div>
+<div class="absolute -bottom-1.5 -top-1.5 left-1/2 w-0.5 -translate-x-1/2 bg-ink">
+</div>
+</div>
+<p class="mt-2 text-center text-xs text-ink-3">50 % : majorité absolue · cadre : intervalle à 80 %</p>
+</div>
+<p class="mt-3 text-sm text-ink-3">Score central en % des suffrages exprimés (moteur en flux bruts : participation T1 74,0 %, exprimés T2 65,8 % des inscrits, soit un abandon net équivalent de 9,1 % ; nouveaux votants 6,2 % des inscrits). Fidélité appliquée : Le Pen 95 %, Mélenchon 95 %. Écart entre-deux-tours 2017–2022 appliqué (<strong class="num font-medium text-ink-2">+2,9 pts</strong> pour Mélenchon). Détail dans les <a href="/#flow-title" class="link">reports</a>.</p>
+<div class="mt-6 space-y-4 border-t border-rule pt-4 lg:mt-0 lg:border-t-0 lg:pt-0">
+<p class="text-sm text-ink-2">
+<span class="font-medium text-ink">Reports utilisés : </span>base historique 2022 ↔ 2024 (« Candidat LFI face au RN », curseur à 100 % : 0 % = Prés. 2022, 100 % = Lég. 2024). <a href="/methodologie#reports" class="link">Détail des reports</a>
+</p>
+<div class="rounded-lg border border-rule bg-paper/70 px-3.5 py-2.5 text-xs text-ink-2">
+<p class="font-semibold text-ink">Sensibilité au report gauche hors LFI → Mélenchon (non mesuré en présidentielle)</p>
+<p class="mt-1">Entre <strong class="num">35 %</strong> (proche des déclarations 2027 corrigées) et <strong class="num">75 %</strong> (repère NFP 2024), Le Pen varie de <strong class="num">48,2 %</strong> à <strong class="num">51,3 %</strong> (écart de <span class="num font-medium">3,1 pts</span>, valeur centrale active : <span class="num">72 %</span>). Cette plage est couverte dans Monte-Carlo autour du niveau actif du curseur gauche.</p>
+</div>
+<div>
+<p class="text-sm font-medium text-ink">Repère : sondages de 2nd tour publiés pour ce duel</p>
+<ul class="mt-2 space-y-2">
+<li class="grid grid-cols-[1fr_auto] items-center gap-x-3 text-sm">
+<span class="text-ink-2">Harris Interactive (Toluna) (02-03/12/2026)</span>
+<span class="num font-medium">Le Pen 69 % – Mélenchon 31 %</span>
+</li>
+<li class="grid grid-cols-[1fr_auto] items-center gap-x-3 text-sm">
+<span class="text-ink-2">Odoxa (02-03/12/2026)</span>
+<span class="num font-medium">Le Pen 64 % – Mélenchon 36 %</span>
+</li>
+<li class="grid grid-cols-[1fr_auto] items-center gap-x-3 text-sm">
+<span class="text-ink-2">Ifop-Fiducial (27-30/11/2026)</span>
+<span class="num font-medium">Le Pen 68 % – Mélenchon 32 %</span>
+</li>
+<li class="grid grid-cols-[1fr_auto] items-center gap-x-3 text-sm">
+<span class="text-ink-2">OpinionWay (25-26/11/2026)</span>
+<span class="num font-medium">Le Pen 69 % – Mélenchon 31 %</span>
+</li>
+</ul>
+<div class="mt-2 space-y-1 text-sm text-ink-3">
+<p role="note" class="font-medium text-hypo">Écart notable avec les sondages directs : le modèle donne Le Pen à 48,5 % contre 66,9 % en moyenne dans les sondages publiés (−18,5 pts), au-delà de 2 × RMSE historique (5,9 pts).</p>
+</div>
+<p class="mt-1 text-xs text-ink-3">Les 4 plus récents sur 6 sondages publiés pour ce duel.</p>
+<p class="mt-2 text-sm text-ink-3">Ces sondages directs ne servent jamais à recalibrer le modèle : la part élevée de personnes sans intention de vote (élevée) est écartée des pourcentages publiés. Au 2nd tour réel, 8,75 % des exprimés du 1er tour en 2022 et 12,96 % en 2017 ne se sont pas exprimés.</p>
+</div>
+</div>
+<p class="mt-2 text-sm text-ink-3">À la même distance du scrutin, les sondages de 2nd tour sous-estimaient le candidat opposé au RN : Macron 56,0 % en moyenne en 2022 (14 sondages) pour 58,55 % au résultat (+2,5 pts) ; 62,0 % en moyenne en 2017 (1 sondage) pour 66,10 % au résultat (+4,1 pts). Mesuré sur des duels Macron – Le Pen ; non appliqué au calcul.</p>
+<div class="mt-4 rounded-lg border border-rule px-3.5 py-3 text-sm text-ink-2">
+<h3 class="font-medium text-ink">Entre-deux-tours (moyenne 2017–2022 appliquée au calcul : +2,9 pts)</h3>
+<p class="mt-1 text-xs text-ink-3">Sondages publiés entre le soir du 1er tour et le dernier jour avant l’interdiction légale en 2017 et 2022 (Macron – Le Pen), comparés au résultat officiel. Écart = résultat − sondages (points sur le score de Macron). 2002 exclu. <strong class="font-medium text-ink">Option active : +2,9 pts (moyenne 2017–2022) ajoutés au score de l’adversaire du RN</strong> (attention au risque de double compte avec les matrices « jour du vote » en base historique).</p>
+<div class="mt-2 overflow-x-auto">
+<table class="w-full text-left text-xs">
+<thead>
+<tr class="border-b border-rule text-ink-3">
+<th class="py-1.5 pr-3 font-medium">Scrutin</th>
+<th class="py-1.5 pr-3 font-medium">Sondages</th>
+<th class="py-1.5 pr-3 text-right font-medium">Moy. entre-deux-tours</th>
+<th class="py-1.5 pr-3 text-right font-medium">Derniers sondages</th>
+<th class="py-1.5 pr-3 text-right font-medium">Résultat réel</th>
+<th class="py-1.5 text-right font-medium">Écart (derniers / moy.)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-rule/60 align-top bg-ballpoint-soft/30">
+<td class="py-1.5 pr-3 font-medium text-ink">2022 (Macron – Le Pen)</td>
+<td class="num py-1.5 pr-3">42 (10/04/2022 – 22/04/2022)</td>
+<td class="num py-1.5 pr-3 text-right">54,6 %</td>
+<td class="num py-1.5 pr-3 text-right">56,2 % (5 au 22/04/2022)</td>
+<td class="num py-1.5 pr-3 text-right font-medium text-ink">
+<a href="https://www.conseil-constitutionnel.fr/decision/2022/2022197PDR.htm" target="_blank" rel="noreferrer" class="link">58,55 %</a>
+</td>
+<td class="num py-1.5 text-right">
+<span class="font-semibold text-ballpoint">+2,3 pts</span>
+<span class="ml-1 text-[0.7rem] font-medium text-ballpoint">(dans la moy.)</span> / +3,9 pts</td>
+</tr>
+<tr class="border-b border-rule/60 align-top bg-ballpoint-soft/30">
+<td class="py-1.5 pr-3 font-medium text-ink">2017 (Macron – Le Pen)</td>
+<td class="num py-1.5 pr-3">22 (23/04/2017 – 05/05/2017)</td>
+<td class="num py-1.5 pr-3 text-right">61,0 %</td>
+<td class="num py-1.5 pr-3 text-right">62,7 % (3 au 05/05/2017)</td>
+<td class="num py-1.5 pr-3 text-right font-medium text-ink">
+<a href="https://www.conseil-constitutionnel.fr/decision/2017/2017171PDR.htm" target="_blank" rel="noreferrer" class="link">66,10 %</a>
+</td>
+<td class="num py-1.5 text-right">
+<span class="font-semibold text-ballpoint">+3,4 pts</span>
+<span class="ml-1 text-[0.7rem] font-medium text-ballpoint">(dans la moy.)</span> / +5,1 pts</td>
+</tr>
+</tbody>
+</table>
+</div>
+<details class="mt-2 text-xs text-ink-3">
+<summary class="cursor-pointer font-medium text-ink-2">Détail des sondages d’entre-deux-tours (64 sondages sourcés)</summary>
+<div class="mt-2 space-y-3">
+<div class="overflow-x-auto">
+<p class="font-medium text-ink">2022 — Macron – Le Pen (2nd tour du 24/04/2022 : 58,55 % / 41,45 % · <a href="https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2022" target="_blank" rel="noreferrer" class="link">liste source</a>)</p>
+<table class="mt-1 w-full text-left text-xs">
+<thead>
+<tr class="border-b border-rule text-ink-3">
+<th class="py-1 pr-3 font-medium">Fin de terrain</th>
+<th class="py-1 pr-3 font-medium">Institut</th>
+<th class="py-1 pr-3 text-right font-medium">Macron</th>
+<th class="py-1 pr-3 text-right font-medium">Le Pen</th>
+<th class="py-1 text-right font-medium">Écart Macron</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">22/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.commission-des-sondages.fr/notices/files/notices/2022/avril/9634-ipsos-le-monde-22-avril.pdf" target="_blank" rel="noreferrer" class="link">Ipsos</a>
+</td>
+<td class="num py-1 pr-3 text-right">56,5 %</td>
+<td class="num py-1 pr-3 text-right">43,5 %</td>
+<td class="num py-1 text-right">+2,0 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">22/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.commission-des-sondages.fr/notices/files/notices/2022/avril/9632-ipsos-le-parisien-aujourd-hui-en-france-france-info-barometre-2022-vague-33-22-avril.pdf" target="_blank" rel="noreferrer" class="link">Ipsos</a>
+</td>
+<td class="num py-1 pr-3 text-right">57,0 %</td>
+<td class="num py-1 pr-3 text-right">43,0 %</td>
+<td class="num py-1 text-right">+1,5 pt</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">22/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.commission-des-sondages.fr/notices/files/notices/2022/avril/9631-harris-interactive-challenges-v44-le-22-avril.pdf" target="_blank" rel="noreferrer" class="link">Harris</a>
+</td>
+<td class="num py-1 pr-3 text-right">55,0 %</td>
+<td class="num py-1 pr-3 text-right">45,0 %</td>
+<td class="num py-1 text-right">+3,5 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">22/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.commission-des-sondages.fr/notices/files/notices/2022/avril/9629-elabe-bfm-tv-22-04.pdf" target="_blank" rel="noreferrer" class="link">Elabe</a>
+</td>
+<td class="num py-1 pr-3 text-right">55,5 %</td>
+<td class="num py-1 pr-3 text-right">44,5 %</td>
+<td class="num py-1 text-right">+3,0 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">22/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.commission-des-sondages.fr/notices/files/notices/2022/avril/9635-opinionway-kea-partners-les-echos-radio-classique-22-avril.pdf" target="_blank" rel="noreferrer" class="link">OpinionWay</a>
+</td>
+<td class="num py-1 pr-3 text-right">57,0 %</td>
+<td class="num py-1 pr-3 text-right">43,0 %</td>
+<td class="num py-1 text-right">+1,5 pt</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">21/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.commission-des-sondages.fr/notices/files/notices/2022/avril/9624-bva-orange-rtl-vague-15-le-22-avril-notice.pdf" target="_blank" rel="noreferrer" class="link">BVA</a>
+</td>
+<td class="num py-1 pr-3 text-right">55,5 %</td>
+<td class="num py-1 pr-3 text-right">44,5 %</td>
+<td class="num py-1 text-right">+3,0 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">21/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.odoxa.fr/sondage/53-vs-47-un-second-tour-assez-serre-se-dessine-sur-fond-de-desinvestissement-citoyen-massif/" target="_blank" rel="noreferrer" class="link">Odoxa</a>
+</td>
+<td class="num py-1 pr-3 text-right">53,0 %</td>
+<td class="num py-1 pr-3 text-right">47,0 %</td>
+<td class="num py-1 text-right">+5,5 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">21/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.commission-des-sondages.fr/notices/files/notices/2022/avril/9622-ipsos-le-parisien-aujourd-hui-en-france-france-info-vague-32-21-avril.pdf" target="_blank" rel="noreferrer" class="link">Ipsos</a>
+</td>
+<td class="num py-1 pr-3 text-right">57,5 %</td>
+<td class="num py-1 pr-3 text-right">42,5 %</td>
+<td class="num py-1 text-right">+1,0 pt</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">21/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.commission-des-sondages.fr/notices/files/notices/2022/avril/9633-opinionway-pour-cnews-vague-44-le-22-avril.pdf" target="_blank" rel="noreferrer" class="link">OpinionWay</a>
+</td>
+<td class="num py-1 pr-3 text-right">57,0 %</td>
+<td class="num py-1 pr-3 text-right">43,0 %</td>
+<td class="num py-1 text-right">+1,5 pt</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">21/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.commission-des-sondages.fr/notices/files/notices/2022/avril/9618-ifop-pm-le-21-avril.pdf" target="_blank" rel="noreferrer" class="link">Ifop</a>
+</td>
+<td class="num py-1 pr-3 text-right">55,5 %</td>
+<td class="num py-1 pr-3 text-right">44,5 %</td>
+<td class="num py-1 text-right">+3,0 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">20/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.commission-des-sondages.fr/notices/files/notices/2022/avril/9623-opinionway-cnews-vague-43-21-avril.pdf" target="_blank" rel="noreferrer" class="link">OpinionWay</a>
+</td>
+<td class="num py-1 pr-3 text-right">57,0 %</td>
+<td class="num py-1 pr-3 text-right">43,0 %</td>
+<td class="num py-1 text-right">+1,5 pt</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">20/04/2022</td>
+<td class="py-1 pr-3">
+<a href="https://www.ipsos.com/sites/default/files/ct/news/documents/2022-04/Ipsos-Barometre_2022-20-04.pdf" target="_blank" rel="noreferrer" class="link">Ipsos</a>
+</td>
+<td class="num py-1 pr-3 text-right">56,5 %</td>
+<td class="num py-1 pr-3 text-right">43,5 %</td>
+<td class="num py-1 text-right">+2,0 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">19/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.commission-des-sondages.fr/notices/files/notices/2022/avril/9617-opinionway-pour-cnews-vague-42-le-19-avril.pdf" target="_blank" rel="noreferrer" class="link">OpinionWay</a>
+</td>
+<td class="num py-1 pr-3 text-right">56,0 %</td>
+<td class="num py-1 pr-3 text-right">44,0 %</td>
+<td class="num py-1 text-right">+2,5 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">19/04/2022</td>
+<td class="py-1 pr-3">
+<a href="https://elabe.fr/wp-content/uploads/2022/04/2nd-tour-de-lelection-presidentielle-2022.pdf" target="_blank" rel="noreferrer" class="link">Elabe</a>
+</td>
+<td class="num py-1 pr-3 text-right">54,5 %</td>
+<td class="num py-1 pr-3 text-right">45,5 %</td>
+<td class="num py-1 text-right">+4,0 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">19/04/2022</td>
+<td class="py-1 pr-3">
+<a href="https://www.commission-des-sondages.fr/notices/medias/fichiers/add/1566" target="_blank" rel="noreferrer" class="link">OpinionWay</a>
+</td>
+<td class="num py-1 pr-3 text-right">56,0 %</td>
+<td class="num py-1 pr-3 text-right">44,0 %</td>
+<td class="num py-1 text-right">+2,5 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">18/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.commission-des-sondages.fr/notices/files/notices/2022/avril/9599-cluster-17-18-04.pdf" target="_blank" rel="noreferrer" class="link">Cluster17</a>
+</td>
+<td class="num py-1 pr-3 text-right">53,5 %</td>
+<td class="num py-1 pr-3 text-right">46,5 %</td>
+<td class="num py-1 text-right">+5,0 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">18/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.commission-des-sondages.fr/notices/files/notices/2022/avril/9610-kantar-le-figaro.pdf" target="_blank" rel="noreferrer" class="link">Kantar</a>
+</td>
+<td class="num py-1 pr-3 text-right">55,0 %</td>
+<td class="num py-1 pr-3 text-right">45,0 %</td>
+<td class="num py-1 text-right">+3,5 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">18/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://harris-interactive.fr/wp-content/uploads/sites/6/2022/04/Rapport-Harris-Interactive-Toluna-V43-Intentions-de-vote-Presidentielle-2022-Challenges.pdf" target="_blank" rel="noreferrer" class="link">Harris</a>
+</td>
+<td class="num py-1 pr-3 text-right">54,0 %</td>
+<td class="num py-1 pr-3 text-right">46,0 %</td>
+<td class="num py-1 text-right">+4,5 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">18/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.commission-des-sondages.fr/notices/files/notices/2022/avril/9608-ipsos-le-monde-fjj-cevipof-panel-electoral-vague-10.pdf" target="_blank" rel="noreferrer" class="link">Ipsos</a>
+</td>
+<td class="num py-1 pr-3 text-right">56,0 %</td>
+<td class="num py-1 pr-3 text-right">44,0 %</td>
+<td class="num py-1 text-right">+2,5 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">18/04/2022</td>
+<td class="py-1 pr-3">
+<a href="https://www.ipsos.com/sites/default/files/ct/news/documents/2022-04/Ipsos-Barometre_2022-18-04.pdf" target="_blank" rel="noreferrer" class="link">Ipsos</a>
+</td>
+<td class="num py-1 pr-3 text-right">56,0 %</td>
+<td class="num py-1 pr-3 text-right">44,0 %</td>
+<td class="num py-1 text-right">+2,5 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">18/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.commission-des-sondages.fr/notices/files/notices/2022/avril/9602-rdp-ifop-paris-match-lci-sud-radio.pdf" target="_blank" rel="noreferrer" class="link">Ifop</a>
+</td>
+<td class="num py-1 pr-3 text-right">54,5 %</td>
+<td class="num py-1 pr-3 text-right">45,5 %</td>
+<td class="num py-1 text-right">+4,0 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">17/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.commission-des-sondages.fr/notices/files/notices/2022/avril/9607-opinionway-pour-cnews-vague-41-le-18-avril.pdf" target="_blank" rel="noreferrer" class="link">OpinionWay</a>
+</td>
+<td class="num py-1 pr-3 text-right">56,0 %</td>
+<td class="num py-1 pr-3 text-right">44,0 %</td>
+<td class="num py-1 text-right">+2,5 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">15/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.odoxa.fr/sondage/ca-se-resserre-encore-au-second-tour/" target="_blank" rel="noreferrer" class="link">Odoxa</a>
+</td>
+<td class="num py-1 pr-3 text-right">53,0 %</td>
+<td class="num py-1 pr-3 text-right">47,0 %</td>
+<td class="num py-1 text-right">+5,5 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">15/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.commission-des-sondages.fr/notices/files/notices/2022/avril/9592-ipsos-le-parisien-aujourd-hui-en-france-france-info-vague-27-15-avril-pdf.pdf" target="_blank" rel="noreferrer" class="link">Ipsos</a>
+</td>
+<td class="num py-1 pr-3 text-right">56,0 %</td>
+<td class="num py-1 pr-3 text-right">44,0 %</td>
+<td class="num py-1 text-right">+2,5 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">15/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.commission-des-sondages.fr/notices/files/notices/2022/avril/9609-opinionway-kea-partners-les-echos-radio-classique-15-avril.pdf" target="_blank" rel="noreferrer" class="link">OpinionWay</a>
+</td>
+<td class="num py-1 pr-3 text-right">54,0 %</td>
+<td class="num py-1 pr-3 text-right">46,0 %</td>
+<td class="num py-1 text-right">+4,5 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">14/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.commission-des-sondages.fr/notices/files/notices/2022/avril/9598-cluster17-rolling-hebdomadaire-sic-le-14-avril.pdf" target="_blank" rel="noreferrer" class="link">Cluster17</a>
+</td>
+<td class="num py-1 pr-3 text-right">53,0 %</td>
+<td class="num py-1 pr-3 text-right">47,0 %</td>
+<td class="num py-1 text-right">+5,5 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">14/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.commission-des-sondages.fr/notices/files/notices/2022/avril/9595-opinionway-pour-cnews-vague-40-le-15-avril.pdf" target="_blank" rel="noreferrer" class="link">OpinionWay</a>
+</td>
+<td class="num py-1 pr-3 text-right">53,0 %</td>
+<td class="num py-1 pr-3 text-right">47,0 %</td>
+<td class="num py-1 text-right">+5,5 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">14/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.commission-des-sondages.fr/notices/files/notices/2022/avril/9589-bva-orange-rtl-presidentielle-2022-vague-14-15-avril.pdf" target="_blank" rel="noreferrer" class="link">BVA</a>
+</td>
+<td class="num py-1 pr-3 text-right">54,0 %</td>
+<td class="num py-1 pr-3 text-right">46,0 %</td>
+<td class="num py-1 text-right">+4,5 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">14/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.commission-des-sondages.fr/notices/files/notices/2022/avril/9590-atlas-fr-2022-nacional-041522.pdf" target="_blank" rel="noreferrer" class="link">Atlas Politico</a>
+</td>
+<td class="num py-1 pr-3 text-right">52,0 %</td>
+<td class="num py-1 pr-3 text-right">48,0 %</td>
+<td class="num py-1 text-right">+6,5 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">13/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.commission-des-sondages.fr/notices/files/notices/2022/avril/9581-elabe-bfmtv-13-04.pdf" target="_blank" rel="noreferrer" class="link">Elabe</a>
+</td>
+<td class="num py-1 pr-3 text-right">53,5 %</td>
+<td class="num py-1 pr-3 text-right">46,5 %</td>
+<td class="num py-1 text-right">+5,0 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">13/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.commission-des-sondages.fr/notices/files/notices/2022/avril/9587-opinionway-pour-cnews-vague-39-le-14-avril.pdf" target="_blank" rel="noreferrer" class="link">OpinionWay</a>
+</td>
+<td class="num py-1 pr-3 text-right">53,0 %</td>
+<td class="num py-1 pr-3 text-right">47,0 %</td>
+<td class="num py-1 text-right">+5,5 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">13/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.commission-des-sondages.fr/notices/files/notices/2022/avril/9580-ipsos-le-parisien-aujourd-hui-en-france-france-info-barometre-2022-vague-25-13-avril.pdf" target="_blank" rel="noreferrer" class="link">Ipsos</a>
+</td>
+<td class="num py-1 pr-3 text-right">55,0 %</td>
+<td class="num py-1 pr-3 text-right">45,0 %</td>
+<td class="num py-1 text-right">+3,5 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">13/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.commission-des-sondages.fr/notices/files/notices/2022/avril/9582-rdp-ifop-paris-match-13-04.pdf" target="_blank" rel="noreferrer" class="link">Ifop</a>
+</td>
+<td class="num py-1 pr-3 text-right">53,0 %</td>
+<td class="num py-1 pr-3 text-right">47,0 %</td>
+<td class="num py-1 text-right">+5,5 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">12/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.commission-des-sondages.fr/notices/files/notices/2022/avril/9583-opinionway-cnews-vague-38-le-13-04.pdf" target="_blank" rel="noreferrer" class="link">OpinionWay</a>
+</td>
+<td class="num py-1 pr-3 text-right">53,0 %</td>
+<td class="num py-1 pr-3 text-right">47,0 %</td>
+<td class="num py-1 text-right">+5,5 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">12/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.commission-des-sondages.fr/notices/files/notices/2022/avril/9575-rpw-opinionway-kea-partners-les-echos-radio-classique-12-avril.pdf" target="_blank" rel="noreferrer" class="link">OpinionWay</a>
+</td>
+<td class="num py-1 pr-3 text-right">54,0 %</td>
+<td class="num py-1 pr-3 text-right">46,0 %</td>
+<td class="num py-1 text-right">+4,5 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">11/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.commission-des-sondages.fr/notices/files/notices/2022/avril/9577-opinionway-pour-cnews-notice-a-la-commission-vague-37.pdf" target="_blank" rel="noreferrer" class="link">OpinionWay</a>
+</td>
+<td class="num py-1 pr-3 text-right">54,0 %</td>
+<td class="num py-1 pr-3 text-right">46,0 %</td>
+<td class="num py-1 text-right">+4,5 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">11/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.commission-des-sondages.fr/notices/files/notices/2022/avril/9574-harris-interactive-challenges-v42-le-11-avril.pdf" target="_blank" rel="noreferrer" class="link">Harris</a>
+</td>
+<td class="num py-1 pr-3 text-right">53,0 %</td>
+<td class="num py-1 pr-3 text-right">47,0 %</td>
+<td class="num py-1 text-right">+5,5 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">10/04/2022</td>
+<td class="py-1 pr-3">
+<a href="https://www.nouvelobs.com/election-presidentielle-2022/20220410.OBS56948/sondage-second-tour-macron-l-emporterait-avec-54-5-contre-45-5-a-le-pen.html" target="_blank" rel="noreferrer" class="link">Odoxa</a>
+</td>
+<td class="num py-1 pr-3 text-right">54,5 %</td>
+<td class="num py-1 pr-3 text-right">45,5 %</td>
+<td class="num py-1 text-right">+4,0 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">10/04/2022</td>
+<td class="py-1 pr-3">
+<a href="http://www.commission-des-sondages.fr/notices/files/notices/2022/avril/9571-elabe-bfm-tv-11-avril.pdf" target="_blank" rel="noreferrer" class="link">Elabe</a>
+</td>
+<td class="num py-1 pr-3 text-right">52,0 %</td>
+<td class="num py-1 pr-3 text-right">48,0 %</td>
+<td class="num py-1 text-right">+6,5 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">10/04/2022</td>
+<td class="py-1 pr-3">
+<a href="https://www.ifop.com/wp-content/uploads/2022/04/118997-Rapport-SDV-PRE22-T1-21h05.pdf" target="_blank" rel="noreferrer" class="link">Ifop</a>
+</td>
+<td class="num py-1 pr-3 text-right">51,0 %</td>
+<td class="num py-1 pr-3 text-right">49,0 %</td>
+<td class="num py-1 text-right">+7,5 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">10/04/2022</td>
+<td class="py-1 pr-3">
+<a href="https://www.opinion-way.com/fr/component/edocman/opinionway-pour-cnews-et-europe-1-sondage-soir-du-vote-10-avril-2022/viewdocument/2842.html?Itemid=0" target="_blank" rel="noreferrer" class="link">OpinionWay</a>
+</td>
+<td class="num py-1 pr-3 text-right">54,0 %</td>
+<td class="num py-1 pr-3 text-right">46,0 %</td>
+<td class="num py-1 text-right">+4,5 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">10/04/2022</td>
+<td class="py-1 pr-3">
+<a href="https://www.ipsos.com/fr-fr/presidentielle-2022/1er-tour-intention-vote-2nd-tour" target="_blank" rel="noreferrer" class="link">Ipsos</a>
+</td>
+<td class="num py-1 pr-3 text-right">54,0 %</td>
+<td class="num py-1 pr-3 text-right">46,0 %</td>
+<td class="num py-1 text-right">+4,5 pts</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="overflow-x-auto">
+<p class="font-medium text-ink">2017 — Macron – Le Pen (2nd tour du 07/05/2017 : 66,10 % / 33,90 % · <a href="https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2017" target="_blank" rel="noreferrer" class="link">liste source</a>)</p>
+<table class="mt-1 w-full text-left text-xs">
+<thead>
+<tr class="border-b border-rule text-ink-3">
+<th class="py-1 pr-3 font-medium">Fin de terrain</th>
+<th class="py-1 pr-3 font-medium">Institut</th>
+<th class="py-1 pr-3 text-right font-medium">Macron</th>
+<th class="py-1 pr-3 text-right font-medium">Le Pen</th>
+<th class="py-1 text-right font-medium">Écart Macron</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">05/05/2017</td>
+<td class="py-1 pr-3">
+<a href="http://www.ipsos.fr/sites/default/files/doc_associe/rapport_ipsoslemonde5mai_0.pdf" target="_blank" rel="noreferrer" class="link">Ipsos</a>
+</td>
+<td class="num py-1 pr-3 text-right">63,0 %</td>
+<td class="num py-1 pr-3 text-right">37,0 %</td>
+<td class="num py-1 text-right">+3,1 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">05/05/2017</td>
+<td class="py-1 pr-3">
+<a href="http://cdn-new-parismatch.ladmedia.fr/var/ifop/05-05-2017.pdf?version=82d94dD7" target="_blank" rel="noreferrer" class="link">Ifop</a>
+</td>
+<td class="num py-1 pr-3 text-right">63,0 %</td>
+<td class="num py-1 pr-3 text-right">37,0 %</td>
+<td class="num py-1 text-right">+3,1 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">05/05/2017</td>
+<td class="py-1 pr-3">
+<a href="http://www.lcp.fr/actualites/sondage-emmanuel-macron-creuse-un-peu-plus-lecart-avec-marine-le-pen" target="_blank" rel="noreferrer" class="link">Harris</a>
+</td>
+<td class="num py-1 pr-3 text-right">62,0 %</td>
+<td class="num py-1 pr-3 text-right">38,0 %</td>
+<td class="num py-1 text-right">+4,1 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">04/05/2017</td>
+<td class="py-1 pr-3">
+<a href="http://www.odoxa.fr/sondage/intention-de-vote-de-2nd-tour-vers-triomphe-trompe-loeil/" target="_blank" rel="noreferrer" class="link">Odoxa</a>
+</td>
+<td class="num py-1 pr-3 text-right">62,0 %</td>
+<td class="num py-1 pr-3 text-right">38,0 %</td>
+<td class="num py-1 text-right">+4,1 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">04/05/2017</td>
+<td class="py-1 pr-3">
+<a href="http://www.ipsos.fr/sites/default/files/intention-de-vote-ipsos-5mai-2017.pdf" target="_blank" rel="noreferrer" class="link">Ipsos</a>
+</td>
+<td class="num py-1 pr-3 text-right">61,5 %</td>
+<td class="num py-1 pr-3 text-right">38,5 %</td>
+<td class="num py-1 text-right">+4,6 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">04/05/2017</td>
+<td class="py-1 pr-3">
+<a href="http://elabe.fr/intentions-de-vote-election-presidentielle-2017-15/" target="_blank" rel="noreferrer" class="link">Elabe</a>
+</td>
+<td class="num py-1 pr-3 text-right">62,0 %</td>
+<td class="num py-1 pr-3 text-right">38,0 %</td>
+<td class="num py-1 text-right">+4,1 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">04/05/2017</td>
+<td class="py-1 pr-3">
+<a href="http://opinionlab.opinion-way.com/dokumenty/PresiTRACK-OpinionWay-Orpi-semaine-du-1er-au-5-mai.pdf" target="_blank" rel="noreferrer" class="link">OpinionWay</a>
+</td>
+<td class="num py-1 pr-3 text-right">62,0 %</td>
+<td class="num py-1 pr-3 text-right">38,0 %</td>
+<td class="num py-1 text-right">+4,1 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">02/05/2017</td>
+<td class="py-1 pr-3">
+<a href="https://staticswww.bva-group.com/wp-content/uploads/2017/05/Intentions-de-vote-Vague-21-POP2017-02-Mai-2017-Pr%C3%A9sentation.pdf" target="_blank" rel="noreferrer" class="link">BVA</a>
+</td>
+<td class="num py-1 pr-3 text-right">60,0 %</td>
+<td class="num py-1 pr-3 text-right">40,0 %</td>
+<td class="num py-1 text-right">+6,1 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">02/05/2017</td>
+<td class="py-1 pr-3">
+<a href="http://cdn1-new-parismatch.ladmedia.fr/var/ifop/02-05-2017.pdf" target="_blank" rel="noreferrer" class="link">Ifop</a>
+</td>
+<td class="num py-1 pr-3 text-right">59,5 %</td>
+<td class="num py-1 pr-3 text-right">40,5 %</td>
+<td class="num py-1 text-right">+6,6 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">02/05/2017</td>
+<td class="py-1 pr-3">
+<a href="http://elabe.fr/intentions-de-vote-election-presidentielle-2017-14/" target="_blank" rel="noreferrer" class="link">Elabe</a>
+</td>
+<td class="num py-1 pr-3 text-right">59,0 %</td>
+<td class="num py-1 pr-3 text-right">41,0 %</td>
+<td class="num py-1 text-right">+7,1 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">01/05/2017</td>
+<td class="py-1 pr-3">
+<a href="https://www.soprasteria.com/docs/librariesprovider29/Publications-Ipsos/cevipof_vague14.pdf" target="_blank" rel="noreferrer" class="link">Ipsos (Cevipof)</a>
+</td>
+<td class="num py-1 pr-3 text-right">59,0 %</td>
+<td class="num py-1 pr-3 text-right">41,0 %</td>
+<td class="num py-1 text-right">+7,1 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">30/04/2017</td>
+<td class="py-1 pr-3">
+<a href="http://www.lci.fr/elections/exclusif-sondage-2e-tour-macron-donne-vainqueur-a-59-face-a-le-pen-2050576.html" target="_blank" rel="noreferrer" class="link">Kantar</a>
+</td>
+<td class="num py-1 pr-3 text-right">59,0 %</td>
+<td class="num py-1 pr-3 text-right">41,0 %</td>
+<td class="num py-1 text-right">+7,1 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">29/04/2017</td>
+<td class="py-1 pr-3">
+<a href="http://www.ipsos.fr/sites/default/files/rapport_entre2tours_ipsos_soprasteria_02052017.pdf" target="_blank" rel="noreferrer" class="link">Ipsos</a>
+</td>
+<td class="num py-1 pr-3 text-right">60,0 %</td>
+<td class="num py-1 pr-3 text-right">40,0 %</td>
+<td class="num py-1 text-right">+6,1 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">28/04/2017</td>
+<td class="py-1 pr-3">
+<a href="http://www.bva-group.com/sondages/20eme-vague-dintentions-de-vote-1-semaine-du-2nd-tour-de-lelection-presidentielle/" target="_blank" rel="noreferrer" class="link">BVA</a>
+</td>
+<td class="num py-1 pr-3 text-right">59,0 %</td>
+<td class="num py-1 pr-3 text-right">41,0 %</td>
+<td class="num py-1 text-right">+7,1 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">27/04/2017</td>
+<td class="py-1 pr-3">
+<a href="http://www.odoxa.fr/sondage/apres-whirlpool-de-melenchon-lecart-se-resserre-nettement-entre-2-finalistes/" target="_blank" rel="noreferrer" class="link">Odoxa</a>
+</td>
+<td class="num py-1 pr-3 text-right">59,0 %</td>
+<td class="num py-1 pr-3 text-right">41,0 %</td>
+<td class="num py-1 text-right">+7,1 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">27/04/2017</td>
+<td class="py-1 pr-3">
+<a href="http://harris-interactive.fr/wp-content/uploads/sites/6/2017/04/Rapport-Harris-Indeed-Intentions-de-vote-a-lelection-presidentielle-LCP.pdf" target="_blank" rel="noreferrer" class="link">Harris</a>
+</td>
+<td class="num py-1 pr-3 text-right">61,0 %</td>
+<td class="num py-1 pr-3 text-right">39,0 %</td>
+<td class="num py-1 text-right">+5,1 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">27/04/2017</td>
+<td class="py-1 pr-3">
+<a href="http://cdn3-new-parismatch.ladmedia.fr/var/ifop/27-04-2017.pdf" target="_blank" rel="noreferrer" class="link">Ifop</a>
+</td>
+<td class="num py-1 pr-3 text-right">60,5 %</td>
+<td class="num py-1 pr-3 text-right">39,5 %</td>
+<td class="num py-1 text-right">+5,6 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">27/04/2017</td>
+<td class="py-1 pr-3">
+<a href="http://opinionlab.opinion-way.com/dokumenty/PresiTRACK-OpinionWay-Orpi-Resultatsdelasemainedu24au28avril.pdf" target="_blank" rel="noreferrer" class="link">OpinionWay</a>
+</td>
+<td class="num py-1 pr-3 text-right">60,0 %</td>
+<td class="num py-1 pr-3 text-right">40,0 %</td>
+<td class="num py-1 text-right">+6,1 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">24/04/2017</td>
+<td class="py-1 pr-3">
+<a href="http://elabe.fr/intentions-de-vote-election-presidentielle-2017-13/" target="_blank" rel="noreferrer" class="link">Elabe</a>
+</td>
+<td class="num py-1 pr-3 text-right">64,0 %</td>
+<td class="num py-1 pr-3 text-right">36,0 %</td>
+<td class="num py-1 text-right">+2,1 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">24/04/2017</td>
+<td class="py-1 pr-3">
+<a href="http://cdn2-new-parismatch.ladmedia.fr/var/ifop/24-04-2017.pdf" target="_blank" rel="noreferrer" class="link">Ifop</a>
+</td>
+<td class="num py-1 pr-3 text-right">60,0 %</td>
+<td class="num py-1 pr-3 text-right">40,0 %</td>
+<td class="num py-1 text-right">+6,1 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">23/04/2017</td>
+<td class="py-1 pr-3">
+<a href="http://www.ipsos.fr/sites/default/files/article/ipsos_sopra_steria_les_francais_et_le_2nd_tour_macron-le_pen_23_avril_20.pdf" target="_blank" rel="noreferrer" class="link">Ipsos</a>
+</td>
+<td class="num py-1 pr-3 text-right">62,0 %</td>
+<td class="num py-1 pr-3 text-right">38,0 %</td>
+<td class="num py-1 text-right">+4,1 pts</td>
+</tr>
+<tr class="border-b border-rule/40">
+<td class="num py-1 pr-3">23/04/2017</td>
+<td class="py-1 pr-3">
+<a href="http://harris-interactive.fr/wp-content/uploads/sites/6/2017/04/Rapport-Harris-avec-QO-Sondage-Soir-du-Vote-1er-tour-de-lelection-presidentielle-M61.pdf" target="_blank" rel="noreferrer" class="link">Harris</a>
+</td>
+<td class="num py-1 pr-3 text-right">64,0 %</td>
+<td class="num py-1 pr-3 text-right">36,0 %</td>
+<td class="num py-1 text-right">+2,1 pts</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</details>
+</div>
+<details class="mt-4 rounded-lg border border-rule px-3.5 py-2.5 text-sm text-ink-2">
+<summary class="cursor-pointer font-medium text-ink">Sensibilité aux réglages non mesurés</summary>
+</details>
+</div>
+</section>
+</div>
+<div class="mt-12">
+<section aria-labelledby="first-round-uncertainty-title" class="rounded-xl bg-surface p-5 shadow-(--ballot-shadow) sm:p-6">
+<div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+<h2 id="first-round-uncertainty-title" class="text-2xl font-bold tracking-tight">Incertitude du choix au premier tour</h2>
+<span class="text-xs text-ink-3">2 instituts sur 8 · non utilisé dans le calcul</span>
+</div>
+<p class="mt-1.5 max-w-4xl text-sm text-ink-2">Part des électeurs exprimant une intention de vote au 1er tour qui déclarent pouvoir encore changer d’avis d’ici au scrutin (complément à 100 % des électeurs « sûrs de leur choix »). Moyenne simple parmi les instituts publiant cet indicateur.</p>
+<div aria-label="Incertitude globale" class="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-lg border border-rule bg-paper/50 px-4 py-3 text-sm">
+<div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+<span class="font-medium text-ink">Incertitude globale</span>
+<span aria-hidden="true" class="h-2.5 w-24 shrink-0 overflow-hidden rounded-full bg-sunken">
+<span class="block h-full rounded-full bg-hypo/80" style="width: 40%;">
+</span>
+</span>
+<span class="num font-semibold text-ink">40,0 %</span>
+<span class="text-ink-3">(<span class="num">60,0 %</span> sûrs de leur choix)</span>
+</div>
+<ul class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-2">
+<li class="flex items-center gap-1.5">
+<a href="https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf" target="_blank" rel="noreferrer" class="link font-medium">Ifop-Fiducial</a>
+<span class="num font-semibold text-ink">35 %</span>
+</li>
+<li class="flex items-center gap-1.5">
+<a href="https://elabe.fr/fichier-pdf/13399-les-francais-et-lelection-presidentielle-2027/" target="_blank" rel="noreferrer" class="link font-medium">Elabe</a>
+<span class="num font-semibold text-ink">45 %</span>
+</li>
+</ul>
+</div>
+<details class="mt-4">
+<summary class="cursor-pointer text-sm font-medium text-ink-2 hover:text-ink">Détail par candidat (12 candidats)</summary>
+<div class="mt-3">
+<div class="mb-3 flex flex-wrap items-center justify-end gap-2.5">
+<span class="text-xs font-medium text-ink-3">Trier par</span>
+<div dir="ltr" role="radiogroup" aria-label="Trier les candidats par" class="inline-flex rounded-lg bg-sunken p-1 data-[disabled]:opacity-50" tabindex="0" style="outline: none;">
+<button type="button" data-state="on" role="radio" aria-checked="true" class="rounded-md px-3 py-1.5 text-sm font-medium text-ink-2 transition-colors hover:text-ink disabled:cursor-not-allowed data-[state=on]:bg-surface data-[state=on]:text-ink data-[state=on]:shadow-sm" tabindex="-1" data-radix-collection-item="">Score 1er tour</button>
+<button type="button" data-state="off" role="radio" aria-checked="false" class="rounded-md px-3 py-1.5 text-sm font-medium text-ink-2 transition-colors hover:text-ink disabled:cursor-not-allowed data-[state=on]:bg-surface data-[state=on]:text-ink data-[state=on]:shadow-sm" tabindex="-1" data-radix-collection-item="">Incertitude</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm">
+<thead>
+<tr class="border-b border-rule text-xs text-ink-3">
+<th class="py-2 pr-4 font-medium">Candidat</th>
+<th class="py-2 pr-4 text-right font-medium">Score T1</th>
+<th class="py-2 pr-4 text-right font-medium">Incertitude (moy.)</th>
+<th class="py-2 pr-4 text-right font-medium">Sûr de son choix</th>
+<th class="py-2 pl-3 text-right font-medium">
+<a href="https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf" target="_blank" rel="noreferrer" class="link">Ifop-Fiducial</a>
+<div class="num text-[0.7rem] font-normal text-ink-3">30/11/2026</div>
+</th>
+<th class="py-2 pl-3 text-right font-medium">
+<a href="https://elabe.fr/fichier-pdf/13399-les-francais-et-lelection-presidentielle-2027/" target="_blank" rel="noreferrer" class="link">Elabe</a>
+<div class="num text-[0.7rem] font-normal text-ink-3">13/11/2026</div>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-rule/60">
+<td class="py-2 pr-4">
+<div class="flex items-center gap-2 font-medium text-ink">
+<span style="--c: #22397f; --c-dark: #4a5bc0;" class="cand-fill h-2.5 w-2.5 shrink-0 rounded-full">
+</span>
+<span>Le Pen</span>
+</div>
+</td>
+<td class="num py-2 pr-4 text-right text-ink-2">30,9 %</td>
+<td class="py-2 pr-4">
+<div class="flex items-center justify-end gap-2.5">
+<span aria-hidden="true" class="hidden h-2.5 w-24 shrink-0 overflow-hidden rounded-full bg-sunken sm:inline-block">
+<span class="block h-full rounded-full bg-hypo/80" style="width: 16.5%;">
+</span>
+</span>
+<span class="num font-semibold text-ink">16,5 %</span>
+</div>
+</td>
+<td class="num py-2 pr-4 text-right text-ink-2">83,5 %</td>
+<td class="num py-2 pl-3 text-right text-ink-2">15 %</td>
+<td class="num py-2 pl-3 text-right text-ink-2">18 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="py-2 pr-4">
+<div class="flex items-center gap-2 font-medium text-ink">
+<span style="--c: #c9254b; --c-dark: #d8395f;" class="cand-fill h-2.5 w-2.5 shrink-0 rounded-full">
+</span>
+<span>Mélenchon</span>
+</div>
+</td>
+<td class="num py-2 pr-4 text-right text-ink-2">21,2 %</td>
+<td class="py-2 pr-4">
+<div class="flex items-center justify-end gap-2.5">
+<span aria-hidden="true" class="hidden h-2.5 w-24 shrink-0 overflow-hidden rounded-full bg-sunken sm:inline-block">
+<span class="block h-full rounded-full bg-hypo/80" style="width: 23.5%;">
+</span>
+</span>
+<span class="num font-semibold text-ink">23,5 %</span>
+</div>
+</td>
+<td class="num py-2 pr-4 text-right text-ink-2">76,5 %</td>
+<td class="num py-2 pl-3 text-right text-ink-2">22 %</td>
+<td class="num py-2 pl-3 text-right text-ink-2">25 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="py-2 pr-4">
+<div class="flex items-center gap-2 font-medium text-ink">
+<span style="--c: #2a7bff; --c-dark: #58a6ff;" class="cand-fill h-2.5 w-2.5 shrink-0 rounded-full">
+</span>
+<span>Lisnard</span>
+<span class="text-xs font-normal text-ink-3">(1 inst.)</span>
+</div>
+</td>
+<td class="num py-2 pr-4 text-right text-ink-2">13,5 %</td>
+<td class="py-2 pr-4">
+<div class="flex items-center justify-end gap-2.5">
+<span aria-hidden="true" class="hidden h-2.5 w-24 shrink-0 overflow-hidden rounded-full bg-sunken sm:inline-block">
+<span class="block h-full rounded-full bg-hypo/80" style="width: 54%;">
+</span>
+</span>
+<span class="num font-semibold text-ink">54,0 %</span>
+</div>
+</td>
+<td class="num py-2 pr-4 text-right text-ink-2">46,0 %</td>
+<td class="num py-2 pl-3 text-right text-ink-2">54 %</td>
+<td class="num py-2 pl-3 text-right text-ink-2">—</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="py-2 pr-4">
+<div class="flex items-center gap-2 font-medium text-ink">
+<span style="--c: #2492c4; --c-dark: #2197c9;" class="cand-fill h-2.5 w-2.5 shrink-0 rounded-full">
+</span>
+<span>Philippe</span>
+</div>
+</td>
+<td class="num py-2 pr-4 text-right text-ink-2">11,7 %</td>
+<td class="py-2 pr-4">
+<div class="flex items-center justify-end gap-2.5">
+<span aria-hidden="true" class="hidden h-2.5 w-24 shrink-0 overflow-hidden rounded-full bg-sunken sm:inline-block">
+<span class="block h-full rounded-full bg-hypo/80" style="width: 62.5%;">
+</span>
+</span>
+<span class="num font-semibold text-ink">62,5 %</span>
+</div>
+</td>
+<td class="num py-2 pr-4 text-right text-ink-2">37,5 %</td>
+<td class="num py-2 pl-3 text-right text-ink-2">53 %</td>
+<td class="num py-2 pl-3 text-right text-ink-2">72 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="py-2 pr-4">
+<div class="flex items-center gap-2 font-medium text-ink">
+<span style="--c: #e0569b; --c-dark: #d9589a;" class="cand-fill h-2.5 w-2.5 shrink-0 rounded-full">
+</span>
+<span>Glucksmann</span>
+</div>
+</td>
+<td class="num py-2 pr-4 text-right text-ink-2">6,6 %</td>
+<td class="py-2 pr-4">
+<div class="flex items-center justify-end gap-2.5">
+<span aria-hidden="true" class="hidden h-2.5 w-24 shrink-0 overflow-hidden rounded-full bg-sunken sm:inline-block">
+<span class="block h-full rounded-full bg-hypo/80" style="width: 55.5%;">
+</span>
+</span>
+<span class="num font-semibold text-ink">55,5 %</span>
+</div>
+</td>
+<td class="num py-2 pr-4 text-right text-ink-2">44,5 %</td>
+<td class="num py-2 pl-3 text-right text-ink-2">55 %</td>
+<td class="num py-2 pl-3 text-right text-ink-2">56 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="py-2 pr-4">
+<div class="flex items-center gap-2 font-medium text-ink">
+<span style="--c: #2f5fb3; --c-dark: #4a78d0;" class="cand-fill h-2.5 w-2.5 shrink-0 rounded-full">
+</span>
+<span>Retailleau</span>
+</div>
+</td>
+<td class="num py-2 pr-4 text-right text-ink-2">4,0 %</td>
+<td class="py-2 pr-4">
+<div class="flex items-center justify-end gap-2.5">
+<span aria-hidden="true" class="hidden h-2.5 w-24 shrink-0 overflow-hidden rounded-full bg-sunken sm:inline-block">
+<span class="block h-full rounded-full bg-hypo/80" style="width: 64.5%;">
+</span>
+</span>
+<span class="num font-semibold text-ink">64,5 %</span>
+</div>
+</td>
+<td class="num py-2 pr-4 text-right text-ink-2">35,5 %</td>
+<td class="num py-2 pl-3 text-right text-ink-2">65 %</td>
+<td class="num py-2 pl-3 text-right text-ink-2">64 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="py-2 pr-4">
+<div class="flex items-center gap-2 font-medium text-ink">
+<span style="--c: #101a3a; --c-dark: #323d85;" class="cand-fill h-2.5 w-2.5 shrink-0 rounded-full">
+</span>
+<span>Zemmour</span>
+</div>
+</td>
+<td class="num py-2 pr-4 text-right text-ink-2">3,2 %</td>
+<td class="py-2 pr-4">
+<div class="flex items-center justify-end gap-2.5">
+<span aria-hidden="true" class="hidden h-2.5 w-24 shrink-0 overflow-hidden rounded-full bg-sunken sm:inline-block">
+<span class="block h-full rounded-full bg-hypo/80" style="width: 29%;">
+</span>
+</span>
+<span class="num font-semibold text-ink">29,0 %</span>
+</div>
+</td>
+<td class="num py-2 pr-4 text-right text-ink-2">71,0 %</td>
+<td class="num py-2 pl-3 text-right text-ink-2">23 %</td>
+<td class="num py-2 pl-3 text-right text-ink-2">35 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="py-2 pr-4">
+<div class="flex items-center gap-2 font-medium text-ink">
+<span style="--c: #d98f1f; --c-dark: #c4862a;" class="cand-fill h-2.5 w-2.5 shrink-0 rounded-full">
+</span>
+<span>Attal</span>
+<span class="text-xs font-normal text-ink-3">(1 inst.)</span>
+</div>
+</td>
+<td class="num py-2 pr-4 text-right text-ink-2">1,8 %</td>
+<td class="py-2 pr-4">
+<div class="flex items-center justify-end gap-2.5">
+<span aria-hidden="true" class="hidden h-2.5 w-24 shrink-0 overflow-hidden rounded-full bg-sunken sm:inline-block">
+<span class="block h-full rounded-full bg-hypo/80" style="width: 56%;">
+</span>
+</span>
+<span class="num font-semibold text-ink">56,0 %</span>
+</div>
+</td>
+<td class="num py-2 pr-4 text-right text-ink-2">44,0 %</td>
+<td class="num py-2 pl-3 text-right text-ink-2">56 %</td>
+<td class="num py-2 pl-3 text-right text-ink-2">—</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="py-2 pr-4">
+<div class="flex items-center gap-2 font-medium text-ink">
+<span style="--c: #8457b3; --c-dark: #9068c2;" class="cand-fill h-2.5 w-2.5 shrink-0 rounded-full">
+</span>
+<span>Dupont-Aignan</span>
+<span class="text-xs font-normal text-ink-3">(1 inst.)</span>
+</div>
+</td>
+<td class="num py-2 pr-4 text-right text-ink-2">1,7 %</td>
+<td class="py-2 pr-4">
+<div class="flex items-center justify-end gap-2.5">
+<span aria-hidden="true" class="hidden h-2.5 w-24 shrink-0 overflow-hidden rounded-full bg-sunken sm:inline-block">
+<span class="block h-full rounded-full bg-hypo/80" style="width: 77%;">
+</span>
+</span>
+<span class="num font-semibold text-ink">77,0 %</span>
+</div>
+</td>
+<td class="num py-2 pr-4 text-right text-ink-2">23,0 %</td>
+<td class="num py-2 pl-3 text-right text-ink-2">77 %</td>
+<td class="num py-2 pl-3 text-right text-ink-2">—</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="py-2 pr-4">
+<div class="flex items-center gap-2 font-medium text-ink">
+<span style="--c: #1f9a72; --c-dark: #21a37a;" class="cand-fill h-2.5 w-2.5 shrink-0 rounded-full">
+</span>
+<span>Tondelier</span>
+</div>
+</td>
+<td class="num py-2 pr-4 text-right text-ink-2">1,3 %</td>
+<td class="py-2 pr-4">
+<div class="flex items-center justify-end gap-2.5">
+<span aria-hidden="true" class="hidden h-2.5 w-24 shrink-0 overflow-hidden rounded-full bg-sunken sm:inline-block">
+<span class="block h-full rounded-full bg-hypo/80" style="width: 58.5%;">
+</span>
+</span>
+<span class="num font-semibold text-ink">58,5 %</span>
+</div>
+</td>
+<td class="num py-2 pr-4 text-right text-ink-2">41,5 %</td>
+<td class="num py-2 pl-3 text-right text-ink-2">48 %</td>
+<td class="num py-2 pl-3 text-right text-ink-2">69 %</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="py-2 pr-4">
+<div class="flex items-center gap-2 font-medium text-ink">
+<span style="--c: #b5160c; --c-dark: #d42a20;" class="cand-fill h-2.5 w-2.5 shrink-0 rounded-full">
+</span>
+<span>Roussel</span>
+<span class="text-xs font-normal text-ink-3">(1 inst.)</span>
+</div>
+</td>
+<td class="num py-2 pr-4 text-right text-ink-2">1,0 %</td>
+<td class="py-2 pr-4">
+<div class="flex items-center justify-end gap-2.5">
+<span aria-hidden="true" class="hidden h-2.5 w-24 shrink-0 overflow-hidden rounded-full bg-sunken sm:inline-block">
+<span class="block h-full rounded-full bg-hypo/80" style="width: 59%;">
+</span>
+</span>
+<span class="num font-semibold text-ink">59,0 %</span>
+</div>
+</td>
+<td class="num py-2 pr-4 text-right text-ink-2">41,0 %</td>
+<td class="num py-2 pl-3 text-right text-ink-2">59 %</td>
+<td class="num py-2 pl-3 text-right text-ink-2">—</td>
+</tr>
+<tr class="border-b border-rule/60">
+<td class="py-2 pr-4">
+<div class="flex items-center gap-2 font-medium text-ink">
+<span style="--c: #25c2c0; --c-dark: #33cccc;" class="cand-fill h-2.5 w-2.5 shrink-0 rounded-full">
+</span>
+<span>Villepin</span>
+</div>
+</td>
+<td class="num py-2 pr-4 text-right text-ink-2">1,0 %</td>
+<td class="py-2 pr-4">
+<div class="flex items-center justify-end gap-2.5">
+<span aria-hidden="true" class="hidden h-2.5 w-24 shrink-0 overflow-hidden rounded-full bg-sunken sm:inline-block">
+<span class="block h-full rounded-full bg-hypo/80" style="width: 67%;">
+</span>
+</span>
+<span class="num font-semibold text-ink">67,0 %</span>
+</div>
+</td>
+<td class="num py-2 pr-4 text-right text-ink-2">33,0 %</td>
+<td class="num py-2 pl-3 text-right text-ink-2">60 %</td>
+<td class="num py-2 pl-3 text-right text-ink-2">74 %</td>
+</tr>
+</tbody>
+<tfoot>
+<tr class="border-t border-rule bg-paper/50 font-medium text-ink">
+<td class="py-2.5 pr-4">Ensemble des électeurs</td>
+<td class="num py-2.5 pr-4 text-right text-ink-3">—</td>
+<td class="py-2.5 pr-4">
+<div class="flex items-center justify-end gap-2.5">
+<span aria-hidden="true" class="hidden h-2.5 w-24 shrink-0 overflow-hidden rounded-full bg-sunken sm:inline-block">
+<span class="block h-full rounded-full bg-ink-2/60" style="width: 40%;">
+</span>
+</span>
+<span class="num font-semibold">40,0 %</span>
+</div>
+</td>
+<td class="num py-2.5 pr-4 text-right">60,0 %</td>
+<td class="num py-2.5 pl-3 text-right">35 %</td>
+<td class="num py-2.5 pl-3 text-right">45 %</td>
+</tr>
+</tfoot>
+</table>
+</div>
+</div>
+</details>
+<div class="mt-3 space-y-1 text-xs text-ink-3">
+<p>Non mesuré dans la dernière vague de : Harris Interactive (Toluna), Odoxa, Ipsos BVA, OpinionWay, Cluster17, YouGov.</p>
+<p>Candidats non détaillés par ces instituts : Riner, Polony, Arthaud.</p>
+<p>Sous-échantillons par candidat parfois réduits (marges d’erreur plus larges) ; indicateur purement descriptif, non utilisé dans les tirages Monte-Carlo.</p>
+</div>
+<details class="mt-2.5 text-xs text-ink-3">
+<summary class="cursor-pointer font-medium text-ink-2">Sources et bases des instituts évaluant l’incertitude</summary>
+<ul class="mt-2 space-y-1.5">
+<li>
+<strong class="font-medium text-ink">Ifop-Fiducial</strong> (<span class="num">27-30/11/2026</span>, <span class="num">1 694</span> pers.) — <a href="https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf" target="_blank" rel="noreferrer" class="link">Rapport Ifop-Fiducial vague 8 (p. 9)</a>. Base : électeurs ayant exprimé l’intention de vote pour un candidat (hypothèse à quatre candidats de la droite et du centre, N = 1 377). Question : « Diriez-vous que vous êtes sûr(e) de votre choix ou que vous pouvez encore changer d’avis ? »</li>
+<li>
+<strong class="font-medium text-ink">Elabe</strong> (<span class="num">12-13/11/2026</span>, <span class="num">1 500</span> pers.) — <a href="https://elabe.fr/fichier-pdf/13399-les-francais-et-lelection-presidentielle-2027/" target="_blank" rel="noreferrer" class="link">Rapport Elabe novembre 2026 (slide 11)</a>. Base : intentions de vote exprimées (probabilité d’aller voter 8 à 10, configuration 1 avec É. Philippe sans G. Attal ni D. Lisnard, N = 1 177, sans-réponses 0 %). Complément à 100 % de « Je suis sûr(e) de mon choix ».</li>
+</ul>
+</details>
+</section>
+</div>
+<div class="mt-12 grid items-start gap-x-12 gap-y-12 lg:grid-cols-2">
+<div class="min-w-0">
+<section aria-labelledby="elected-title" class="rounded-xl bg-surface p-5 shadow-(--ballot-shadow) sm:p-6">
+<div class="flex flex-wrap items-baseline justify-between gap-2">
+<h2 id="elected-title" class="text-2xl font-bold tracking-tight">Issues simulées</h2>
+<span class="text-sm text-ink-3">2 000 tirages · à 4 mois du 1er tour</span>
+</div>
+<p class="mt-2 text-ink-2">À cet horizon, aucune issue n’est acquise : compte tenu de la volatilité historique des campagnes (1995–2022) et de l’incertitude des reports, <strong>Mélenchon</strong> l’emporte dans <strong class="num">33 %</strong> des simulations (qualification dans <span class="num">62 %</span> des cas). Dans le duel affiché (Le Pen – Mélenchon), Le Pen gagne dans <strong class="num">49 %</strong> des tirages (intervalle 80 % : <span class="num">28,7 % – 69,0 %</span>).</p>
+<div aria-live="polite" class="mt-4 p-6">
+<div class="mb-3 grid grid-cols-[9rem_1fr_4.5rem_5rem] gap-x-3 text-xs font-medium uppercase tracking-wide text-ink-3">
+<span>Candidat</span>
+<span class="flex items-baseline justify-between">
+<span>Probabilité de victoire</span>
+<span class="num font-normal normal-case tracking-normal text-ink-3/70">0 – 100 %</span>
+</span>
+<span class="text-right">Victoire</span>
+<span class="text-right">Qualif. T2</span>
+</div>
+<ol class="space-y-2.5">
+<li class="grid grid-cols-[9rem_1fr_4.5rem_5rem] items-center gap-x-3 text-sm">
+<span class="flex min-w-0 items-center gap-2 font-medium">
+<span style="--c: #c9254b; --c-dark: #d8395f;" class="cand-fill h-2.5 w-2.5 shrink-0 rounded-full">
+</span>
+<span class="truncate">Mélenchon</span>
+</span>
+<div class="relative h-3 overflow-hidden rounded-full bg-sunken">
+<span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-rule">
+</span>
+<div class="cand-fill relative h-full rounded-full" style="--c: #c9254b; --c-dark: #d8395f;">
+</div>
+</div>
+<span class="num text-right font-semibold">33 %</span>
+<span class="num text-right text-ink-2">62 %</span>
+</li>
+<li class="grid grid-cols-[9rem_1fr_4.5rem_5rem] items-center gap-x-3 text-sm">
+<span class="flex min-w-0 items-center gap-2 font-medium">
+<span style="--c: #22397f; --c-dark: #4a5bc0;" class="cand-fill h-2.5 w-2.5 shrink-0 rounded-full">
+</span>
+<span class="truncate">Le Pen</span>
+</span>
+<div class="relative h-3 overflow-hidden rounded-full bg-sunken">
+<span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-rule">
+</span>
+<div class="cand-fill relative h-full rounded-full" style="--c: #22397f; --c-dark: #4a5bc0;">
+</div>
+</div>
+<span class="num text-right font-semibold">31 %</span>
+<span class="num text-right text-ink-2">77 %</span>
+</li>
+<li class="grid grid-cols-[9rem_1fr_4.5rem_5rem] items-center gap-x-3 text-sm">
+<span class="flex min-w-0 items-center gap-2 font-medium">
+<span style="--c: #2a7bff; --c-dark: #58a6ff;" class="cand-fill h-2.5 w-2.5 shrink-0 rounded-full">
+</span>
+<span class="truncate">Lisnard</span>
+</span>
+<div class="relative h-3 overflow-hidden rounded-full bg-sunken">
+<span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-rule">
+</span>
+<div class="cand-fill relative h-full rounded-full" style="--c: #2a7bff; --c-dark: #58a6ff;">
+</div>
+</div>
+<span class="num text-right font-semibold">22 %</span>
+<span class="num text-right text-ink-2">34 %</span>
+</li>
+<li class="grid grid-cols-[9rem_1fr_4.5rem_5rem] items-center gap-x-3 text-sm">
+<span class="flex min-w-0 items-center gap-2 font-medium">
+<span style="--c: #2492c4; --c-dark: #2197c9;" class="cand-fill h-2.5 w-2.5 shrink-0 rounded-full">
+</span>
+<span class="truncate">Philippe</span>
+</span>
+<div class="relative h-3 overflow-hidden rounded-full bg-sunken">
+<span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-rule">
+</span>
+<div class="cand-fill relative h-full rounded-full" style="--c: #2492c4; --c-dark: #2197c9;">
+</div>
+</div>
+<span class="num text-right font-semibold">11 %</span>
+<span class="num text-right text-ink-2">16 %</span>
+</li>
+<li class="grid grid-cols-[9rem_1fr_4.5rem_5rem] items-center gap-x-3 text-sm">
+<span class="flex min-w-0 items-center gap-2 font-medium">
+<span style="--c: #e0569b; --c-dark: #d9589a;" class="cand-fill h-2.5 w-2.5 shrink-0 rounded-full">
+</span>
+<span class="truncate">Glucksmann</span>
+</span>
+<div class="relative h-3 overflow-hidden rounded-full bg-sunken">
+<span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-rule">
+</span>
+<div class="cand-fill relative h-full rounded-full" style="--c: #e0569b; --c-dark: #d9589a;">
+</div>
+</div>
+<span class="num text-right font-semibold">2 %</span>
+<span class="num text-right text-ink-2">6 %</span>
+</li>
+</ol>
+</div>
+<p class="mt-3 text-sm text-ink-3">Scénario : projection avril 2027, hypothèse « Philippe + Attal » (+ incertitude des candidatures pondérée), base historique 2022 ↔ 2024 (front républicain par électorat : gauche 100 %, centre 100 %, droite 100 % ; plage MC gauche hors LFI : 35–75 %), sans alliance. Ce n’est ni un sondage ni une prévision.</p>
+</section>
+</div>
+<div class="min-w-0">
+<section aria-labelledby="trajectory-title" class="rounded-xl bg-surface p-5 shadow-[var(--ballot-shadow)] sm:p-6">
+<div>
+<h2 id="trajectory-title" class="text-xl font-bold tracking-tight sm:text-2xl">Évolution et trajectoire vers avril 2027</h2>
+<p class="mt-1 text-sm text-ink-2">Projection structurelle jusqu’au 18/04/2027 (vote utile par bloc sur 66 vagues passées), avec cône d’incertitude à 80 %.</p>
+</div>
+<div class="mt-4 flex flex-wrap items-center gap-1.5" role="group" aria-label="Candidat mis en avant pour le cône d’incertitude">
+<span class="mr-1 text-xs text-ink-3">Cône 80 % :</span>
+<button type="button" aria-pressed="true" class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors border-ballpoint bg-ballpoint-soft text-ink">
+<span style="--c: #22397f; --c-dark: #4a5bc0;" class="cand-fill h-2 w-2 rounded-full">
+</span>Le Pen</button>
+<button type="button" aria-pressed="false" class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors border-rule bg-paper text-ink-2 hover:border-ink-3">
+<span style="--c: #c9254b; --c-dark: #d8395f;" class="cand-fill h-2 w-2 rounded-full">
+</span>Mélenchon</button>
+<button type="button" aria-pressed="false" class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors border-rule bg-paper text-ink-2 hover:border-ink-3">
+<span style="--c: #2a7bff; --c-dark: #58a6ff;" class="cand-fill h-2 w-2 rounded-full">
+</span>Lisnard</button>
+<button type="button" aria-pressed="false" class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors border-rule bg-paper text-ink-2 hover:border-ink-3">
+<span style="--c: #e0569b; --c-dark: #d9589a;" class="cand-fill h-2 w-2 rounded-full">
+</span>Glucksmann</button>
+<button type="button" aria-pressed="false" class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors border-rule bg-paper text-ink-2 hover:border-ink-3">
+<span style="--c: #2492c4; --c-dark: #2197c9;" class="cand-fill h-2 w-2 rounded-full">
+</span>Philippe</button>
+<button type="button" aria-pressed="false" class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors border-rule bg-paper text-ink-2 hover:border-ink-3">
+<span style="--c: #2f5fb3; --c-dark: #4a78d0;" class="cand-fill h-2 w-2 rounded-full">
+</span>Retailleau</button>
+</div>
+<div class="mt-3 overflow-x-auto">
+<svg role="img" aria-label="Trajectoire des intentions de vote du 27/02/2026 au 18/04/2027" viewBox="0 0 780 300" class="block h-auto w-full min-w-[560px] select-none">
+<g>
+<line x1="42" x2="686" y1="268" y2="268" class="stroke-rule" stroke-width="1">
+</line>
+<text x="34" y="271.5" text-anchor="end" class="fill-ink-3 text-[10px]">0 %</text>
+</g>
+<g>
+<line x1="42" x2="686" y1="222.54545454545456" y2="222.54545454545456" class="stroke-rule" stroke-width="1">
+</line>
+<text x="34" y="226.04545454545456" text-anchor="end" class="fill-ink-3 text-[10px]">10 %</text>
+</g>
+<g>
+<line x1="42" x2="686" y1="177.0909090909091" y2="177.0909090909091" class="stroke-rule" stroke-width="1">
+</line>
+<text x="34" y="180.5909090909091" text-anchor="end" class="fill-ink-3 text-[10px]">20 %</text>
+</g>
+<g>
+<line x1="42" x2="686" y1="131.63636363636365" y2="131.63636363636365" class="stroke-rule" stroke-width="1">
+</line>
+<text x="34" y="135.13636363636365" text-anchor="end" class="fill-ink-3 text-[10px]">30 %</text>
+</g>
+<g>
+<line x1="42" x2="686" y1="86.18181818181819" y2="86.18181818181819" class="stroke-rule" stroke-width="1">
+</line>
+<text x="34" y="89.68181818181819" text-anchor="end" class="fill-ink-3 text-[10px]">40 %</text>
+</g>
+<g>
+<line x1="42" x2="686" y1="40.72727272727275" y2="40.72727272727275" class="stroke-rule" stroke-width="1">
+</line>
+<text x="34" y="44.22727272727275" text-anchor="end" class="fill-ink-3 text-[10px]">50 %</text>
+</g>
+<rect x="485.81686746987947" y="18" width="200.18313253012053" height="250" class="fill-sunken/45">
+</rect>
+<line x1="485.81686746987947" x2="485.81686746987947" y1="18" y2="268" class="stroke-ink-3" stroke-width="1.25" stroke-dasharray="3 3">
+</line>
+<text x="485.81686746987947" y="13" text-anchor="middle" class="fill-ink-2 text-[10px] font-medium">Aujourd’hui (10/12/2026)</text>
+<path d="M485.8,120.9 L507.5,87.4 L530.8,73.5 L552.5,62.8 L574.3,53.8 L597.5,45.8 L619.3,38.5 L641.0,31.9 L664.3,25.6 L686.0,19.8 L686.0,199.2 L664.3,195.6 L641.0,191.8 L619.3,187.7 L597.5,183.2 L574.3,178.2 L552.5,172.6 L530.8,165.8 L507.5,157.0 L485.8,135.6 Z" style="--c: #22397f; --c-dark: #4a5bc0;" class="cand-svg" fill-opacity="0.16">
+</path>
+<path d="M42.0,113.5L63.7,113.5L85.5,122.6L107.2,122.6L128.9,124.8L150.6,122.9L172.4,122.5L194.1,124.0L215.8,124.1L237.5,123.2L259.3,108.0L281.0,115.1L302.7,114.5L324.4,114.9L346.2,114.4L367.9,115.2L389.6,112.5L411.3,115.0L433.1,110.6L454.8,119.7L476.5,124.6L485.8,128.3" fill="none" style="stroke: var(--c); --c: #22397f; --c-dark: #4a5bc0;" stroke-width="2.5" stroke-opacity="1">
+</path>
+<path d="M42.0,222.5L63.7,222.5L85.5,217.0L107.2,217.0L128.9,215.7L150.6,213.8L172.4,213.5L194.1,207.9L215.8,207.4L237.5,210.7L259.3,200.8L281.0,196.4L302.7,195.2L324.4,198.0L346.2,195.7L367.9,192.9L389.6,191.5L411.3,193.2L433.1,189.7L454.8,189.5L476.5,187.6L485.8,189.1" fill="none" style="stroke: var(--c); --c: #c9254b; --c-dark: #d8395f;" stroke-width="1.5" stroke-opacity="0.65">
+</path>
+<path d="M346.2,258.9L367.9,258.9L389.6,253.7L411.3,242.3L433.1,237.6L454.8,229.9L476.5,211.9L485.8,208.1" fill="none" style="stroke: var(--c); --c: #2a7bff; --c-dark: #58a6ff;" stroke-width="1.5" stroke-opacity="0.65">
+</path>
+<path d="M42.0,218.0L63.7,218.0L85.5,227.2L107.2,227.2L128.9,229.4L150.6,219.7L172.4,218.0L194.1,218.0L215.8,218.0L237.5,223.0L259.3,223.1L281.0,223.0L302.7,222.7L324.4,218.6L346.2,221.5L367.9,222.0L389.6,223.2L411.3,213.5L433.1,213.2L454.8,218.9L476.5,222.7L485.8,225.2" fill="none" style="stroke: var(--c); --c: #e0569b; --c-dark: #d9589a;" stroke-width="1.5" stroke-opacity="0.65">
+</path>
+<path d="M42.0,195.3L63.7,195.3L85.5,173.3L107.2,173.3L128.9,168.0L150.6,179.6L172.4,181.6L194.1,188.5L215.8,189.1L237.5,182.5L259.3,190.6L281.0,189.3L302.7,190.1L324.4,197.5L346.2,201.7L367.9,202.0L389.6,201.0L411.3,204.8L433.1,202.0L454.8,215.2L476.5,227.1L485.8,236.7" fill="none" style="stroke: var(--c); --c: #2492c4; --c-dark: #2197c9;" stroke-width="1.5" stroke-opacity="0.65">
+</path>
+<path d="M42.0,218.0L63.7,218.0L85.5,227.2L107.2,227.2L128.9,229.4L150.6,223.6L172.4,222.5L194.1,226.0L215.8,226.3L237.5,221.7L259.3,232.1L281.0,231.9L302.7,232.9L324.4,239.3L346.2,237.1L367.9,236.1L389.6,237.3L411.3,239.5L433.1,241.8L454.8,245.9L476.5,249.9L485.8,249.9" fill="none" style="stroke: var(--c); --c: #2f5fb3; --c-dark: #4a78d0;" stroke-width="1.5" stroke-opacity="0.65">
+</path>
+<path d="M485.8,128.3L507.5,128.2L530.8,128.2L552.5,128.1L574.3,128.0L597.5,127.9L619.3,127.8L641.0,127.7L664.3,127.6L686.0,127.5" fill="none" style="stroke: var(--c); --c: #22397f; --c-dark: #4a5bc0;" stroke-width="2.5" stroke-opacity="1" stroke-dasharray="5 4">
+</path>
+<path d="M485.8,189.1L507.5,188.2L530.8,186.8L552.5,185.2L574.3,183.3L597.5,181.2L619.3,179.0L641.0,176.6L664.3,174.1L686.0,171.5" fill="none" style="stroke: var(--c); --c: #c9254b; --c-dark: #d8395f;" stroke-width="1.5" stroke-opacity="0.65" stroke-dasharray="5 4">
+</path>
+<path d="M485.8,208.1L507.5,208.0L530.8,207.9L552.5,207.8L574.3,207.6L597.5,207.4L619.3,207.2L641.0,207.0L664.3,206.8L686.0,206.6" fill="none" style="stroke: var(--c); --c: #2a7bff; --c-dark: #58a6ff;" stroke-width="1.5" stroke-opacity="0.65" stroke-dasharray="5 4">
+</path>
+<path d="M485.8,225.2L507.5,225.9L530.8,226.9L552.5,228.1L574.3,229.5L597.5,231.1L619.3,232.7L641.0,234.4L664.3,236.3L686.0,238.2" fill="none" style="stroke: var(--c); --c: #e0569b; --c-dark: #d9589a;" stroke-width="1.5" stroke-opacity="0.65" stroke-dasharray="5 4">
+</path>
+<path d="M485.8,236.7L507.5,235.6L530.8,233.9L552.5,231.9L574.3,229.6L597.5,227.0L619.3,224.3L641.0,221.3L664.3,218.2L686.0,215.0" fill="none" style="stroke: var(--c); --c: #2492c4; --c-dark: #2197c9;" stroke-width="1.5" stroke-opacity="0.65" stroke-dasharray="5 4">
+</path>
+<path d="M485.8,249.9L507.5,249.9L530.8,249.9L552.5,249.8L574.3,249.8L597.5,249.8L619.3,249.8L641.0,249.7L664.3,249.7L686.0,249.7" fill="none" style="stroke: var(--c); --c: #2f5fb3; --c-dark: #4a78d0;" stroke-width="1.5" stroke-opacity="0.65" stroke-dasharray="5 4">
+</path>
+<text x="692" y="130.99332765973924" class="text-[11px] fill-ink font-semibold">Le Pen 31 %</text>
+<text x="692" y="174.9904294801388" class="text-[11px] fill-ink-2">Mélenchon 21 %</text>
+<text x="692" y="210.10829267829945" class="text-[11px] fill-ink-2">Lisnard 14 %</text>
+<text x="692" y="224.10829267829945" class="text-[11px] fill-ink-2">Philippe 12 %</text>
+<text x="692" y="241.6845557801396" class="text-[11px] fill-ink-2">Glucksmann 7 %</text>
+<text x="692" y="255.6845557801396" class="text-[11px] fill-ink-2">Retailleau 4 %</text>
+<text x="42" y="292" text-anchor="middle" class="fill-ink-3 text-[10px]">févr. 26</text>
+<text x="149.33333333333331" y="292" text-anchor="middle" class="fill-ink-3 text-[10px]">mai 26</text>
+<text x="256.66666666666663" y="292" text-anchor="middle" class="fill-ink-3 text-[10px]">juil. 26</text>
+<text x="364" y="292" text-anchor="middle" class="fill-ink-3 text-[10px]">sept. 26</text>
+<text x="471.3333333333333" y="292" text-anchor="middle" class="fill-ink-3 text-[10px]">nov. 26</text>
+<text x="578.6666666666666" y="292" text-anchor="middle" class="fill-ink-3 text-[10px]">févr. 27</text>
+<text x="686" y="292" text-anchor="middle" class="fill-ink-3 text-[10px]">avr. 27</text>
+</svg>
+</div>
+<div class="mt-2 min-h-[2rem] text-xs text-ink-2" aria-live="polite">
+<p class="text-ink-3">Survolez la courbe pour lire les scores à chaque date. Trait plein : moyenne glissante des vagues publiées ; pointillés : trajectoire projetée jusqu’au 18/04/2027 (J−129). Le cône ombré représente l’intervalle à 80 % (P10–P90) du candidat sélectionné.</p>
+</div>
+</section>
+</div>
+</div>
+<div class="mt-12 grid items-start gap-x-12 gap-y-12 lg:grid-cols-2">
+<div class="min-w-0">
+<section aria-labelledby="first-round-title" class="rounded-xl bg-surface p-5 shadow-(--ballot-shadow) sm:p-6">
+<div class="mb-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+<h2 id="first-round-title" class="text-2xl font-bold tracking-tight">Premier tour projeté (avril 2027)</h2>
+<ul class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-3" aria-label="Légende">
+<li class="flex items-center gap-1.5">
+<span class="h-2.5 w-5 rounded-[3px] bg-ink-2">
+</span> score projeté</li>
+<li class="flex items-center gap-1.5">
+<span class="h-2.5 w-0.5 bg-ink">
+</span> aujourd’hui</li>
+<li class="flex items-center gap-1.5">
+<span class="h-2.5 w-5 rounded-[3px] bg-ink-3/25">
+</span> intervalle 80 % (P10–P90)</li>
+</ul>
+</div>
+<div class="relative pt-6">
+<div aria-hidden="true" class="pointer-events-none absolute bottom-0 top-6 left-0 right-0 hidden sm:block sm:left-[10.75rem] sm:right-[9.75rem]">
+<div class="absolute inset-y-0 w-px bg-ballpoint/60">
+<span class="absolute -top-6 -translate-x-1/2 whitespace-nowrap text-xs text-ballpoint">seuil du 2nd tour</span>
+</div>
+</div>
+<div class="mb-1 hidden grid-cols-[10rem_1fr_4rem_4.25rem] gap-x-3 px-2 text-xs text-ink-3 sm:grid">
+<span>Candidat</span>
+<span class="num flex justify-between text-[0.7rem] text-ink-3/70">
+<span>0 %</span>
+<span>50 %</span>
+<span>100 %</span>
+</span>
+<span class="text-right">Score</span>
+<span class="text-right">Qualif.</span>
+</div>
+<ol class="space-y-1">
+<li>
+<div tabindex="0" aria-label="1e : Le Pen, 30,9 %" class="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 rounded-lg px-2 py-1.5 outline-offset-0 hover:bg-sunken/70 sm:grid-cols-[10rem_1fr_4rem_4.25rem] bg-ballpoint-soft/60" data-state="closed">
+<div class="flex min-w-0 items-center gap-2">
+<span style="--c: #22397f; --c-dark: #4a5bc0;" class="cand-fill h-3 w-3 shrink-0 rounded-full">
+</span>
+<span class="truncate font-semibold">Le Pen</span>
+</div>
+<div class="relative order-3 col-span-2 h-[18px] overflow-hidden rounded-[4px] bg-sunken/70 sm:order-none sm:col-span-1">
+<span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-rule">
+</span>
+<div class="absolute inset-y-0 rounded-[4px] bg-ink-3/25">
+</div>
+<div class="cand-fill absolute inset-y-[4px] left-0 rounded-r-[4px]" style="--c: #22397f; --c-dark: #4a5bc0;">
+</div>
+<div class="pointer-events-none absolute inset-y-[1px] w-0.5 bg-ink">
+</div>
+</div>
+<span class="num text-right font-semibold">30,9 %</span>
+<span class="num hidden text-right text-sm sm:block text-ink-2">77 %</span>
+</div>
+</li>
+<li>
+<div tabindex="0" aria-label="2e : Mélenchon, 21,2 %" class="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 rounded-lg px-2 py-1.5 outline-offset-0 hover:bg-sunken/70 sm:grid-cols-[10rem_1fr_4rem_4.25rem] bg-ballpoint-soft/60" data-state="closed">
+<div class="flex min-w-0 items-center gap-2">
+<span style="--c: #c9254b; --c-dark: #d8395f;" class="cand-fill h-3 w-3 shrink-0 rounded-full">
+</span>
+<span class="truncate font-semibold">Mélenchon</span>
+</div>
+<div class="relative order-3 col-span-2 h-[18px] overflow-hidden rounded-[4px] bg-sunken/70 sm:order-none sm:col-span-1">
+<span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-rule">
+</span>
+<div class="absolute inset-y-0 rounded-[4px] bg-ink-3/25">
+</div>
+<div class="cand-fill absolute inset-y-[4px] left-0 rounded-r-[4px]" style="--c: #c9254b; --c-dark: #d8395f;">
+</div>
+<div class="pointer-events-none absolute inset-y-[1px] w-0.5 bg-ink">
+</div>
+</div>
+<span class="num text-right font-semibold">21,2 %</span>
+<span class="num hidden text-right text-sm sm:block text-ink-2">62 %</span>
+</div>
+</li>
+<li>
+<div tabindex="0" aria-label="3e : Lisnard, 13,5 %" class="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 rounded-lg px-2 py-1.5 outline-offset-0 hover:bg-sunken/70 sm:grid-cols-[10rem_1fr_4rem_4.25rem] " data-state="closed">
+<div class="flex min-w-0 items-center gap-2">
+<span style="--c: #2a7bff; --c-dark: #58a6ff;" class="cand-fill h-3 w-3 shrink-0 rounded-full">
+</span>
+<span class="truncate font-medium">Lisnard</span>
+</div>
+<div class="relative order-3 col-span-2 h-[18px] overflow-hidden rounded-[4px] bg-sunken/70 sm:order-none sm:col-span-1">
+<span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-rule">
+</span>
+<div class="absolute inset-y-0 rounded-[4px] bg-ink-3/25">
+</div>
+<div class="cand-fill absolute inset-y-[4px] left-0 rounded-r-[4px]" style="--c: #2a7bff; --c-dark: #58a6ff;">
+</div>
+<div class="pointer-events-none absolute inset-y-[1px] w-0.5 bg-ink">
+</div>
+</div>
+<span class="num text-right font-semibold">13,5 %</span>
+<span class="num hidden text-right text-sm sm:block text-ink-2">34 %</span>
+</div>
+</li>
+<li>
+<div tabindex="0" aria-label="4e : Philippe, 11,7 %" class="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 rounded-lg px-2 py-1.5 outline-offset-0 hover:bg-sunken/70 sm:grid-cols-[10rem_1fr_4rem_4.25rem] " data-state="closed">
+<div class="flex min-w-0 items-center gap-2">
+<span style="--c: #2492c4; --c-dark: #2197c9;" class="cand-fill h-3 w-3 shrink-0 rounded-full">
+</span>
+<span class="truncate font-medium">Philippe</span>
+</div>
+<div class="relative order-3 col-span-2 h-[18px] overflow-hidden rounded-[4px] bg-sunken/70 sm:order-none sm:col-span-1">
+<span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-rule">
+</span>
+<div class="absolute inset-y-0 rounded-[4px] bg-ink-3/25">
+</div>
+<div class="cand-fill absolute inset-y-[4px] left-0 rounded-r-[4px]" style="--c: #2492c4; --c-dark: #2197c9;">
+</div>
+<div class="pointer-events-none absolute inset-y-[1px] w-0.5 bg-ink">
+</div>
+</div>
+<span class="num text-right font-semibold">11,7 %</span>
+<span class="num hidden text-right text-sm sm:block text-ink-2">16 %</span>
+</div>
+</li>
+<li>
+<div tabindex="0" aria-label="5e : Glucksmann, 6,6 %" class="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 rounded-lg px-2 py-1.5 outline-offset-0 hover:bg-sunken/70 sm:grid-cols-[10rem_1fr_4rem_4.25rem] " data-state="closed">
+<div class="flex min-w-0 items-center gap-2">
+<span style="--c: #e0569b; --c-dark: #d9589a;" class="cand-fill h-3 w-3 shrink-0 rounded-full">
+</span>
+<span class="truncate font-medium">Glucksmann</span>
+</div>
+<div class="relative order-3 col-span-2 h-[18px] overflow-hidden rounded-[4px] bg-sunken/70 sm:order-none sm:col-span-1">
+<span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-rule">
+</span>
+<div class="absolute inset-y-0 rounded-[4px] bg-ink-3/25">
+</div>
+<div class="cand-fill absolute inset-y-[4px] left-0 rounded-r-[4px]" style="--c: #e0569b; --c-dark: #d9589a;">
+</div>
+<div class="pointer-events-none absolute inset-y-[1px] w-0.5 bg-ink">
+</div>
+</div>
+<span class="num text-right font-semibold">6,6 %</span>
+<span class="num hidden text-right text-sm sm:block text-ink-2">6 %</span>
+</div>
+</li>
+<li>
+<div tabindex="0" aria-label="6e : Retailleau, 4,0 %" class="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 rounded-lg px-2 py-1.5 outline-offset-0 hover:bg-sunken/70 sm:grid-cols-[10rem_1fr_4rem_4.25rem] " data-state="closed">
+<div class="flex min-w-0 items-center gap-2">
+<span style="--c: #2f5fb3; --c-dark: #4a78d0;" class="cand-fill h-3 w-3 shrink-0 rounded-full">
+</span>
+<span class="truncate font-medium">Retailleau</span>
+</div>
+<div class="relative order-3 col-span-2 h-[18px] overflow-hidden rounded-[4px] bg-sunken/70 sm:order-none sm:col-span-1">
+<span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-rule">
+</span>
+<div class="absolute inset-y-0 rounded-[4px] bg-ink-3/25">
+</div>
+<div class="cand-fill absolute inset-y-[4px] left-0 rounded-r-[4px]" style="--c: #2f5fb3; --c-dark: #4a78d0;">
+</div>
+<div class="pointer-events-none absolute inset-y-[1px] w-0.5 bg-ink">
+</div>
+</div>
+<span class="num text-right font-semibold">4,0 %</span>
+<span class="num hidden text-right text-sm sm:block text-ink-3">1 %</span>
+</div>
+</li>
+<li>
+<div tabindex="0" aria-label="7e : Zemmour, 3,2 %" class="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 rounded-lg px-2 py-1.5 outline-offset-0 hover:bg-sunken/70 sm:grid-cols-[10rem_1fr_4rem_4.25rem] " data-state="closed">
+<div class="flex min-w-0 items-center gap-2">
+<span style="--c: #101a3a; --c-dark: #323d85;" class="cand-fill h-3 w-3 shrink-0 rounded-full">
+</span>
+<span class="truncate font-medium">Zemmour</span>
+</div>
+<div class="relative order-3 col-span-2 h-[18px] overflow-hidden rounded-[4px] bg-sunken/70 sm:order-none sm:col-span-1">
+<span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-rule">
+</span>
+<div class="absolute inset-y-0 rounded-[4px] bg-ink-3/25">
+</div>
+<div class="cand-fill absolute inset-y-[4px] left-0 rounded-r-[4px]" style="--c: #101a3a; --c-dark: #323d85;">
+</div>
+<div class="pointer-events-none absolute inset-y-[1px] w-0.5 bg-ink">
+</div>
+</div>
+<span class="num text-right font-semibold">3,2 %</span>
+<span class="num hidden text-right text-sm sm:block text-ink-3">1 %</span>
+</div>
+</li>
+<li>
+<div tabindex="0" aria-label="8e : Attal, 1,8 %" class="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 rounded-lg px-2 py-1.5 outline-offset-0 hover:bg-sunken/70 sm:grid-cols-[10rem_1fr_4rem_4.25rem] " data-state="closed">
+<div class="flex min-w-0 items-center gap-2">
+<span style="--c: #d98f1f; --c-dark: #c4862a;" class="cand-fill h-3 w-3 shrink-0 rounded-full">
+</span>
+<span class="truncate font-medium">Attal</span>
+</div>
+<div class="relative order-3 col-span-2 h-[18px] overflow-hidden rounded-[4px] bg-sunken/70 sm:order-none sm:col-span-1">
+<span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-rule">
+</span>
+<div class="absolute inset-y-0 rounded-[4px] bg-ink-3/25">
+</div>
+<div class="cand-fill absolute inset-y-[4px] left-0 rounded-r-[4px]" style="--c: #d98f1f; --c-dark: #c4862a;">
+</div>
+<div class="pointer-events-none absolute inset-y-[1px] w-0.5 bg-ink">
+</div>
+</div>
+<span class="num text-right font-semibold">1,8 %</span>
+<span class="num hidden text-right text-sm sm:block text-ink-3">1 %</span>
+</div>
+</li>
+<li>
+<div tabindex="0" aria-label="9e : Dupont-Aignan, 1,7 %" class="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 rounded-lg px-2 py-1.5 outline-offset-0 hover:bg-sunken/70 sm:grid-cols-[10rem_1fr_4rem_4.25rem] " data-state="closed">
+<div class="flex min-w-0 items-center gap-2">
+<span style="--c: #8457b3; --c-dark: #9068c2;" class="cand-fill h-3 w-3 shrink-0 rounded-full">
+</span>
+<span class="truncate font-medium">Dupont-Aignan</span>
+</div>
+<div class="relative order-3 col-span-2 h-[18px] overflow-hidden rounded-[4px] bg-sunken/70 sm:order-none sm:col-span-1">
+<span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-rule">
+</span>
+<div class="absolute inset-y-0 rounded-[4px] bg-ink-3/25">
+</div>
+<div class="cand-fill absolute inset-y-[4px] left-0 rounded-r-[4px]" style="--c: #8457b3; --c-dark: #9068c2;">
+</div>
+<div class="pointer-events-none absolute inset-y-[1px] w-0.5 bg-ink">
+</div>
+</div>
+<span class="num text-right font-semibold">1,7 %</span>
+<span class="num hidden text-right text-sm sm:block text-ink-3">&lt; 1 %</span>
+</div>
+</li>
+<li>
+<div tabindex="0" aria-label="10e : Tondelier, 1,3 %" class="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 rounded-lg px-2 py-1.5 outline-offset-0 hover:bg-sunken/70 sm:grid-cols-[10rem_1fr_4rem_4.25rem] " data-state="closed">
+<div class="flex min-w-0 items-center gap-2">
+<span style="--c: #1f9a72; --c-dark: #21a37a;" class="cand-fill h-3 w-3 shrink-0 rounded-full">
+</span>
+<span class="truncate font-medium">Tondelier</span>
+</div>
+<div class="relative order-3 col-span-2 h-[18px] overflow-hidden rounded-[4px] bg-sunken/70 sm:order-none sm:col-span-1">
+<span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-rule">
+</span>
+<div class="absolute inset-y-0 rounded-[4px] bg-ink-3/25">
+</div>
+<div class="cand-fill absolute inset-y-[4px] left-0 rounded-r-[4px]" style="--c: #1f9a72; --c-dark: #21a37a;">
+</div>
+<div class="pointer-events-none absolute inset-y-[1px] w-0.5 bg-ink">
+</div>
+</div>
+<span class="num text-right font-semibold">1,3 %</span>
+<span class="num hidden text-right text-sm sm:block text-ink-3">&lt; 1 %</span>
+</div>
+</li>
+<li>
+<div tabindex="0" aria-label="11e : Roussel, 1,0 %" class="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 rounded-lg px-2 py-1.5 outline-offset-0 hover:bg-sunken/70 sm:grid-cols-[10rem_1fr_4rem_4.25rem] " data-state="closed">
+<div class="flex min-w-0 items-center gap-2">
+<span style="--c: #b5160c; --c-dark: #d42a20;" class="cand-fill h-3 w-3 shrink-0 rounded-full">
+</span>
+<span class="truncate font-medium">Roussel</span>
+</div>
+<div class="relative order-3 col-span-2 h-[18px] overflow-hidden rounded-[4px] bg-sunken/70 sm:order-none sm:col-span-1">
+<span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-rule">
+</span>
+<div class="absolute inset-y-0 rounded-[4px] bg-ink-3/25">
+</div>
+<div class="cand-fill absolute inset-y-[4px] left-0 rounded-r-[4px]" style="--c: #b5160c; --c-dark: #d42a20;">
+</div>
+<div class="pointer-events-none absolute inset-y-[1px] w-0.5 bg-ink">
+</div>
+</div>
+<span class="num text-right font-semibold">1,0 %</span>
+<span class="num hidden text-right text-sm sm:block text-ink-3">&lt; 1 %</span>
+</div>
+</li>
+<li>
+<div tabindex="0" aria-label="12e : Villepin, 1,0 %" class="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 rounded-lg px-2 py-1.5 outline-offset-0 hover:bg-sunken/70 sm:grid-cols-[10rem_1fr_4rem_4.25rem] " data-state="closed">
+<div class="flex min-w-0 items-center gap-2">
+<span style="--c: #25c2c0; --c-dark: #33cccc;" class="cand-fill h-3 w-3 shrink-0 rounded-full">
+</span>
+<span class="truncate font-medium">Villepin</span>
+</div>
+<div class="relative order-3 col-span-2 h-[18px] overflow-hidden rounded-[4px] bg-sunken/70 sm:order-none sm:col-span-1">
+<span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-rule">
+</span>
+<div class="absolute inset-y-0 rounded-[4px] bg-ink-3/25">
+</div>
+<div class="cand-fill absolute inset-y-[4px] left-0 rounded-r-[4px]" style="--c: #25c2c0; --c-dark: #33cccc;">
+</div>
+<div class="pointer-events-none absolute inset-y-[1px] w-0.5 bg-ink">
+</div>
+</div>
+<span class="num text-right font-semibold">1,0 %</span>
+<span class="num hidden text-right text-sm sm:block text-ink-3">&lt; 1 %</span>
+</div>
+</li>
+<li>
+<div tabindex="0" aria-label="13e : Riner, 0,8 %" class="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 rounded-lg px-2 py-1.5 outline-offset-0 hover:bg-sunken/70 sm:grid-cols-[10rem_1fr_4rem_4.25rem] " data-state="closed">
+<div class="flex min-w-0 items-center gap-2">
+<span style="--c: #f77602; --c-dark: #fd7c0e;" class="cand-fill h-3 w-3 shrink-0 rounded-full">
+</span>
+<span class="truncate font-medium">Riner</span>
+</div>
+<div class="relative order-3 col-span-2 h-[18px] overflow-hidden rounded-[4px] bg-sunken/70 sm:order-none sm:col-span-1">
+<span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-rule">
+</span>
+<div class="absolute inset-y-0 rounded-[4px] bg-ink-3/25">
+</div>
+<div class="cand-fill absolute inset-y-[4px] left-0 rounded-r-[4px]" style="--c: #f77602; --c-dark: #fd7c0e;">
+</div>
+<div class="pointer-events-none absolute inset-y-[1px] w-0.5 bg-ink">
+</div>
+</div>
+<span class="num text-right font-semibold">0,8 %</span>
+<span class="num hidden text-right text-sm sm:block text-ink-3">&lt; 1 %</span>
+</div>
+</li>
+<li>
+<div tabindex="0" aria-label="14e : Polony, 0,7 %" class="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 rounded-lg px-2 py-1.5 outline-offset-0 hover:bg-sunken/70 sm:grid-cols-[10rem_1fr_4rem_4.25rem] " data-state="closed">
+<div class="flex min-w-0 items-center gap-2">
+<span style="--c: #e4572e; --c-dark: #e0592f;" class="cand-fill h-3 w-3 shrink-0 rounded-full">
+</span>
+<span class="truncate font-medium">Polony</span>
+</div>
+<div class="relative order-3 col-span-2 h-[18px] overflow-hidden rounded-[4px] bg-sunken/70 sm:order-none sm:col-span-1">
+<span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-rule">
+</span>
+<div class="absolute inset-y-0 rounded-[4px] bg-ink-3/25">
+</div>
+<div class="cand-fill absolute inset-y-[4px] left-0 rounded-r-[4px]" style="--c: #e4572e; --c-dark: #e0592f;">
+</div>
+<div class="pointer-events-none absolute inset-y-[1px] w-0.5 bg-ink">
+</div>
+</div>
+<span class="num text-right font-semibold">0,7 %</span>
+<span class="num hidden text-right text-sm sm:block text-ink-3">&lt; 1 %</span>
+</div>
+</li>
+<li>
+<div tabindex="0" aria-label="15e : Arthaud, 0,6 %" class="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 rounded-lg px-2 py-1.5 outline-offset-0 hover:bg-sunken/70 sm:grid-cols-[10rem_1fr_4rem_4.25rem] " data-state="closed">
+<div class="flex min-w-0 items-center gap-2">
+<span style="--c: #8f1d3f; --c-dark: #b0407a;" class="cand-fill h-3 w-3 shrink-0 rounded-full">
+</span>
+<span class="truncate font-medium">Arthaud</span>
+</div>
+<div class="relative order-3 col-span-2 h-[18px] overflow-hidden rounded-[4px] bg-sunken/70 sm:order-none sm:col-span-1">
+<span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-rule">
+</span>
+<div class="absolute inset-y-0 rounded-[4px] bg-ink-3/25">
+</div>
+<div class="cand-fill absolute inset-y-[4px] left-0 rounded-r-[4px]" style="--c: #8f1d3f; --c-dark: #b0407a;">
+</div>
+<div class="pointer-events-none absolute inset-y-[1px] w-0.5 bg-ink">
+</div>
+</div>
+<span class="num text-right font-semibold">0,6 %</span>
+<span class="num hidden text-right text-sm sm:block text-ink-3">&lt; 1 %</span>
+</div>
+</li>
+</ol>
+</div>
+<p class="mt-4 text-sm text-ink-3">Survolez ou sélectionnez un candidat pour voir son intervalle à 80 % et ses probabilités de qualification et de victoire. Les paramètres de reports se règlent dans les <button type="button" class="link">réglages</button>.</p>
+</section>
+</div>
+<div class="min-w-0">
+<section aria-labelledby="flow-title" class="rounded-xl bg-surface p-5 shadow-(--ballot-shadow) sm:p-6">
+<div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+<h2 id="flow-title" class="text-2xl font-bold tracking-tight">Reports vers le second tour</h2>
+<div dir="ltr" role="radiogroup" aria-label="Affichage des reports" class="inline-flex rounded-lg bg-sunken p-1 data-[disabled]:opacity-50" tabindex="0" style="outline: none;">
+<button type="button" data-state="on" role="radio" aria-checked="true" title="Diagramme de Sankey" class="rounded-md px-3 py-1.5 text-sm font-medium text-ink-2 transition-colors hover:text-ink disabled:cursor-not-allowed data-[state=on]:bg-surface data-[state=on]:text-ink data-[state=on]:shadow-sm" tabindex="-1" data-radix-collection-item="">Graphique</button>
+<button type="button" data-state="off" role="radio" aria-checked="false" class="rounded-md px-3 py-1.5 text-sm font-medium text-ink-2 transition-colors hover:text-ink disabled:cursor-not-allowed data-[state=on]:bg-surface data-[state=on]:text-ink data-[state=on]:shadow-sm" tabindex="-1" data-radix-collection-item="">Tableau</button>
+</div>
+</div>
+<p class="mt-1 text-ink-2">D’où viennent les voix de Le Pen et de Mélenchon au 2nd tour, en flux bruts (% des inscrits), y compris les non-exprimés du 1er tour qui votent au 2nd.</p>
+<figure class="mt-4">
+<figcaption class="mb-2 text-sm text-ink-3">Scores en % des exprimés, blancs et nuls en % des votants, abstention en % des inscrits ; l’épaisseur des rubans suit le nombre d’électeurs. À gauche, les électorats du 1er tour ; à droite, les finalistes et ceux qui ne s’expriment pas.</figcaption>
+<div>
+<div class="overflow-x-auto">
+<div class="relative w-full" style="min-width: 280px; height: 689px;">
+<svg role="img" aria-label="Reports vers le second tour : à gauche l’électorat de chaque candidat au 1er tour, les blancs et nuls et l’abstention au 1er tour, à droite Le Pen (48,5 % des exprimés), Mélenchon (51,5 % des exprimés) et ceux qui ne s’expriment pas (34,2 % des inscrits)." aria-describedby="_r_r_" viewBox="0 0 640 689" width="100%" height="689" class="block select-none">
+<desc id="_r_r_">Le Pen : 48,5 % des exprimés, soit 33,8 % des inscrits, surtout les électeurs de Le Pen (21,2 %), les électeurs de Lisnard (3,7 %). Mélenchon : 51,5 % des exprimés, soit 32,0 % des inscrits, surtout les électeurs de Mélenchon (14,6 %), les électeurs de Philippe (3,6 %). Ne s’expriment pas (abstention, blanc, nul) : 34,2 % des inscrits, surtout les abstentionnistes du 1er tour (20,2 %), les électeurs de Lisnard (3,5 %). Le mode Tableau donne le report de chaque électorat.</desc>
+<g>
+<path d="M240,8.5C360,8.5 360,8.5 480,8.5L480,87.62C360,87.62 360,87.62 240,87.62Z" style="--c: #22397f; --c-dark: #4a5bc0;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,87.36C360,87.36 360,282.26 480,282.26L480,285.26C360,285.26 360,90.36 240,90.36Z" style="--c: #22397f; --c-dark: #4a5bc0;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,89.58C360,89.58 360,551.3 480,551.3L480,554.3C360,554.3 360,92.58 240,92.58Z" style="--c: #22397f; --c-dark: #4a5bc0;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,97.57C360,97.57 360,87.13 480,87.13L480,90.13C360,90.13 360,100.57 240,100.57Z" style="--c: #c9254b; --c-dark: #d8395f;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,100.08C360,100.08 360,285 480,285L480,339.03C360,339.03 360,154.11 240,154.11Z" style="--c: #c9254b; --c-dark: #d8395f;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,154.13C360,154.13 360,553.8 480,553.8L480,556.8C360,556.8 360,157.13 240,157.13Z" style="--c: #c9254b; --c-dark: #d8395f;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,163.15C360,163.15 360,89.64 480,89.64L480,102.68C360,102.68 360,176.19 240,176.19Z" style="--c: #2a7bff; --c-dark: #58a6ff;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,177.19C360,177.19 360,340.03 480,340.03L480,348.64C360,348.64 360,185.79 240,185.79Z" style="--c: #2a7bff; --c-dark: #58a6ff;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,186.79C360,186.79 360,556.81 480,556.81L480,569.12C360,569.12 360,199.09 240,199.09Z" style="--c: #2a7bff; --c-dark: #58a6ff;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,206.09C360,206.09 360,103.68 480,103.68L480,108.74C360,108.74 360,211.16 240,211.16Z" style="--c: #2492c4; --c-dark: #2197c9;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,212.16C360,212.16 360,349.64 480,349.64L480,362.36C360,362.36 360,224.88 240,224.88Z" style="--c: #2492c4; --c-dark: #2197c9;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,225.88C360,225.88 360,570.12 480,570.12L480,581.24C360,581.24 360,237 240,237Z" style="--c: #2492c4; --c-dark: #2197c9;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,242.27C360,242.27 360,108.01 480,108.01L480,111.01C360,111.01 360,245.27 240,245.27Z" style="--c: #e0569b; --c-dark: #d9589a;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,244.54C360,244.54 360,363.36 480,363.36L480,375.28C360,375.28 360,256.46 240,256.46Z" style="--c: #e0569b; --c-dark: #d9589a;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,257.46C360,257.46 360,582.24 480,582.24L480,585.73C360,585.73 360,260.95 240,260.95Z" style="--c: #e0569b; --c-dark: #d9589a;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,269.46C360,269.46 360,110.28 480,110.28L480,113.48C360,113.48 360,272.65 240,272.65Z" style="--c: #2f5fb3; --c-dark: #4a78d0;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,273.09C360,273.09 360,375.72 480,375.72L480,378.72C360,378.72 360,276.09 240,276.09Z" style="--c: #2f5fb3; --c-dark: #4a78d0;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,276.51C360,276.51 360,586.72 480,586.72L480,589.72C360,589.72 360,279.51 240,279.51Z" style="--c: #2f5fb3; --c-dark: #4a78d0;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,292.59C360,292.59 360,114.48 480,114.48L480,118.11C360,118.11 360,296.22 240,296.22Z" style="--c: #101a3a; --c-dark: #323d85;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,296.02C360,296.02 360,377.95 480,377.95L480,380.95C360,380.95 360,299.02 240,299.02Z" style="--c: #101a3a; --c-dark: #323d85;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,298.09C360,298.09 360,589.98 480,589.98L480,592.98C360,592.98 360,301.09 240,301.09Z" style="--c: #101a3a; --c-dark: #323d85;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,314.97C360,314.97 360,117.58 480,117.58L480,120.58C360,120.58 360,317.97 240,317.97Z" style="--c: #d98f1f; --c-dark: #c4862a;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,316.51C360,316.51 360,379.82 480,379.82L480,382.82C360,382.82 360,319.51 240,319.51Z" style="--c: #d98f1f; --c-dark: #c4862a;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,318.52C360,318.52 360,592.19 480,592.19L480,595.19C360,595.19 360,321.52 240,321.52Z" style="--c: #d98f1f; --c-dark: #c4862a;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,337.87C360,337.87 360,119.29 480,119.29L480,122.29C360,122.29 360,340.87 240,340.87Z" style="--c: #8457b3; --c-dark: #9068c2;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,339.53C360,339.53 360,381.32 480,381.32L480,384.32C360,384.32 360,342.53 240,342.53Z" style="--c: #8457b3; --c-dark: #9068c2;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,340.64C360,340.64 360,593.82 480,593.82L480,596.82C360,596.82 360,343.64 240,343.64Z" style="--c: #8457b3; --c-dark: #9068c2;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,360.59C360,360.59 360,383.02 480,383.02L480,386.02C360,386.02 360,363.59 240,363.59Z" style="--c: #1f9a72; --c-dark: #21a37a;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,362.31C360,362.31 360,594.94 480,594.94L480,597.94C360,597.94 360,365.31 240,365.31Z" style="--c: #1f9a72; --c-dark: #21a37a;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,382.67C360,382.67 360,385.3 480,385.3L480,388.3C360,388.3 360,385.67 240,385.67Z" style="--c: #b5160c; --c-dark: #d42a20;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,384.02C360,384.02 360,595.73 480,595.73L480,598.73C360,598.73 360,387.02 240,387.02Z" style="--c: #b5160c; --c-dark: #d42a20;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,411.91C360,411.91 360,120.99 480,120.99L480,123.99C360,123.99 360,414.91 240,414.91Z" style="--c: #25c2c0; --c-dark: #33cccc;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,412.93C360,412.93 360,387.06 480,387.06L480,390.06C360,390.06 360,415.93 240,415.93Z" style="--c: #25c2c0; --c-dark: #33cccc;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,414C360,414 360,596.4 480,596.4L480,599.4C360,599.4 360,417 240,417Z" style="--c: #25c2c0; --c-dark: #33cccc;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,450.06C360,450.06 360,121.47 480,121.47L480,124.47C360,124.47 360,453.06 240,453.06Z" style="--c: #f77602; --c-dark: #fd7c0e;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,450.76C360,450.76 360,388.3 480,388.3L480,391.3C360,391.3 360,453.76 240,453.76Z" style="--c: #f77602; --c-dark: #fd7c0e;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,451.68C360,451.68 360,597.14 480,597.14L480,600.14C360,600.14 360,454.68 240,454.68Z" style="--c: #f77602; --c-dark: #fd7c0e;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,488.27C360,488.27 360,121.86 480,121.86L480,124.86C360,124.86 360,491.27 240,491.27Z" style="--c: #e4572e; --c-dark: #e0592f;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,488.97C360,488.97 360,389.32 480,389.32L480,392.32C360,392.32 360,491.97 240,491.97Z" style="--c: #e4572e; --c-dark: #e0592f;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,489.68C360,489.68 360,597.74 480,597.74L480,600.74C360,600.74 360,492.68 240,492.68Z" style="--c: #e4572e; --c-dark: #e0592f;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,518.8C360,518.8 360,390.43 480,390.43L480,393.43C360,393.43 360,521.8 240,521.8Z" style="--c: #8f1d3f; --c-dark: #b0407a;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,519.58C360,519.58 360,598.12 480,598.12L480,601.12C360,601.12 360,522.58 240,522.58Z" style="--c: #8f1d3f; --c-dark: #b0407a;" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="cand-svg cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,552.25C360,552.25 360,122.43 480,122.43L480,125.43C360,125.43 360,555.25 240,555.25Z" fill-opacity="0.85" stroke="transparent" stroke-width="4" class="fill-new-voters cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,552.95C360,552.95 360,391.35 480,391.35L480,394.35C360,394.35 360,555.95 240,555.95Z" fill-opacity="0.85" stroke="transparent" stroke-width="4" class="fill-new-voters cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,555.28C360,555.28 360,600.32 480,600.32L480,604.09C360,604.09 360,559.06 240,559.06Z" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="fill-ink-3 cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,582.98C360,582.98 360,124.79 480,124.79L480,135.14C360,135.14 360,593.33 240,593.33Z" fill-opacity="0.85" stroke="transparent" stroke-width="4" class="fill-new-voters cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,594.33C360,594.33 360,393.69 480,393.69L480,403.44C360,403.44 360,604.09 240,604.09Z" fill-opacity="0.85" stroke="transparent" stroke-width="4" class="fill-new-voters cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+<path d="M240,605.09C360,605.09 360,605.09 480,605.09L480,680.26C360,680.26 360,680.26 240,680.26Z" fill-opacity="0.45" stroke="transparent" stroke-width="4" class="fill-ink-3 cursor-pointer outline-none transition-[fill-opacity] duration-150" data-state="closed">
+</path>
+</g>
+<g>
+<rect x="230" y="8" width="10" height="84.5622604690165" rx="1.5" style="--c: #22397f; --c-dark: #4a5bc0;" class="cand-svg">
+</rect>
+<rect x="230" y="98.56226046901651" width="10" height="58.08313088712261" rx="1.5" style="--c: #c9254b; --c-dark: #d8395f;" class="cand-svg">
+</rect>
+<rect x="230" y="162.6453913561391" width="10" height="36.94786488575687" rx="1.5" style="--c: #2a7bff; --c-dark: #58a6ff;" class="cand-svg">
+</rect>
+<rect x="230" y="205.59325624189597" width="10" height="31.911526322728093" rx="1.5" style="--c: #2492c4; --c-dark: #2197c9;" class="cand-svg">
+</rect>
+<rect x="230" y="243.50478256462407" width="10" height="17.944068549382507" rx="1.5" style="--c: #e0569b; --c-dark: #d9589a;" class="cand-svg">
+</rect>
+<rect x="230" y="268.9555308941528" width="10" height="11.042571890325007" rx="1.5" style="--c: #2f5fb3; --c-dark: #4a78d0;" class="cand-svg">
+</rect>
+<rect x="230" y="292.0887923016718" width="10" height="8.776049075286949" rx="1.5" style="--c: #101a3a; --c-dark: #323d85;" class="cand-svg">
+</rect>
+<rect x="230" y="315.99425562220495" width="10" height="4.965122434220632" rx="1.5" style="--c: #d98f1f; --c-dark: #c4862a;" class="cand-svg">
+</rect>
+<rect x="230" y="338.12911871277083" width="10" height="4.695396253088859" rx="1.5" style="--c: #8457b3; --c-dark: #9068c2;" class="cand-svg">
+</rect>
+<rect x="230" y="360.70101075291893" width="10" height="3.551612172792659" rx="1.5" style="--c: #1f9a72; --c-dark: #21a37a;" class="cand-svg">
+</rect>
+<rect x="230" y="382.9768168393153" width="10" height="3" rx="1.5" style="--c: #b5160c; --c-dark: #d42a20;" class="cand-svg">
+</rect>
+<rect x="230" y="412.97681683931523" width="10" height="3" rx="1.5" style="--c: #25c2c0; --c-dark: #33cccc;" class="cand-svg">
+</rect>
+<rect x="230" y="450.97681683931523" width="10" height="3" rx="1.5" style="--c: #f77602; --c-dark: #fd7c0e;" class="cand-svg">
+</rect>
+<rect x="230" y="488.97681683931523" width="10" height="3" rx="1.5" style="--c: #e4572e; --c-dark: #e0592f;" class="cand-svg">
+</rect>
+<rect x="230" y="518.9768168393152" width="10" height="3" rx="1.5" style="--c: #8f1d3f; --c-dark: #b0407a;" class="cand-svg">
+</rect>
+<rect x="230" y="553.3981898590873" width="10" height="6.157253960455705" rx="1.5" class="fill-ink-3/60">
+</rect>
+<rect x="230" y="582.4768168393152" width="10" height="98.27999999999997" rx="1.5" class="fill-ink-3/60">
+</rect>
+<rect x="480" y="8" width="10" height="127.640765570416" rx="1.5" style="--c: #22397f; --c-dark: #4a5bc0;" class="cand-svg">
+</rect>
+<rect x="480" y="283.0191739900737" width="10" height="120.92457429640507" rx="1.5" style="--c: #c9254b; --c-dark: #d8395f;" class="cand-svg">
+</rect>
+<rect x="480" y="551.3221567061364" width="10" height="129.4346601331789" rx="1.5" class="fill-ink-3/60">
+</rect>
+</g>
+<g stroke-width="1">
+</g>
+</svg>
+<button type="button" aria-pressed="false" style="left: 0px; width: 218px; top: 40.28113023450825px; height: 20px;" class="absolute flex flex-col justify-center rounded-sm text-right text-sm" data-state="closed">
+<span class="flex justify-end gap-1" style="line-height: 20px;">
+<span class="truncate font-medium text-ink">Le Pen</span>
+<span class="num shrink-0 text-ink-3">30,9 %</span>
+</span>
+</button>
+<button type="button" aria-pressed="false" style="left: 0px; width: 218px; top: 117.6038259125778px; height: 20px;" class="absolute flex flex-col justify-center rounded-sm text-right text-sm" data-state="closed">
+<span class="flex justify-end gap-1" style="line-height: 20px;">
+<span class="truncate font-medium text-ink">Mélenchon</span>
+<span class="num shrink-0 text-ink-3">21,2 %</span>
+</span>
+</button>
+<button type="button" aria-pressed="false" style="left: 0px; width: 218px; top: 171.11932379901754px; height: 20px;" class="absolute flex flex-col justify-center rounded-sm text-right text-sm" data-state="closed">
+<span class="flex justify-end gap-1" style="line-height: 20px;">
+<span class="truncate font-medium text-ink">Lisnard</span>
+<span class="num shrink-0 text-ink-3">13,5 %</span>
+</span>
+</button>
+<button type="button" aria-pressed="false" style="left: 0px; width: 218px; top: 211.54901940326002px; height: 20px;" class="absolute flex flex-col justify-center rounded-sm text-right text-sm" data-state="closed">
+<span class="flex justify-end gap-1" style="line-height: 20px;">
+<span class="truncate font-medium text-ink">Philippe</span>
+<span class="num shrink-0 text-ink-3">11,7 %</span>
+</span>
+</button>
+<button type="button" aria-pressed="false" style="left: 0px; width: 218px; top: 242.47681683931532px; height: 20.00000000000003px;" class="absolute flex flex-col justify-center rounded-sm text-right text-sm" data-state="closed">
+<span class="flex justify-end gap-1" style="line-height: 20px;">
+<span class="truncate font-medium text-ink">Glucksmann</span>
+<span class="num shrink-0 text-ink-3">6,6 %</span>
+</span>
+</button>
+<button type="button" aria-pressed="false" style="left: 0px; width: 218px; top: 264.4768168393153px; height: 20px;" class="absolute flex flex-col justify-center rounded-sm text-right text-sm" data-state="closed">
+<span class="flex justify-end gap-1" style="line-height: 20px;">
+<span class="truncate font-medium text-ink">Retailleau</span>
+<span class="num shrink-0 text-ink-3">4,0 %</span>
+</span>
+</button>
+<button type="button" aria-pressed="false" style="left: 0px; width: 218px; top: 286.47681683931523px; height: 20px;" class="absolute flex flex-col justify-center rounded-sm text-right text-sm" data-state="closed">
+<span class="flex justify-end gap-1" style="line-height: 20px;">
+<span class="truncate font-medium text-ink">Zemmour</span>
+<span class="num shrink-0 text-ink-3">3,2 %</span>
+</span>
+</button>
+<button type="button" aria-pressed="false" style="left: 0px; width: 218px; top: 308.47681683931523px; height: 20px;" class="absolute flex flex-col justify-center rounded-sm text-right text-sm" data-state="closed">
+<span class="flex justify-end gap-1" style="line-height: 20px;">
+<span class="truncate font-medium text-ink">Attal</span>
+<span class="num shrink-0 text-ink-3">1,8 %</span>
+</span>
+</button>
+<button type="button" aria-pressed="false" style="left: 0px; width: 218px; top: 330.47681683931523px; height: 20px;" class="absolute flex flex-col justify-center rounded-sm text-right text-sm" data-state="closed">
+<span class="flex justify-end gap-1" style="line-height: 20px;">
+<span class="truncate font-medium text-ink">Dupont-Aignan</span>
+<span class="num shrink-0 text-ink-3">1,7 %</span>
+</span>
+</button>
+<button type="button" aria-pressed="false" style="left: 0px; width: 218px; top: 352.47681683931523px; height: 20px;" class="absolute flex flex-col justify-center rounded-sm text-right text-sm" data-state="closed">
+<span class="flex justify-end gap-1" style="line-height: 20px;">
+<span class="truncate font-medium text-ink">Tondelier</span>
+<span class="num shrink-0 text-ink-3">1,3 %</span>
+</span>
+</button>
+<button type="button" aria-pressed="false" style="left: 0px; width: 218px; top: 374.4768168393153px; height: 20px;" class="absolute flex flex-col justify-center rounded-sm text-right text-sm" data-state="closed">
+<span class="flex justify-end gap-1" style="line-height: 20px;">
+<span class="truncate font-medium text-ink">Roussel</span>
+<span class="num shrink-0 text-ink-3">1,0 %</span>
+</span>
+</button>
+<button type="button" aria-pressed="false" style="left: 0px; width: 218px; top: 396.47681683931523px; height: 36px;" class="absolute flex flex-col justify-center rounded-sm text-right text-sm" data-state="closed">
+<span class="flex justify-end gap-1" style="line-height: 20px;">
+<span class="truncate font-medium text-ink">Villepin</span>
+<span class="num shrink-0 text-ink-3">1,0 %</span>
+</span>
+<span class="truncate text-ink-3 text-xs" style="line-height: 16px;">comme Philippe 30 %, Glucksmann 25 %, Mélenchon 20 %, Retailleau 10 %, Le Pen 10 %, Tondelier 5 %</span>
+</button>
+<button type="button" aria-pressed="false" style="left: 0px; width: 218px; top: 434.47681683931523px; height: 36px;" class="absolute flex flex-col justify-center rounded-sm text-right text-sm" data-state="closed">
+<span class="flex justify-end gap-1" style="line-height: 20px;">
+<span class="truncate font-medium text-ink">Riner</span>
+<span class="num shrink-0 text-ink-3">0,8 %</span>
+</span>
+<span class="truncate text-ink-3 text-xs" style="line-height: 16px;">comme Attal 50 %, Philippe 50 %</span>
+</button>
+<button type="button" aria-pressed="false" style="left: 0px; width: 218px; top: 472.47681683931523px; height: 36px;" class="absolute flex flex-col justify-center rounded-sm text-right text-sm" data-state="closed">
+<span class="flex justify-end gap-1" style="line-height: 20px;">
+<span class="truncate font-medium text-ink">Polony</span>
+<span class="num shrink-0 text-ink-3">0,7 %</span>
+</span>
+<span class="truncate text-ink-3 text-xs" style="line-height: 16px;">comme Mélenchon 35 %, Philippe 25 %, Glucksmann 20 %, Le Pen 10 %, Retailleau 10 %</span>
+</button>
+<button type="button" aria-pressed="false" style="left: 0px; width: 218px; top: 510.47681683931523px; height: 20px;" class="absolute flex flex-col justify-center rounded-sm text-right text-sm" data-state="closed">
+<span class="flex justify-end gap-1" style="line-height: 20px;">
+<span class="truncate font-medium text-ink">Arthaud</span>
+<span class="num shrink-0 text-ink-3">0,6 %</span>
+</span>
+</button>
+<button type="button" aria-pressed="false" style="left: 0px; width: 218px; top: 532.4768168393152px; height: 48px;" class="absolute flex flex-col justify-center rounded-sm text-right text-sm" data-state="closed">
+<span class="flex justify-end gap-1" style="line-height: 16px;">
+<span class="text-right">
+<span class="font-medium text-ink">Blancs et nuls <br>au 1er tour</span>
+<span class="num block text-ink-3">2,2 % des votants</span>
+</span>
+</span>
+</button>
+<button type="button" aria-pressed="false" style="left: 0px; width: 218px; top: 607.6168168393152px; height: 48px;" class="absolute flex flex-col justify-center rounded-sm text-right text-sm" data-state="closed">
+<span class="flex justify-end gap-1" style="line-height: 16px;">
+<span class="text-right">
+<span class="font-medium text-ink">Abstention <br>au 1er tour</span>
+<span class="num block text-ink-3">26,0 % des inscrits</span>
+</span>
+</span>
+</button>
+<button type="button" aria-pressed="false" style="left: 502px; width: 138px; top: 27.820382785207997px; height: 88px;" class="absolute flex flex-col justify-center rounded-sm text-left" data-state="closed">
+<span class="font-medium text-ink truncate text-sm leading-5">Le Pen</span>
+<span class="figure text-ink text-2xl leading-7">48,5 %</span>
+</button>
+<button type="button" aria-pressed="false" style="left: 502px; width: 138px; top: 299.48146113827625px; height: 88px;" class="absolute flex flex-col justify-center rounded-sm text-left" data-state="closed">
+<span class="font-medium text-ink truncate text-sm leading-5">Mélenchon</span>
+<span class="figure text-ink text-2xl leading-7">51,5 %</span>
+</button>
+<button type="button" aria-pressed="false" style="left: 502px; width: 138px; top: 572.0394867727259px; height: 88px;" class="absolute flex flex-col justify-center rounded-sm text-left" data-state="closed">
+<span class="font-medium text-ink  text-sm leading-5">Ne s’expriment <br>pas</span>
+<span class="num text-ink-2 text-base leading-7">34,2 %<span class="block text-xs leading-4 text-ink-3">des inscrits</span>
+</span>
+</button>
+</div>
+</div>
+<p class="mt-2 flex items-center gap-2 text-sm text-ink-2">
+<span aria-hidden="true" class="inline-block h-3 w-3 shrink-0 rounded-full bg-new-voters">
+</span>
+<span>Nouveaux votants : non-exprimés du 1er tour (abstention, blancs et nuls) qui votent au 2nd (6,2 % des inscrits)</span>
+</p>
+<p aria-live="polite" class="mt-2 min-h-[2.5rem] text-sm text-ink-2">Survolez ou touchez un nom ou un ruban pour le détail ; le mode Tableau donne tous les reports.</p>
+</div>
+</figure>
+<p class="mt-2 text-sm text-ink-3">Les taux affichés sont directement ceux du calcul (aucun recalibrage post-hoc par camp). Curseur front républicain (0 % = Prés. 2022, 100 % = Lég. 2024) : <strong class="num font-medium text-ink-2">100 %</strong>. Les électeurs d’un petit candidat se reportent comme les électorats indiqués (réglages). Les flux ci-dessus précèdent le décalage optionnel entre-deux-tours moy. 2017–2022 (+2,9 pts ajoutés au score final de Mélenchon).</p>
+</section>
+</div>
+</div>

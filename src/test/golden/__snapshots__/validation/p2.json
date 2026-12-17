@@ -1,0 +1,1039 @@
+{
+  "estimates": [
+    {
+      "actual2017Pct": 66.09964443,
+      "closestPreset": "midpoint",
+      "edMode": "measured_2017",
+      "edRow": {
+        "abstention": 43,
+        "finalist": 27,
+        "rn": 30
+      },
+      "fidLePen": {
+        "abstention": 6,
+        "cross": 3,
+        "loyal": 91
+      },
+      "fidMacron": {
+        "abstention": 1,
+        "cross": 2,
+        "loyal": 97
+      },
+      "fidelityMode": "r2_5_r1_1",
+      "peakOnGrid": {
+        "pred": 68.89708806,
+        "s": 2.24
+      },
+      "predAt0": 62.93030523,
+      "predAt05": 65.87381245,
+      "predAt1": 67.63266936,
+      "predAtS2017": 66.09964443,
+      "r22Default": "uncertain",
+      "s2017": 0.5502194742,
+      "scaleBounds": [
+        0,
+        1
+      ]
+    },
+    {
+      "actual2017Pct": 66.09964443,
+      "closestPreset": "leg2024",
+      "edMode": "s4_pooled",
+      "edRow": {
+        "abstention": 29,
+        "finalist": 18.25,
+        "note": "Électeurs Reconquête et DLF (hors finaliste RN) : moyenne simple des observations présidentielles admissibles R1.8 de Dupont-Aignan 2017 (Ipsos : 27/30/43) et Zemmour 2022 (Ipsos/Ifop : 9,5/75,5/15). Tirage uniforme entre ces deux bornes en Monte-Carlo (P1-bis, S4).",
+        "provenance": {
+          "abstention": "presidentielles2017_2022",
+          "finalist": "presidentielles2017_2022",
+          "rn": "presidentielles2017_2022"
+        },
+        "rn": 52.75
+      },
+      "fidLePen": {
+        "abstention": 6,
+        "cross": 3,
+        "loyal": 91
+      },
+      "fidMacron": {
+        "abstention": 1,
+        "cross": 2,
+        "loyal": 97
+      },
+      "fidelityMode": "r2_5_r1_1",
+      "peakOnGrid": {
+        "pred": 67.7493092,
+        "s": 2.28
+      },
+      "predAt0": 61.68568863,
+      "predAt05": 64.63978273,
+      "predAt1": 66.4232032,
+      "predAtS2017": 66.09964443,
+      "r22Default": "uncertain",
+      "s2017": 0.88424291,
+      "scaleBounds": [
+        0,
+        1
+      ]
+    },
+    {
+      "actual2017Pct": 66.09964443,
+      "closestPreset": "midpoint",
+      "edMode": "measured_2017",
+      "edRow": {
+        "abstention": 43,
+        "finalist": 27,
+        "rn": 30
+      },
+      "fidLePen": {
+        "abstention": 11,
+        "cross": 2.840425532,
+        "loyal": 86.15957447
+      },
+      "fidMacron": {
+        "abstention": 5,
+        "cross": 1.919191919,
+        "loyal": 93.08080808
+      },
+      "fidelityMode": "r2_5_r1_7",
+      "peakOnGrid": {
+        "pred": 69.37898936,
+        "s": 2.22
+      },
+      "predAt0": 63.32168554,
+      "predAt05": 66.32790487,
+      "predAt1": 68.114685,
+      "predAtS2017": 66.09964443,
+      "r22Default": "uncertain",
+      "s2017": 0.4526618677,
+      "scaleBounds": [
+        0,
+        1
+      ]
+    },
+    {
+      "actual2017Pct": 66.09964443,
+      "closestPreset": "leg2024",
+      "edMode": "s4_pooled",
+      "edRow": {
+        "abstention": 29,
+        "finalist": 18.25,
+        "note": "Électeurs Reconquête et DLF (hors finaliste RN) : moyenne simple des observations présidentielles admissibles R1.8 de Dupont-Aignan 2017 (Ipsos : 27/30/43) et Zemmour 2022 (Ipsos/Ifop : 9,5/75,5/15). Tirage uniforme entre ces deux bornes en Monte-Carlo (P1-bis, S4).",
+        "provenance": {
+          "abstention": "presidentielles2017_2022",
+          "finalist": "presidentielles2017_2022",
+          "rn": "presidentielles2017_2022"
+        },
+        "rn": 52.75
+      },
+      "fidLePen": {
+        "abstention": 11,
+        "cross": 2.840425532,
+        "loyal": 86.15957447
+      },
+      "fidMacron": {
+        "abstention": 5,
+        "cross": 1.919191919,
+        "loyal": 93.08080808
+      },
+      "fidelityMode": "r2_5_r1_7",
+      "peakOnGrid": {
+        "pred": 68.1998952,
+        "s": 2.26
+      },
+      "predAt0": 62.04048286,
+      "predAt05": 65.05811132,
+      "predAt1": 66.87100545,
+      "predAtS2017": 66.09964443,
+      "r22Default": "uncertain",
+      "s2017": 0.7506239041,
+      "scaleBounds": [
+        0,
+        1
+      ]
+    },
+    {
+      "actual2017Pct": 66.09964443,
+      "closestPreset": "leg2024",
+      "edMode": "measured_2017",
+      "edRow": {
+        "abstention": 43,
+        "finalist": 27,
+        "rn": 30
+      },
+      "fidLePen": {
+        "abstention": 3.5,
+        "cross": 1.75,
+        "loyal": 94.75
+      },
+      "fidMacron": {
+        "abstention": 3.5,
+        "cross": 1.75,
+        "loyal": 94.75
+      },
+      "fidelityMode": "s3_neutral",
+      "peakOnGrid": {
+        "pred": 68.04601584,
+        "s": 2.26
+      },
+      "predAt0": 61.9572255,
+      "predAt05": 64.93391531,
+      "predAt1": 66.72567164,
+      "predAtS2017": 66.09964443,
+      "r22Default": "uncertain",
+      "s2017": 0.7900615828,
+      "scaleBounds": [
+        0,
+        1
+      ]
+    },
+    {
+      "actual2017Pct": 66.09964443,
+      "closestPreset": "leg2024",
+      "edMode": "s4_pooled",
+      "edRow": {
+        "abstention": 29,
+        "finalist": 18.25,
+        "note": "Électeurs Reconquête et DLF (hors finaliste RN) : moyenne simple des observations présidentielles admissibles R1.8 de Dupont-Aignan 2017 (Ipsos : 27/30/43) et Zemmour 2022 (Ipsos/Ifop : 9,5/75,5/15). Tirage uniforme entre ces deux bornes en Monte-Carlo (P1-bis, S4).",
+        "provenance": {
+          "abstention": "presidentielles2017_2022",
+          "finalist": "presidentielles2017_2022",
+          "rn": "presidentielles2017_2022"
+        },
+        "rn": 52.75
+      },
+      "fidLePen": {
+        "abstention": 3.5,
+        "cross": 1.75,
+        "loyal": 94.75
+      },
+      "fidMacron": {
+        "abstention": 3.5,
+        "cross": 1.75,
+        "loyal": 94.75
+      },
+      "fidelityMode": "s3_neutral",
+      "peakOnGrid": {
+        "pred": 66.90591684,
+        "s": 2.3
+      },
+      "predAt0": 60.72120828,
+      "predAt05": 63.70790564,
+      "predAt1": 65.5236731,
+      "predAtS2017": 66.09964443,
+      "r22Default": "uncertain",
+      "s2017": 1.257817718,
+      "scaleBounds": [
+        0,
+        1.257817718
+      ]
+    },
+    {
+      "actual2017Pct": 66.09964443,
+      "closestPreset": "leg2024",
+      "edMode": "measured_2017",
+      "edRow": {
+        "abstention": 43,
+        "finalist": 27,
+        "rn": 30
+      },
+      "fidLePen": {
+        "abstention": 3,
+        "cross": 1,
+        "loyal": 96
+      },
+      "fidMacron": {
+        "abstention": 3.5,
+        "cross": 1.5,
+        "loyal": 95
+      },
+      "fidelityMode": "harris_2026",
+      "peakOnGrid": {
+        "pred": 67.85345971,
+        "s": 2.26
+      },
+      "predAt0": 61.74642186,
+      "predAt05": 64.72585213,
+      "predAt1": 66.52229525,
+      "predAtS2017": 66.09964443,
+      "r22Default": "uncertain",
+      "s2017": 0.8528437056,
+      "scaleBounds": [
+        0,
+        1
+      ]
+    },
+    {
+      "actual2017Pct": 66.09964443,
+      "closestPreset": "leg2024",
+      "edMode": "s4_pooled",
+      "edRow": {
+        "abstention": 29,
+        "finalist": 18.25,
+        "note": "Électeurs Reconquête et DLF (hors finaliste RN) : moyenne simple des observations présidentielles admissibles R1.8 de Dupont-Aignan 2017 (Ipsos : 27/30/43) et Zemmour 2022 (Ipsos/Ifop : 9,5/75,5/15). Tirage uniforme entre ces deux bornes en Monte-Carlo (P1-bis, S4).",
+        "provenance": {
+          "abstention": "presidentielles2017_2022",
+          "finalist": "presidentielles2017_2022",
+          "rn": "presidentielles2017_2022"
+        },
+        "rn": 52.75
+      },
+      "fidLePen": {
+        "abstention": 3,
+        "cross": 1,
+        "loyal": 96
+      },
+      "fidMacron": {
+        "abstention": 3.5,
+        "cross": 1.5,
+        "loyal": 95
+      },
+      "fidelityMode": "harris_2026",
+      "peakOnGrid": {
+        "pred": 66.71664605,
+        "s": 2.3
+      },
+      "predAt0": 60.51415341,
+      "predAt05": 63.50343483,
+      "predAt1": 65.32369633,
+      "predAtS2017": 66.09964443,
+      "r22Default": "uncertain",
+      "s2017": 1.373933737,
+      "scaleBounds": [
+        0,
+        1.373933737
+      ]
+    }
+  ],
+  "r14BisCheck": {
+    "crossRmseNotDegraded": false,
+    "leg2024Ok": true,
+    "passed": false,
+    "signedBiasUnder15AndOpposite": true,
+    "worstCrossReduced": true
+  },
+  "scenarios": {
+    "r25MeasuredEd": {
+      "anchors": [
+        {
+          "id": "2022",
+          "position": 0,
+          "rows": {
+            "droite": {
+              "abstention": 29.5,
+              "finalist": 52.5,
+              "rn": 18
+            },
+            "gauche": {
+              "abstention": 40.56,
+              "finalist": 45.92,
+              "rn": 13.52
+            }
+          }
+        },
+        {
+          "id": "2017",
+          "position": 0.5502194742,
+          "rows": {
+            "droite": {
+              "abstention": 32,
+              "finalist": 48,
+              "rn": 20
+            },
+            "gauche": {
+              "abstention": 37.57,
+              "finalist": 56.65,
+              "rn": 5.78
+            }
+          }
+        },
+        {
+          "id": "2024",
+          "position": 1,
+          "rows": {
+            "droite": {
+              "abstention": 24.5,
+              "finalist": 53,
+              "note": "Électeurs LR et divers droite : 53 % Ensemble (franceinfo). Les 47 % restants sont répartis au prorata de la ligne LR du duel PS/écologiste/PCF-RN (34 % RN, 37 % blanc/abstention) : 22,5 % RN et 24,5 % blanc/abstention.",
+              "provenance": {
+                "abstention": "derive",
+                "finalist": "franceinfo",
+                "rn": "derive"
+              },
+              "rn": 22.5
+            },
+            "gauche": {
+              "abstention": 25,
+              "finalist": 72,
+              "note": "Électeurs NFP : 72 % Ensemble (franceinfo), 25 % abstention (Public Sénat). Vote RN déduit par soustraction : 100 − 72 − 25 = 3.",
+              "provenance": {
+                "abstention": "publicsenat",
+                "finalist": "franceinfo",
+                "rn": "derive"
+              },
+              "rn": 3
+            }
+          }
+        }
+      ],
+      "label": "R2.5 + ED mesurée 2017 (front pur)",
+      "leaveOneOut": {
+        "r25Measured_ownEd": {
+          "2017": {
+            "actualAntiRn": 66.09964443,
+            "availableAnchors": [
+              "2022",
+              "2024"
+            ],
+            "byAnchor": {
+              "2022": {
+                "err": -3.169339199,
+                "pred": 62.93030523
+              },
+              "2024": {
+                "err": 1.533024928,
+                "pred": 67.63266936
+              }
+            },
+            "span": [
+              0,
+              1
+            ],
+            "uncertainMean": {
+              "err": -0.4287810729,
+              "max": 67.63266936,
+              "min": 62.93030523,
+              "pred": 65.67086336
+            },
+            "uncertainMidpoint": {
+              "err": -0.2258319836,
+              "position": 0.5,
+              "pred": 65.87381245
+            },
+            "year": "2017"
+          },
+          "2022": {
+            "actualAntiRn": 58.54711521,
+            "availableAnchors": [
+              "2017",
+              "2024"
+            ],
+            "byAnchor": {
+              "2017": {
+                "err": 2.580717309,
+                "pred": 61.12783252
+              },
+              "2024": {
+                "err": 5.434323082,
+                "pred": 63.98143829
+              }
+            },
+            "span": [
+              0.5502194742,
+              1
+            ],
+            "uncertainMean": {
+              "err": 4.097570181,
+              "max": 63.98143829,
+              "min": 61.12783252,
+              "pred": 62.64468539
+            },
+            "uncertainMidpoint": {
+              "err": 4.144240655,
+              "position": 0.7751097371,
+              "pred": 62.69135586
+            },
+            "year": "2022"
+          }
+        },
+        "s3Neutral_crossEd": {
+          "2017": {
+            "actualAntiRn": 66.09964443,
+            "availableAnchors": [
+              "2022",
+              "2024"
+            ],
+            "byAnchor": {
+              "2022": {
+                "err": -6.590144371,
+                "pred": 59.50950006
+              },
+              "2024": {
+                "err": -1.755815059,
+                "pred": 64.34382937
+              }
+            },
+            "span": [
+              0,
+              1
+            ],
+            "uncertainMean": {
+              "err": -3.792735858,
+              "max": 64.34382937,
+              "min": 59.50950006,
+              "pred": 62.30690857
+            },
+            "uncertainMidpoint": {
+              "err": -3.594382994,
+              "position": 0.5,
+              "pred": 62.50526144
+            },
+            "year": "2017"
+          },
+          "2022": {
+            "actualAntiRn": 58.54711521,
+            "availableAnchors": [
+              "2017",
+              "2024"
+            ],
+            "byAnchor": {
+              "2017": {
+                "err": 5.597691692,
+                "pred": 64.1448069
+              },
+              "2024": {
+                "err": 8.375367856,
+                "pred": 66.92248306
+              }
+            },
+            "span": [
+              0.5502194742,
+              1
+            ],
+            "uncertainMean": {
+              "err": 7.076747848,
+              "max": 66.92248306,
+              "min": 64.1448069,
+              "pred": 65.62386306
+            },
+            "uncertainMidpoint": {
+              "err": 7.123495836,
+              "position": 0.7751097371,
+              "pred": 65.67061104
+            },
+            "year": "2022"
+          }
+        },
+        "s3Neutral_s4PooledEd": {
+          "2017": {
+            "actualAntiRn": 66.09964443,
+            "availableAnchors": [
+              "2022",
+              "2024"
+            ],
+            "byAnchor": {
+              "2022": {
+                "err": -5.378436152,
+                "pred": 60.72120828
+              },
+              "2024": {
+                "err": -0.5759713327,
+                "pred": 65.5236731
+              }
+            },
+            "span": [
+              0,
+              1
+            ],
+            "uncertainMean": {
+              "err": -2.592407757,
+              "max": 65.5236731,
+              "min": 60.72120828,
+              "pred": 63.50723667
+            },
+            "uncertainMidpoint": {
+              "err": -2.39173879,
+              "position": 0.5,
+              "pred": 63.70790564
+            },
+            "year": "2017"
+          },
+          "2022": {
+            "actualAntiRn": 58.54711521,
+            "availableAnchors": [
+              "2017",
+              "2024"
+            ],
+            "byAnchor": {
+              "2017": {
+                "err": 3.598192542,
+                "pred": 62.14530775
+              },
+              "2024": {
+                "err": 6.442004066,
+                "pred": 64.98911927
+              }
+            },
+            "span": [
+              0.5502194742,
+              1
+            ],
+            "uncertainMean": {
+              "err": 5.110842922,
+              "max": 64.98911927,
+              "min": 62.14530775,
+              "pred": 63.65795813
+            },
+            "uncertainMidpoint": {
+              "err": 5.157869749,
+              "position": 0.7751097371,
+              "pred": 63.70498496
+            },
+            "year": "2022"
+          }
+        }
+      },
+      "s2017": 0.5502194742,
+      "samples": [
+        {
+          "droite": {
+            "abstention": 29.5,
+            "finalist": 52.5,
+            "rn": 18
+          },
+          "gauche": {
+            "abstention": 40.56,
+            "finalist": 45.92,
+            "rn": 13.52
+          },
+          "pred2017Neutral": 60.72120828,
+          "pred2022Neutral": 58.90447186,
+          "s": 0
+        },
+        {
+          "droite": {
+            "abstention": 30.64177444,
+            "finalist": 50.45642379,
+            "rn": 18.90180177
+          },
+          "gauche": {
+            "abstention": 39.61684525,
+            "finalist": 51.08949553,
+            "rn": 9.293659218
+          },
+          "pred2017Neutral": 61.96435275,
+          "pred2022Neutral": 60.60135534,
+          "s": 0.25
+        },
+        {
+          "droite": {
+            "abstention": 31.77406807,
+            "finalist": 48.41061979,
+            "rn": 19.81531214
+          },
+          "gauche": {
+            "abstention": 37.96478325,
+            "finalist": 55.7674058,
+            "rn": 6.267810948
+          },
+          "pred2017Neutral": 62.8776472,
+          "pred2022Neutral": 61.92011896,
+          "s": 0.5
+        },
+        {
+          "droite": {
+            "abstention": 32,
+            "finalist": 48,
+            "rn": 20
+          },
+          "gauche": {
+            "abstention": 37.57,
+            "finalist": 56.65,
+            "rn": 5.78
+          },
+          "pred2017Neutral": 63.02668354,
+          "pred2022Neutral": 62.14530775,
+          "s": 0.5502194742
+        },
+        {
+          "droite": {
+            "abstention": 24.5,
+            "finalist": 53,
+            "note": "Électeurs LR et divers droite : 53 % Ensemble (franceinfo). Les 47 % restants sont répartis au prorata de la ligne LR du duel PS/écologiste/PCF-RN (34 % RN, 37 % blanc/abstention) : 22,5 % RN et 24,5 % blanc/abstention.",
+            "provenance": {
+              "abstention": "derive",
+              "finalist": "franceinfo",
+              "rn": "derive"
+            },
+            "rn": 22.5
+          },
+          "gauche": {
+            "abstention": 25,
+            "finalist": 72,
+            "note": "Électeurs NFP : 72 % Ensemble (franceinfo), 25 % abstention (Public Sénat). Vote RN déduit par soustraction : 100 − 72 − 25 = 3.",
+            "provenance": {
+              "abstention": "publicsenat",
+              "finalist": "franceinfo",
+              "rn": "derive"
+            },
+            "rn": 3
+          },
+          "pred2017Neutral": 65.5236731,
+          "pred2022Neutral": 64.98911927,
+          "s": 1
+        }
+      ]
+    },
+    "r25PooledEd": {
+      "anchors": [
+        {
+          "id": "2022",
+          "position": 0,
+          "rows": {
+            "droite": {
+              "abstention": 29.5,
+              "finalist": 52.5,
+              "rn": 18
+            },
+            "gauche": {
+              "abstention": 40.56,
+              "finalist": 45.92,
+              "rn": 13.52
+            }
+          }
+        },
+        {
+          "id": "2017",
+          "position": 0.88424291,
+          "rows": {
+            "droite": {
+              "abstention": 32,
+              "finalist": 48,
+              "rn": 20
+            },
+            "gauche": {
+              "abstention": 37.57,
+              "finalist": 56.65,
+              "rn": 5.78
+            }
+          }
+        },
+        {
+          "id": "2024",
+          "position": 1,
+          "rows": {
+            "droite": {
+              "abstention": 24.5,
+              "finalist": 53,
+              "note": "Électeurs LR et divers droite : 53 % Ensemble (franceinfo). Les 47 % restants sont répartis au prorata de la ligne LR du duel PS/écologiste/PCF-RN (34 % RN, 37 % blanc/abstention) : 22,5 % RN et 24,5 % blanc/abstention.",
+              "provenance": {
+                "abstention": "derive",
+                "finalist": "franceinfo",
+                "rn": "derive"
+              },
+              "rn": 22.5
+            },
+            "gauche": {
+              "abstention": 25,
+              "finalist": 72,
+              "note": "Électeurs NFP : 72 % Ensemble (franceinfo), 25 % abstention (Public Sénat). Vote RN déduit par soustraction : 100 − 72 − 25 = 3.",
+              "provenance": {
+                "abstention": "publicsenat",
+                "finalist": "franceinfo",
+                "rn": "derive"
+              },
+              "rn": 3
+            }
+          }
+        }
+      ],
+      "label": "R2.5 + ED S4 moyennée (moteur P1-bis)",
+      "leaveOneOut": {
+        "r25Measured_ownEd": {
+          "2017": {
+            "actualAntiRn": 66.09964443,
+            "availableAnchors": [
+              "2022",
+              "2024"
+            ],
+            "byAnchor": {
+              "2022": {
+                "err": -3.169339199,
+                "pred": 62.93030523
+              },
+              "2024": {
+                "err": 1.533024928,
+                "pred": 67.63266936
+              }
+            },
+            "span": [
+              0,
+              1
+            ],
+            "uncertainMean": {
+              "err": -0.4287810729,
+              "max": 67.63266936,
+              "min": 62.93030523,
+              "pred": 65.67086336
+            },
+            "uncertainMidpoint": {
+              "err": -0.2258319836,
+              "position": 0.5,
+              "pred": 65.87381245
+            },
+            "year": "2017"
+          },
+          "2022": {
+            "actualAntiRn": 58.54711521,
+            "availableAnchors": [
+              "2017",
+              "2024"
+            ],
+            "byAnchor": {
+              "2017": {
+                "err": 2.580717309,
+                "pred": 61.12783252
+              },
+              "2024": {
+                "err": 5.434323082,
+                "pred": 63.98143829
+              }
+            },
+            "span": [
+              0.88424291,
+              1
+            ],
+            "uncertainMean": {
+              "err": 4.097570181,
+              "max": 63.98143829,
+              "min": 61.12783252,
+              "pred": 62.64468539
+            },
+            "uncertainMidpoint": {
+              "err": 4.144240655,
+              "position": 0.942121455,
+              "pred": 62.69135586
+            },
+            "year": "2022"
+          }
+        },
+        "s3Neutral_crossEd": {
+          "2017": {
+            "actualAntiRn": 66.09964443,
+            "availableAnchors": [
+              "2022",
+              "2024"
+            ],
+            "byAnchor": {
+              "2022": {
+                "err": -6.590144371,
+                "pred": 59.50950006
+              },
+              "2024": {
+                "err": -1.755815059,
+                "pred": 64.34382937
+              }
+            },
+            "span": [
+              0,
+              1
+            ],
+            "uncertainMean": {
+              "err": -3.792735858,
+              "max": 64.34382937,
+              "min": 59.50950006,
+              "pred": 62.30690857
+            },
+            "uncertainMidpoint": {
+              "err": -3.594382994,
+              "position": 0.5,
+              "pred": 62.50526144
+            },
+            "year": "2017"
+          },
+          "2022": {
+            "actualAntiRn": 58.54711521,
+            "availableAnchors": [
+              "2017",
+              "2024"
+            ],
+            "byAnchor": {
+              "2017": {
+                "err": 5.597691692,
+                "pred": 64.1448069
+              },
+              "2024": {
+                "err": 8.375367856,
+                "pred": 66.92248306
+              }
+            },
+            "span": [
+              0.88424291,
+              1
+            ],
+            "uncertainMean": {
+              "err": 7.076747848,
+              "max": 66.92248306,
+              "min": 64.1448069,
+              "pred": 65.62386306
+            },
+            "uncertainMidpoint": {
+              "err": 7.123495836,
+              "position": 0.942121455,
+              "pred": 65.67061104
+            },
+            "year": "2022"
+          }
+        },
+        "s3Neutral_s4PooledEd": {
+          "2017": {
+            "actualAntiRn": 66.09964443,
+            "availableAnchors": [
+              "2022",
+              "2024"
+            ],
+            "byAnchor": {
+              "2022": {
+                "err": -5.378436152,
+                "pred": 60.72120828
+              },
+              "2024": {
+                "err": -0.5759713327,
+                "pred": 65.5236731
+              }
+            },
+            "span": [
+              0,
+              1
+            ],
+            "uncertainMean": {
+              "err": -2.592407757,
+              "max": 65.5236731,
+              "min": 60.72120828,
+              "pred": 63.50723667
+            },
+            "uncertainMidpoint": {
+              "err": -2.39173879,
+              "position": 0.5,
+              "pred": 63.70790564
+            },
+            "year": "2017"
+          },
+          "2022": {
+            "actualAntiRn": 58.54711521,
+            "availableAnchors": [
+              "2017",
+              "2024"
+            ],
+            "byAnchor": {
+              "2017": {
+                "err": 3.598192542,
+                "pred": 62.14530775
+              },
+              "2024": {
+                "err": 6.442004066,
+                "pred": 64.98911927
+              }
+            },
+            "span": [
+              0.88424291,
+              1
+            ],
+            "uncertainMean": {
+              "err": 5.110842922,
+              "max": 64.98911927,
+              "min": 62.14530775,
+              "pred": 63.65795813
+            },
+            "uncertainMidpoint": {
+              "err": 5.157869749,
+              "position": 0.942121455,
+              "pred": 63.70498496
+            },
+            "year": "2022"
+          }
+        }
+      },
+      "s2017": 0.88424291,
+      "samples": [
+        {
+          "droite": {
+            "abstention": 29.5,
+            "finalist": 52.5,
+            "rn": 18
+          },
+          "gauche": {
+            "abstention": 40.56,
+            "finalist": 45.92,
+            "rn": 13.52
+          },
+          "pred2017Neutral": 60.72120828,
+          "pred2022Neutral": 58.90447186,
+          "s": 0
+        },
+        {
+          "droite": {
+            "abstention": 30.21135112,
+            "finalist": 51.22901716,
+            "rn": 18.55963173
+          },
+          "gauche": {
+            "abstention": 40.07090639,
+            "finalist": 49.19488159,
+            "rn": 10.73421202
+          },
+          "pred2017Neutral": 61.53644415,
+          "pred2022Neutral": 60.00794976,
+          "s": 0.25
+        },
+        {
+          "droite": {
+            "abstention": 30.91965812,
+            "finalist": 49.9561714,
+            "rn": 19.12417047
+          },
+          "gauche": {
+            "abstention": 39.26827769,
+            "finalist": 52.27805574,
+            "rn": 8.453666568
+          },
+          "pred2017Neutral": 62.21591615,
+          "pred2022Neutral": 60.95631991,
+          "s": 0.5
+        },
+        {
+          "droite": {
+            "abstention": 32,
+            "finalist": 48,
+            "rn": 20
+          },
+          "gauche": {
+            "abstention": 37.57,
+            "finalist": 56.65,
+            "rn": 5.78
+          },
+          "pred2017Neutral": 63.02668354,
+          "pred2022Neutral": 62.14530775,
+          "s": 0.88424291
+        },
+        {
+          "droite": {
+            "abstention": 24.5,
+            "finalist": 53,
+            "note": "Électeurs LR et divers droite : 53 % Ensemble (franceinfo). Les 47 % restants sont répartis au prorata de la ligne LR du duel PS/écologiste/PCF-RN (34 % RN, 37 % blanc/abstention) : 22,5 % RN et 24,5 % blanc/abstention.",
+            "provenance": {
+              "abstention": "derive",
+              "finalist": "franceinfo",
+              "rn": "derive"
+            },
+            "rn": 22.5
+          },
+          "gauche": {
+            "abstention": 25,
+            "finalist": 72,
+            "note": "Électeurs NFP : 72 % Ensemble (franceinfo), 25 % abstention (Public Sénat). Vote RN déduit par soustraction : 100 − 72 − 25 = 3.",
+            "provenance": {
+              "abstention": "publicsenat",
+              "finalist": "franceinfo",
+              "rn": "derive"
+            },
+            "rn": 3
+          },
+          "pred2017Neutral": 65.5236731,
+          "pred2022Neutral": 64.98911927,
+          "s": 1
+        }
+      ]
+    }
+  }
+}

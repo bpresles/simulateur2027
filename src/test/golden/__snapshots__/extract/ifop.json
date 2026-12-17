@@ -1,0 +1,56 @@
+{
+  "123014": {
+    "entry": {
+      "byCandidate": {
+        "attal": 45,
+        "dupont-aignan": 16,
+        "glucksmann": 46,
+        "lepen": 14,
+        "lisnard": 47,
+        "melenchon": 15,
+        "philippe": 56,
+        "retailleau": 47,
+        "roussel": 63,
+        "villepin": 60,
+        "zemmour": 18
+      },
+      "fieldworkEnd": "2026-12-09",
+      "institute": "Ifop",
+      "note": "Base : électeurs ayant exprimé l’intention de voter pour un candidat (hypothèse avec quatre candidats de la droite et du centre). Extrait automatiquement du rapport.",
+      "overall": 30,
+      "source": {
+        "label": "Rapport Ifop-Fiducial (p. 9)",
+        "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123025-resultats-ensemble.pdf"
+      }
+    },
+    "ok": true
+  },
+  "123025": {
+    "entry": {
+      "byCandidate": {
+        "attal": 46,
+        "dupont-aignan": 27,
+        "glucksmann": 34,
+        "lepen": 13,
+        "lisnard": 49,
+        "melenchon": 21,
+        "philippe": 49,
+        "polony": 60,
+        "retailleau": 49,
+        "riner": 45,
+        "roussel": 59,
+        "villepin": 76,
+        "zemmour": 21
+      },
+      "fieldworkEnd": "2026-12-16",
+      "institute": "Ifop-Fiducial",
+      "note": "Base : électeurs ayant exprimé l’intention de voter pour un candidat (hypothèse offre élargie). Extrait automatiquement du rapport.",
+      "overall": 30,
+      "source": {
+        "label": "Rapport Ifop-Fiducial (p. 8)",
+        "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123025-resultats-ensemble.pdf"
+      }
+    },
+    "ok": true
+  }
+}

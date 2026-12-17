@@ -1,0 +1,3368 @@
+{
+  "allianceIds": [],
+  "choiceUncertaintyInstitutes": [
+    "Ifop-Fiducial",
+    "Elabe"
+  ],
+  "eligibleMinors": [
+    "villepin",
+    "polony",
+    "riner"
+  ],
+  "entrants": [
+    {
+      "id": "lepen",
+      "score": 30.0056782
+    },
+    {
+      "id": "lisnard",
+      "score": 22.6742343
+    },
+    {
+      "id": "melenchon",
+      "score": 21.76104468
+    },
+    {
+      "id": "glucksmann",
+      "score": 6.227760482
+    },
+    {
+      "id": "zemmour",
+      "score": 3.243836718
+    },
+    {
+      "id": "philippe",
+      "score": 3.204450489
+    },
+    {
+      "id": "attal",
+      "score": 2.43313619
+    },
+    {
+      "id": "villepin",
+      "score": 2.176658247
+    },
+    {
+      "id": "dupont-aignan",
+      "score": 1.959511056
+    },
+    {
+      "id": "retailleau",
+      "score": 1.740604573
+    },
+    {
+      "id": "tondelier",
+      "score": 1.125405503
+    },
+    {
+      "id": "roussel",
+      "score": 1.123036516
+    },
+    {
+      "id": "polony",
+      "score": 1.030386074
+    },
+    {
+      "id": "arthaud",
+      "score": 0.7829423082
+    },
+    {
+      "id": "riner",
+      "score": 0.5113146561
+    }
+  ],
+  "excludedMinors": [
+    "ruffin",
+    "bouamrane",
+    "lagarde",
+    "asselineau"
+  ],
+  "firstRound": [
+    {
+      "candidateId": "arthaud",
+      "currentScore": 0.6696410503,
+      "score": 0.7829423082
+    },
+    {
+      "candidateId": "melenchon",
+      "currentScore": 17.34734252,
+      "score": 21.76104468
+    },
+    {
+      "candidateId": "roussel",
+      "currentScore": 1.514213784,
+      "score": 1.123036516
+    },
+    {
+      "candidateId": "tondelier",
+      "currentScore": 2.038540941,
+      "score": 1.125405503
+    },
+    {
+      "candidateId": "glucksmann",
+      "currentScore": 9.41589907,
+      "score": 6.227760482
+    },
+    {
+      "candidateId": "attal",
+      "currentScore": 3.726494368,
+      "score": 2.43313619
+    },
+    {
+      "candidateId": "philippe",
+      "currentScore": 6.878216164,
+      "score": 3.204450489
+    },
+    {
+      "candidateId": "retailleau",
+      "currentScore": 3.981270164,
+      "score": 1.740604573
+    },
+    {
+      "candidateId": "dupont-aignan",
+      "currentScore": 1.706981233,
+      "score": 1.959511056
+    },
+    {
+      "candidateId": "lepen",
+      "currentScore": 30.74206816,
+      "score": 30.0056782
+    },
+    {
+      "candidateId": "zemmour",
+      "currentScore": 3.190476429,
+      "score": 3.243836718
+    },
+    {
+      "candidateId": "villepin",
+      "currentScore": 2.324986374,
+      "score": 2.176658247
+    },
+    {
+      "candidateId": "polony",
+      "currentScore": 1.335465069,
+      "score": 1.030386074
+    },
+    {
+      "candidateId": "lisnard",
+      "currentScore": 13.17937513,
+      "score": 22.6742343
+    },
+    {
+      "candidateId": "riner",
+      "currentScore": 1.949029548,
+      "score": 0.5113146561
+    }
+  ],
+  "hypothesisSet": {
+    "default": true,
+    "description": "Édouard Philippe et Gabriel Attal tous deux candidats, Raphaël Glucksmann pour le PS.",
+    "exclude": [
+      "hollande"
+    ],
+    "id": "philippe-attal",
+    "label": "Philippe + Attal",
+    "require": [
+      "arthaud",
+      "melenchon",
+      "roussel",
+      "tondelier",
+      "glucksmann",
+      "attal",
+      "philippe",
+      "retailleau",
+      "dupont-aignan",
+      "lepen",
+      "zemmour",
+      "lisnard"
+    ]
+  },
+  "institutesUsed": 8,
+  "minorDonors": {
+    "polony": {
+      "pairs": [],
+      "parts": [
+        {
+          "id": "melenchon",
+          "weight": 0.35
+        },
+        {
+          "id": "philippe",
+          "weight": 0.25
+        },
+        {
+          "id": "glucksmann",
+          "weight": 0.2
+        },
+        {
+          "id": "lepen",
+          "weight": 0.1
+        },
+        {
+          "id": "retailleau",
+          "weight": 0.1
+        }
+      ]
+    },
+    "riner": {
+      "pairs": [],
+      "parts": [
+        {
+          "id": "attal",
+          "weight": 0.5
+        },
+        {
+          "id": "philippe",
+          "weight": 0.5
+        }
+      ]
+    },
+    "villepin": {
+      "pairs": [],
+      "parts": [
+        {
+          "id": "philippe",
+          "weight": 0.3
+        },
+        {
+          "id": "glucksmann",
+          "weight": 0.25
+        },
+        {
+          "id": "melenchon",
+          "weight": 0.2
+        },
+        {
+          "id": "retailleau",
+          "weight": 0.1
+        },
+        {
+          "id": "lepen",
+          "weight": 0.1
+        },
+        {
+          "id": "tondelier",
+          "weight": 0.05
+        }
+      ]
+    }
+  },
+  "monteCarlo": {
+    "candidates": {
+      "arthaud": {
+        "candidateId": "arthaud",
+        "median": 0.6065289213,
+        "p10": 0.2315940055,
+        "p90": 1.577804318,
+        "qualifProb": 0,
+        "winProb": 0
+      },
+      "attal": {
+        "candidateId": "attal",
+        "median": 0,
+        "p10": 0,
+        "p90": 3.260294046,
+        "qualifProb": 0.65,
+        "winProb": 0.45
+      },
+      "dupont-aignan": {
+        "candidateId": "dupont-aignan",
+        "median": 1.66074664,
+        "p10": 0.6134438926,
+        "p90": 4.075127327,
+        "qualifProb": 0.1,
+        "winProb": 0
+      },
+      "glucksmann": {
+        "candidateId": "glucksmann",
+        "median": 5.705864461,
+        "p10": 2.155686225,
+        "p90": 13.3396027,
+        "qualifProb": 5.35,
+        "winProb": 1.5
+      },
+      "lepen": {
+        "candidateId": "lepen",
+        "median": 27.72544875,
+        "p10": 10.60255787,
+        "p90": 51.30217358,
+        "qualifProb": 75.25,
+        "winProb": 28.15
+      },
+      "lisnard": {
+        "candidateId": "lisnard",
+        "median": 18.63300555,
+        "p10": 7.912925154,
+        "p90": 40.62015812,
+        "qualifProb": 56.25,
+        "winProb": 36.4
+      },
+      "melenchon": {
+        "candidateId": "melenchon",
+        "median": 19.36921569,
+        "p10": 7.534801851,
+        "p90": 40.51951587,
+        "qualifProb": 57.3,
+        "winProb": 31.15
+      },
+      "philippe": {
+        "candidateId": "philippe",
+        "median": 3.914849089,
+        "p10": 0,
+        "p90": 11.23701475,
+        "qualifProb": 3.8,
+        "winProb": 1.95
+      },
+      "polony": {
+        "candidateId": "polony",
+        "median": 0,
+        "p10": 0,
+        "p90": 0.5741850294,
+        "qualifProb": 0,
+        "winProb": 0
+      },
+      "retailleau": {
+        "candidateId": "retailleau",
+        "median": 0.6867512966,
+        "p10": 0,
+        "p90": 3.584025687,
+        "qualifProb": 0.2,
+        "winProb": 0
+      },
+      "riner": {
+        "candidateId": "riner",
+        "median": 0.5326560024,
+        "p10": 0.1649661215,
+        "p90": 1.555901915,
+        "qualifProb": 0,
+        "winProb": 0
+      },
+      "roussel": {
+        "candidateId": "roussel",
+        "median": 0.9274159805,
+        "p10": 0.3365931104,
+        "p90": 2.368471964,
+        "qualifProb": 0,
+        "winProb": 0
+      },
+      "tondelier": {
+        "candidateId": "tondelier",
+        "median": 0.822616632,
+        "p10": 0.3079022857,
+        "p90": 2.16412467,
+        "qualifProb": 0,
+        "winProb": 0
+      },
+      "villepin": {
+        "candidateId": "villepin",
+        "median": 1.965684538,
+        "p10": 0.6880783399,
+        "p90": 5.660149535,
+        "qualifProb": 0.35,
+        "winProb": 0.25
+      },
+      "zemmour": {
+        "candidateId": "zemmour",
+        "median": 2.675899804,
+        "p10": 0.9464422382,
+        "p90": 6.853410978,
+        "qualifProb": 0.75,
+        "winProb": 0.15
+      }
+    },
+    "daysToElection": 129,
+    "displayedDuel": {
+      "a": "lepen",
+      "aScoreMedian": 35.49959076,
+      "aScoreP10": 16.09979488,
+      "aScoreP90": 58.63555536,
+      "aWinProb": 21.65,
+      "b": "lisnard"
+    },
+    "iterations": 2000,
+    "seed": 2027,
+    "sigmaLogit": 0.7631674254,
+    "topDuels": [
+      {
+        "a": "lepen",
+        "aScoreMedian": 47.72864581,
+        "aScoreP10": 32.15522603,
+        "aScoreP90": 66.2514192,
+        "aWinProb": 44.15954416,
+        "b": "melenchon",
+        "frequency": 35.1,
+        "id": "lepen|melenchon"
+      },
+      {
+        "a": "lepen",
+        "aScoreMedian": 40.27764477,
+        "aScoreP10": 24.98404488,
+        "aScoreP90": 60.44987904,
+        "aWinProb": 28.38801712,
+        "b": "lisnard",
+        "frequency": 35.05,
+        "id": "lepen|lisnard"
+      },
+      {
+        "a": "lisnard",
+        "aScoreMedian": 51.06608774,
+        "aScoreP10": 33.48656767,
+        "aScoreP90": 66.00616743,
+        "aWinProb": 52.8,
+        "b": "melenchon",
+        "frequency": 18.75,
+        "id": "lisnard|melenchon"
+      },
+      {
+        "a": "melenchon",
+        "aScoreMedian": 60.61726667,
+        "aScoreP10": 50.57094531,
+        "aScoreP90": 72.97619706,
+        "aWinProb": 90.56603774,
+        "b": "glucksmann",
+        "frequency": 2.65,
+        "id": "melenchon|glucksmann"
+      }
+    ]
+  },
+  "pollUsage": [
+    {
+      "average": {
+        "arthaud": 1,
+        "attal": 5,
+        "dupont-aignan": 1,
+        "glucksmann": 8.723477157,
+        "lepen": 30.86173858,
+        "lisnard": 16,
+        "melenchon": 16.51608503,
+        "philippe": 5.654346447,
+        "polony": 1.382614213,
+        "retailleau": 3.861738579,
+        "riner": 1,
+        "roussel": 1,
+        "tondelier": 1,
+        "villepin": 2,
+        "zemmour": 5
+      },
+      "matchedHypotheses": [
+        "H1"
+      ],
+      "poll": {
+        "fieldwork": {
+          "end": "2026-12-03",
+          "start": "2026-12-02"
+        },
+        "hypotheses": [
+          {
+            "id": "H1",
+            "label": "Tondelier, Attal, Philippe",
+            "scores": {
+              "arthaud": 1,
+              "attal": 5,
+              "dupont-aignan": 1,
+              "glucksmann": 9,
+              "lepen": 31,
+              "lisnard": 16,
+              "melenchon": 17,
+              "philippe": 6,
+              "retailleau": 4,
+              "riner": 1,
+              "roussel": 1,
+              "tondelier": 1,
+              "villepin": 2,
+              "zemmour": 5
+            }
+          },
+          {
+            "id": "H2",
+            "label": "Attal, Philippe",
+            "scores": {
+              "arthaud": 1,
+              "attal": 5,
+              "dupont-aignan": 1,
+              "glucksmann": 10,
+              "lepen": 31,
+              "lisnard": 16,
+              "melenchon": 17,
+              "philippe": 6,
+              "retailleau": 4,
+              "riner": 1,
+              "roussel": 1,
+              "villepin": 2,
+              "zemmour": 5
+            }
+          },
+          {
+            "id": "H3",
+            "label": "Tondelier, Philippe",
+            "scores": {
+              "arthaud": 1,
+              "dupont-aignan": 1,
+              "glucksmann": 10,
+              "lepen": 32,
+              "lisnard": 18,
+              "melenchon": 18,
+              "philippe": 8,
+              "retailleau": 3,
+              "riner": 1,
+              "roussel": 1,
+              "tondelier": 1,
+              "villepin": 2,
+              "zemmour": 4
+            }
+          },
+          {
+            "id": "H4",
+            "label": "Philippe",
+            "scores": {
+              "arthaud": 1,
+              "dupont-aignan": 1,
+              "glucksmann": 10,
+              "lepen": 32,
+              "lisnard": 17,
+              "melenchon": 18,
+              "philippe": 8,
+              "retailleau": 4,
+              "riner": 1,
+              "roussel": 2,
+              "villepin": 2,
+              "zemmour": 4
+            }
+          },
+          {
+            "id": "H5",
+            "label": "Tondelier, Attal",
+            "scores": {
+              "arthaud": 1,
+              "attal": 6,
+              "dupont-aignan": 1,
+              "glucksmann": 11,
+              "lepen": 33,
+              "lisnard": 16,
+              "melenchon": 17,
+              "retailleau": 5,
+              "riner": 1,
+              "roussel": 2,
+              "tondelier": 1,
+              "villepin": 2,
+              "zemmour": 4
+            }
+          },
+          {
+            "id": "H6",
+            "label": "Attal",
+            "scores": {
+              "arthaud": 1,
+              "attal": 6,
+              "dupont-aignan": 1,
+              "glucksmann": 11,
+              "lepen": 33,
+              "lisnard": 17,
+              "melenchon": 18,
+              "retailleau": 4,
+              "riner": 1,
+              "roussel": 2,
+              "villepin": 2,
+              "zemmour": 4
+            }
+          }
+        ],
+        "id": "harris-interactive-toluna-20261203",
+        "institute": "Harris Interactive (Toluna)",
+        "note": "Repris de Wikipedia : chiffres non revérifiés.",
+        "origin": "wikipedia",
+        "sampleSize": 2103,
+        "sources": [
+          {
+            "kind": "synthese",
+            "label": "Synthèse de l’institut",
+            "url": "https://tolunacorporate.com/fr/intentions-de-vote-a-lelection-presidentielle-2027-vague-11/"
+          },
+          {
+            "kind": "notice",
+            "label": "Notice (Commission des sondages)",
+            "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf"
+          },
+          {
+            "label": "Wikipedia – liste des sondages",
+            "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+          }
+        ],
+        "sponsor": "RTL"
+      },
+      "projected": false,
+      "projectionSteps": [],
+      "status": "used",
+      "weight": 1,
+      "weightShare": 19.07463711
+    },
+    {
+      "average": {
+        "arthaud": 0.5,
+        "attal": 3,
+        "dupont-aignan": 2,
+        "glucksmann": 11,
+        "lepen": 29.5,
+        "lisnard": 13.5,
+        "melenchon": 17.5,
+        "philippe": 7.5,
+        "polony": 1,
+        "retailleau": 3,
+        "riner": 1.5,
+        "roussel": 2,
+        "tondelier": 2.5,
+        "villepin": 2.5,
+        "zemmour": 3
+      },
+      "matchedHypotheses": [
+        "H1"
+      ],
+      "poll": {
+        "fieldwork": {
+          "end": "2026-12-03",
+          "start": "2026-11-26"
+        },
+        "hypotheses": [
+          {
+            "id": "H1",
+            "label": "Attal, Philippe, Retailleau, Lisnard, Polony",
+            "scores": {
+              "arthaud": 0.5,
+              "attal": 3,
+              "dupont-aignan": 2,
+              "glucksmann": 11,
+              "lepen": 29.5,
+              "lisnard": 13.5,
+              "melenchon": 17.5,
+              "philippe": 7.5,
+              "polony": 1,
+              "retailleau": 3,
+              "riner": 1.5,
+              "roussel": 2,
+              "tondelier": 2.5,
+              "villepin": 2.5,
+              "zemmour": 3
+            }
+          },
+          {
+            "id": "H2",
+            "label": "Philippe, Lisnard",
+            "scores": {
+              "arthaud": 0.5,
+              "dupont-aignan": 2,
+              "glucksmann": 12,
+              "lepen": 30,
+              "lisnard": 15.5,
+              "melenchon": 17.5,
+              "philippe": 9.5,
+              "riner": 2,
+              "roussel": 2,
+              "tondelier": 3,
+              "villepin": 3,
+              "zemmour": 3
+            }
+          },
+          {
+            "id": "H3",
+            "label": "Attal, Lisnard",
+            "scores": {
+              "arthaud": 0.5,
+              "attal": 6,
+              "dupont-aignan": 2,
+              "glucksmann": 13,
+              "lepen": 30.5,
+              "lisnard": 17,
+              "melenchon": 17.5,
+              "riner": 2,
+              "roussel": 2,
+              "tondelier": 3,
+              "villepin": 3.5,
+              "zemmour": 3
+            }
+          },
+          {
+            "id": "H4",
+            "label": "Philippe, Retailleau",
+            "scores": {
+              "arthaud": 0.5,
+              "dupont-aignan": 2,
+              "glucksmann": 13,
+              "lepen": 33.5,
+              "melenchon": 17.5,
+              "philippe": 12,
+              "retailleau": 7,
+              "riner": 2.5,
+              "roussel": 2,
+              "tondelier": 3,
+              "villepin": 3.5,
+              "zemmour": 3.5
+            }
+          },
+          {
+            "id": "H5",
+            "label": "Attal, Retailleau",
+            "scores": {
+              "arthaud": 0.5,
+              "attal": 7.5,
+              "dupont-aignan": 2,
+              "glucksmann": 14,
+              "lepen": 34,
+              "melenchon": 17.5,
+              "retailleau": 9,
+              "riner": 3,
+              "roussel": 2,
+              "tondelier": 3,
+              "villepin": 4,
+              "zemmour": 3.5
+            }
+          }
+        ],
+        "id": "ipsos-bva-20261203",
+        "institute": "Ipsos BVA",
+        "note": "Repris de Wikipedia : chiffres non revérifiés.",
+        "origin": "wikipedia",
+        "sampleSize": 12490,
+        "sources": [
+          {
+            "kind": "notice",
+            "label": "Notice (Commission des sondages)",
+            "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10415-pres-enquete-electorale-v4-ipsos-bva-6-decembre.pdf"
+          },
+          {
+            "label": "Wikipedia – liste des sondages",
+            "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+          }
+        ],
+        "sponsor": "Non indiqué"
+      },
+      "projected": false,
+      "projectionSteps": [],
+      "status": "used",
+      "weight": 1,
+      "weightShare": 19.07463711
+    },
+    {
+      "average": {
+        "arthaud": 0.4931673242,
+        "attal": 4.747682146,
+        "dupont-aignan": 1.91800789,
+        "glucksmann": 9.909253265,
+        "lepen": 28.09944478,
+        "lisnard": 14.33230579,
+        "melenchon": 17.71593609,
+        "philippe": 5.763853496,
+        "polony": 1.382614213,
+        "retailleau": 5.039294617,
+        "riner": 2.713027615,
+        "roussel": 0.3421554035,
+        "tondelier": 1.856139072,
+        "villepin": 2.330604492,
+        "zemmour": 3.356513807
+      },
+      "matchedHypotheses": [
+        "H1"
+      ],
+      "poll": {
+        "fieldwork": {
+          "end": "2026-12-03",
+          "start": "2026-12-02"
+        },
+        "hypotheses": [
+          {
+            "id": "H1",
+            "label": "Philippe, Lisnard",
+            "scores": {
+              "arthaud": 0.5,
+              "dupont-aignan": 2,
+              "glucksmann": 11.5,
+              "lepen": 30.5,
+              "lisnard": 17.5,
+              "melenchon": 19.5,
+              "philippe": 9,
+              "riner": 3,
+              "roussel": 1,
+              "tondelier": 2,
+              "zemmour": 3.5
+            }
+          },
+          {
+            "id": "H2",
+            "label": "Philippe",
+            "scores": {
+              "arthaud": 1,
+              "dupont-aignan": 2,
+              "glucksmann": 13,
+              "lepen": 37,
+              "melenchon": 21,
+              "philippe": 15.5,
+              "riner": 3,
+              "roussel": 1,
+              "tondelier": 1.5,
+              "zemmour": 5
+            }
+          },
+          {
+            "id": "H3",
+            "label": "Lisnard",
+            "scores": {
+              "arthaud": 1,
+              "dupont-aignan": 2,
+              "glucksmann": 14,
+              "lepen": 31.5,
+              "lisnard": 20,
+              "melenchon": 21,
+              "riner": 3.5,
+              "roussel": 1,
+              "tondelier": 1.5,
+              "zemmour": 4.5
+            }
+          }
+        ],
+        "id": "odoxa-20261203",
+        "institute": "Odoxa",
+        "note": "Repris de Wikipedia : chiffres non revérifiés.",
+        "origin": "wikipedia",
+        "sampleSize": 1032,
+        "sources": [
+          {
+            "kind": "synthese",
+            "label": "Synthèse de l’institut",
+            "url": "https://www.odoxa.fr/sondage/la-transmission-un-sujet-cle-pour-les-francais-mais-aussi-pour-les-candidats-a-la-presidentielle/"
+          },
+          {
+            "label": "Publication",
+            "url": "https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/"
+          },
+          {
+            "label": "Wikipedia – liste des sondages",
+            "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+          }
+        ],
+        "sponsor": "Non indiqué"
+      },
+      "projected": true,
+      "projectionSteps": [
+        "+Attal",
+        "+Retailleau"
+      ],
+      "status": "used",
+      "weight": 0.7183313998,
+      "weightShare": 13.70191078
+    },
+    {
+      "average": {
+        "arthaud": 0.5,
+        "attal": 2.875,
+        "dupont-aignan": 1.5,
+        "glucksmann": 7.9,
+        "lepen": 34.45,
+        "lisnard": 15,
+        "melenchon": 17.075,
+        "philippe": 7.5,
+        "polony": 1,
+        "retailleau": 2.95,
+        "riner": 1.5,
+        "roussel": 1.75,
+        "tondelier": 2,
+        "villepin": 2,
+        "zemmour": 2
+      },
+      "matchedHypotheses": [
+        "H1",
+        "H2"
+      ],
+      "poll": {
+        "choiceUncertainty": {
+          "byCandidate": {
+            "attal": 56,
+            "dupont-aignan": 77,
+            "glucksmann": 55,
+            "lepen": 15,
+            "lisnard": 54,
+            "melenchon": 22,
+            "philippe": 53,
+            "retailleau": 65,
+            "roussel": 59,
+            "tondelier": 48,
+            "villepin": 60,
+            "zemmour": 23
+          },
+          "note": "Base : électeurs ayant exprimé l’intention de vote pour un candidat (hypothèse à quatre candidats de la droite et du centre, N = 1 377). Question : « Diriez-vous que vous êtes sûr(e) de votre choix ou que vous pouvez encore changer d’avis ? »",
+          "overall": 35,
+          "source": {
+            "label": "Rapport Ifop-Fiducial vague 8 (p. 9)",
+            "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf"
+          }
+        },
+        "fieldwork": {
+          "end": "2026-11-30",
+          "start": "2026-11-27"
+        },
+        "hypotheses": [
+          {
+            "id": "H1",
+            "label": "Tondelier, Attal, Philippe, Villepin, Retailleau, Lisnard, Bouamrane, Polony, Riner",
+            "scores": {
+              "arthaud": 0.5,
+              "attal": 3,
+              "bouamrane": 0,
+              "dupont-aignan": 1.5,
+              "glucksmann": 8,
+              "lepen": 34,
+              "lisnard": 15,
+              "melenchon": 17,
+              "philippe": 8,
+              "polony": 1,
+              "retailleau": 3,
+              "riner": 1.5,
+              "roussel": 1.5,
+              "tondelier": 2,
+              "villepin": 2,
+              "zemmour": 2
+            }
+          },
+          {
+            "id": "H2",
+            "label": "Tondelier, Attal, Philippe, Villepin, Retailleau, Lisnard",
+            "scores": {
+              "arthaud": 0.5,
+              "attal": 3.5,
+              "dupont-aignan": 1.5,
+              "glucksmann": 8,
+              "lepen": 35,
+              "lisnard": 15,
+              "melenchon": 17.5,
+              "philippe": 8,
+              "retailleau": 3,
+              "roussel": 2,
+              "tondelier": 2,
+              "villepin": 2,
+              "zemmour": 2
+            }
+          },
+          {
+            "id": "H3",
+            "label": "Tondelier, Philippe, Villepin, Lisnard",
+            "scores": {
+              "arthaud": 0.5,
+              "dupont-aignan": 1.5,
+              "glucksmann": 9.5,
+              "lepen": 36,
+              "lisnard": 16.5,
+              "melenchon": 17.5,
+              "philippe": 10,
+              "roussel": 2,
+              "tondelier": 2.5,
+              "villepin": 2,
+              "zemmour": 2
+            }
+          },
+          {
+            "id": "H4",
+            "label": "Attal",
+            "scores": {
+              "arthaud": 1.5,
+              "attal": 13,
+              "dupont-aignan": 3,
+              "glucksmann": 16,
+              "lepen": 39,
+              "melenchon": 20,
+              "roussel": 3.5,
+              "zemmour": 4
+            }
+          },
+          {
+            "id": "H5",
+            "label": "Philippe",
+            "scores": {
+              "arthaud": 1,
+              "dupont-aignan": 3.5,
+              "glucksmann": 13,
+              "lepen": 36,
+              "melenchon": 20,
+              "philippe": 19,
+              "roussel": 3,
+              "zemmour": 4.5
+            }
+          },
+          {
+            "id": "H6",
+            "label": "Retailleau",
+            "scores": {
+              "arthaud": 1,
+              "dupont-aignan": 3.5,
+              "glucksmann": 17,
+              "lepen": 37,
+              "melenchon": 21,
+              "retailleau": 13,
+              "roussel": 3.5,
+              "zemmour": 4
+            }
+          },
+          {
+            "id": "H7",
+            "label": "Lisnard",
+            "scores": {
+              "arthaud": 1,
+              "dupont-aignan": 2.5,
+              "glucksmann": 14,
+              "lepen": 34,
+              "lisnard": 22,
+              "melenchon": 20,
+              "roussel": 3,
+              "zemmour": 3.5
+            }
+          }
+        ],
+        "id": "ifop-fiducial-20261130",
+        "institute": "Ifop-Fiducial",
+        "note": "Repris de Wikipedia : chiffres non revérifiés.",
+        "origin": "wikipedia",
+        "sampleSize": 1694,
+        "sources": [
+          {
+            "kind": "synthese",
+            "label": "Synthèse de l’institut",
+            "url": "https://www.ifopgroup.com/article/barometre-de-lelection-presidentielle-vague-8-2"
+          },
+          {
+            "kind": "notice",
+            "label": "Notice (Commission des sondages)",
+            "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf"
+          },
+          {
+            "label": "Wikipedia – liste des sondages",
+            "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+          }
+        ],
+        "sponsor": "Non indiqué"
+      },
+      "projected": false,
+      "projectionSteps": [],
+      "status": "used",
+      "weight": 0.7932960238,
+      "weightShare": 15.13183378
+    },
+    {
+      "average": {
+        "arthaud": 0.5038071066,
+        "attal": 2.01142132,
+        "dupont-aignan": 2.265228426,
+        "glucksmann": 9.365482234,
+        "lepen": 28.86548223,
+        "lisnard": 10.57614213,
+        "melenchon": 20.29695431,
+        "philippe": 7.549492386,
+        "polony": 2.030456853,
+        "retailleau": 5.186548223,
+        "riner": 2.030456853,
+        "roussel": 2.015228426,
+        "tondelier": 2.015228426,
+        "villepin": 3.02284264,
+        "zemmour": 2.265228426
+      },
+      "matchedHypotheses": [
+        "H4",
+        "H5"
+      ],
+      "poll": {
+        "fieldwork": {
+          "end": "2026-11-26",
+          "start": "2026-11-24"
+        },
+        "hypotheses": [
+          {
+            "id": "H1",
+            "label": "Philippe",
+            "scores": {
+              "arthaud": 0.5,
+              "dupont-aignan": 3.5,
+              "glucksmann": 13,
+              "lepen": 35,
+              "melenchon": 22,
+              "philippe": 15.5,
+              "roussel": 2.5,
+              "tondelier": 2.5,
+              "zemmour": 5.5
+            }
+          },
+          {
+            "id": "H2",
+            "label": "Lisnard",
+            "scores": {
+              "arthaud": 1,
+              "dupont-aignan": 3,
+              "glucksmann": 15,
+              "lepen": 33,
+              "lisnard": 18,
+              "melenchon": 22,
+              "roussel": 2.5,
+              "tondelier": 2.5,
+              "zemmour": 3
+            }
+          },
+          {
+            "id": "H3",
+            "label": "Philippe, Lisnard",
+            "scores": {
+              "arthaud": 0.5,
+              "dupont-aignan": 3,
+              "glucksmann": 11,
+              "lepen": 31,
+              "lisnard": 14,
+              "melenchon": 21,
+              "philippe": 12,
+              "roussel": 2,
+              "tondelier": 2.5,
+              "zemmour": 3
+            }
+          },
+          {
+            "id": "H4",
+            "label": "Attal, Philippe, Villepin, Retailleau, Lisnard",
+            "scores": {
+              "arthaud": 0.5,
+              "attal": 2.5,
+              "dupont-aignan": 2.5,
+              "glucksmann": 10,
+              "lepen": 29,
+              "lisnard": 11,
+              "melenchon": 21,
+              "philippe": 8.5,
+              "retailleau": 5.5,
+              "roussel": 2,
+              "tondelier": 2,
+              "villepin": 3,
+              "zemmour": 2.5
+            }
+          },
+          {
+            "id": "H5",
+            "label": "Attal, Philippe, Villepin, Retailleau, Lisnard, Asselineau, Polony, Riner",
+            "scores": {
+              "arthaud": 0.5,
+              "asselineau": 1.5,
+              "attal": 2.5,
+              "dupont-aignan": 2,
+              "glucksmann": 9,
+              "lepen": 28.5,
+              "lisnard": 10,
+              "melenchon": 20,
+              "philippe": 8,
+              "polony": 2,
+              "retailleau": 5,
+              "riner": 2,
+              "roussel": 2,
+              "tondelier": 2,
+              "villepin": 3,
+              "zemmour": 2
+            }
+          }
+        ],
+        "id": "cluster17-20261126",
+        "institute": "Cluster17",
+        "note": "Repris de Wikipedia : chiffres non revérifiés.",
+        "origin": "wikipedia",
+        "sampleSize": 1534,
+        "sources": [
+          {
+            "kind": "synthese",
+            "label": "Synthèse de l’institut",
+            "url": "https://cluster17.com/sondage-exclusif-pour-politico-presidentielle-2027-david-lisnard-se-place-en-troisieme-homme-devant-edouard-philippe/"
+          },
+          {
+            "kind": "notice",
+            "label": "Notice (Commission des sondages)",
+            "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10404-pres-iv-cluster17-politico-30-novembre.pdf"
+          },
+          {
+            "label": "Wikipedia – liste des sondages",
+            "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+          }
+        ],
+        "sponsor": "Politico"
+      },
+      "projected": false,
+      "projectionSteps": [],
+      "status": "used",
+      "weight": 0.6192737682,
+      "weightShare": 11.8124224
+    },
+    {
+      "average": {
+        "arthaud": 1,
+        "attal": 4.5,
+        "dupont-aignan": 1.5,
+        "glucksmann": 9.723477157,
+        "lepen": 32.86173858,
+        "lisnard": 11.5,
+        "melenchon": 15.51608503,
+        "philippe": 7.154346447,
+        "polony": 1.382614213,
+        "retailleau": 3.861738579,
+        "riner": 2,
+        "roussel": 2,
+        "tondelier": 1.5,
+        "villepin": 2.5,
+        "zemmour": 3
+      },
+      "matchedHypotheses": [
+        "H1",
+        "H2"
+      ],
+      "poll": {
+        "fieldwork": {
+          "end": "2026-11-26",
+          "start": "2026-11-25"
+        },
+        "hypotheses": [
+          {
+            "id": "H1",
+            "scores": {
+              "arthaud": 1,
+              "attal": 5,
+              "dupont-aignan": 1,
+              "glucksmann": 10,
+              "lepen": 33,
+              "lisnard": 11,
+              "melenchon": 16,
+              "philippe": 7,
+              "retailleau": 4,
+              "riner": 2,
+              "roussel": 2,
+              "tondelier": 2,
+              "villepin": 3,
+              "zemmour": 3
+            }
+          },
+          {
+            "id": "H2",
+            "scores": {
+              "arthaud": 1,
+              "attal": 4,
+              "bouamrane": 0.5,
+              "dupont-aignan": 2,
+              "glucksmann": 10,
+              "lepen": 33,
+              "lisnard": 12,
+              "melenchon": 16,
+              "philippe": 8,
+              "retailleau": 4,
+              "riner": 2,
+              "roussel": 2,
+              "tondelier": 1,
+              "villepin": 2,
+              "zemmour": 3
+            }
+          }
+        ],
+        "id": "opinionway-20261126",
+        "institute": "OpinionWay",
+        "note": "Repris de Wikipedia : chiffres non revérifiés.",
+        "origin": "wikipedia",
+        "sampleSize": 912,
+        "sources": [
+          {
+            "kind": "synthese",
+            "label": "Synthèse de l’institut",
+            "url": "https://www.opinion-way.com/fr/publications/les-intentions-de-vote-a-lelection-presidentielle-de-2027-5-2026-24860/"
+          },
+          {
+            "kind": "notice",
+            "label": "Notice (Commission des sondages)",
+            "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10406-pres-barometre-de-l-election-vague-1-opinionway-2-decembre.pdf"
+          },
+          {
+            "kind": "notice",
+            "label": "Notice (Commission des sondages)",
+            "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf"
+          },
+          {
+            "label": "Wikipedia – liste des sondages",
+            "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+          }
+        ],
+        "sponsor": "Non indiqué"
+      },
+      "projected": false,
+      "projectionSteps": [],
+      "status": "used",
+      "weight": 0.4774934555,
+      "weightShare": 9.108014385
+    },
+    {
+      "average": {
+        "arthaud": 0.9901960784,
+        "attal": 3.725490196,
+        "dupont-aignan": 1.980392157,
+        "glucksmann": 8.390143824,
+        "lepen": 31.44997387,
+        "lisnard": 8.911764706,
+        "melenchon": 17.15333993,
+        "philippe": 6.056307231,
+        "polony": 1.382614213,
+        "retailleau": 5.704875834,
+        "riner": 2.941176471,
+        "roussel": 1.980392157,
+        "tondelier": 4.401960784,
+        "villepin": 1.960784314,
+        "zemmour": 2.970588235
+      },
+      "matchedHypotheses": [
+        "H1",
+        "H5"
+      ],
+      "poll": {
+        "fieldwork": {
+          "end": "2026-11-17",
+          "start": "2026-11-12"
+        },
+        "hypotheses": [
+          {
+            "id": "H1",
+            "label": "Tondelier, Attal, Philippe, Retailleau, Lisnard",
+            "scores": {
+              "arthaud": 1,
+              "attal": 5,
+              "dupont-aignan": 2,
+              "glucksmann": 9,
+              "lepen": 32,
+              "lisnard": 9,
+              "melenchon": 19,
+              "philippe": 8,
+              "retailleau": 6,
+              "roussel": 2,
+              "tondelier": 4,
+              "zemmour": 3
+            }
+          },
+          {
+            "id": "H2",
+            "label": "Tondelier, Attal, Retailleau, Lisnard",
+            "scores": {
+              "arthaud": 1,
+              "attal": 7,
+              "dupont-aignan": 1,
+              "glucksmann": 10,
+              "lepen": 34,
+              "lisnard": 10,
+              "melenchon": 19,
+              "retailleau": 8,
+              "roussel": 2,
+              "tondelier": 6,
+              "zemmour": 3
+            }
+          },
+          {
+            "id": "H3",
+            "label": "Tondelier, Philippe, Retailleau, Lisnard",
+            "scores": {
+              "arthaud": 1,
+              "dupont-aignan": 2,
+              "glucksmann": 10,
+              "lepen": 33,
+              "lisnard": 10,
+              "melenchon": 19,
+              "philippe": 9,
+              "retailleau": 7,
+              "roussel": 3,
+              "tondelier": 4,
+              "zemmour": 3
+            }
+          },
+          {
+            "id": "H4",
+            "label": "Philippe",
+            "scores": {
+              "arthaud": 1,
+              "dupont-aignan": 2,
+              "glucksmann": 12,
+              "lepen": 40,
+              "melenchon": 22,
+              "philippe": 16,
+              "roussel": 3,
+              "zemmour": 4
+            }
+          },
+          {
+            "id": "H5",
+            "label": "Tondelier, Attal, Philippe, Villepin, Retailleau, Lisnard, Riner",
+            "scores": {
+              "arthaud": 1,
+              "attal": 4,
+              "dupont-aignan": 2,
+              "glucksmann": 9,
+              "lepen": 32,
+              "lisnard": 9,
+              "melenchon": 17,
+              "philippe": 7,
+              "retailleau": 6,
+              "riner": 3,
+              "roussel": 2,
+              "tondelier": 5,
+              "villepin": 2,
+              "zemmour": 3
+            }
+          }
+        ],
+        "id": "yougov-20261117",
+        "institute": "YouGov",
+        "note": "Repris de Wikipedia : chiffres non revérifiés.",
+        "origin": "wikipedia",
+        "sampleSize": 952,
+        "sources": [
+          {
+            "kind": "notice",
+            "label": "Notice (Commission des sondages)",
+            "url": "http://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf"
+          },
+          {
+            "label": "Wikipedia – liste des sondages",
+            "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+          }
+        ],
+        "sponsor": "Le HuffPost"
+      },
+      "projected": false,
+      "projectionSteps": [],
+      "status": "used",
+      "weight": 0.3124418464,
+      "weightShare": 5.959714837
+    },
+    {
+      "average": {
+        "arthaud": 0.5,
+        "attal": 4,
+        "dupont-aignan": 2,
+        "glucksmann": 9.917348877,
+        "lepen": 30.76693955,
+        "lisnard": 8,
+        "melenchon": 16.5338791,
+        "philippe": 8.800818652,
+        "polony": 1.5,
+        "retailleau": 3.766939551,
+        "riner": 4.5,
+        "roussel": 1.5,
+        "tondelier": 2.883469775,
+        "villepin": 2.330604492,
+        "zemmour": 3
+      },
+      "matchedHypotheses": [
+        "H6"
+      ],
+      "poll": {
+        "choiceUncertainty": {
+          "byCandidate": {
+            "glucksmann": 56,
+            "lepen": 18,
+            "melenchon": 25,
+            "philippe": 72,
+            "retailleau": 64,
+            "tondelier": 69,
+            "villepin": 74,
+            "zemmour": 35
+          },
+          "note": "Base : intentions de vote exprimées (probabilité d’aller voter 8 à 10, configuration 1 avec É. Philippe sans G. Attal ni D. Lisnard, N = 1 177, sans-réponses 0 %). Complément à 100 % de « Je suis sûr(e) de mon choix ».",
+          "overall": 45,
+          "source": {
+            "label": "Rapport Elabe novembre 2026 (slide 11)",
+            "url": "https://elabe.fr/fichier-pdf/13399-les-francais-et-lelection-presidentielle-2027/"
+          }
+        },
+        "fieldwork": {
+          "end": "2026-11-13",
+          "start": "2026-11-12"
+        },
+        "hypotheses": [
+          {
+            "id": "H1",
+            "label": "Tondelier, Philippe, Villepin",
+            "scores": {
+              "arthaud": 0.5,
+              "dupont-aignan": 3,
+              "glucksmann": 13.5,
+              "lepen": 33,
+              "melenchon": 17,
+              "philippe": 15,
+              "retailleau": 6,
+              "roussel": 2,
+              "tondelier": 3,
+              "villepin": 2.5,
+              "zemmour": 4.5
+            }
+          },
+          {
+            "id": "H2",
+            "label": "Tondelier, Attal, Villepin",
+            "scores": {
+              "arthaud": 1,
+              "attal": 10,
+              "dupont-aignan": 2.5,
+              "glucksmann": 14,
+              "lepen": 33,
+              "melenchon": 17.5,
+              "retailleau": 9,
+              "roussel": 2.5,
+              "tondelier": 3,
+              "villepin": 3,
+              "zemmour": 4.5
+            }
+          },
+          {
+            "id": "H3",
+            "label": "Tondelier, Attal, Philippe",
+            "scores": {
+              "arthaud": 0.5,
+              "attal": 5.5,
+              "dupont-aignan": 3,
+              "glucksmann": 13,
+              "lepen": 33,
+              "melenchon": 17.5,
+              "philippe": 12,
+              "retailleau": 6,
+              "roussel": 2,
+              "tondelier": 3.5,
+              "zemmour": 4
+            }
+          },
+          {
+            "id": "H4",
+            "label": "Attal, Lisnard, Ruffin",
+            "scores": {
+              "arthaud": 0.5,
+              "attal": 8.5,
+              "dupont-aignan": 2.5,
+              "glucksmann": 14,
+              "lepen": 32,
+              "lisnard": 10.5,
+              "melenchon": 17.5,
+              "retailleau": 6,
+              "roussel": 1.5,
+              "ruffin": 3,
+              "zemmour": 4
+            }
+          },
+          {
+            "id": "H5",
+            "label": "Philippe, Lisnard",
+            "scores": {
+              "arthaud": 0.5,
+              "dupont-aignan": 3,
+              "glucksmann": 13.5,
+              "lepen": 32.5,
+              "lisnard": 9,
+              "melenchon": 18.5,
+              "philippe": 13,
+              "retailleau": 4,
+              "roussel": 2.5,
+              "zemmour": 3.5
+            }
+          },
+          {
+            "id": "H6",
+            "label": "Tondelier, Attal, Philippe, Lisnard, Polony, Riner",
+            "scores": {
+              "arthaud": 0.5,
+              "attal": 4,
+              "dupont-aignan": 2,
+              "glucksmann": 10.5,
+              "lepen": 31,
+              "lisnard": 8,
+              "melenchon": 17,
+              "philippe": 9.5,
+              "polony": 1.5,
+              "retailleau": 4,
+              "riner": 4.5,
+              "roussel": 1.5,
+              "tondelier": 3,
+              "zemmour": 3
+            }
+          }
+        ],
+        "id": "elabe-20261113",
+        "institute": "Elabe",
+        "note": "Repris de Wikipedia : chiffres non revérifiés.",
+        "origin": "wikipedia",
+        "sampleSize": 1500,
+        "sources": [
+          {
+            "kind": "synthese",
+            "label": "Synthèse de l’institut",
+            "url": "https://elabe.fr/presidentielle-2027-novembre/"
+          },
+          {
+            "kind": "notice",
+            "label": "Notice (Commission des sondages)",
+            "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf"
+          },
+          {
+            "label": "Wikipedia – liste des sondages",
+            "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+          }
+        ],
+        "sponsor": "Non indiqué"
+      },
+      "projected": false,
+      "projectionSteps": [],
+      "status": "used",
+      "weight": 0.3217272011,
+      "weightShare": 6.136829609
+    }
+  ],
+  "projectedInstitutes": 1,
+  "projection": {
+    "byCandidate": {
+      "arthaud": {
+        "candidateId": "arthaud",
+        "current": 0.6696410503,
+        "projected": 0.7829423082,
+        "reversionDelta": -0.00227416379,
+        "trendDelta": 0.1929805575,
+        "usefulVoteDelta": -0.07740513568
+      },
+      "attal": {
+        "candidateId": "attal",
+        "current": 3.726494368,
+        "projected": 2.43313619,
+        "reversionDelta": 0.3045175537,
+        "trendDelta": -0.02840275654,
+        "usefulVoteDelta": -1.569472975
+      },
+      "dupont-aignan": {
+        "candidateId": "dupont-aignan",
+        "current": 1.706981233,
+        "projected": 1.959511056,
+        "reversionDelta": -0.02550415281,
+        "trendDelta": 0.2546451238,
+        "usefulVoteDelta": 0.02338885205
+      },
+      "glucksmann": {
+        "candidateId": "glucksmann",
+        "current": 9.41589907,
+        "projected": 6.227760482,
+        "reversionDelta": -0.02537414389,
+        "trendDelta": -0.3547796234,
+        "usefulVoteDelta": -2.807984821
+      },
+      "lepen": {
+        "candidateId": "lepen",
+        "current": 30.74206816,
+        "projected": 30.0056782,
+        "reversionDelta": -0.4593198734,
+        "trendDelta": -0.6982942065,
+        "usefulVoteDelta": 0.4212241295
+      },
+      "lisnard": {
+        "candidateId": "lisnard",
+        "current": 13.17937513,
+        "projected": 22.6742343,
+        "reversionDelta": -0.6893321026,
+        "trendDelta": 2.687627449,
+        "usefulVoteDelta": 7.496563822
+      },
+      "melenchon": {
+        "candidateId": "melenchon",
+        "current": 17.34734252,
+        "projected": 21.76104468,
+        "reversionDelta": -0.08213353158,
+        "trendDelta": 0.4540296371,
+        "usefulVoteDelta": 4.041806058
+      },
+      "philippe": {
+        "candidateId": "philippe",
+        "current": 6.878216164,
+        "projected": 3.204450489,
+        "reversionDelta": 0.6328668807,
+        "trendDelta": -1.911269297,
+        "usefulVoteDelta": -2.395363258
+      },
+      "polony": {
+        "candidateId": "polony",
+        "current": 1.335465069,
+        "projected": 1.030386074,
+        "reversionDelta": 0.1230408174,
+        "trendDelta": 0.03579722211,
+        "usefulVoteDelta": -0.4639170345
+      },
+      "retailleau": {
+        "candidateId": "retailleau",
+        "current": 3.981270164,
+        "projected": 1.740604573,
+        "reversionDelta": -0.07497994494,
+        "trendDelta": -0.4333761193,
+        "usefulVoteDelta": -1.732309527
+      },
+      "riner": {
+        "candidateId": "riner",
+        "current": 1.949029548,
+        "projected": 0.5113146561,
+        "reversionDelta": 0.1640450077,
+        "trendDelta": -0.8147277032,
+        "usefulVoteDelta": -0.7870321965
+      },
+      "roussel": {
+        "candidateId": "roussel",
+        "current": 1.514213784,
+        "projected": 1.123036516,
+        "reversionDelta": -0.003929167018,
+        "trendDelta": 0.1037351517,
+        "usefulVoteDelta": -0.4909832525
+      },
+      "tondelier": {
+        "candidateId": "tondelier",
+        "current": 2.038540941,
+        "projected": 1.125405503,
+        "reversionDelta": -0.005022223253,
+        "trendDelta": -0.1774556345,
+        "usefulVoteDelta": -0.7306575795
+      },
+      "villepin": {
+        "candidateId": "villepin",
+        "current": 2.324986374,
+        "projected": 2.176658247,
+        "reversionDelta": 0.1910682253,
+        "trendDelta": 0.6321762548,
+        "usefulVoteDelta": -0.9715726075
+      },
+      "zemmour": {
+        "candidateId": "zemmour",
+        "current": 3.190476429,
+        "projected": 3.243836718,
+        "reversionDelta": -0.04766918159,
+        "trendDelta": 0.0573139449,
+        "usefulVoteDelta": 0.04371552524
+      }
+    },
+    "daysRemaining": 129,
+    "enabled": true,
+    "horizonFactor": 0.86,
+    "poles": [
+      {
+        "beneficiary": "melenchon",
+        "pole": "gauche",
+        "saturated": false,
+        "shareAfter": 0.7015123066,
+        "shareBefore": 0.5598510792,
+        "targetShare": 0.7,
+        "totalAfter": 31.02018949,
+        "totalBefore": 30.98563736
+      },
+      {
+        "beneficiary": "lisnard",
+        "pole": "centre_droite",
+        "saturated": false,
+        "shareAfter": 0.6714156813,
+        "shareBefore": 0.3948895752,
+        "targetShare": 0.65,
+        "totalAfter": 33.77078453,
+        "totalBefore": 33.37483682
+      },
+      {
+        "beneficiary": "lepen",
+        "pole": "extreme_droite",
+        "saturated": true,
+        "shareAfter": 0.8522155149,
+        "shareBefore": 0.8625835347,
+        "targetShare": 0.75,
+        "totalAfter": 35.20902598,
+        "totalBefore": 35.63952582
+      }
+    ],
+    "projectedScores": {
+      "arthaud": 0.7829423082,
+      "attal": 2.43313619,
+      "dupont-aignan": 1.959511056,
+      "glucksmann": 6.227760482,
+      "lepen": 30.0056782,
+      "lisnard": 22.6742343,
+      "melenchon": 21.76104468,
+      "philippe": 3.204450489,
+      "polony": 1.030386074,
+      "retailleau": 1.740604573,
+      "riner": 0.5113146561,
+      "roussel": 1.123036516,
+      "tondelier": 1.125405503,
+      "villepin": 2.176658247,
+      "zemmour": 3.243836718
+    }
+  },
+  "secondRound": {
+    "a": "lepen",
+    "abstainers": {
+      "nonExpressed": 20.15,
+      "toA": 2.29399475,
+      "toB": 3.55600525,
+      "volume": 26
+    },
+    "abstention1": 26,
+    "b": "lisnard",
+    "betweenRoundsBiasApplied": {
+      "mode": "mean",
+      "shiftPts": 2.891666667
+    },
+    "blankNull": {
+      "nonExpressed": 1.262399952,
+      "toA": 0.1437190503,
+      "toB": 0.2227841617,
+      "volume": 1.628903164
+    },
+    "blankNull1": 1.628903164,
+    "directPolls": [
+      {
+        "fieldwork": {
+          "end": "2026-12-03",
+          "start": "2026-12-02"
+        },
+        "institute": "Harris Interactive (Toluna)",
+        "origin": "wikipedia",
+        "sampleSize": 2103,
+        "scores": {
+          "lepen": 50,
+          "lisnard": 50
+        },
+        "sponsor": "RTL",
+        "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf"
+      },
+      {
+        "fieldwork": {
+          "end": "2026-11-30",
+          "start": "2026-11-27"
+        },
+        "institute": "Ifop-Fiducial",
+        "origin": "wikipedia",
+        "sampleSize": 1694,
+        "scores": {
+          "lepen": 53,
+          "lisnard": 47
+        },
+        "sponsor": "Non indiqué",
+        "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf"
+      },
+      {
+        "fieldwork": {
+          "end": "2026-11-26",
+          "start": "2026-11-25"
+        },
+        "institute": "OpinionWay",
+        "origin": "wikipedia",
+        "sampleSize": 912,
+        "scores": {
+          "lepen": 55,
+          "lisnard": 45
+        },
+        "sponsor": "Non indiqué",
+        "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf"
+      }
+    ],
+    "duel": {
+      "challengerId": "lisnard",
+      "kind": "rn-sourced",
+      "profileWeights": [
+        {
+          "profileId": "lr_rn",
+          "weight": 1
+        }
+      ],
+      "rnId": "lepen"
+    },
+    "effectiveAbstainerAntiRnShare": 0.6078641453,
+    "expressed1": 72.37109684,
+    "expressed2": 68.72947982,
+    "fidelity": {
+      "a": {
+        "abstention": 3.5,
+        "cross": 1.75,
+        "loyal": 94.75
+      },
+      "b": {
+        "abstention": 3.5,
+        "cross": 1.75,
+        "loyal": 94.75
+      }
+    },
+    "flows": [
+      {
+        "abstention": 0.1517985525,
+        "bloc": "gauche",
+        "candidateId": "arthaud",
+        "firstRoundPct": 0.7829423082,
+        "isFinalistVoter": false,
+        "share": 0.5666239361,
+        "toA": 0.01818862835,
+        "toB": 0.3966367552
+      },
+      {
+        "abstention": 4.21907853,
+        "bloc": "gauche",
+        "candidateId": "melenchon",
+        "firstRoundPct": 21.76104468,
+        "isFinalistVoter": false,
+        "share": 15.74870672,
+        "toA": 0.5055334857,
+        "toB": 11.0240947
+      },
+      {
+        "abstention": 0.2177367549,
+        "bloc": "gauche",
+        "candidateId": "roussel",
+        "firstRoundPct": 1.123036516,
+        "isFinalistVoter": false,
+        "share": 0.8127538442,
+        "toA": 0.0260893984,
+        "toB": 0.568927691
+      },
+      {
+        "abstention": 0.2181960593,
+        "bloc": "gauche",
+        "candidateId": "tondelier",
+        "firstRoundPct": 1.125405503,
+        "isFinalistVoter": false,
+        "share": 0.8144683066,
+        "toA": 0.02614443264,
+        "toB": 0.5701278146
+      },
+      {
+        "abstention": 1.207451707,
+        "bloc": "gauche",
+        "candidateId": "glucksmann",
+        "firstRoundPct": 6.227760482,
+        "isFinalistVoter": false,
+        "share": 4.507098569,
+        "toA": 0.1446778641,
+        "toB": 3.154968999
+      },
+      {
+        "abstention": 0.2491655598,
+        "bloc": "centre",
+        "candidateId": "attal",
+        "firstRoundPct": 2.43313619,
+        "isFinalistVoter": false,
+        "share": 1.760887348,
+        "toA": 0.1206207833,
+        "toB": 1.391101005
+      },
+      {
+        "abstention": 0.3281520793,
+        "bloc": "centre",
+        "candidateId": "philippe",
+        "firstRoundPct": 3.204450489,
+        "isFinalistVoter": false,
+        "share": 2.319095966,
+        "toA": 0.1588580737,
+        "toB": 1.832085813
+      },
+      {
+        "abstention": 0.3219854839,
+        "bloc": "centre",
+        "candidateId": "villepin",
+        "firstRoundPct": 2.176658247,
+        "isFinalistVoter": false,
+        "like": [
+          {
+            "id": "philippe",
+            "weight": 0.3
+          },
+          {
+            "id": "glucksmann",
+            "weight": 0.25
+          },
+          {
+            "id": "melenchon",
+            "weight": 0.2
+          },
+          {
+            "id": "retailleau",
+            "weight": 0.1
+          },
+          {
+            "id": "lepen",
+            "weight": 0.1
+          },
+          {
+            "id": "tondelier",
+            "weight": 0.05
+          }
+        ],
+        "share": 1.575271448,
+        "toA": 0.2423555122,
+        "toB": 1.010930452
+      },
+      {
+        "abstention": 0.3086251821,
+        "bloc": "droite",
+        "candidateId": "retailleau",
+        "firstRoundPct": 1.740604573,
+        "isFinalistVoter": false,
+        "share": 1.259694621,
+        "toA": 0.2834312897,
+        "toB": 0.6676381491
+      },
+      {
+        "abstention": 0.5743357222,
+        "bloc": "droite",
+        "candidateId": "lisnard",
+        "firstRoundPct": 22.6742343,
+        "isFinalistVoter": true,
+        "share": 16.40959206,
+        "toA": 0.2871678611,
+        "toB": 15.54808848
+      },
+      {
+        "abstention": 0.4112546967,
+        "bloc": "extreme_droite",
+        "candidateId": "dupont-aignan",
+        "firstRoundPct": 1.959511056,
+        "isFinalistVoter": false,
+        "share": 1.418119644,
+        "toA": 0.7480581121,
+        "toB": 0.258806835
+      },
+      {
+        "abstention": 0.760040345,
+        "bloc": "extreme_droite",
+        "candidateId": "lepen",
+        "firstRoundPct": 30.0056782,
+        "isFinalistVoter": true,
+        "share": 21.71543843,
+        "toA": 20.57537791,
+        "toB": 0.3800201725
+      },
+      {
+        "abstention": 0.6808040615,
+        "bloc": "extreme_droite",
+        "candidateId": "zemmour",
+        "firstRoundPct": 3.243836718,
+        "isFinalistVoter": false,
+        "share": 2.347600212,
+        "toA": 1.238359112,
+        "toB": 0.4284370387
+      },
+      {
+        "abstention": 0.05236122952,
+        "bloc": "centre",
+        "candidateId": "riner",
+        "firstRoundPct": 0.5113146561,
+        "isFinalistVoter": false,
+        "like": [
+          {
+            "id": "attal",
+            "weight": 0.5
+          },
+          {
+            "id": "philippe",
+            "weight": 0.5
+          }
+        ],
+        "share": 0.3700440249,
+        "toA": 0.02534801571,
+        "toB": 0.2923347797
+      },
+      {
+        "abstention": 0.1571342629,
+        "bloc": "centre",
+        "candidateId": "polony",
+        "firstRoundPct": 1.030386074,
+        "isFinalistVoter": false,
+        "like": [
+          {
+            "id": "melenchon",
+            "weight": 0.35
+          },
+          {
+            "id": "philippe",
+            "weight": 0.25
+          },
+          {
+            "id": "glucksmann",
+            "weight": 0.2
+          },
+          {
+            "id": "lepen",
+            "weight": 0.1
+          },
+          {
+            "id": "retailleau",
+            "weight": 0.1
+          }
+        ],
+        "share": 0.7457017031,
+        "toA": 0.1133690299,
+        "toB": 0.4751984103
+      }
+    ],
+    "lfiLeftSensitivity": null,
+    "netDropout": 5.031866551,
+    "newVoters": 6.216503212,
+    "participation": 74,
+    "pct": {
+      "a": 36.3219188,
+      "b": 63.6780812
+    },
+    "republicanFrontStrength": 1,
+    "scale": 0.7237109684,
+    "totals": {
+      "a": 26.95129331,
+      "b": 41.77818651,
+      "nonExpressed": 31.27052018
+    }
+  },
+  "secondRoundPollBias": [
+    {
+      "duel": "Macron – Le Pen",
+      "estimate": 56,
+      "gap": 2.55,
+      "nearest": null,
+      "pollCount": 14,
+      "result": 58.55,
+      "year": 2022
+    },
+    {
+      "duel": "Macron – Le Pen",
+      "estimate": 62,
+      "gap": 4.1,
+      "nearest": null,
+      "pollCount": 1,
+      "result": 66.1,
+      "year": 2017
+    }
+  ],
+  "selectableDuels": [
+    {
+      "a": "lepen",
+      "b": "lisnard",
+      "frequency": 35.05,
+      "id": "lepen|lisnard",
+      "result": {
+        "a": "lepen",
+        "abstainers": {
+          "nonExpressed": 20.15,
+          "toA": 2.29399475,
+          "toB": 3.55600525,
+          "volume": 26
+        },
+        "abstention1": 26,
+        "b": "lisnard",
+        "betweenRoundsBiasApplied": {
+          "mode": "mean",
+          "shiftPts": 2.891666667
+        },
+        "blankNull": {
+          "nonExpressed": 1.262399952,
+          "toA": 0.1437190503,
+          "toB": 0.2227841617,
+          "volume": 1.628903164
+        },
+        "blankNull1": 1.628903164,
+        "directPolls": [
+          {
+            "fieldwork": {
+              "end": "2026-12-03",
+              "start": "2026-12-02"
+            },
+            "institute": "Harris Interactive (Toluna)",
+            "origin": "wikipedia",
+            "sampleSize": 2103,
+            "scores": {
+              "lepen": 50,
+              "lisnard": 50
+            },
+            "sponsor": "RTL",
+            "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf"
+          },
+          {
+            "fieldwork": {
+              "end": "2026-11-30",
+              "start": "2026-11-27"
+            },
+            "institute": "Ifop-Fiducial",
+            "origin": "wikipedia",
+            "sampleSize": 1694,
+            "scores": {
+              "lepen": 53,
+              "lisnard": 47
+            },
+            "sponsor": "Non indiqué",
+            "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf"
+          },
+          {
+            "fieldwork": {
+              "end": "2026-11-26",
+              "start": "2026-11-25"
+            },
+            "institute": "OpinionWay",
+            "origin": "wikipedia",
+            "sampleSize": 912,
+            "scores": {
+              "lepen": 55,
+              "lisnard": 45
+            },
+            "sponsor": "Non indiqué",
+            "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf"
+          }
+        ],
+        "duel": {
+          "challengerId": "lisnard",
+          "kind": "rn-sourced",
+          "profileWeights": [
+            {
+              "profileId": "lr_rn",
+              "weight": 1
+            }
+          ],
+          "rnId": "lepen"
+        },
+        "effectiveAbstainerAntiRnShare": 0.6078641453,
+        "expressed1": 72.37109684,
+        "expressed2": 68.72947982,
+        "fidelity": {
+          "a": {
+            "abstention": 3.5,
+            "cross": 1.75,
+            "loyal": 94.75
+          },
+          "b": {
+            "abstention": 3.5,
+            "cross": 1.75,
+            "loyal": 94.75
+          }
+        },
+        "flows": [
+          {
+            "abstention": 0.1517985525,
+            "bloc": "gauche",
+            "candidateId": "arthaud",
+            "firstRoundPct": 0.7829423082,
+            "isFinalistVoter": false,
+            "share": 0.5666239361,
+            "toA": 0.01818862835,
+            "toB": 0.3966367552
+          },
+          {
+            "abstention": 4.21907853,
+            "bloc": "gauche",
+            "candidateId": "melenchon",
+            "firstRoundPct": 21.76104468,
+            "isFinalistVoter": false,
+            "share": 15.74870672,
+            "toA": 0.5055334857,
+            "toB": 11.0240947
+          },
+          {
+            "abstention": 0.2177367549,
+            "bloc": "gauche",
+            "candidateId": "roussel",
+            "firstRoundPct": 1.123036516,
+            "isFinalistVoter": false,
+            "share": 0.8127538442,
+            "toA": 0.0260893984,
+            "toB": 0.568927691
+          },
+          {
+            "abstention": 0.2181960593,
+            "bloc": "gauche",
+            "candidateId": "tondelier",
+            "firstRoundPct": 1.125405503,
+            "isFinalistVoter": false,
+            "share": 0.8144683066,
+            "toA": 0.02614443264,
+            "toB": 0.5701278146
+          },
+          {
+            "abstention": 1.207451707,
+            "bloc": "gauche",
+            "candidateId": "glucksmann",
+            "firstRoundPct": 6.227760482,
+            "isFinalistVoter": false,
+            "share": 4.507098569,
+            "toA": 0.1446778641,
+            "toB": 3.154968999
+          },
+          {
+            "abstention": 0.2491655598,
+            "bloc": "centre",
+            "candidateId": "attal",
+            "firstRoundPct": 2.43313619,
+            "isFinalistVoter": false,
+            "share": 1.760887348,
+            "toA": 0.1206207833,
+            "toB": 1.391101005
+          },
+          {
+            "abstention": 0.3281520793,
+            "bloc": "centre",
+            "candidateId": "philippe",
+            "firstRoundPct": 3.204450489,
+            "isFinalistVoter": false,
+            "share": 2.319095966,
+            "toA": 0.1588580737,
+            "toB": 1.832085813
+          },
+          {
+            "abstention": 0.3219854839,
+            "bloc": "centre",
+            "candidateId": "villepin",
+            "firstRoundPct": 2.176658247,
+            "isFinalistVoter": false,
+            "like": [
+              {
+                "id": "philippe",
+                "weight": 0.3
+              },
+              {
+                "id": "glucksmann",
+                "weight": 0.25
+              },
+              {
+                "id": "melenchon",
+                "weight": 0.2
+              },
+              {
+                "id": "retailleau",
+                "weight": 0.1
+              },
+              {
+                "id": "lepen",
+                "weight": 0.1
+              },
+              {
+                "id": "tondelier",
+                "weight": 0.05
+              }
+            ],
+            "share": 1.575271448,
+            "toA": 0.2423555122,
+            "toB": 1.010930452
+          },
+          {
+            "abstention": 0.3086251821,
+            "bloc": "droite",
+            "candidateId": "retailleau",
+            "firstRoundPct": 1.740604573,
+            "isFinalistVoter": false,
+            "share": 1.259694621,
+            "toA": 0.2834312897,
+            "toB": 0.6676381491
+          },
+          {
+            "abstention": 0.5743357222,
+            "bloc": "droite",
+            "candidateId": "lisnard",
+            "firstRoundPct": 22.6742343,
+            "isFinalistVoter": true,
+            "share": 16.40959206,
+            "toA": 0.2871678611,
+            "toB": 15.54808848
+          },
+          {
+            "abstention": 0.4112546967,
+            "bloc": "extreme_droite",
+            "candidateId": "dupont-aignan",
+            "firstRoundPct": 1.959511056,
+            "isFinalistVoter": false,
+            "share": 1.418119644,
+            "toA": 0.7480581121,
+            "toB": 0.258806835
+          },
+          {
+            "abstention": 0.760040345,
+            "bloc": "extreme_droite",
+            "candidateId": "lepen",
+            "firstRoundPct": 30.0056782,
+            "isFinalistVoter": true,
+            "share": 21.71543843,
+            "toA": 20.57537791,
+            "toB": 0.3800201725
+          },
+          {
+            "abstention": 0.6808040615,
+            "bloc": "extreme_droite",
+            "candidateId": "zemmour",
+            "firstRoundPct": 3.243836718,
+            "isFinalistVoter": false,
+            "share": 2.347600212,
+            "toA": 1.238359112,
+            "toB": 0.4284370387
+          },
+          {
+            "abstention": 0.05236122952,
+            "bloc": "centre",
+            "candidateId": "riner",
+            "firstRoundPct": 0.5113146561,
+            "isFinalistVoter": false,
+            "like": [
+              {
+                "id": "attal",
+                "weight": 0.5
+              },
+              {
+                "id": "philippe",
+                "weight": 0.5
+              }
+            ],
+            "share": 0.3700440249,
+            "toA": 0.02534801571,
+            "toB": 0.2923347797
+          },
+          {
+            "abstention": 0.1571342629,
+            "bloc": "centre",
+            "candidateId": "polony",
+            "firstRoundPct": 1.030386074,
+            "isFinalistVoter": false,
+            "like": [
+              {
+                "id": "melenchon",
+                "weight": 0.35
+              },
+              {
+                "id": "philippe",
+                "weight": 0.25
+              },
+              {
+                "id": "glucksmann",
+                "weight": 0.2
+              },
+              {
+                "id": "lepen",
+                "weight": 0.1
+              },
+              {
+                "id": "retailleau",
+                "weight": 0.1
+              }
+            ],
+            "share": 0.7457017031,
+            "toA": 0.1133690299,
+            "toB": 0.4751984103
+          }
+        ],
+        "lfiLeftSensitivity": null,
+        "netDropout": 5.031866551,
+        "newVoters": 6.216503212,
+        "participation": 74,
+        "pct": {
+          "a": 36.3219188,
+          "b": 63.6780812
+        },
+        "republicanFrontStrength": 1,
+        "scale": 0.7237109684,
+        "totals": {
+          "a": 26.95129331,
+          "b": 41.77818651,
+          "nonExpressed": 31.27052018
+        }
+      }
+    },
+    {
+      "a": "lepen",
+      "b": "melenchon",
+      "frequency": 35.1,
+      "id": "lepen|melenchon",
+      "result": {
+        "a": "lepen",
+        "abstainers": {
+          "nonExpressed": 20.15,
+          "toA": 3.04243097,
+          "toB": 2.80756903,
+          "volume": 26
+        },
+        "abstention1": 26,
+        "b": "melenchon",
+        "betweenRoundsBiasApplied": {
+          "mode": "mean",
+          "shiftPts": 2.891666667
+        },
+        "blankNull": {
+          "nonExpressed": 1.262399952,
+          "toA": 0.1906086705,
+          "toB": 0.1758945414,
+          "volume": 1.628903164
+        },
+        "blankNull1": 1.628903164,
+        "directPolls": [
+          {
+            "fieldwork": {
+              "end": "2026-12-03",
+              "start": "2026-12-02"
+            },
+            "institute": "Harris Interactive (Toluna)",
+            "origin": "wikipedia",
+            "sampleSize": 2103,
+            "scores": {
+              "lepen": 69,
+              "melenchon": 31
+            },
+            "sponsor": "RTL",
+            "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf"
+          },
+          {
+            "fieldwork": {
+              "end": "2026-12-03",
+              "start": "2026-12-02"
+            },
+            "institute": "Odoxa",
+            "origin": "wikipedia",
+            "sampleSize": 1302,
+            "scores": {
+              "lepen": 64,
+              "melenchon": 36
+            },
+            "sponsor": "Non indiqué",
+            "url": "https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/"
+          },
+          {
+            "fieldwork": {
+              "end": "2026-11-30",
+              "start": "2026-11-27"
+            },
+            "institute": "Ifop-Fiducial",
+            "origin": "wikipedia",
+            "sampleSize": 1694,
+            "scores": {
+              "lepen": 68,
+              "melenchon": 32
+            },
+            "sponsor": "Non indiqué",
+            "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf"
+          },
+          {
+            "fieldwork": {
+              "end": "2026-11-26",
+              "start": "2026-11-25"
+            },
+            "institute": "OpinionWay",
+            "origin": "wikipedia",
+            "sampleSize": 912,
+            "scores": {
+              "lepen": 69,
+              "melenchon": 31
+            },
+            "sponsor": "Non indiqué",
+            "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf"
+          },
+          {
+            "fieldwork": {
+              "end": "2026-11-17",
+              "start": "2026-11-12"
+            },
+            "institute": "YouGov",
+            "origin": "wikipedia",
+            "sampleSize": 952,
+            "scores": {
+              "lepen": 63,
+              "melenchon": 37
+            },
+            "sponsor": "Le HuffPost",
+            "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf"
+          },
+          {
+            "fieldwork": {
+              "end": "2026-11-13",
+              "start": "2026-11-12"
+            },
+            "institute": "Elabe",
+            "origin": "wikipedia",
+            "sampleSize": 1500,
+            "scores": {
+              "lepen": 68.5,
+              "melenchon": 31.5
+            },
+            "sponsor": "Non indiqué",
+            "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf"
+          }
+        ],
+        "duel": {
+          "challengerId": "melenchon",
+          "kind": "rn-sourced",
+          "profileWeights": [
+            {
+              "profileId": "lfi_rn",
+              "weight": 1
+            }
+          ],
+          "rnId": "lepen"
+        },
+        "effectiveAbstainerAntiRnShare": 0.4799263299,
+        "expressed1": 72.37109684,
+        "expressed2": 65.93941321,
+        "fidelity": {
+          "a": {
+            "abstention": 3.5,
+            "cross": 1.75,
+            "loyal": 94.75
+          },
+          "b": {
+            "abstention": 3.5,
+            "cross": 1.75,
+            "loyal": 94.75
+          }
+        },
+        "flows": [
+          {
+            "abstention": 0.141655984,
+            "bloc": "gauche",
+            "candidateId": "arthaud",
+            "firstRoundPct": 0.7829423082,
+            "isFinalistVoter": false,
+            "share": 0.5666239361,
+            "toA": 0.01699871808,
+            "toB": 0.407969234
+          },
+          {
+            "abstention": 0.5512047352,
+            "bloc": "gauche",
+            "candidateId": "melenchon",
+            "firstRoundPct": 21.76104468,
+            "isFinalistVoter": true,
+            "share": 15.74870672,
+            "toA": 0.2756023676,
+            "toB": 14.92189962
+          },
+          {
+            "abstention": 0.2031884611,
+            "bloc": "gauche",
+            "candidateId": "roussel",
+            "firstRoundPct": 1.123036516,
+            "isFinalistVoter": false,
+            "share": 0.8127538442,
+            "toA": 0.02438261533,
+            "toB": 0.5851827679
+          },
+          {
+            "abstention": 0.2036170767,
+            "bloc": "gauche",
+            "candidateId": "tondelier",
+            "firstRoundPct": 1.125405503,
+            "isFinalistVoter": false,
+            "share": 0.8144683066,
+            "toA": 0.0244340492,
+            "toB": 0.5864171808
+          },
+          {
+            "abstention": 1.126774642,
+            "bloc": "gauche",
+            "candidateId": "glucksmann",
+            "firstRoundPct": 6.227760482,
+            "isFinalistVoter": false,
+            "share": 4.507098569,
+            "toA": 0.1352129571,
+            "toB": 3.24511097
+          },
+          {
+            "abstention": 0.6691371923,
+            "bloc": "centre",
+            "candidateId": "attal",
+            "firstRoundPct": 2.43313619,
+            "isFinalistVoter": false,
+            "share": 1.760887348,
+            "toA": 0.3345685962,
+            "toB": 0.7571815597
+          },
+          {
+            "abstention": 0.8812564672,
+            "bloc": "centre",
+            "candidateId": "philippe",
+            "firstRoundPct": 3.204450489,
+            "isFinalistVoter": false,
+            "share": 2.319095966,
+            "toA": 0.4406282336,
+            "toB": 0.9972112656
+          },
+          {
+            "abstention": 0.3709764259,
+            "bloc": "centre",
+            "candidateId": "villepin",
+            "firstRoundPct": 2.176658247,
+            "isFinalistVoter": false,
+            "like": [
+              {
+                "id": "philippe",
+                "weight": 0.3
+              },
+              {
+                "id": "glucksmann",
+                "weight": 0.25
+              },
+              {
+                "id": "melenchon",
+                "weight": 0.2
+              },
+              {
+                "id": "retailleau",
+                "weight": 0.1
+              },
+              {
+                "id": "lepen",
+                "weight": 0.1
+              },
+              {
+                "id": "tondelier",
+                "weight": 0.05
+              }
+            ],
+            "share": 1.575271448,
+            "toA": 0.3185986503,
+            "toB": 0.8856963715
+          },
+          {
+            "abstention": 0.4534900635,
+            "bloc": "droite",
+            "candidateId": "retailleau",
+            "firstRoundPct": 1.740604573,
+            "isFinalistVoter": false,
+            "share": 1.259694621,
+            "toA": 0.4786839559,
+            "toB": 0.3275206014
+          },
+          {
+            "abstention": 5.907453143,
+            "bloc": "droite",
+            "candidateId": "lisnard",
+            "firstRoundPct": 22.6742343,
+            "isFinalistVoter": false,
+            "share": 16.40959206,
+            "toA": 6.235644984,
+            "toB": 4.266493937
+          },
+          {
+            "abstention": 0.4112546967,
+            "bloc": "extreme_droite",
+            "candidateId": "dupont-aignan",
+            "firstRoundPct": 1.959511056,
+            "isFinalistVoter": false,
+            "share": 1.418119644,
+            "toA": 0.7480581121,
+            "toB": 0.258806835
+          },
+          {
+            "abstention": 0.760040345,
+            "bloc": "extreme_droite",
+            "candidateId": "lepen",
+            "firstRoundPct": 30.0056782,
+            "isFinalistVoter": true,
+            "share": 21.71543843,
+            "toA": 20.57537791,
+            "toB": 0.3800201725
+          },
+          {
+            "abstention": 0.6808040615,
+            "bloc": "extreme_droite",
+            "candidateId": "zemmour",
+            "firstRoundPct": 3.243836718,
+            "isFinalistVoter": false,
+            "share": 2.347600212,
+            "toA": 1.238359112,
+            "toB": 0.4284370387
+          },
+          {
+            "abstention": 0.1406167295,
+            "bloc": "centre",
+            "candidateId": "riner",
+            "firstRoundPct": 0.5113146561,
+            "isFinalistVoter": false,
+            "like": [
+              {
+                "id": "attal",
+                "weight": 0.5
+              },
+              {
+                "id": "philippe",
+                "weight": 0.5
+              }
+            ],
+            "share": 0.3700440249,
+            "toA": 0.07030836473,
+            "toB": 0.1591189307
+          },
+          {
+            "abstention": 0.1467168101,
+            "bloc": "centre",
+            "candidateId": "polony",
+            "firstRoundPct": 1.030386074,
+            "isFinalistVoter": false,
+            "like": [
+              {
+                "id": "melenchon",
+                "weight": 0.35
+              },
+              {
+                "id": "philippe",
+                "weight": 0.25
+              },
+              {
+                "id": "glucksmann",
+                "weight": 0.2
+              },
+              {
+                "id": "lepen",
+                "weight": 0.1
+              },
+              {
+                "id": "retailleau",
+                "weight": 0.1
+              }
+            ],
+            "share": 0.7457017031,
+            "toA": 0.1434543651,
+            "toB": 0.4555305279
+          }
+        ],
+        "lfiLeftSensitivity": {
+          "currentRate": 72,
+          "highRate": 75,
+          "lowRate": 35,
+          "rnAtHigh": 48.88401293,
+          "rnAtLow": 52.08461998
+        },
+        "netDropout": 8.887088773,
+        "newVoters": 6.216503212,
+        "participation": 74,
+        "pct": {
+          "a": 49.11570034,
+          "b": 50.88429966
+        },
+        "republicanFrontStrength": 1,
+        "scale": 0.7237109684,
+        "totals": {
+          "a": 34.29335263,
+          "b": 31.64606058,
+          "nonExpressed": 34.06058679
+        }
+      }
+    }
+  ],
+  "trajectory": {
+    "asOf": "2026-12-10",
+    "electionDate": "2027-04-18",
+    "historyPollCount": 66,
+    "points": [
+      {
+        "date": "2026-02-27",
+        "kind": "history",
+        "scores": {
+          "glucksmann": 11,
+          "lepen": 34,
+          "melenchon": 10,
+          "philippe": 16,
+          "retailleau": 11
+        }
+      },
+      {
+        "date": "2026-03-13",
+        "kind": "history",
+        "scores": {
+          "glucksmann": 11,
+          "lepen": 34,
+          "melenchon": 10,
+          "philippe": 16,
+          "retailleau": 11
+        }
+      },
+      {
+        "date": "2026-03-27",
+        "kind": "history",
+        "scores": {
+          "glucksmann": 8.984842466,
+          "lepen": 31.98484247,
+          "melenchon": 11.20909452,
+          "philippe": 20.83637808,
+          "retailleau": 8.984842466
+        }
+      },
+      {
+        "date": "2026-04-10",
+        "kind": "history",
+        "scores": {
+          "glucksmann": 8.984842466,
+          "lepen": 31.98484247,
+          "melenchon": 11.20909452,
+          "philippe": 20.83637808,
+          "retailleau": 8.984842466
+        }
+      },
+      {
+        "date": "2026-04-24",
+        "kind": "history",
+        "scores": {
+          "glucksmann": 8.5,
+          "lepen": 31.5,
+          "melenchon": 11.5,
+          "philippe": 22,
+          "retailleau": 8.5
+        }
+      },
+      {
+        "date": "2026-05-08",
+        "kind": "history",
+        "scores": {
+          "glucksmann": 10.63048288,
+          "lepen": 31.92609658,
+          "melenchon": 11.92609658,
+          "philippe": 19.44342055,
+          "retailleau": 9.778289725
+        }
+      },
+      {
+        "date": "2026-05-22",
+        "kind": "history",
+        "scores": {
+          "glucksmann": 11,
+          "lepen": 32,
+          "melenchon": 12,
+          "philippe": 19,
+          "retailleau": 10
+        }
+      },
+      {
+        "date": "2026-06-05",
+        "kind": "history",
+        "scores": {
+          "glucksmann": 11,
+          "lepen": 31.68862768,
+          "melenchon": 13.23009969,
+          "philippe": 17.48237105,
+          "retailleau": 9.241084366
+        }
+      },
+      {
+        "date": "2026-06-19",
+        "kind": "history",
+        "scores": {
+          "glucksmann": 11,
+          "lepen": 31.66104569,
+          "melenchon": 13.33906443,
+          "philippe": 17.34793638,
+          "retailleau": 9.173858068
+        }
+      },
+      {
+        "date": "2026-07-03",
+        "kind": "history",
+        "scores": {
+          "glucksmann": 9.900231349,
+          "lepen": 31.84743135,
+          "melenchon": 12.60273389,
+          "philippe": 18.80626459,
+          "retailleau": 10.17802489
+        }
+      },
+      {
+        "date": "2026-07-17",
+        "kind": "history",
+        "scores": {
+          "glucksmann": 9.872489064,
+          "lepen": 35.19816485,
+          "melenchon": 14.79029097,
+          "philippe": 17.03681303,
+          "retailleau": 7.904576091
+        }
+      },
+      {
+        "date": "2026-07-31",
+        "kind": "history",
+        "scores": {
+          "glucksmann": 9.910573999,
+          "lepen": 33.64557825,
+          "melenchon": 15.74896608,
+          "philippe": 17.32449748,
+          "retailleau": 7.933077281
+        }
+      },
+      {
+        "date": "2026-08-14",
+        "kind": "history",
+        "scores": {
+          "glucksmann": 9.974454578,
+          "lepen": 33.76102245,
+          "melenchon": 16.01197174,
+          "philippe": 17.13679977,
+          "retailleau": 7.717919809
+        }
+      },
+      {
+        "date": "2026-08-28",
+        "kind": "history",
+        "scores": {
+          "glucksmann": 10.86548611,
+          "lepen": 33.67277551,
+          "melenchon": 15.40383603,
+          "philippe": 15.50429467,
+          "retailleau": 6.30938785
+        }
+      },
+      {
+        "date": "2026-09-11",
+        "kind": "history",
+        "scores": {
+          "glucksmann": 10.22445551,
+          "lepen": 33.7925049,
+          "lisnard": 2,
+          "melenchon": 15.89810845,
+          "philippe": 14.58674262,
+          "retailleau": 6.802734859
+        }
+      },
+      {
+        "date": "2026-09-25",
+        "kind": "history",
+        "scores": {
+          "glucksmann": 10.12187406,
+          "lepen": 33.6262635,
+          "lisnard": 2,
+          "melenchon": 16.52767836,
+          "philippe": 14.5123737,
+          "retailleau": 7.025476657
+        }
+      },
+      {
+        "date": "2026-10-09",
+        "kind": "history",
+        "scores": {
+          "glucksmann": 9.850850809,
+          "lepen": 34.21183345,
+          "lisnard": 3.139773684,
+          "melenchon": 16.82413729,
+          "philippe": 14.73550487,
+          "retailleau": 6.744248177
+        }
+      },
+      {
+        "date": "2026-10-23",
+        "kind": "history",
+        "scores": {
+          "glucksmann": 11.99941797,
+          "lepen": 33.65576523,
+          "lisnard": 5.654243075,
+          "melenchon": 16.44770043,
+          "philippe": 13.9009219,
+          "retailleau": 6.265149184
+        }
+      },
+      {
+        "date": "2026-11-06",
+        "kind": "history",
+        "scores": {
+          "glucksmann": 12.05181473,
+          "lepen": 34.61982107,
+          "lisnard": 6.679811746,
+          "melenchon": 17.2364179,
+          "philippe": 14.52240275,
+          "retailleau": 5.75350322
+        }
+      },
+      {
+        "date": "2026-11-20",
+        "kind": "history",
+        "scores": {
+          "glucksmann": 10.80832153,
+          "lepen": 32.62706446,
+          "lisnard": 8.390428594,
+          "melenchon": 17.26489784,
+          "philippe": 11.61958759,
+          "retailleau": 4.8525803
+        }
+      },
+      {
+        "date": "2026-12-04",
+        "kind": "history",
+        "scores": {
+          "glucksmann": 9.967981319,
+          "lepen": 31.53941758,
+          "lisnard": 12.34384319,
+          "melenchon": 17.69577326,
+          "philippe": 8.990430487,
+          "retailleau": 3.986831886
+        }
+      },
+      {
+        "date": "2026-12-10",
+        "kind": "now",
+        "p10": {
+          "glucksmann": 8.393724833,
+          "lepen": 29.12707999,
+          "lisnard": 11.99544273,
+          "melenchon": 16.02204638,
+          "philippe": 5.992424482,
+          "retailleau": 3.296953923
+        },
+        "p90": {
+          "glucksmann": 10.43807331,
+          "lepen": 32.35705632,
+          "lisnard": 14.36330754,
+          "melenchon": 18.67263865,
+          "philippe": 7.764007846,
+          "retailleau": 4.665586405
+        },
+        "scores": {
+          "glucksmann": 9.41589907,
+          "lepen": 30.74206816,
+          "lisnard": 13.17937513,
+          "melenchon": 17.34734252,
+          "philippe": 6.878216164,
+          "retailleau": 3.981270164
+        }
+      },
+      {
+        "date": "2026-12-24",
+        "kind": "projection",
+        "p10": {
+          "glucksmann": 7.209372055,
+          "lepen": 23.56893328,
+          "lisnard": 10.79307813,
+          "melenchon": 12.92243346,
+          "philippe": 3.924248776,
+          "retailleau": 2.972604468
+        },
+        "p90": {
+          "glucksmann": 12.3002432,
+          "lepen": 39.2887894,
+          "lisnard": 23.27406566,
+          "melenchon": 25.68439965,
+          "philippe": 8.850975937,
+          "retailleau": 5.079701352
+        },
+        "scores": {
+          "glucksmann": 9.074214292,
+          "lepen": 30.35322235,
+          "lisnard": 15.15572653,
+          "melenchon": 17.75076883,
+          "philippe": 5.819726261,
+          "retailleau": 3.657732395
+        }
+      },
+      {
+        "date": "2027-01-08",
+        "kind": "projection",
+        "p10": {
+          "glucksmann": 6.536523558,
+          "lepen": 21.23042519,
+          "lisnard": 10.86307982,
+          "melenchon": 11.88601409,
+          "philippe": 2.864082352,
+          "retailleau": 2.713100069
+        },
+        "p90": {
+          "glucksmann": 12.88930571,
+          "lepen": 42.12375892,
+          "lisnard": 27.53305993,
+          "melenchon": 28.83624849,
+          "philippe": 9.097712864,
+          "retailleau": 5.126078923
+        },
+        "scores": {
+          "glucksmann": 8.750410308,
+          "lepen": 30.15590881,
+          "lisnard": 16.5423955,
+          "melenchon": 18.16535582,
+          "philippe": 5.17778539,
+          "retailleau": 3.398564206
+        }
+      },
+      {
+        "date": "2027-01-22",
+        "kind": "projection",
+        "p10": {
+          "glucksmann": 5.961339368,
+          "lepen": 19.49902108,
+          "lisnard": 10.77441519,
+          "melenchon": 11.21201235,
+          "philippe": 2.125002878,
+          "retailleau": 2.493963436
+        },
+        "p90": {
+          "glucksmann": 13.28241989,
+          "lepen": 44.36210379,
+          "lisnard": 30.65872237,
+          "melenchon": 31.37601798,
+          "philippe": 9.361455603,
+          "retailleau": 5.141653781
+        },
+        "scores": {
+          "glucksmann": 8.443057394,
+          "lepen": 30.06750105,
+          "lisnard": 17.4640452,
+          "melenchon": 18.60475042,
+          "philippe": 4.75962167,
+          "retailleau": 3.179685557
+        }
+      },
+      {
+        "date": "2027-02-05",
+        "kind": "projection",
+        "p10": {
+          "glucksmann": 5.419726161,
+          "lepen": 18.07620667,
+          "lisnard": 10.70306861,
+          "melenchon": 10.73682775,
+          "philippe": 1.539915485,
+          "retailleau": 2.28185639
+        },
+        "p90": {
+          "glucksmann": 13.55711997,
+          "lepen": 46.28594259,
+          "lisnard": 33.29717886,
+          "melenchon": 33.61016785,
+          "philippe": 9.621786442,
+          "retailleau": 5.127417675
+        },
+        "scores": {
+          "glucksmann": 8.127236397,
+          "lepen": 30.02979665,
+          "lisnard": 18.24443301,
+          "melenchon": 19.06820235,
+          "philippe": 4.445078772,
+          "retailleau": 2.967796001
+        }
+      },
+      {
+        "date": "2027-02-20",
+        "kind": "projection",
+        "p10": {
+          "glucksmann": 4.882527351,
+          "lepen": 16.8376515,
+          "lisnard": 10.77719305,
+          "melenchon": 10.39482011,
+          "philippe": 1.029123652,
+          "retailleau": 2.05890249
+        },
+        "p90": {
+          "glucksmann": 13.73910761,
+          "lepen": 47.99584809,
+          "lisnard": 35.75868772,
+          "melenchon": 35.6551318,
+          "philippe": 9.855823023,
+          "retailleau": 5.078791572
+        },
+        "scores": {
+          "glucksmann": 7.788964518,
+          "lepen": 30.01154789,
+          "lisnard": 19.0689505,
+          "melenchon": 19.5531501,
+          "philippe": 4.172641424,
+          "retailleau": 2.745033714
+        }
+      },
+      {
+        "date": "2027-03-06",
+        "kind": "projection",
+        "p10": {
+          "glucksmann": 4.34257906,
+          "lepen": 15.72660331,
+          "lisnard": 10.96045625,
+          "melenchon": 10.15825109,
+          "philippe": 0.56051016,
+          "retailleau": 1.823971955
+        },
+        "p90": {
+          "glucksmann": 13.84935356,
+          "lepen": 49.55041209,
+          "lisnard": 38.10031142,
+          "melenchon": 37.57655005,
+          "philippe": 10.06058589,
+          "retailleau": 5.001465414
+        },
+        "scores": {
+          "glucksmann": 7.428859918,
+          "lepen": 30.00374102,
+          "lisnard": 19.93062088,
+          "melenchon": 20.0642059,
+          "philippe": 3.919516858,
+          "retailleau": 2.51027641
+        }
+      },
+      {
+        "date": "2027-03-20",
+        "kind": "projection",
+        "p10": {
+          "glucksmann": 3.79625178,
+          "lepen": 14.70998532,
+          "lisnard": 11.22873786,
+          "melenchon": 10.00926291,
+          "philippe": 0.1184254807,
+          "retailleau": 1.577419303
+        },
+        "p90": {
+          "glucksmann": 13.9009416,
+          "lepen": 50.98507749,
+          "lisnard": 40.35341036,
+          "melenchon": 39.41203597,
+          "philippe": 10.23773468,
+          "retailleau": 4.899844943
+        },
+        "scores": {
+          "glucksmann": 7.047915981,
+          "lepen": 30.00165813,
+          "lisnard": 20.82276228,
+          "melenchon": 20.60272969,
+          "philippe": 3.675594698,
+          "retailleau": 2.263883061
+        }
+      },
+      {
+        "date": "2027-04-04",
+        "kind": "projection",
+        "p10": {
+          "glucksmann": 3.241610186,
+          "lepen": 13.7667925,
+          "lisnard": 11.56447943,
+          "melenchon": 9.935202971,
+          "philippe": 0,
+          "retailleau": 1.320278441
+        },
+        "p90": {
+          "glucksmann": 13.90282601,
+          "lepen": 52.32348363,
+          "lisnard": 42.53657485,
+          "melenchon": 41.18507949,
+          "philippe": 10.39133177,
+          "retailleau": 4.777603667
+        },
+        "scores": {
+          "glucksmann": 6.64720945,
+          "lepen": 30.00277157,
+          "lisnard": 21.73917838,
+          "melenchon": 21.1685903,
+          "philippe": 3.437268504,
+          "retailleau": 2.006890474
+        }
+      },
+      {
+        "date": "2027-04-18",
+        "kind": "projection",
+        "p10": {
+          "glucksmann": 2.677582247,
+          "lepen": 12.88278732,
+          "lisnard": 11.95415391,
+          "melenchon": 9.926630841,
+          "philippe": 0,
+          "retailleau": 1.053853276
+        },
+        "p90": {
+          "glucksmann": 13.86149872,
+          "lepen": 53.58240304,
+          "lisnard": 44.66138687,
+          "melenchon": 42.91134486,
+          "philippe": 10.52661615,
+          "retailleau": 4.637878963
+        },
+        "scores": {
+          "glucksmann": 6.227760482,
+          "lepen": 30.0056782,
+          "lisnard": 22.6742343,
+          "melenchon": 21.76104468,
+          "philippe": 3.204450489,
+          "retailleau": 1.740604573
+        }
+      }
+    ],
+    "trackedIds": [
+      "lepen",
+      "melenchon",
+      "lisnard",
+      "glucksmann",
+      "philippe",
+      "retailleau"
+    ]
+  },
+  "warnings": []
+}

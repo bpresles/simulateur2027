@@ -1,0 +1,183 @@
+{
+  "coverage80": [
+    {
+      "coveredCrossProjected": 6,
+      "coveredRaw": 6,
+      "effectiveDaysBefore": 33,
+      "evaluatedCount": 6,
+      "secondRoundActual": null,
+      "secondRoundCovered": null,
+      "secondRoundCrps": null,
+      "secondRoundP10": null,
+      "secondRoundP90": null,
+      "secondRoundWidth80": null,
+      "sigmaLogit": 0.4044482234,
+      "targetDate": "2012-03-20",
+      "usedStabilizedHorizon": true,
+      "year": 2012
+    },
+    {
+      "coveredCrossProjected": 3,
+      "coveredRaw": 3,
+      "effectiveDaysBefore": 82,
+      "evaluatedCount": 6,
+      "secondRoundActual": 66.09964443,
+      "secondRoundCovered": true,
+      "secondRoundCrps": 2.858054783,
+      "secondRoundP10": 46.58168867,
+      "secondRoundP90": 77.17699977,
+      "secondRoundWidth80": 30.5953111,
+      "sigmaLogit": 0.6142999455,
+      "targetDate": "2017-01-31",
+      "usedStabilizedHorizon": true,
+      "year": 2017
+    },
+    {
+      "coveredCrossProjected": 6,
+      "coveredRaw": 7,
+      "effectiveDaysBefore": 129,
+      "evaluatedCount": 9,
+      "secondRoundActual": 58.54711521,
+      "secondRoundCovered": true,
+      "secondRoundCrps": 3.815446024,
+      "secondRoundP10": 42.21011255,
+      "secondRoundP90": 79.77514804,
+      "secondRoundWidth80": 37.56503549,
+      "sigmaLogit": 0.7631674254,
+      "targetDate": "2021-12-02",
+      "usedStabilizedHorizon": false,
+      "year": 2022
+    }
+  ],
+  "daysBefore": 129,
+  "firstRoundCampaign": [
+    {
+      "crossProjectedRmse": 1.398280229,
+      "daysBefore": 129,
+      "effectiveDaysBefore": 33,
+      "empiricalLogitRms": 0.1773165535,
+      "institutesUsed": 4,
+      "leftShiftPts": 0.9009657094,
+      "projectedRmse": 1.398928782,
+      "rmse": 1.39840443,
+      "targetDate": "2012-03-20",
+      "usedStabilizedHorizon": true,
+      "year": 2012
+    },
+    {
+      "crossProjectedRmse": 4.954348143,
+      "daysBefore": 129,
+      "effectiveDaysBefore": 82,
+      "empiricalLogitRms": 0.5261116199,
+      "institutesUsed": 3,
+      "leftShiftPts": 0.06395698809,
+      "projectedRmse": 5.117904091,
+      "rmse": 4.078622635,
+      "targetDate": "2017-01-31",
+      "usedStabilizedHorizon": true,
+      "year": 2017
+    },
+    {
+      "crossProjectedRmse": 3.232678783,
+      "daysBefore": 129,
+      "effectiveDaysBefore": 129,
+      "empiricalLogitRms": 0.6517189634,
+      "institutesUsed": 4,
+      "leftShiftPts": 4.03236524,
+      "projectedRmse": 2.648755249,
+      "rmse": 4.854609926,
+      "targetDate": "2021-12-02",
+      "usedStabilizedHorizon": false,
+      "year": 2022
+    }
+  ],
+  "firstRoundEve": [
+    {
+      "crossCorrectedRmse": 1.724288686,
+      "pollCount": 8,
+      "rawMaxError": 2.485130067,
+      "rawRmse": 1.162724933,
+      "year": 2012
+    },
+    {
+      "crossCorrectedRmse": 0.754910449,
+      "pollCount": 9,
+      "rawMaxError": 1.203529774,
+      "rawRmse": 0.5829475253,
+      "year": 2017
+    },
+    {
+      "crossCorrectedRmse": 2.170423087,
+      "pollCount": 11,
+      "rawMaxError": 4.702963093,
+      "rawRmse": 1.853172465,
+      "year": 2022
+    }
+  ],
+  "legislatives2024Coherence": [
+    {
+      "actualFinalistPct": 51.08556959,
+      "actualNetDropout": 8.443082239,
+      "constituenciesCount": 48,
+      "gapPts": -1.518313772,
+      "label": "RN contre un candidat LFI",
+      "predictedFinalistPct": 49.56725581,
+      "profileId": "lfi_rn"
+    },
+    {
+      "actualFinalistPct": 53.70636415,
+      "actualNetDropout": 5.219735774,
+      "constituenciesCount": 104,
+      "gapPts": -1.052441138,
+      "label": "RN contre un autre candidat de gauche (PS, écologistes, PCF…)",
+      "predictedFinalistPct": 52.65392301,
+      "profileId": "ecolo_ps_pcf_rn"
+    },
+    {
+      "actualFinalistPct": 57.33965759,
+      "actualNetDropout": 2.367239477,
+      "constituenciesCount": 132,
+      "gapPts": -0.438841612,
+      "label": "RN contre un candidat du centre (ENS, HOR, DVC, UDI)",
+      "predictedFinalistPct": 56.90081598,
+      "profileId": "ensemble_rn"
+    },
+    {
+      "actualFinalistPct": 56.47499953,
+      "actualNetDropout": 1.447081612,
+      "constituenciesCount": 58,
+      "gapPts": -0.09269759133,
+      "label": "RN contre un candidat de droite (LR, DVD)",
+      "predictedFinalistPct": 56.38230193,
+      "profileId": "lr_rn"
+    }
+  ],
+  "secondRoundPresidential": [
+    {
+      "actualAntiRn": 66.09964443,
+      "directPollsAtDistance": 62,
+      "looAnchors": [
+        "2022",
+        "2024"
+      ],
+      "predCrossPresidential": 59.50950006,
+      "predLeg2024": 65.52388433,
+      "predLooUncertainMidpoint": 63.70811807,
+      "predPres2022": 59.50970288,
+      "year": 2017
+    },
+    {
+      "actualAntiRn": 58.54711521,
+      "directPollsAtDistance": 56,
+      "looAnchors": [
+        "2017",
+        "2024"
+      ],
+      "predCrossPresidential": 64.1448069,
+      "predLeg2024": 64.98911927,
+      "predLooUncertainMidpoint": 63.70498496,
+      "predPres2022": 56.99997323,
+      "year": 2022
+    }
+  ]
+}

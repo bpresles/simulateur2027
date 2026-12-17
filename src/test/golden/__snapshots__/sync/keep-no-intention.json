@@ -1,0 +1,61 @@
+{
+  "kept": [
+    {
+      "fieldwork": {
+        "end": "2026-10-15",
+        "start": "2026-10-12"
+      },
+      "institute": "YouGov",
+      "noIntention": {
+        "base": "inscrits",
+        "share": 30,
+        "source": {
+          "label": "Notice",
+          "url": "https://example.org/n.pdf"
+        }
+      },
+      "origin": "wikipedia",
+      "sampleSize": 1094,
+      "scores": {
+        "lepen": 52,
+        "philippe": 48
+      },
+      "sponsor": "Le HuffPost",
+      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf"
+    }
+  ],
+  "notKeptOtherDuel": [
+    {
+      "fieldwork": {
+        "end": "2026-10-15",
+        "start": "2026-10-12"
+      },
+      "institute": "YouGov",
+      "origin": "wikipedia",
+      "sampleSize": 1094,
+      "scores": {
+        "lepen": 52,
+        "philippe": 48
+      },
+      "sponsor": "Le HuffPost",
+      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf"
+    }
+  ],
+  "nothing": [
+    {
+      "fieldwork": {
+        "end": "2026-10-15",
+        "start": "2026-10-12"
+      },
+      "institute": "YouGov",
+      "origin": "wikipedia",
+      "sampleSize": 1094,
+      "scores": {
+        "lepen": 52,
+        "philippe": 48
+      },
+      "sponsor": "Le HuffPost",
+      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf"
+    }
+  ]
+}

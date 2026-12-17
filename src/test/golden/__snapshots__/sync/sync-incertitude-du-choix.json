@@ -1,0 +1,836 @@
+{
+  "data": {
+    "alliances": [
+      {
+        "id": "attal-philippe",
+        "label": "Attal rejoint Philippe",
+        "leader": "philippe",
+        "members": [
+          "philippe",
+          "attal"
+        ]
+      },
+      {
+        "id": "tondelier-melenchon",
+        "label": "Tondelier rejoint Mélenchon",
+        "leader": "melenchon",
+        "members": [
+          "melenchon",
+          "tondelier"
+        ]
+      },
+      {
+        "id": "roussel-melenchon",
+        "label": "Roussel rejoint Mélenchon",
+        "leader": "melenchon",
+        "members": [
+          "melenchon",
+          "roussel"
+        ]
+      },
+      {
+        "id": "glucksmann-melenchon",
+        "label": "Glucksmann rejoint Mélenchon",
+        "leader": "melenchon",
+        "members": [
+          "melenchon",
+          "glucksmann"
+        ]
+      },
+      {
+        "id": "roussel-glucksmann",
+        "label": "Roussel rejoint Glucksmann",
+        "leader": "glucksmann",
+        "members": [
+          "glucksmann",
+          "roussel"
+        ]
+      },
+      {
+        "id": "philippe-glucksmann",
+        "label": "Philippe rejoint Glucksmann",
+        "leader": "glucksmann",
+        "members": [
+          "glucksmann",
+          "philippe"
+        ]
+      },
+      {
+        "id": "glucksmann-philippe",
+        "label": "Glucksmann rejoint Philippe",
+        "leader": "philippe",
+        "members": [
+          "philippe",
+          "glucksmann"
+        ]
+      },
+      {
+        "id": "retailleau-philippe",
+        "label": "Retailleau rejoint Philippe",
+        "leader": "philippe",
+        "members": [
+          "philippe",
+          "retailleau"
+        ]
+      }
+    ],
+    "asOf": "2026-10-20",
+    "candidates": [
+      {
+        "bloc": "gauche",
+        "color": "#8f1d3f",
+        "colorDark": "#b0407a",
+        "duelProfile": null,
+        "id": "arthaud",
+        "name": "Nathalie Arthaud",
+        "party": "LO",
+        "shortName": "Arthaud"
+      },
+      {
+        "bloc": "gauche",
+        "color": "#c9254b",
+        "colorDark": "#d8395f",
+        "duelProfile": "lfi_rn",
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "party": "LFI",
+        "shortName": "Mélenchon"
+      },
+      {
+        "bloc": "gauche",
+        "color": "#e4572e",
+        "colorDark": "#e0592f",
+        "duelProfile": "ecolo_ps_pcf_rn",
+        "id": "roussel",
+        "name": "Fabien Roussel",
+        "party": "PCF",
+        "shortName": "Roussel"
+      },
+      {
+        "bloc": "gauche",
+        "color": "#1f9a72",
+        "colorDark": "#21a37a",
+        "duelProfile": "ecolo_ps_pcf_rn",
+        "id": "tondelier",
+        "name": "Marine Tondelier",
+        "party": "Les Écologistes",
+        "shortName": "Tondelier"
+      },
+      {
+        "bloc": "gauche",
+        "color": "#e0569b",
+        "colorDark": "#d9589a",
+        "duelProfile": "ecolo_ps_pcf_rn",
+        "id": "glucksmann",
+        "name": "Raphaël Glucksmann",
+        "party": "PS-Place publique",
+        "shortName": "Glucksmann"
+      },
+      {
+        "bloc": "centre",
+        "color": "#d98f1f",
+        "colorDark": "#c4862a",
+        "duelProfile": "ensemble_rn",
+        "id": "attal",
+        "name": "Gabriel Attal",
+        "party": "Renaissance",
+        "shortName": "Attal"
+      },
+      {
+        "bloc": "centre",
+        "color": "#2492c4",
+        "colorDark": "#2197c9",
+        "duelProfile": "ensemble_rn",
+        "id": "philippe",
+        "name": "Édouard Philippe",
+        "party": "Horizons",
+        "shortName": "Philippe"
+      },
+      {
+        "bloc": "droite",
+        "color": "#2f5fb3",
+        "colorDark": "#4a78d0",
+        "duelProfile": "lr_rn",
+        "id": "retailleau",
+        "name": "Bruno Retailleau",
+        "party": "LR",
+        "shortName": "Retailleau"
+      },
+      {
+        "bloc": "extreme_droite",
+        "color": "#8457b3",
+        "colorDark": "#9068c2",
+        "duelProfile": null,
+        "id": "dupont-aignan",
+        "name": "Nicolas Dupont-Aignan",
+        "party": "DLF",
+        "shortName": "Dupont-Aignan"
+      },
+      {
+        "bloc": "extreme_droite",
+        "color": "#3f4c99",
+        "colorDark": "#6672c9",
+        "duelProfile": null,
+        "id": "lepen",
+        "isRN": true,
+        "name": "Marine Le Pen",
+        "party": "RN",
+        "shortName": "Le Pen"
+      },
+      {
+        "bloc": "extreme_droite",
+        "color": "#a0582a",
+        "colorDark": "#b0662f",
+        "duelProfile": null,
+        "id": "zemmour",
+        "name": "Éric Zemmour",
+        "party": "Reconquête",
+        "shortName": "Zemmour"
+      }
+    ],
+    "collection": {
+      "description": "Scores transcrits depuis le tableau des sondages de premier tour de Wikipedia, puis recoupés quand c'était possible avec la publication de l'institut ou du média commanditaire (voir le champ « vérification » de chaque sondage).",
+      "sources": [
+        {
+          "label": "Wikipedia – Liste de sondages sur l’élection présidentielle française de 2027",
+          "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+        },
+        {
+          "label": "Wikipedia – Opinion polling for the 2027 French presidential election",
+          "url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_French_presidential_election"
+        },
+        {
+          "label": "Commission des sondages – notices",
+          "url": "https://www.commission-des-sondages.fr/notices/"
+        }
+      ]
+    },
+    "electionDate": "2027-04-18",
+    "hypothesisSets": [
+      {
+        "default": true,
+        "description": "Édouard Philippe seul candidat du bloc central (sans Gabriel Attal), Raphaël Glucksmann pour le PS.",
+        "exclude": [
+          "attal",
+          "hollande",
+          "ruffin",
+          "lisnard",
+          "bouamrane"
+        ],
+        "id": "philippe-seul",
+        "label": "Philippe seul",
+        "require": [
+          "melenchon",
+          "glucksmann",
+          "philippe",
+          "lepen"
+        ]
+      },
+      {
+        "description": "Édouard Philippe et Gabriel Attal tous deux candidats, Raphaël Glucksmann pour le PS.",
+        "exclude": [
+          "hollande",
+          "ruffin",
+          "lisnard",
+          "bouamrane"
+        ],
+        "id": "philippe-attal",
+        "label": "Philippe + Attal",
+        "require": [
+          "melenchon",
+          "glucksmann",
+          "philippe",
+          "attal",
+          "lepen"
+        ]
+      }
+    ],
+    "otherCandidates": [
+      {
+        "id": "ruffin",
+        "name": "François Ruffin"
+      },
+      {
+        "id": "polony",
+        "name": "Natacha Polony"
+      },
+      {
+        "id": "bouamrane",
+        "name": "Karim Bouamrane"
+      },
+      {
+        "id": "hollande",
+        "name": "François Hollande"
+      },
+      {
+        "id": "villepin",
+        "name": "Dominique de Villepin"
+      },
+      {
+        "id": "lisnard",
+        "name": "David Lisnard"
+      },
+      {
+        "id": "faure",
+        "name": "Olivier Faure"
+      },
+      {
+        "id": "bardella",
+        "name": "Jordan Bardella"
+      }
+    ],
+    "period": {
+      "label": "Octobre-décembre 2026",
+      "start": "2026-10-01"
+    },
+    "polls": [
+      {
+        "fieldwork": {
+          "end": "2026-10-16",
+          "start": "2026-10-14"
+        },
+        "hypotheses": [
+          {
+            "id": "H1",
+            "label": "Philippe, Villepin",
+            "scores": {
+              "arthaud": 1,
+              "dupont-aignan": 2.5,
+              "glucksmann": 15.5,
+              "lepen": 32.5,
+              "melenchon": 15,
+              "philippe": 16.5,
+              "retailleau": 7,
+              "roussel": 1.5,
+              "tondelier": 3,
+              "villepin": 2,
+              "zemmour": 3.5
+            }
+          },
+          {
+            "id": "H2",
+            "label": "Attal, Villepin",
+            "scores": {
+              "arthaud": 1,
+              "attal": 10.5,
+              "dupont-aignan": 2,
+              "glucksmann": 16.5,
+              "lepen": 33.5,
+              "melenchon": 16,
+              "retailleau": 9.5,
+              "roussel": 2,
+              "tondelier": 2.5,
+              "villepin": 3,
+              "zemmour": 3.5
+            }
+          },
+          {
+            "id": "H3",
+            "label": "Philippe, Lisnard",
+            "scores": {
+              "arthaud": 0.5,
+              "dupont-aignan": 3,
+              "glucksmann": 15,
+              "lepen": 31.5,
+              "lisnard": 5.5,
+              "melenchon": 15.5,
+              "philippe": 15.5,
+              "retailleau": 6.5,
+              "roussel": 1.5,
+              "tondelier": 2.5,
+              "zemmour": 3
+            }
+          },
+          {
+            "id": "H4",
+            "label": "Attal, Ruffin, Lisnard",
+            "scores": {
+              "arthaud": 1,
+              "attal": 9.5,
+              "dupont-aignan": 2.5,
+              "glucksmann": 16.5,
+              "lepen": 31,
+              "lisnard": 6.5,
+              "melenchon": 16,
+              "retailleau": 9,
+              "roussel": 1.5,
+              "ruffin": 3,
+              "zemmour": 3.5
+            }
+          },
+          {
+            "id": "H5",
+            "label": "Philippe et Attal",
+            "scores": {
+              "arthaud": 1.5,
+              "attal": 4.5,
+              "dupont-aignan": 3,
+              "glucksmann": 15.5,
+              "lepen": 32.5,
+              "melenchon": 15.5,
+              "philippe": 13.5,
+              "retailleau": 7.5,
+              "roussel": 1.5,
+              "tondelier": 2.5,
+              "zemmour": 3.5
+            }
+          },
+          {
+            "id": "H6",
+            "label": "Philippe, Polony",
+            "scores": {
+              "arthaud": 1,
+              "dupont-aignan": 2.5,
+              "glucksmann": 16,
+              "lepen": 33.5,
+              "melenchon": 15,
+              "philippe": 16.5,
+              "polony": 1.5,
+              "retailleau": 7.5,
+              "roussel": 1,
+              "tondelier": 2.5,
+              "zemmour": 3
+            }
+          }
+        ],
+        "id": "elabe-20261016",
+        "institute": "Elabe",
+        "note": "Chiffres repris de Wikipedia, non revérifiés (page BFMTV inaccessible lors de la collecte). Échantillon total.",
+        "sampleSize": 1701,
+        "sources": [
+          {
+            "label": "BFMTV – sondage Elabe",
+            "url": "https://www.bfmtv.com/politique/elections/presidentielle/sondage-bfmtv-presidentielle-2027-edouard-philippe-raphael-glucksmann-et-jean-luc-melenchon-donnes-au-coude-a-coude-derriere-marine-le-pen_AN-202610170298.html"
+          }
+        ],
+        "sponsor": "BFMTV"
+      },
+      {
+        "fieldwork": {
+          "end": "2026-10-15",
+          "start": "2026-10-12"
+        },
+        "hypotheses": [
+          {
+            "id": "H1",
+            "label": "Glucksmann, Lisnard, Bouamrane",
+            "scores": {
+              "bouamrane": 0.5,
+              "glucksmann": 15.5,
+              "lepen": 40,
+              "lisnard": 4,
+              "melenchon": 20,
+              "philippe": 20
+            }
+          },
+          {
+            "id": "H2",
+            "label": "Hollande",
+            "replacing": {
+              "hollande": "glucksmann"
+            },
+            "scores": {
+              "hollande": 9,
+              "lepen": 45,
+              "melenchon": 21,
+              "philippe": 25
+            }
+          }
+        ],
+        "id": "yougov-20261015",
+        "institute": "YouGov",
+        "note": "Repris de Wikipedia : chiffres non revérifiés.",
+        "origin": "wikipedia",
+        "sampleSize": 1094,
+        "sources": [
+          {
+            "kind": "notice",
+            "label": "Notice (Commission des sondages)",
+            "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf"
+          },
+          {
+            "label": "Wikipedia – liste des sondages",
+            "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+          }
+        ],
+        "sponsor": "Le HuffPost"
+      },
+      {
+        "fieldwork": {
+          "end": "2026-10-14",
+          "start": "2026-10-12"
+        },
+        "hypotheses": [
+          {
+            "id": "H1",
+            "scores": {
+              "faure": 4,
+              "glucksmann": 12,
+              "lepen": 40,
+              "melenchon": 20,
+              "philippe": 24
+            }
+          }
+        ],
+        "id": "ifop-20261014",
+        "institute": "Ifop-Fiducial",
+        "note": "Repris de Wikipedia : chiffres non revérifiés.",
+        "origin": "wikipedia",
+        "sampleSize": 1390,
+        "sources": [
+          {
+            "label": "Publication",
+            "url": "https://example.org"
+          },
+          {
+            "label": "Wikipedia – liste des sondages",
+            "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+          }
+        ],
+        "sponsor": "Non indiqué"
+      },
+      {
+        "fieldwork": {
+          "end": "2026-10-14",
+          "start": "2026-10-13"
+        },
+        "hypotheses": [
+          {
+            "id": "H1",
+            "scores": {
+              "glucksmann": 15,
+              "lepen": 40,
+              "melenchon": 20,
+              "philippe": 25
+            }
+          },
+          {
+            "id": "H2",
+            "scores": {
+              "glucksmann": 14,
+              "lepen": 40,
+              "melenchon": 22,
+              "philippe": 24
+            }
+          }
+        ],
+        "id": "opinionway-20261014",
+        "institute": "OpinionWay",
+        "note": "Repris de Wikipedia : chiffres non revérifiés.",
+        "origin": "wikipedia",
+        "sampleSize": 1043,
+        "sources": [
+          {
+            "kind": "notice",
+            "label": "Notice (Commission des sondages)",
+            "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10319-pres-iv-opinionway-cnews-15-octobre.pdf"
+          },
+          {
+            "kind": "notice",
+            "label": "Notice (Commission des sondages)",
+            "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10318-pres-presitrack-v3-opinionway-15-octobre.pdf"
+          },
+          {
+            "label": "Wikipedia – liste des sondages",
+            "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+          }
+        ],
+        "sponsor": "CNews"
+      },
+      {
+        "fieldwork": {
+          "end": "2026-10-08",
+          "start": "2026-10-05"
+        },
+        "hypotheses": [
+          {
+            "id": "H1",
+            "label": "Philippe et Attal",
+            "scores": {
+              "arthaud": 1,
+              "attal": 5,
+              "dupont-aignan": 2,
+              "glucksmann": 10,
+              "lepen": 35,
+              "melenchon": 18,
+              "philippe": 13,
+              "retailleau": 7,
+              "roussel": 2,
+              "tondelier": 2,
+              "zemmour": 5
+            }
+          },
+          {
+            "id": "H2",
+            "label": "Philippe",
+            "scores": {
+              "arthaud": 1,
+              "dupont-aignan": 2,
+              "glucksmann": 10,
+              "lepen": 36,
+              "melenchon": 18,
+              "philippe": 17,
+              "retailleau": 7,
+              "roussel": 2,
+              "tondelier": 3,
+              "zemmour": 4
+            }
+          },
+          {
+            "id": "H3",
+            "label": "Attal",
+            "scores": {
+              "arthaud": 1,
+              "attal": 12,
+              "dupont-aignan": 2,
+              "glucksmann": 11,
+              "lepen": 36,
+              "melenchon": 18,
+              "retailleau": 10,
+              "roussel": 2,
+              "tondelier": 3,
+              "zemmour": 5
+            }
+          },
+          {
+            "id": "H4",
+            "label": "Hollande, Philippe",
+            "scores": {
+              "arthaud": 1,
+              "dupont-aignan": 2,
+              "hollande": 7,
+              "lepen": 36,
+              "melenchon": 18,
+              "philippe": 17,
+              "retailleau": 8,
+              "roussel": 3,
+              "tondelier": 4,
+              "zemmour": 4
+            }
+          },
+          {
+            "id": "H5",
+            "label": "Hollande, Attal",
+            "scores": {
+              "arthaud": 1,
+              "attal": 12,
+              "dupont-aignan": 2,
+              "hollande": 7,
+              "lepen": 37,
+              "melenchon": 19,
+              "retailleau": 10,
+              "roussel": 2,
+              "tondelier": 5,
+              "zemmour": 5
+            }
+          }
+        ],
+        "id": "harris-20261008",
+        "institute": "Harris Interactive (Toluna)",
+        "note": "Chiffres repris de Wikipedia (rapport PDF non lisible automatiquement).",
+        "sampleSize": 2004,
+        "sources": [
+          {
+            "label": "Toluna Harris Interactive – baromètre vague 7 (PDF)",
+            "url": "https://tolunacorporate.com/wp-content/uploads/2026/10/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-7-M6-RTL-12-octobre-2026.pdf"
+          }
+        ],
+        "sponsor": "M6 / RTL"
+      },
+      {
+        "fieldwork": {
+          "end": "2026-10-07",
+          "start": "2026-09-24"
+        },
+        "hypotheses": [
+          {
+            "id": "H1",
+            "scores": {
+              "glucksmann": 12,
+              "lepen": 45,
+              "melenchon": 18,
+              "philippe": 25
+            }
+          }
+        ],
+        "id": "odoxa-20261007",
+        "institute": "Odoxa",
+        "note": "Repris de Wikipedia : chiffres non revérifiés.",
+        "origin": "wikipedia",
+        "sampleSize": 12005,
+        "sources": [
+          {
+            "label": "Publication",
+            "url": "https://www.odoxa.fr/sondage"
+          },
+          {
+            "label": "Wikipedia – liste des sondages",
+            "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+          }
+        ],
+        "sponsor": "Non indiqué"
+      }
+    ],
+    "secondRoundPolls": [
+      {
+        "fieldwork": {
+          "end": "2026-10-15",
+          "start": "2026-10-12"
+        },
+        "institute": "YouGov",
+        "origin": "wikipedia",
+        "sampleSize": 1094,
+        "scores": {
+          "lepen": 52,
+          "philippe": 48
+        },
+        "sponsor": "Le HuffPost",
+        "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf"
+      }
+    ],
+    "windowDays": 21
+  },
+  "report": {
+    "added": [],
+    "asOf": "2026-10-20",
+    "changed": true,
+    "choiceUncertaintyToEnter": [
+      {
+        "label": "Ifop-Fiducial, terrain du 2026-10-12 au 2026-10-14",
+        "url": "https://example.org"
+      }
+    ],
+    "history": [
+      {
+        "fieldwork": {
+          "end": "2026-10-15",
+          "start": "2026-10-12"
+        },
+        "id": "yougov-20261015",
+        "institute": "YouGov",
+        "sampleSize": 1094,
+        "scores": {
+          "glucksmann": 16.2,
+          "lepen": 41.9,
+          "melenchon": 20.9,
+          "philippe": 20.9
+        }
+      },
+      {
+        "fieldwork": {
+          "end": "2026-10-14",
+          "start": "2026-10-12"
+        },
+        "id": "ifop-fiducial-20261014",
+        "institute": "Ifop-Fiducial",
+        "sampleSize": 1390,
+        "scores": {
+          "glucksmann": 12.5,
+          "lepen": 41.7,
+          "melenchon": 20.8,
+          "philippe": 25
+        }
+      },
+      {
+        "fieldwork": {
+          "end": "2026-10-14",
+          "start": "2026-10-13"
+        },
+        "id": "opinionway-20261014",
+        "institute": "OpinionWay",
+        "sampleSize": 1043,
+        "scores": {
+          "glucksmann": 15,
+          "lepen": 40,
+          "melenchon": 20,
+          "philippe": 25
+        }
+      },
+      {
+        "fieldwork": {
+          "end": "2026-10-07",
+          "start": "2026-09-24"
+        },
+        "id": "odoxa-20261007",
+        "institute": "Odoxa",
+        "sampleSize": 12005,
+        "scores": {
+          "glucksmann": 12,
+          "lepen": 45,
+          "melenchon": 18,
+          "philippe": 25
+        }
+      },
+      {
+        "fieldwork": {
+          "end": "2026-10-07",
+          "start": "2026-10-06"
+        },
+        "id": "opinionway-20261007",
+        "institute": "OpinionWay",
+        "sampleSize": 1001,
+        "scores": {
+          "glucksmann": 15,
+          "lepen": 40,
+          "melenchon": 20,
+          "philippe": 25
+        }
+      },
+      {
+        "fieldwork": {
+          "end": "2026-09-16",
+          "start": "2026-09-15"
+        },
+        "id": "cluster17-20260916",
+        "institute": "Cluster17",
+        "sampleSize": 1943,
+        "scores": {
+          "glucksmann": 15,
+          "lepen": 40,
+          "melenchon": 20,
+          "philippe": 25
+        }
+      }
+    ],
+    "missingNoIntention": [
+      "YouGov 2026-10-15 (philippe-lepen)"
+    ],
+    "missingNoIntentionNotices": [
+      {
+        "label": "YouGov 2026-10-15 (philippe-lepen)",
+        "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf"
+      }
+    ],
+    "newCandidates": [
+      "Olivier Faure",
+      "Jordan Bardella"
+    ],
+    "newLinks": [],
+    "officialList": false,
+    "period": "Octobre-décembre 2026",
+    "promoted": [],
+    "removed": [
+      "ifop-20260929",
+      "cluster17-20260916"
+    ],
+    "replaced": [
+      "yougov-20261015",
+      "ifop-20261014",
+      "opinionway-20261014",
+      "odoxa-20261007"
+    ],
+    "secondRound": 1,
+    "skipped": [
+      "Elabe (11/10/2026) : total de 120 %"
+    ],
+    "structuralAlerts": [
+      "Candidat principal absent de plus de la moitié des sondages récents : Nathalie Arthaud (2/6 instituts) — retrait ou remplacement ?",
+      "Candidat principal absent de plus de la moitié des sondages récents : Fabien Roussel (2/6 instituts) — retrait ou remplacement ?",
+      "Candidat principal absent de plus de la moitié des sondages récents : Marine Tondelier (2/6 instituts) — retrait ou remplacement ?",
+      "Candidat principal absent de plus de la moitié des sondages récents : Gabriel Attal (2/6 instituts) — retrait ou remplacement ?",
+      "Candidat principal absent de plus de la moitié des sondages récents : Bruno Retailleau (2/6 instituts) — retrait ou remplacement ?",
+      "Candidat principal absent de plus de la moitié des sondages récents : Nicolas Dupont-Aignan (2/6 instituts) — retrait ou remplacement ?",
+      "Candidat principal absent de plus de la moitié des sondages récents : Éric Zemmour (2/6 instituts) — retrait ou remplacement ?"
+    ]
+  }
+}

@@ -1,0 +1,541 @@
+{
+  "auto": {
+    "auto": true,
+    "bloc": null,
+    "color": "#6b7280",
+    "colorDark": "#9ca3af",
+    "duelProfile": null,
+    "id": "x",
+    "minor": {
+      "transfers": [
+        {
+          "id": "ensemble",
+          "label": "Comme l’ensemble des électeurs",
+          "note": "Hypothèse par défaut, sans source : candidat ajouté automatiquement par la synchronisation des sondages. Ses électeurs se reportent comme l’ensemble des électeurs des candidats principaux dans les hypothèses qui le testent (poids arrondis à 5 points). À remplacer par une répartition sourcée.",
+          "parts": [
+            {
+              "id": "arthaud",
+              "weight": 1
+            },
+            {
+              "id": "melenchon",
+              "weight": 1
+            },
+            {
+              "id": "roussel",
+              "weight": 1
+            },
+            {
+              "id": "tondelier",
+              "weight": 1
+            },
+            {
+              "id": "glucksmann",
+              "weight": 1
+            },
+            {
+              "id": "attal",
+              "weight": 1
+            },
+            {
+              "id": "philippe",
+              "weight": 1
+            },
+            {
+              "id": "retailleau",
+              "weight": 1
+            },
+            {
+              "id": "dupont-aignan",
+              "weight": 1
+            },
+            {
+              "id": "lepen",
+              "weight": 1
+            },
+            {
+              "id": "zemmour",
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    },
+    "name": "X Candidat",
+    "party": "Non renseigné",
+    "shortName": "Candidat"
+  },
+  "newcomers": [
+    "nouveau"
+  ],
+  "promoted": {
+    "data": {
+      "alliances": [
+        {
+          "id": "attal-philippe",
+          "label": "Attal rejoint Philippe",
+          "leader": "philippe",
+          "members": [
+            "philippe",
+            "attal"
+          ]
+        },
+        {
+          "id": "tondelier-melenchon",
+          "label": "Tondelier rejoint Mélenchon",
+          "leader": "melenchon",
+          "members": [
+            "melenchon",
+            "tondelier"
+          ]
+        },
+        {
+          "id": "roussel-melenchon",
+          "label": "Roussel rejoint Mélenchon",
+          "leader": "melenchon",
+          "members": [
+            "melenchon",
+            "roussel"
+          ]
+        },
+        {
+          "id": "glucksmann-melenchon",
+          "label": "Glucksmann rejoint Mélenchon",
+          "leader": "melenchon",
+          "members": [
+            "melenchon",
+            "glucksmann"
+          ]
+        },
+        {
+          "id": "roussel-glucksmann",
+          "label": "Roussel rejoint Glucksmann",
+          "leader": "glucksmann",
+          "members": [
+            "glucksmann",
+            "roussel"
+          ]
+        },
+        {
+          "id": "philippe-glucksmann",
+          "label": "Philippe rejoint Glucksmann",
+          "leader": "glucksmann",
+          "members": [
+            "glucksmann",
+            "philippe"
+          ]
+        },
+        {
+          "id": "glucksmann-philippe",
+          "label": "Glucksmann rejoint Philippe",
+          "leader": "philippe",
+          "members": [
+            "philippe",
+            "glucksmann"
+          ]
+        },
+        {
+          "id": "retailleau-philippe",
+          "label": "Retailleau rejoint Philippe",
+          "leader": "philippe",
+          "members": [
+            "philippe",
+            "retailleau"
+          ]
+        }
+      ],
+      "asOf": "2026-10-18",
+      "candidates": [
+        {
+          "bloc": "gauche",
+          "color": "#8f1d3f",
+          "colorDark": "#b0407a",
+          "duelProfile": null,
+          "id": "arthaud",
+          "name": "Nathalie Arthaud",
+          "party": "LO",
+          "shortName": "Arthaud"
+        },
+        {
+          "bloc": "gauche",
+          "color": "#c9254b",
+          "colorDark": "#d8395f",
+          "duelProfile": "lfi_rn",
+          "id": "melenchon",
+          "name": "Jean-Luc Mélenchon",
+          "party": "LFI",
+          "shortName": "Mélenchon"
+        },
+        {
+          "bloc": "gauche",
+          "color": "#e4572e",
+          "colorDark": "#e0592f",
+          "duelProfile": "ecolo_ps_pcf_rn",
+          "id": "roussel",
+          "name": "Fabien Roussel",
+          "party": "PCF",
+          "shortName": "Roussel"
+        },
+        {
+          "bloc": "gauche",
+          "color": "#1f9a72",
+          "colorDark": "#21a37a",
+          "duelProfile": "ecolo_ps_pcf_rn",
+          "id": "tondelier",
+          "name": "Marine Tondelier",
+          "party": "Les Écologistes",
+          "shortName": "Tondelier"
+        },
+        {
+          "bloc": "gauche",
+          "color": "#e0569b",
+          "colorDark": "#d9589a",
+          "duelProfile": "ecolo_ps_pcf_rn",
+          "id": "glucksmann",
+          "name": "Raphaël Glucksmann",
+          "party": "PS-Place publique",
+          "shortName": "Glucksmann"
+        },
+        {
+          "bloc": "centre",
+          "color": "#d98f1f",
+          "colorDark": "#c4862a",
+          "duelProfile": "ensemble_rn",
+          "id": "attal",
+          "name": "Gabriel Attal",
+          "party": "Renaissance",
+          "shortName": "Attal"
+        },
+        {
+          "bloc": "centre",
+          "color": "#2492c4",
+          "colorDark": "#2197c9",
+          "duelProfile": "ensemble_rn",
+          "id": "philippe",
+          "name": "Édouard Philippe",
+          "party": "Horizons",
+          "shortName": "Philippe"
+        },
+        {
+          "bloc": "droite",
+          "color": "#2f5fb3",
+          "colorDark": "#4a78d0",
+          "duelProfile": "lr_rn",
+          "id": "retailleau",
+          "name": "Bruno Retailleau",
+          "party": "LR",
+          "shortName": "Retailleau"
+        },
+        {
+          "bloc": "extreme_droite",
+          "color": "#8457b3",
+          "colorDark": "#9068c2",
+          "duelProfile": null,
+          "id": "dupont-aignan",
+          "name": "Nicolas Dupont-Aignan",
+          "party": "DLF",
+          "shortName": "Dupont-Aignan"
+        },
+        {
+          "bloc": "extreme_droite",
+          "color": "#3f4c99",
+          "colorDark": "#6672c9",
+          "duelProfile": null,
+          "id": "lepen",
+          "isRN": true,
+          "name": "Marine Le Pen",
+          "party": "RN",
+          "shortName": "Le Pen"
+        },
+        {
+          "bloc": "extreme_droite",
+          "color": "#a0582a",
+          "colorDark": "#b0662f",
+          "duelProfile": null,
+          "id": "zemmour",
+          "name": "Éric Zemmour",
+          "party": "Reconquête",
+          "shortName": "Zemmour"
+        },
+        {
+          "auto": true,
+          "bloc": null,
+          "color": "#6b7280",
+          "colorDark": "#9ca3af",
+          "duelProfile": null,
+          "id": "nouveau",
+          "minor": {
+            "transfers": [
+              {
+                "id": "ensemble",
+                "label": "Comme l’ensemble des électeurs",
+                "note": "Hypothèse par défaut, sans source : candidat ajouté automatiquement par la synchronisation des sondages. Ses électeurs se reportent comme l’ensemble des électeurs des candidats principaux dans les hypothèses qui le testent (poids arrondis à 5 points). À remplacer par une répartition sourcée.",
+                "parts": [
+                  {
+                    "id": "arthaud",
+                    "weight": 60
+                  },
+                  {
+                    "id": "melenchon",
+                    "weight": 40
+                  }
+                ]
+              }
+            ]
+          },
+          "name": "Camille Nouveau",
+          "party": "Non renseigné",
+          "shortName": "Nouveau"
+        }
+      ],
+      "collection": {
+        "description": "Scores transcrits depuis le tableau des sondages de premier tour de Wikipedia, puis recoupés quand c'était possible avec la publication de l'institut ou du média commanditaire (voir le champ « vérification » de chaque sondage).",
+        "sources": [
+          {
+            "label": "Wikipedia – Opinion polling for the 2027 French presidential election",
+            "url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_French_presidential_election"
+          },
+          {
+            "label": "Wikipedia – Liste de sondages sur l'élection présidentielle française de 2027",
+            "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+          },
+          {
+            "label": "Commission des sondages – notices",
+            "url": "https://www.commission-des-sondages.fr/notices/"
+          }
+        ]
+      },
+      "electionDate": "2027-04-18",
+      "hypothesisSets": [
+        {
+          "default": true,
+          "description": "Édouard Philippe seul candidat du bloc central (sans Gabriel Attal), Raphaël Glucksmann pour le PS.",
+          "exclude": [
+            "attal",
+            "hollande",
+            "ruffin",
+            "lisnard",
+            "bouamrane"
+          ],
+          "id": "philippe-seul",
+          "label": "Philippe seul",
+          "require": [
+            "melenchon",
+            "glucksmann",
+            "philippe",
+            "lepen"
+          ]
+        },
+        {
+          "description": "Édouard Philippe et Gabriel Attal tous deux candidats, Raphaël Glucksmann pour le PS.",
+          "exclude": [
+            "hollande",
+            "ruffin",
+            "lisnard",
+            "bouamrane"
+          ],
+          "id": "philippe-attal",
+          "label": "Philippe + Attal",
+          "require": [
+            "melenchon",
+            "glucksmann",
+            "philippe",
+            "attal",
+            "lepen"
+          ]
+        }
+      ],
+      "otherCandidates": [
+        {
+          "id": "rare",
+          "name": "Sam Rare"
+        }
+      ],
+      "polls": [
+        {
+          "fieldwork": {
+            "end": "2026-10-11",
+            "start": "2026-10-10"
+          },
+          "hypotheses": [
+            {
+              "id": "H1",
+              "scores": {
+                "arthaud": 60,
+                "melenchon": 30,
+                "nouveau": 10,
+                "rare": 2
+              }
+            }
+          ],
+          "id": "a",
+          "institute": "a",
+          "sampleSize": 1000,
+          "sources": [],
+          "sponsor": ""
+        },
+        {
+          "fieldwork": {
+            "end": "2026-10-11",
+            "start": "2026-10-10"
+          },
+          "hypotheses": [
+            {
+              "id": "H1",
+              "scores": {
+                "arthaud": 50,
+                "melenchon": 40,
+                "nouveau": 10
+              }
+            }
+          ],
+          "id": "b",
+          "institute": "b",
+          "sampleSize": 1000,
+          "sources": [],
+          "sponsor": ""
+        },
+        {
+          "fieldwork": {
+            "end": "2026-10-11",
+            "start": "2026-10-10"
+          },
+          "hypotheses": [
+            {
+              "id": "H1",
+              "scores": {
+                "arthaud": 55,
+                "melenchon": 35,
+                "nouveau": 10
+              }
+            }
+          ],
+          "id": "c",
+          "institute": "c",
+          "sampleSize": 1000,
+          "sources": [],
+          "sponsor": ""
+        }
+      ],
+      "secondRoundPolls": [
+        {
+          "fieldwork": {
+            "end": "2026-10-08",
+            "start": "2026-10-05"
+          },
+          "institute": "Harris Interactive (Toluna)",
+          "sampleSize": 2004,
+          "scores": {
+            "lepen": 56,
+            "philippe": 44
+          },
+          "sponsor": "M6 / RTL",
+          "url": "https://tolunacorporate.com/wp-content/uploads/2026/10/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-7-M6-RTL-12-octobre-2026.pdf"
+        },
+        {
+          "fieldwork": {
+            "end": "2026-10-08",
+            "start": "2026-10-05"
+          },
+          "institute": "Harris Interactive (Toluna)",
+          "sampleSize": 2004,
+          "scores": {
+            "lepen": 67,
+            "melenchon": 33
+          },
+          "sponsor": "M6 / RTL",
+          "url": "https://tolunacorporate.com/wp-content/uploads/2026/10/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-7-M6-RTL-12-octobre-2026.pdf"
+        },
+        {
+          "fieldwork": {
+            "end": "2026-10-07",
+            "start": "2026-09-24"
+          },
+          "institute": "Odoxa",
+          "sampleSize": 12005,
+          "scores": {
+            "lepen": 53,
+            "philippe": 47
+          },
+          "sponsor": "Presse régionale, Public Sénat, Le Nouvel Obs, Backbone",
+          "url": "https://www.odoxa.fr/sondage/melenchon-est-passe-devant-philippe-au-premier-tour-marine-le-pen-est-plus-que-jamais-la-grande-favorite-pour-2027-a-la-fois-au-premier-et-au-second-tour/"
+        },
+        {
+          "fieldwork": {
+            "end": "2026-10-07",
+            "start": "2026-09-24"
+          },
+          "institute": "Odoxa",
+          "sampleSize": 12005,
+          "scores": {
+            "lepen": 68,
+            "melenchon": 32
+          },
+          "sponsor": "Presse régionale, Public Sénat, Le Nouvel Obs, Backbone",
+          "url": "https://www.odoxa.fr/sondage/melenchon-est-passe-devant-philippe-au-premier-tour-marine-le-pen-est-plus-que-jamais-la-grande-favorite-pour-2027-a-la-fois-au-premier-et-au-second-tour/"
+        },
+        {
+          "fieldwork": {
+            "end": "2026-09-10",
+            "start": "2026-09-08"
+          },
+          "institute": "Harris Interactive (Toluna)",
+          "sampleSize": 2052,
+          "scores": {
+            "attal": 44,
+            "lepen": 56
+          },
+          "sponsor": "M6 / RTL",
+          "url": "https://tolunacorporate.com/wp-content/uploads/2026/09/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-5-M6-RTL-14-septembre-2026.pdf"
+        },
+        {
+          "fieldwork": {
+            "end": "2026-08-28",
+            "start": "2026-08-26"
+          },
+          "institute": "Elabe",
+          "sampleSize": 1501,
+          "scores": {
+            "glucksmann": 43,
+            "lepen": 57
+          },
+          "sponsor": "BFMTV / La Tribune Dimanche",
+          "url": "https://elabe.fr/presidentielle-2027-aout/"
+        }
+      ],
+      "windowDays": 21
+    },
+    "promoted": [
+      {
+        "auto": true,
+        "bloc": null,
+        "color": "#6b7280",
+        "colorDark": "#9ca3af",
+        "duelProfile": null,
+        "id": "nouveau",
+        "minor": {
+          "transfers": [
+            {
+              "id": "ensemble",
+              "label": "Comme l’ensemble des électeurs",
+              "note": "Hypothèse par défaut, sans source : candidat ajouté automatiquement par la synchronisation des sondages. Ses électeurs se reportent comme l’ensemble des électeurs des candidats principaux dans les hypothèses qui le testent (poids arrondis à 5 points). À remplacer par une répartition sourcée.",
+              "parts": [
+                {
+                  "id": "arthaud",
+                  "weight": 60
+                },
+                {
+                  "id": "melenchon",
+                  "weight": 40
+                }
+              ]
+            }
+          ]
+        },
+        "name": "Camille Nouveau",
+        "party": "Non renseigné",
+        "shortName": "Nouveau"
+      }
+    ]
+  }
+}

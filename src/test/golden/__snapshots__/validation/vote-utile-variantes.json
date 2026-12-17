@@ -1,0 +1,79 @@
+[
+  {
+    "leaderChangeRate": {
+      "gauche": 0.015
+    },
+    "leadersActual": {
+      "centre": "bayrou",
+      "droite": "sarkozy",
+      "extreme_droite": "lepen",
+      "gauche": "hollande"
+    },
+    "leadersAtDate": {
+      "centre": "bayrou",
+      "droite": "sarkozy",
+      "extreme_droite": "lepen",
+      "gauche": "hollande"
+    },
+    "rmse": {
+      "A": 1.398280229,
+      "B": 1.391389204,
+      "C": 1.398280229,
+      "raw": 1.39840443
+    },
+    "targetDate": "2012-03-20",
+    "year": 2012
+  },
+  {
+    "leaderChangeRate": {
+      "extreme_droite": 0.0025,
+      "gauche": 0.38
+    },
+    "leadersActual": {
+      "centre": "macron",
+      "droite": "fillon",
+      "extreme_droite": "lepen",
+      "gauche": "melenchon"
+    },
+    "leadersAtDate": {
+      "centre": "macron",
+      "droite": "fillon",
+      "extreme_droite": "lepen",
+      "gauche": "hamon"
+    },
+    "rmse": {
+      "A": 4.954348143,
+      "B": 3.900987338,
+      "C": 4.954348143,
+      "raw": 4.078622635
+    },
+    "targetDate": "2017-01-31",
+    "year": 2017
+  },
+  {
+    "leaderChangeRate": {
+      "extreme_droite": 0.33,
+      "gauche": 0.56
+    },
+    "leadersActual": {
+      "centre": "macron",
+      "droite": "pecresse",
+      "extreme_droite": "lepen",
+      "gauche": "melenchon"
+    },
+    "leadersAtDate": {
+      "centre": "macron",
+      "droite": "pecresse",
+      "extreme_droite": "lepen",
+      "gauche": "melenchon"
+    },
+    "rmse": {
+      "A": 3.232678783,
+      "B": 4.799986338,
+      "C": 3.232678783,
+      "raw": 4.854609926
+    },
+    "targetDate": "2021-12-02",
+    "year": 2022
+  }
+]

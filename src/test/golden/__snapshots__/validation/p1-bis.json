@@ -1,0 +1,1045 @@
+{
+  "admissibility": [
+    {
+      "feasible": true,
+      "institute": "Ipsos Sopra Steria",
+      "residualRnVotes": 986799.94,
+      "surveyId": "ipsos_2017",
+      "violations": [],
+      "year": "2017"
+    },
+    {
+      "feasible": false,
+      "institute": "Ifop-Fiducial",
+      "residualRnVotes": -40812.24,
+      "surveyId": "ifop_2017",
+      "violations": [
+        "colonne « RN » négative (-40812 < −13490)"
+      ],
+      "year": "2017"
+    },
+    {
+      "feasible": true,
+      "institute": "Ipsos Sopra Steria",
+      "residualRnVotes": 2263837.2,
+      "surveyId": "ipsos_2022",
+      "violations": [],
+      "year": "2022"
+    },
+    {
+      "feasible": true,
+      "institute": "Ifop-Fiducial",
+      "residualRnVotes": 2187783.33,
+      "surveyId": "ifop_2022",
+      "violations": [],
+      "year": "2022"
+    }
+  ],
+  "admissibleBlocRows": {
+    "2017": {
+      "centre": {
+        "abstention": 14,
+        "finalist": 79,
+        "rn": 7
+      },
+      "droite": {
+        "abstention": 32,
+        "finalist": 48,
+        "rn": 20
+      },
+      "extreme_droite": {
+        "abstention": 43,
+        "finalist": 27,
+        "rn": 30
+      },
+      "gauche": {
+        "abstention": 37.56964901,
+        "finalist": 56.65547635,
+        "rn": 5.774874645
+      }
+    },
+    "2022": {
+      "centre": {
+        "abstention": 14,
+        "finalist": 79,
+        "rn": 7
+      },
+      "droite": {
+        "abstention": 29.5,
+        "finalist": 52.5,
+        "rn": 18
+      },
+      "extreme_droite": {
+        "abstention": 15,
+        "finalist": 9.5,
+        "rn": 75.5
+      },
+      "gauche": {
+        "abstention": 40.56006082,
+        "finalist": 45.92133082,
+        "rn": 13.51860836
+      }
+    }
+  },
+  "admissibleEdRow": {
+    "pooled": {
+      "abstention": 29,
+      "finalist": 18.25,
+      "rn": 52.75
+    },
+    "row2017": {
+      "abstention": 43,
+      "finalist": 27,
+      "rn": 30
+    },
+    "row2022": {
+      "abstention": 15,
+      "finalist": 9.5,
+      "rn": 75.5
+    }
+  },
+  "admissibleSurveyIds": [
+    "ipsos_2017",
+    "ipsos_2022",
+    "ifop_2022"
+  ],
+  "baseline": {
+    "cross": {
+      "absSignedBiasPts": 4.686764832,
+      "err2017": -8.201933318,
+      "err2022": -1.171596346,
+      "maePts": 4.686764832,
+      "oppositeSigns": false,
+      "rmsePts": 5.858512958,
+      "signedBiasPts": -4.686764832,
+      "worstAbsErrorPts": 8.201933318
+    },
+    "inSampleErr2017": -6.871155224,
+    "inSampleErr2022": -3.596252022,
+    "leg2024MaePts": 0.9685445772,
+    "leg2024MaxAbsGapPts": 1.258848089
+  },
+  "diagnostic2012": {
+    "actualExpressed2Pct": 75.67646567,
+    "actualHollandePct": 51.63502403,
+    "actualNetDropout": 2.847727471,
+    "errorPts": -0.2395513415,
+    "predictedExpressed2Pct": 72.38626922,
+    "predictedHollandePct": 51.39547269,
+    "predictedNetDropout": 7.147812978
+  },
+  "diagnosticVariants": {
+    "r1_1": {
+      "crossDiagnosticMeasuredFid": {
+        "eval2017": {
+          "actual": {
+            "antiRnPct": 66.09964443,
+            "antiRnVolumePct": 43.60668055,
+            "expressed2VolumePct": 65.97112727,
+            "rnVolumePct": 22.36444672
+          },
+          "actualAntiRnPct": 66.09964443,
+          "endogenousQPct": 60.46600178,
+          "errExpr2": 0.1968697065,
+          "errVolA": -3.597538327,
+          "errVolB": 3.794408033,
+          "errorPts": -5.633642656,
+          "expressed2": 66.16799698,
+          "predictedAntiRnPct": 60.46600178,
+          "totals": {
+            "a": 40.00914223,
+            "b": 26.15885475,
+            "nonExpressed": 33.83200302
+          },
+          "year": "2017"
+        },
+        "eval2022": {
+          "actual": {
+            "antiRnPct": 58.54711521,
+            "antiRnVolumePct": 38.4979252,
+            "expressed2VolumePct": 65.75546047,
+            "rnVolumePct": 27.25753527
+          },
+          "actualAntiRnPct": 58.54711521,
+          "endogenousQPct": 63.95603619,
+          "errExpr2": -0.2150810721,
+          "errVolA": 3.419103574,
+          "errVolB": -3.634184646,
+          "errorPts": 5.408920988,
+          "expressed2": 65.5403794,
+          "predictedAntiRnPct": 63.95603619,
+          "totals": {
+            "a": 41.91702877,
+            "b": 23.62335063,
+            "nonExpressed": 34.4596206
+          },
+          "year": "2022"
+        },
+        "metrics": {
+          "absSignedBiasPts": 0.1123608342,
+          "err2017": -5.633642656,
+          "err2022": 5.408920988,
+          "maePts": 5.521281822,
+          "oppositeSigns": true,
+          "rmsePts": 5.522425003,
+          "signedBiasPts": -0.1123608342,
+          "worstAbsErrorPts": 5.633642656
+        }
+      },
+      "crossNeutral": {
+        "eval2017": {
+          "actual": {
+            "antiRnPct": 66.09964443,
+            "antiRnVolumePct": 43.60668055,
+            "expressed2VolumePct": 65.97112727,
+            "rnVolumePct": 22.36444672
+          },
+          "actualAntiRnPct": 66.09964443,
+          "endogenousQPct": 59.5099726,
+          "errExpr2": 0.145492545,
+          "errVolA": -4.260698219,
+          "errVolB": 4.406190764,
+          "errorPts": -6.589671834,
+          "expressed2": 66.11661982,
+          "predictedAntiRnPct": 59.5099726,
+          "totals": {
+            "a": 39.34598233,
+            "b": 26.77063748,
+            "nonExpressed": 33.88338018
+          },
+          "year": "2017"
+        },
+        "eval2022": {
+          "actual": {
+            "antiRnPct": 58.54711521,
+            "antiRnVolumePct": 38.4979252,
+            "expressed2VolumePct": 65.75546047,
+            "rnVolumePct": 27.25753527
+          },
+          "actualAntiRnPct": 58.54711521,
+          "endogenousQPct": 63.0368141,
+          "errExpr2": -0.2658288216,
+          "errVolA": 2.784652161,
+          "errVolB": -3.050480983,
+          "errorPts": 4.489698893,
+          "expressed2": 65.48963165,
+          "predictedAntiRnPct": 63.0368141,
+          "totals": {
+            "a": 41.28257736,
+            "b": 24.20705429,
+            "nonExpressed": 34.51036835
+          },
+          "year": "2022"
+        },
+        "metrics": {
+          "absSignedBiasPts": 1.04998647,
+          "err2017": -6.589671834,
+          "err2022": 4.489698893,
+          "maePts": 5.539685364,
+          "oppositeSigns": true,
+          "rmsePts": 5.638314067,
+          "signedBiasPts": -1.04998647,
+          "worstAbsErrorPts": 6.589671834
+        }
+      },
+      "inSampleNeutral": {
+        "2017": {
+          "actual": {
+            "antiRnPct": 66.09964443,
+            "antiRnVolumePct": 43.60668055,
+            "expressed2VolumePct": 65.97112727,
+            "rnVolumePct": 22.36444672
+          },
+          "actualAntiRnPct": 66.09964443,
+          "endogenousQPct": 63.38018988,
+          "errExpr2": 0.9487799469,
+          "errVolA": -1.192716292,
+          "errVolB": 2.141496239,
+          "errorPts": -2.719454552,
+          "expressed2": 66.91990722,
+          "predictedAntiRnPct": 63.38018988,
+          "totals": {
+            "a": 42.41396426,
+            "b": 24.50594296,
+            "nonExpressed": 33.08009278
+          },
+          "year": "2017"
+        },
+        "2022": {
+          "actual": {
+            "antiRnPct": 58.54711521,
+            "antiRnVolumePct": 38.4979252,
+            "expressed2VolumePct": 65.75546047,
+            "rnVolumePct": 27.25753527
+          },
+          "actualAntiRnPct": 58.54711521,
+          "endogenousQPct": 57.00050822,
+          "errExpr2": -0.6973161745,
+          "errVolA": -1.414452311,
+          "errVolB": 0.7171361365,
+          "errorPts": -1.54660699,
+          "expressed2": 65.0581443,
+          "predictedAntiRnPct": 57.00050822,
+          "totals": {
+            "a": 37.08347289,
+            "b": 27.97467141,
+            "nonExpressed": 34.9418557
+          },
+          "year": "2022"
+        }
+      },
+      "inSampleNeutralPooledEd": {
+        "2017": {
+          "actual": {
+            "antiRnPct": 66.09964443,
+            "antiRnVolumePct": 43.60668055,
+            "expressed2VolumePct": 65.97112727,
+            "rnVolumePct": 22.36444672
+          },
+          "actualAntiRnPct": 66.09964443,
+          "endogenousQPct": 62.34793763,
+          "errExpr2": 1.385547565,
+          "errVolA": -1.611182934,
+          "errVolB": 2.9967305,
+          "errorPts": -3.751706797,
+          "expressed2": 67.35667484,
+          "predictedAntiRnPct": 62.34793763,
+          "totals": {
+            "a": 41.99549762,
+            "b": 25.36117722,
+            "nonExpressed": 32.64332516
+          },
+          "year": "2017"
+        },
+        "2022": {
+          "actual": {
+            "antiRnPct": 58.54711521,
+            "antiRnVolumePct": 38.4979252,
+            "expressed2VolumePct": 65.75546047,
+            "rnVolumePct": 27.25753527
+          },
+          "actualAntiRnPct": 58.54711521,
+          "endogenousQPct": 58.62628661,
+          "errExpr2": -1.372353185,
+          "errVolA": -0.7525001899,
+          "errVolB": -0.6198529954,
+          "errorPts": 0.07917140487,
+          "expressed2": 64.38310729,
+          "predictedAntiRnPct": 58.62628661,
+          "totals": {
+            "a": 37.74542501,
+            "b": 26.63768228,
+            "nonExpressed": 35.61689271
+          },
+          "year": "2022"
+        }
+      },
+      "inSampleStrictMeasuredFid": {
+        "2017": {
+          "check": {
+            "errAntiRnPct": -1.779140655,
+            "errAntiRnVolumePct": -0.5304130553,
+            "errRnVolumePct": 1.530570164,
+            "passed": false,
+            "tolerancePts": 1,
+            "violations": [
+              "part opposant au RN (−1.78 pt)",
+              "volume RN (+1.53 pt d’inscrits)"
+            ]
+          },
+          "eval": {
+            "actual": {
+              "antiRnPct": 66.09964443,
+              "antiRnVolumePct": 43.60668055,
+              "expressed2VolumePct": 65.97112727,
+              "rnVolumePct": 22.36444672
+            },
+            "actualAntiRnPct": 66.09964443,
+            "endogenousQPct": 64.32050378,
+            "errExpr2": 1.000157108,
+            "errVolA": -0.5304130553,
+            "errVolB": 1.530570164,
+            "errorPts": -1.779140655,
+            "expressed2": 66.97128438,
+            "predictedAntiRnPct": 64.32050378,
+            "totals": {
+              "a": 43.0762675,
+              "b": 23.89501688,
+              "nonExpressed": 33.02871562
+            },
+            "year": "2017"
+          }
+        },
+        "2022": {
+          "check": {
+            "errAntiRnPct": -0.6154348061,
+            "errAntiRnVolumePct": -0.7792499442,
+            "errRnVolumePct": 0.1326815192,
+            "passed": true,
+            "tolerancePts": 1,
+            "violations": []
+          },
+          "eval": {
+            "actual": {
+              "antiRnPct": 58.54711521,
+              "antiRnVolumePct": 38.4979252,
+              "expressed2VolumePct": 65.75546047,
+              "rnVolumePct": 27.25753527
+            },
+            "actualAntiRnPct": 58.54711521,
+            "endogenousQPct": 57.9316804,
+            "errExpr2": -0.646568425,
+            "errVolA": -0.7792499442,
+            "errVolB": 0.1326815192,
+            "errorPts": -0.6154348061,
+            "expressed2": 65.10889205,
+            "predictedAntiRnPct": 57.9316804,
+            "totals": {
+              "a": 37.71867525,
+              "b": 27.39021679,
+              "nonExpressed": 34.89110795
+            },
+            "year": "2022"
+          }
+        }
+      },
+      "label": "Diag. R1.1 (avec ifop_2017)"
+    },
+    "r1_7_r1_1": {
+      "crossDiagnosticMeasuredFid": {
+        "eval2017": {
+          "actual": {
+            "antiRnPct": 66.09964443,
+            "antiRnVolumePct": 43.60668055,
+            "expressed2VolumePct": 65.97112727,
+            "rnVolumePct": 22.36444672
+          },
+          "actualAntiRnPct": 66.09964443,
+          "endogenousQPct": 60.90850193,
+          "errExpr2": -0.9408442758,
+          "errVolA": -3.997709379,
+          "errVolB": 3.056865104,
+          "errorPts": -5.1911425,
+          "expressed2": 65.03028299,
+          "predictedAntiRnPct": 60.90850193,
+          "totals": {
+            "a": 39.60897117,
+            "b": 25.42131182,
+            "nonExpressed": 34.96971701
+          },
+          "year": "2017"
+        },
+        "eval2022": {
+          "actual": {
+            "antiRnPct": 58.54711521,
+            "antiRnVolumePct": 38.4979252,
+            "expressed2VolumePct": 65.75546047,
+            "rnVolumePct": 27.25753527
+          },
+          "actualAntiRnPct": 58.54711521,
+          "endogenousQPct": 64.2787447,
+          "errExpr2": -1.988715994,
+          "errVolA": 2.490537691,
+          "errVolB": -4.479253684,
+          "errorPts": 5.731629495,
+          "expressed2": 63.76674448,
+          "predictedAntiRnPct": 64.2787447,
+          "totals": {
+            "a": 40.98846289,
+            "b": 22.77828159,
+            "nonExpressed": 36.23325552
+          },
+          "year": "2022"
+        },
+        "metrics": {
+          "absSignedBiasPts": 0.2702434977,
+          "err2017": -5.1911425,
+          "err2022": 5.731629495,
+          "maePts": 5.461385998,
+          "oppositeSigns": true,
+          "rmsePts": 5.468068083,
+          "signedBiasPts": 0.2702434977,
+          "worstAbsErrorPts": 5.731629495
+        }
+      },
+      "crossNeutral": {
+        "eval2017": {
+          "actual": {
+            "antiRnPct": 66.09964443,
+            "antiRnVolumePct": 43.60668055,
+            "expressed2VolumePct": 65.97112727,
+            "rnVolumePct": 22.36444672
+          },
+          "actualAntiRnPct": 66.09964443,
+          "endogenousQPct": 59.6381855,
+          "errExpr2": 0.5423411741,
+          "errVolA": -3.939254858,
+          "errVolB": 4.481596032,
+          "errorPts": -6.461458929,
+          "expressed2": 66.51346844,
+          "predictedAntiRnPct": 59.6381855,
+          "totals": {
+            "a": 39.6674257,
+            "b": 26.84604275,
+            "nonExpressed": 33.48653156
+          },
+          "year": "2017"
+        },
+        "eval2022": {
+          "actual": {
+            "antiRnPct": 58.54711521,
+            "antiRnVolumePct": 38.4979252,
+            "expressed2VolumePct": 65.75546047,
+            "rnVolumePct": 27.25753527
+          },
+          "actualAntiRnPct": 58.54711521,
+          "endogenousQPct": 62.85245244,
+          "errExpr2": -0.7868989958,
+          "errVolA": 2.336409005,
+          "errVolB": -3.123308,
+          "errorPts": 4.305337232,
+          "expressed2": 64.96856148,
+          "predictedAntiRnPct": 62.85245244,
+          "totals": {
+            "a": 40.8343342,
+            "b": 24.13422727,
+            "nonExpressed": 35.03143852
+          },
+          "year": "2022"
+        },
+        "metrics": {
+          "absSignedBiasPts": 1.078060849,
+          "err2017": -6.461458929,
+          "err2022": 4.305337232,
+          "maePts": 5.383398081,
+          "oppositeSigns": true,
+          "rmsePts": 5.490281422,
+          "signedBiasPts": -1.078060849,
+          "worstAbsErrorPts": 6.461458929
+        }
+      },
+      "inSampleNeutral": {
+        "2017": {
+          "actual": {
+            "antiRnPct": 66.09964443,
+            "antiRnVolumePct": 43.60668055,
+            "expressed2VolumePct": 65.97112727,
+            "rnVolumePct": 22.36444672
+          },
+          "actualAntiRnPct": 66.09964443,
+          "endogenousQPct": 63.22761782,
+          "errExpr2": 0.5917330501,
+          "errVolA": -1.520569622,
+          "errVolB": 2.112302672,
+          "errorPts": -2.872026615,
+          "expressed2": 66.56286032,
+          "predictedAntiRnPct": 63.22761782,
+          "totals": {
+            "a": 42.08611093,
+            "b": 24.47674939,
+            "nonExpressed": 33.43713968
+          },
+          "year": "2017"
+        },
+        "2022": {
+          "actual": {
+            "antiRnPct": 58.54711521,
+            "antiRnVolumePct": 38.4979252,
+            "expressed2VolumePct": 65.75546047,
+            "rnVolumePct": 27.25753527
+          },
+          "actualAntiRnPct": 58.54711521,
+          "endogenousQPct": 57.0575476,
+          "errExpr2": -0.6987492072,
+          "errVolA": -1.378161203,
+          "errVolB": 0.6794119955,
+          "errorPts": -1.48956761,
+          "expressed2": 65.05671126,
+          "predictedAntiRnPct": 57.0575476,
+          "totals": {
+            "a": 37.11976399,
+            "b": 27.93694727,
+            "nonExpressed": 34.94328874
+          },
+          "year": "2022"
+        }
+      },
+      "inSampleNeutralPooledEd": {
+        "2017": {
+          "actual": {
+            "antiRnPct": 66.09964443,
+            "antiRnVolumePct": 43.60668055,
+            "expressed2VolumePct": 65.97112727,
+            "rnVolumePct": 22.36444672
+          },
+          "actualAntiRnPct": 66.09964443,
+          "endogenousQPct": 62.20389557,
+          "errExpr2": 1.0178478,
+          "errVolA": -1.936928459,
+          "errVolB": 2.954776258,
+          "errorPts": -3.895748864,
+          "expressed2": 66.98897507,
+          "predictedAntiRnPct": 62.20389557,
+          "totals": {
+            "a": 41.66975209,
+            "b": 25.31922298,
+            "nonExpressed": 33.01102493
+          },
+          "year": "2017"
+        },
+        "2022": {
+          "actual": {
+            "antiRnPct": 58.54711521,
+            "antiRnVolumePct": 38.4979252,
+            "expressed2VolumePct": 65.75546047,
+            "rnVolumePct": 27.25753527
+          },
+          "actualAntiRnPct": 58.54711521,
+          "endogenousQPct": 58.66303398,
+          "errExpr2": -1.357321901,
+          "errVolA": -0.7200232869,
+          "errVolB": -0.6372986138,
+          "errorPts": 0.1159187698,
+          "expressed2": 64.39813857,
+          "predictedAntiRnPct": 58.66303398,
+          "totals": {
+            "a": 37.77790191,
+            "b": 26.62023666,
+            "nonExpressed": 35.60186143
+          },
+          "year": "2022"
+        }
+      },
+      "inSampleStrictMeasuredFid": {
+        "2017": {
+          "check": {
+            "errAntiRnPct": -1.513479828,
+            "errAntiRnVolumePct": -1.574214618,
+            "errRnVolumePct": 0.682762218,
+            "passed": false,
+            "tolerancePts": 1,
+            "violations": [
+              "part opposant au RN (−1.51 pt)",
+              "volume opposant au RN (−1.57 pt d’inscrits)"
+            ]
+          },
+          "eval": {
+            "actual": {
+              "antiRnPct": 66.09964443,
+              "antiRnVolumePct": 43.60668055,
+              "expressed2VolumePct": 65.97112727,
+              "rnVolumePct": 22.36444672
+            },
+            "actualAntiRnPct": 66.09964443,
+            "endogenousQPct": 64.5861646,
+            "errExpr2": -0.8914523998,
+            "errVolA": -1.574214618,
+            "errVolB": 0.682762218,
+            "errorPts": -1.513479828,
+            "expressed2": 65.07967487,
+            "predictedAntiRnPct": 64.5861646,
+            "totals": {
+              "a": 42.03246594,
+              "b": 23.04720894,
+              "nonExpressed": 34.92032513
+            },
+            "year": "2017"
+          }
+        },
+        "2022": {
+          "check": {
+            "errAntiRnPct": -0.1864305164,
+            "errAntiRnVolumePct": -1.231771695,
+            "errRnVolumePct": -0.6687945104,
+            "passed": false,
+            "tolerancePts": 1,
+            "violations": [
+              "volume opposant au RN (−1.23 pt d’inscrits)"
+            ]
+          },
+          "eval": {
+            "actual": {
+              "antiRnPct": 58.54711521,
+              "antiRnVolumePct": 38.4979252,
+              "expressed2VolumePct": 65.75546047,
+              "rnVolumePct": 27.25753527
+            },
+            "actualAntiRnPct": 58.54711521,
+            "endogenousQPct": 58.36068469,
+            "errExpr2": -1.900566205,
+            "errVolA": -1.231771695,
+            "errVolB": -0.6687945104,
+            "errorPts": -0.1864305164,
+            "expressed2": 63.85489427,
+            "predictedAntiRnPct": 58.36068469,
+            "totals": {
+              "a": 37.2661535,
+              "b": 26.58874076,
+              "nonExpressed": 36.14510573
+            },
+            "year": "2022"
+          }
+        }
+      },
+      "label": "Diag. R1.7 sur R1.1"
+    }
+  },
+  "excludedSurveyIds": [
+    "ifop_2017"
+  ],
+  "inseeMobilization": {
+    "mean": 0.2246244665,
+    "roundedDefault": 0.225,
+    "year2017": 0.2177977009,
+    "year2022": 0.2314512321
+  },
+  "leg2024": {
+    "maePts": 0.7755735284,
+    "maxAbsDegradationPts": 0.259465683,
+    "maxAbsGapPts": 1.518313772,
+    "rows": [
+      {
+        "absDegradationPts": 0.259465683,
+        "actualNetDropout": 8.443082239,
+        "actualPct": 51.08556959,
+        "baselineGapPts": -1.258848089,
+        "baselinePct": 49.8267215,
+        "candidateGapPts": -1.518313772,
+        "candidateNetDropout": 0.6513694439,
+        "candidatePct": 49.56725581,
+        "profileId": "lfi_rn"
+      },
+      {
+        "absDegradationPts": -0.05812694507,
+        "actualNetDropout": 5.219735774,
+        "actualPct": 53.70636415,
+        "baselineGapPts": -1.110568083,
+        "baselinePct": 52.59579606,
+        "candidateGapPts": -1.052441138,
+        "candidateNetDropout": -1.053249072,
+        "candidatePct": 52.65392301,
+        "profileId": "ecolo_ps_pcf_rn"
+      },
+      {
+        "absDegradationPts": -0.5073274486,
+        "actualNetDropout": 2.367239477,
+        "actualPct": 57.33965759,
+        "baselineGapPts": -0.9461690606,
+        "baselinePct": 56.39348853,
+        "candidateGapPts": -0.438841612,
+        "candidateNetDropout": -2.209607729,
+        "candidatePct": 56.90081598,
+        "profileId": "ensemble_rn"
+      },
+      {
+        "absDegradationPts": -0.4658954847,
+        "actualNetDropout": 1.447081612,
+        "actualPct": 56.47499953,
+        "baselineGapPts": -0.558593076,
+        "baselinePct": 55.91640645,
+        "candidateGapPts": -0.09269759133,
+        "candidateNetDropout": -3.129937887,
+        "candidatePct": 56.38230193,
+        "profileId": "lr_rn"
+      }
+    ]
+  },
+  "overallPassed": false,
+  "primary": {
+    "crossDiagnosticMeasuredFid": {
+      "eval2017": {
+        "actual": {
+          "antiRnPct": 66.09964443,
+          "antiRnVolumePct": 43.60668055,
+          "expressed2VolumePct": 65.97112727,
+          "rnVolumePct": 22.36444672
+        },
+        "actualAntiRnPct": 66.09964443,
+        "endogenousQPct": 60.46600178,
+        "errExpr2": 0.1968697065,
+        "errVolA": -3.597538327,
+        "errVolB": 3.794408033,
+        "errorPts": -5.633642656,
+        "expressed2": 66.16799698,
+        "predictedAntiRnPct": 60.46600178,
+        "totals": {
+          "a": 40.00914223,
+          "b": 26.15885475,
+          "nonExpressed": 33.83200302
+        },
+        "year": "2017"
+      },
+      "eval2022": {
+        "actual": {
+          "antiRnPct": 58.54711521,
+          "antiRnVolumePct": 38.4979252,
+          "expressed2VolumePct": 65.75546047,
+          "rnVolumePct": 27.25753527
+        },
+        "actualAntiRnPct": 58.54711521,
+        "endogenousQPct": 65.09278883,
+        "errExpr2": -1.944554063,
+        "errVolA": 3.038373365,
+        "errVolB": -4.982927428,
+        "errorPts": 6.545673628,
+        "expressed2": 63.81090641,
+        "predictedAntiRnPct": 65.09278883,
+        "totals": {
+          "a": 41.53629856,
+          "b": 22.27460785,
+          "nonExpressed": 36.18909359
+        },
+        "year": "2022"
+      },
+      "metrics": {
+        "absSignedBiasPts": 0.4560154858,
+        "err2017": -5.633642656,
+        "err2022": 6.545673628,
+        "maePts": 6.089658142,
+        "oppositeSigns": true,
+        "rmsePts": 6.106708312,
+        "signedBiasPts": 0.4560154858,
+        "worstAbsErrorPts": 6.545673628
+      }
+    },
+    "crossNeutral": {
+      "eval2017": {
+        "actual": {
+          "antiRnPct": 66.09964443,
+          "antiRnVolumePct": 43.60668055,
+          "expressed2VolumePct": 65.97112727,
+          "rnVolumePct": 22.36444672
+        },
+        "actualAntiRnPct": 66.09964443,
+        "endogenousQPct": 59.5099726,
+        "errExpr2": 0.145492545,
+        "errVolA": -4.260698219,
+        "errVolB": 4.406190764,
+        "errorPts": -6.589671834,
+        "expressed2": 66.11661982,
+        "predictedAntiRnPct": 59.5099726,
+        "totals": {
+          "a": 39.34598233,
+          "b": 26.77063748,
+          "nonExpressed": 33.88338018
+        },
+        "year": "2017"
+      },
+      "eval2022": {
+        "actual": {
+          "antiRnPct": 58.54711521,
+          "antiRnVolumePct": 38.4979252,
+          "expressed2VolumePct": 65.75546047,
+          "rnVolumePct": 27.25753527
+        },
+        "actualAntiRnPct": 58.54711521,
+        "endogenousQPct": 64.14691074,
+        "errExpr2": -1.995301813,
+        "errVolA": 2.402246866,
+        "errVolB": -4.397548678,
+        "errorPts": 5.599795534,
+        "expressed2": 63.76015866,
+        "predictedAntiRnPct": 64.14691074,
+        "totals": {
+          "a": 40.90017206,
+          "b": 22.8599866,
+          "nonExpressed": 36.23984134
+        },
+        "year": "2022"
+      },
+      "metrics": {
+        "absSignedBiasPts": 0.4949381502,
+        "err2017": -6.589671834,
+        "err2022": 5.599795534,
+        "maePts": 6.094733684,
+        "oppositeSigns": true,
+        "rmsePts": 6.114797008,
+        "signedBiasPts": -0.4949381502,
+        "worstAbsErrorPts": 6.589671834
+      }
+    },
+    "inSampleNeutral": {
+      "2017": {
+        "actual": {
+          "antiRnPct": 66.09964443,
+          "antiRnVolumePct": 43.60668055,
+          "expressed2VolumePct": 65.97112727,
+          "rnVolumePct": 22.36444672
+        },
+        "actualAntiRnPct": 66.09964443,
+        "endogenousQPct": 64.28292196,
+        "errExpr2": -0.8223769641,
+        "errVolA": -1.727160233,
+        "errVolB": 0.9047832693,
+        "errorPts": -1.816722468,
+        "expressed2": 65.14875031,
+        "predictedAntiRnPct": 64.28292196,
+        "totals": {
+          "a": 41.87952032,
+          "b": 23.26922999,
+          "nonExpressed": 34.85124969
+        },
+        "year": "2017"
+      },
+      "2022": {
+        "actual": {
+          "antiRnPct": 58.54711521,
+          "antiRnVolumePct": 38.4979252,
+          "expressed2VolumePct": 65.75546047,
+          "rnVolumePct": 27.25753527
+        },
+        "actualAntiRnPct": 58.54711521,
+        "endogenousQPct": 57.00050822,
+        "errExpr2": -0.6973161745,
+        "errVolA": -1.414452311,
+        "errVolB": 0.7171361365,
+        "errorPts": -1.54660699,
+        "expressed2": 65.0581443,
+        "predictedAntiRnPct": 57.00050822,
+        "totals": {
+          "a": 37.08347289,
+          "b": 27.97467141,
+          "nonExpressed": 34.9418557
+        },
+        "year": "2022"
+      }
+    },
+    "inSampleNeutralPooledEd": {
+      "2017": {
+        "actual": {
+          "antiRnPct": 66.09964443,
+          "antiRnVolumePct": 43.60668055,
+          "expressed2VolumePct": 65.97112727,
+          "rnVolumePct": 22.36444672
+        },
+        "actualAntiRnPct": 66.09964443,
+        "endogenousQPct": 63.02851128,
+        "errExpr2": -0.2258163145,
+        "errVolA": -2.168389824,
+        "errVolB": 1.94257351,
+        "errorPts": -3.071133156,
+        "expressed2": 65.74531096,
+        "predictedAntiRnPct": 63.02851128,
+        "totals": {
+          "a": 41.43829073,
+          "b": 24.30702023,
+          "nonExpressed": 34.25468904
+        },
+        "year": "2017"
+      },
+      "2022": {
+        "actual": {
+          "antiRnPct": 58.54711521,
+          "antiRnVolumePct": 38.4979252,
+          "expressed2VolumePct": 65.75546047,
+          "rnVolumePct": 27.25753527
+        },
+        "actualAntiRnPct": 58.54711521,
+        "endogenousQPct": 58.90501584,
+        "errExpr2": -1.619317945,
+        "errVolA": -0.7185202851,
+        "errVolB": -0.9007976603,
+        "errorPts": 0.3579006297,
+        "expressed2": 64.13614253,
+        "predictedAntiRnPct": 58.90501584,
+        "totals": {
+          "a": 37.77940491,
+          "b": 26.35673761,
+          "nonExpressed": 35.86385747
+        },
+        "year": "2022"
+      }
+    },
+    "inSampleStrictMeasuredFid": {
+      "2017": {
+        "check": {
+          "errAntiRnPct": -0.8493108303,
+          "errAntiRnVolumePct": -1.063379872,
+          "errRnVolumePct": 0.2923800694,
+          "passed": false,
+          "tolerancePts": 1,
+          "violations": [
+            "volume opposant au RN (−1.06 pt d’inscrits)"
+          ]
+        },
+        "eval": {
+          "actual": {
+            "antiRnPct": 66.09964443,
+            "antiRnVolumePct": 43.60668055,
+            "expressed2VolumePct": 65.97112727,
+            "rnVolumePct": 22.36444672
+          },
+          "actualAntiRnPct": 66.09964443,
+          "endogenousQPct": 65.2503336,
+          "errExpr2": -0.7709998026,
+          "errVolA": -1.063379872,
+          "errVolB": 0.2923800694,
+          "errorPts": -0.8493108303,
+          "expressed2": 65.20012747,
+          "predictedAntiRnPct": 65.2503336,
+          "totals": {
+            "a": 42.54330068,
+            "b": 22.65682679,
+            "nonExpressed": 34.79987253
+          },
+          "year": "2017"
+        }
+      },
+      "2022": {
+        "check": {
+          "errAntiRnPct": -0.6154348061,
+          "errAntiRnVolumePct": -0.7792499442,
+          "errRnVolumePct": 0.1326815192,
+          "passed": true,
+          "tolerancePts": 1,
+          "violations": []
+        },
+        "eval": {
+          "actual": {
+            "antiRnPct": 58.54711521,
+            "antiRnVolumePct": 38.4979252,
+            "expressed2VolumePct": 65.75546047,
+            "rnVolumePct": 27.25753527
+          },
+          "actualAntiRnPct": 58.54711521,
+          "endogenousQPct": 57.9316804,
+          "errExpr2": -0.646568425,
+          "errVolA": -0.7792499442,
+          "errVolB": 0.1326815192,
+          "errorPts": -0.6154348061,
+          "expressed2": 65.10889205,
+          "predictedAntiRnPct": 57.9316804,
+          "totals": {
+            "a": 37.71867525,
+            "b": 27.39021679,
+            "nonExpressed": 34.89110795
+          },
+          "year": "2022"
+        }
+      }
+    },
+    "label": "Admissible S5 (2017: Ipsos, 2022: Ipsos+Ifop)"
+  },
+  "r12Bis": {
+    "neutral2017Ok": false,
+    "neutral2022Ok": true,
+    "neutralImprovedBothYears": true,
+    "neutralPassed": false,
+    "passed": false,
+    "strictAccountingPassed": false,
+    "strictMeasured2017Ok": false,
+    "strictMeasured2022Ok": true
+  },
+  "r14Bis": {
+    "crossRmseNotDegraded": false,
+    "leg2024Ok": true,
+    "passed": false,
+    "signedBiasUnder15AndOpposite": true,
+    "worstCrossReduced": true
+  },
+  "symmetricFidelity": {
+    "abstention": 3.5,
+    "cross": 1.75,
+    "loyal": 94.75
+  }
+}

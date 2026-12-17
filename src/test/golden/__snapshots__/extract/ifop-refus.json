@@ -1,0 +1,58 @@
+{
+  "badTotal": {
+    "ok": false,
+    "reason": "total : 70 + 31 ≠ 100"
+  },
+  "noQuestion": {
+    "ok": false,
+    "reason": "question sur la sûreté du choix absente du rapport"
+  },
+  "noTotal": {
+    "ok": false,
+    "reason": "ligne « Ensemble des électeurs » absente"
+  },
+  "otherDates": {
+    "ok": false,
+    "reason": "dates de terrain du rapport (2026-12-14/2026-12-16) différentes de celles du sondage (2026-12-07/2026-12-09)"
+  },
+  "otherMonths": {
+    "entry": {
+      "byCandidate": {
+        "attal": 46,
+        "dupont-aignan": 27,
+        "glucksmann": 34,
+        "lepen": 13,
+        "lisnard": 49,
+        "melenchon": 21,
+        "philippe": 49,
+        "polony": 60,
+        "retailleau": 49,
+        "riner": 45,
+        "roussel": 59,
+        "villepin": 76,
+        "zemmour": 21
+      },
+      "fieldworkEnd": "2026-12-02",
+      "institute": "Ifop-Fiducial",
+      "note": "Base : électeurs ayant exprimé l’intention de voter pour un candidat (hypothèse offre élargie). Extrait automatiquement du rapport.",
+      "overall": 30,
+      "source": {
+        "label": "Rapport Ifop-Fiducial (p. 8)",
+        "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123025-resultats-ensemble.pdf"
+      }
+    },
+    "ok": true
+  },
+  "rowNot100": {
+    "ok": false,
+    "reason": "ligne « Jean-Luc Mélenchon » : 79 + 22 ≠ 100"
+  },
+  "swappedColumns": {
+    "ok": false,
+    "reason": "colonnes « sûr » et « changer d’avis » dans un ordre inattendu"
+  },
+  "unknownName": {
+    "ok": false,
+    "reason": "candidat inconnu : « Inconnu Nouveau »"
+  }
+}

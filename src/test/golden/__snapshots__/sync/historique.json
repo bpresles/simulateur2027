@@ -1,0 +1,133 @@
+{
+  "changed": true,
+  "count": 66,
+  "first": [
+    {
+      "fieldwork": {
+        "end": "2026-12-03",
+        "start": "2026-12-02"
+      },
+      "id": "harris-interactive-toluna-20261203",
+      "institute": "Harris Interactive (Toluna)",
+      "sampleSize": 2103,
+      "scores": {
+        "arthaud": 1,
+        "attal": 5,
+        "dupont-aignan": 1,
+        "glucksmann": 9,
+        "lepen": 32,
+        "lisnard": 16,
+        "melenchon": 17,
+        "philippe": 6,
+        "retailleau": 4,
+        "riner": 1,
+        "roussel": 1,
+        "tondelier": 1,
+        "villepin": 2,
+        "zemmour": 5
+      }
+    },
+    {
+      "fieldwork": {
+        "end": "2026-12-03",
+        "start": "2026-11-26"
+      },
+      "id": "ipsos-bva-20261203",
+      "institute": "Ipsos BVA",
+      "sampleSize": 12490,
+      "scores": {
+        "arthaud": 0.5,
+        "attal": 3,
+        "dupont-aignan": 2,
+        "glucksmann": 11,
+        "lepen": 30.5,
+        "lisnard": 13.5,
+        "melenchon": 17.5,
+        "philippe": 7.5,
+        "polony": 1,
+        "retailleau": 3,
+        "riner": 1.5,
+        "roussel": 2,
+        "tondelier": 2.5,
+        "villepin": 2.5,
+        "zemmour": 3
+      }
+    },
+    {
+      "fieldwork": {
+        "end": "2026-12-03",
+        "start": "2026-12-02"
+      },
+      "id": "odoxa-20261203",
+      "institute": "Odoxa",
+      "sampleSize": 1032,
+      "scores": {
+        "arthaud": 0.5,
+        "dupont-aignan": 2,
+        "glucksmann": 11.5,
+        "lepen": 31.5,
+        "lisnard": 17.5,
+        "melenchon": 19.5,
+        "philippe": 9,
+        "riner": 3,
+        "roussel": 1,
+        "tondelier": 2,
+        "zemmour": 3.5
+      }
+    },
+    {
+      "fieldwork": {
+        "end": "2026-11-30",
+        "start": "2026-11-27"
+      },
+      "id": "ifop-fiducial-20261130",
+      "institute": "Ifop-Fiducial",
+      "sampleSize": 1694,
+      "scores": {
+        "arthaud": 0.5,
+        "attal": 3,
+        "bouamrane": 0,
+        "dupont-aignan": 1.5,
+        "glucksmann": 8,
+        "lepen": 34,
+        "lisnard": 15,
+        "melenchon": 17,
+        "philippe": 8,
+        "polony": 1,
+        "retailleau": 3,
+        "riner": 1.5,
+        "roussel": 1.5,
+        "tondelier": 2,
+        "villepin": 2,
+        "zemmour": 2
+      }
+    },
+    {
+      "fieldwork": {
+        "end": "2026-11-26",
+        "start": "2026-11-24"
+      },
+      "id": "cluster17-20261126",
+      "institute": "Cluster17",
+      "sampleSize": 1534,
+      "scores": {
+        "arthaud": 0.5,
+        "asselineau": 1.5,
+        "attal": 2.5,
+        "dupont-aignan": 2,
+        "glucksmann": 9,
+        "lepen": 28.5,
+        "lisnard": 10,
+        "melenchon": 20,
+        "philippe": 8,
+        "polony": 2,
+        "retailleau": 5,
+        "riner": 2,
+        "roussel": 2,
+        "tondelier": 2,
+        "villepin": 3,
+        "zemmour": 2
+      }
+    }
+  ]
+}

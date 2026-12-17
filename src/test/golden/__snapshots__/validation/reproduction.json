@@ -1,0 +1,1571 @@
+{
+  "2017": {
+    "ifop_only": {
+      "coveredContributions": [
+        {
+          "appliedR17": false,
+          "candidateId": "melenchon",
+          "firstRoundVotes": 7059951,
+          "row": {
+            "antiRn": 54,
+            "nonExpressed": 32,
+            "rn": 14
+          },
+          "sourcesUsed": [
+            "ifop_2017"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 3812373.54,
+            "nonExpressed": 2259184.32,
+            "rn": 988393.14
+          }
+        },
+        {
+          "appliedR17": false,
+          "candidateId": "hamon",
+          "firstRoundVotes": 2291288,
+          "row": {
+            "antiRn": 79,
+            "nonExpressed": 17,
+            "rn": 4
+          },
+          "sourcesUsed": [
+            "ifop_2017"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 1810117.52,
+            "nonExpressed": 389518.96,
+            "rn": 91651.52
+          }
+        },
+        {
+          "appliedR17": false,
+          "candidateId": "macron",
+          "firstRoundVotes": 8656346,
+          "row": {
+            "antiRn": 97,
+            "nonExpressed": 1,
+            "rn": 2
+          },
+          "sourcesUsed": [
+            "ifop_2017"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 8396655.62,
+            "nonExpressed": 86563.46,
+            "rn": 173126.92
+          }
+        },
+        {
+          "appliedR17": false,
+          "candidateId": "fillon",
+          "firstRoundVotes": 7212995,
+          "row": {
+            "antiRn": 51,
+            "nonExpressed": 26,
+            "rn": 23
+          },
+          "sourcesUsed": [
+            "ifop_2017"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 3678627.45,
+            "nonExpressed": 1875378.7,
+            "rn": 1658988.85
+          }
+        },
+        {
+          "appliedR17": false,
+          "candidateId": "dupont-aignan",
+          "firstRoundVotes": 1695000,
+          "row": {
+            "antiRn": 26,
+            "nonExpressed": 28,
+            "rn": 46
+          },
+          "sourcesUsed": [
+            "ifop_2017"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 440700,
+            "nonExpressed": 474600,
+            "rn": 779700
+          }
+        },
+        {
+          "appliedR17": false,
+          "candidateId": "lepen",
+          "firstRoundVotes": 7678491,
+          "row": {
+            "antiRn": 3,
+            "nonExpressed": 6,
+            "rn": 91
+          },
+          "sourcesUsed": [
+            "ifop_2017"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 230354.73,
+            "nonExpressed": 460709.46,
+            "rn": 6987426.81
+          }
+        }
+      ],
+      "coveredFirstRoundExpressedPct": 95.94966705,
+      "coveredFirstRoundVotes": 34594071,
+      "coveredTotals": {
+        "antiRn": 18368828.86,
+        "nonExpressed": 5545954.9,
+        "rn": 10679287.24
+      },
+      "fallbackCandidates": [],
+      "feasibility": {
+        "feasible": false,
+        "strictlyFeasible": false,
+        "toleranceVotes": 13490,
+        "violations": [
+          "colonne « RN » négative (-40812 < −13490)"
+        ]
+      },
+      "firstRoundNonExpressedRegisteredPct": 24.22711249,
+      "firstRoundNonExpressedVotes": 11527789,
+      "label": "Présidentielle 2017",
+      "officialSecondRound": {
+        "antiRn": 20743128,
+        "nonExpressed": 16187090,
+        "rn": 10638475
+      },
+      "registeredDiff": -13490,
+      "residual": {
+        "antiRn": 2374299.14,
+        "nonExpressed": 10641135.1,
+        "rn": -40812.24
+      },
+      "residualAntiRnOfExpressedPct": 101.7489809,
+      "residualExpressedSharePct": 17.96632875,
+      "residualPopulation": 12988112,
+      "residualPopulationRegisteredPct": 27.29616672,
+      "residualPopulationT2": 12974622,
+      "uncoveredCandidatesExpressedPct": 4.05033295,
+      "uncoveredCandidatesVotes": 1460323,
+      "variant": "ifop_only"
+    },
+    "ipsos_only": {
+      "coveredContributions": [
+        {
+          "appliedR17": false,
+          "candidateId": "melenchon",
+          "firstRoundVotes": 7059951,
+          "row": {
+            "antiRn": 52,
+            "nonExpressed": 41,
+            "rn": 7
+          },
+          "sourcesUsed": [
+            "ipsos_2017"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 3671174.52,
+            "nonExpressed": 2894579.91,
+            "rn": 494196.57
+          }
+        },
+        {
+          "appliedR17": false,
+          "candidateId": "hamon",
+          "firstRoundVotes": 2291288,
+          "row": {
+            "antiRn": 71,
+            "nonExpressed": 27,
+            "rn": 2
+          },
+          "sourcesUsed": [
+            "ipsos_2017"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 1626814.48,
+            "nonExpressed": 618647.76,
+            "rn": 45825.76
+          }
+        },
+        {
+          "appliedR17": false,
+          "candidateId": "macron",
+          "firstRoundVotes": 8656346,
+          "row": {
+            "antiRn": 97,
+            "nonExpressed": 1,
+            "rn": 2
+          },
+          "sourcesUsed": [
+            "ifop_2017"
+          ],
+          "usedFallback": true,
+          "votes": {
+            "antiRn": 8396655.62,
+            "nonExpressed": 86563.46,
+            "rn": 173126.92
+          }
+        },
+        {
+          "appliedR17": false,
+          "candidateId": "fillon",
+          "firstRoundVotes": 7212995,
+          "row": {
+            "antiRn": 48,
+            "nonExpressed": 32,
+            "rn": 20
+          },
+          "sourcesUsed": [
+            "ipsos_2017"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 3462237.6,
+            "nonExpressed": 2308158.4,
+            "rn": 1442599
+          }
+        },
+        {
+          "appliedR17": false,
+          "candidateId": "dupont-aignan",
+          "firstRoundVotes": 1695000,
+          "row": {
+            "antiRn": 27,
+            "nonExpressed": 43,
+            "rn": 30
+          },
+          "sourcesUsed": [
+            "ipsos_2017"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 457650,
+            "nonExpressed": 728850,
+            "rn": 508500
+          }
+        },
+        {
+          "appliedR17": false,
+          "candidateId": "lepen",
+          "firstRoundVotes": 7678491,
+          "row": {
+            "antiRn": 3,
+            "nonExpressed": 6,
+            "rn": 91
+          },
+          "sourcesUsed": [
+            "ifop_2017"
+          ],
+          "usedFallback": true,
+          "votes": {
+            "antiRn": 230354.73,
+            "nonExpressed": 460709.46,
+            "rn": 6987426.81
+          }
+        }
+      ],
+      "coveredFirstRoundExpressedPct": 95.94966705,
+      "coveredFirstRoundVotes": 34594071,
+      "coveredTotals": {
+        "antiRn": 17844886.95,
+        "nonExpressed": 7097508.99,
+        "rn": 9651675.06
+      },
+      "fallbackCandidates": [
+        "macron",
+        "lepen"
+      ],
+      "feasibility": {
+        "feasible": true,
+        "strictlyFeasible": true,
+        "toleranceVotes": 13490,
+        "violations": []
+      },
+      "firstRoundNonExpressedRegisteredPct": 24.22711249,
+      "firstRoundNonExpressedVotes": 11527789,
+      "label": "Présidentielle 2017",
+      "officialSecondRound": {
+        "antiRn": 20743128,
+        "nonExpressed": 16187090,
+        "rn": 10638475
+      },
+      "registeredDiff": -13490,
+      "residual": {
+        "antiRn": 2898241.05,
+        "nonExpressed": 9089581.01,
+        "rn": 986799.94
+      },
+      "residualAntiRnOfExpressedPct": 74.60001214,
+      "residualExpressedSharePct": 29.91228433,
+      "residualPopulation": 12988112,
+      "residualPopulationRegisteredPct": 27.29616672,
+      "residualPopulationT2": 12974622,
+      "uncoveredCandidatesExpressedPct": 4.05033295,
+      "uncoveredCandidatesVotes": 1460323,
+      "variant": "ipsos_only"
+    },
+    "r1_1": {
+      "coveredContributions": [
+        {
+          "appliedR17": false,
+          "candidateId": "melenchon",
+          "firstRoundVotes": 7059951,
+          "row": {
+            "antiRn": 53,
+            "nonExpressed": 36.5,
+            "rn": 10.5
+          },
+          "sourcesUsed": [
+            "ipsos_2017",
+            "ifop_2017"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 3741774.03,
+            "nonExpressed": 2576882.115,
+            "rn": 741294.855
+          }
+        },
+        {
+          "appliedR17": false,
+          "candidateId": "hamon",
+          "firstRoundVotes": 2291288,
+          "row": {
+            "antiRn": 75,
+            "nonExpressed": 22,
+            "rn": 3
+          },
+          "sourcesUsed": [
+            "ipsos_2017",
+            "ifop_2017"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 1718466,
+            "nonExpressed": 504083.36,
+            "rn": 68738.64
+          }
+        },
+        {
+          "appliedR17": false,
+          "candidateId": "macron",
+          "firstRoundVotes": 8656346,
+          "row": {
+            "antiRn": 97,
+            "nonExpressed": 1,
+            "rn": 2
+          },
+          "sourcesUsed": [
+            "ifop_2017"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 8396655.62,
+            "nonExpressed": 86563.46,
+            "rn": 173126.92
+          }
+        },
+        {
+          "appliedR17": false,
+          "candidateId": "fillon",
+          "firstRoundVotes": 7212995,
+          "row": {
+            "antiRn": 49.5,
+            "nonExpressed": 29,
+            "rn": 21.5
+          },
+          "sourcesUsed": [
+            "ipsos_2017",
+            "ifop_2017"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 3570432.525,
+            "nonExpressed": 2091768.55,
+            "rn": 1550793.925
+          }
+        },
+        {
+          "appliedR17": false,
+          "candidateId": "dupont-aignan",
+          "firstRoundVotes": 1695000,
+          "row": {
+            "antiRn": 26.5,
+            "nonExpressed": 35.5,
+            "rn": 38
+          },
+          "sourcesUsed": [
+            "ipsos_2017",
+            "ifop_2017"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 449175,
+            "nonExpressed": 601725,
+            "rn": 644100
+          }
+        },
+        {
+          "appliedR17": false,
+          "candidateId": "lepen",
+          "firstRoundVotes": 7678491,
+          "row": {
+            "antiRn": 3,
+            "nonExpressed": 6,
+            "rn": 91
+          },
+          "sourcesUsed": [
+            "ifop_2017"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 230354.73,
+            "nonExpressed": 460709.46,
+            "rn": 6987426.81
+          }
+        }
+      ],
+      "coveredFirstRoundExpressedPct": 95.94966705,
+      "coveredFirstRoundVotes": 34594071,
+      "coveredTotals": {
+        "antiRn": 18106857.9,
+        "nonExpressed": 6321731.945,
+        "rn": 10165481.15
+      },
+      "fallbackCandidates": [],
+      "feasibility": {
+        "feasible": true,
+        "strictlyFeasible": true,
+        "toleranceVotes": 13490,
+        "violations": []
+      },
+      "firstRoundNonExpressedRegisteredPct": 24.22711249,
+      "firstRoundNonExpressedVotes": 11527789,
+      "label": "Présidentielle 2017",
+      "officialSecondRound": {
+        "antiRn": 20743128,
+        "nonExpressed": 16187090,
+        "rn": 10638475
+      },
+      "registeredDiff": -13490,
+      "residual": {
+        "antiRn": 2636270.095,
+        "nonExpressed": 9865358.055,
+        "rn": 472993.85
+      },
+      "residualAntiRnOfExpressedPct": 84.78759416,
+      "residualExpressedSharePct": 23.93930654,
+      "residualPopulation": 12988112,
+      "residualPopulationRegisteredPct": 27.29616672,
+      "residualPopulationT2": 12974622,
+      "uncoveredCandidatesExpressedPct": 4.05033295,
+      "uncoveredCandidatesVotes": 1460323,
+      "variant": "r1_1"
+    },
+    "r1_7_ifop_only": {
+      "coveredContributions": [
+        {
+          "appliedR17": true,
+          "candidateId": "melenchon",
+          "firstRoundVotes": 7059951,
+          "row": {
+            "antiRn": 50.82352941,
+            "nonExpressed": 36,
+            "rn": 13.17647059
+          },
+          "sourcesUsed": [
+            "ifop_2017"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 3588116.273,
+            "nonExpressed": 2541582.36,
+            "rn": 930252.3671
+          }
+        },
+        {
+          "appliedR17": true,
+          "candidateId": "hamon",
+          "firstRoundVotes": 2291288,
+          "row": {
+            "antiRn": 72.3373494,
+            "nonExpressed": 24,
+            "rn": 3.662650602
+          },
+          "sourcesUsed": [
+            "ifop_2017"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 1657457.006,
+            "nonExpressed": 549909.12,
+            "rn": 83921.87373
+          }
+        },
+        {
+          "appliedR17": true,
+          "candidateId": "macron",
+          "firstRoundVotes": 8656346,
+          "row": {
+            "antiRn": 93.08080808,
+            "nonExpressed": 5,
+            "rn": 1.919191919
+          },
+          "sourcesUsed": [
+            "ifop_2017"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 8057396.807,
+            "nonExpressed": 432817.3,
+            "rn": 166131.8929
+          }
+        },
+        {
+          "appliedR17": true,
+          "candidateId": "fillon",
+          "firstRoundVotes": 7212995,
+          "row": {
+            "antiRn": 52.37837838,
+            "nonExpressed": 24,
+            "rn": 23.62162162
+          },
+          "sourcesUsed": [
+            "ifop_2017"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 3778049.814,
+            "nonExpressed": 1731118.8,
+            "rn": 1703826.386
+          }
+        },
+        {
+          "appliedR17": true,
+          "candidateId": "dupont-aignan",
+          "firstRoundVotes": 1695000,
+          "row": {
+            "antiRn": 25.63888889,
+            "nonExpressed": 29,
+            "rn": 45.36111111
+          },
+          "sourcesUsed": [
+            "ifop_2017"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 434579.1667,
+            "nonExpressed": 491550,
+            "rn": 768870.8333
+          }
+        },
+        {
+          "appliedR17": true,
+          "candidateId": "lepen",
+          "firstRoundVotes": 7678491,
+          "row": {
+            "antiRn": 2.840425532,
+            "nonExpressed": 11,
+            "rn": 86.15957447
+          },
+          "sourcesUsed": [
+            "ifop_2017"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 218101.8188,
+            "nonExpressed": 844634.01,
+            "rn": 6615755.171
+          }
+        }
+      ],
+      "coveredFirstRoundExpressedPct": 95.94966705,
+      "coveredFirstRoundVotes": 34594071,
+      "coveredTotals": {
+        "antiRn": 17733700.89,
+        "nonExpressed": 6591611.59,
+        "rn": 10268758.52
+      },
+      "fallbackCandidates": [],
+      "feasibility": {
+        "feasible": true,
+        "strictlyFeasible": true,
+        "toleranceVotes": 13490,
+        "violations": []
+      },
+      "firstRoundNonExpressedRegisteredPct": 24.22711249,
+      "firstRoundNonExpressedVotes": 11527789,
+      "label": "Présidentielle 2017",
+      "officialSecondRound": {
+        "antiRn": 20743128,
+        "nonExpressed": 16187090,
+        "rn": 10638475
+      },
+      "registeredDiff": -13490,
+      "residual": {
+        "antiRn": 3009427.115,
+        "nonExpressed": 9595478.41,
+        "rn": 369716.4753
+      },
+      "residualAntiRnOfExpressedPct": 89.05887053,
+      "residualExpressedSharePct": 26.01720396,
+      "residualPopulation": 12988112,
+      "residualPopulationRegisteredPct": 27.29616672,
+      "residualPopulationT2": 12974622,
+      "uncoveredCandidatesExpressedPct": 4.05033295,
+      "uncoveredCandidatesVotes": 1460323,
+      "variant": "r1_7_ifop_only"
+    },
+    "r1_7_r1_1": {
+      "coveredContributions": [
+        {
+          "appliedR17": true,
+          "candidateId": "melenchon",
+          "firstRoundVotes": 7059951,
+          "row": {
+            "antiRn": 51.41176471,
+            "nonExpressed": 38.5,
+            "rn": 10.08823529
+          },
+          "sourcesUsed": [
+            "ipsos_2017",
+            "ifop_2017"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 3629645.396,
+            "nonExpressed": 2718081.135,
+            "rn": 712224.4685
+          }
+        },
+        {
+          "appliedR17": true,
+          "candidateId": "hamon",
+          "firstRoundVotes": 2291288,
+          "row": {
+            "antiRn": 71.6686747,
+            "nonExpressed": 25.5,
+            "rn": 2.831325301
+          },
+          "sourcesUsed": [
+            "ipsos_2017",
+            "ifop_2017"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 1642135.743,
+            "nonExpressed": 584278.44,
+            "rn": 64873.81687
+          }
+        },
+        {
+          "appliedR17": true,
+          "candidateId": "macron",
+          "firstRoundVotes": 8656346,
+          "row": {
+            "antiRn": 93.08080808,
+            "nonExpressed": 5,
+            "rn": 1.919191919
+          },
+          "sourcesUsed": [
+            "ifop_2017"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 8057396.807,
+            "nonExpressed": 432817.3,
+            "rn": 166131.8929
+          }
+        },
+        {
+          "appliedR17": true,
+          "candidateId": "fillon",
+          "firstRoundVotes": 7212995,
+          "row": {
+            "antiRn": 50.18918919,
+            "nonExpressed": 28,
+            "rn": 21.81081081
+          },
+          "sourcesUsed": [
+            "ipsos_2017",
+            "ifop_2017"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 3620143.707,
+            "nonExpressed": 2019638.6,
+            "rn": 1573212.693
+          }
+        },
+        {
+          "appliedR17": true,
+          "candidateId": "dupont-aignan",
+          "firstRoundVotes": 1695000,
+          "row": {
+            "antiRn": 26.31944444,
+            "nonExpressed": 36,
+            "rn": 37.68055556
+          },
+          "sourcesUsed": [
+            "ipsos_2017",
+            "ifop_2017"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 446114.5833,
+            "nonExpressed": 610200,
+            "rn": 638685.4167
+          }
+        },
+        {
+          "appliedR17": true,
+          "candidateId": "lepen",
+          "firstRoundVotes": 7678491,
+          "row": {
+            "antiRn": 2.840425532,
+            "nonExpressed": 11,
+            "rn": 86.15957447
+          },
+          "sourcesUsed": [
+            "ifop_2017"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 218101.8188,
+            "nonExpressed": 844634.01,
+            "rn": 6615755.171
+          }
+        }
+      ],
+      "coveredFirstRoundExpressedPct": 95.94966705,
+      "coveredFirstRoundVotes": 34594071,
+      "coveredTotals": {
+        "antiRn": 17613538.06,
+        "nonExpressed": 7209649.485,
+        "rn": 9770883.459
+      },
+      "fallbackCandidates": [],
+      "feasibility": {
+        "feasible": true,
+        "strictlyFeasible": true,
+        "toleranceVotes": 13490,
+        "violations": []
+      },
+      "firstRoundNonExpressedRegisteredPct": 24.22711249,
+      "firstRoundNonExpressedVotes": 11527789,
+      "label": "Présidentielle 2017",
+      "officialSecondRound": {
+        "antiRn": 20743128,
+        "nonExpressed": 16187090,
+        "rn": 10638475
+      },
+      "registeredDiff": -13490,
+      "residual": {
+        "antiRn": 3129589.944,
+        "nonExpressed": 8977440.515,
+        "rn": 867591.5406
+      },
+      "residualAntiRnOfExpressedPct": 78.29491746,
+      "residualExpressedSharePct": 30.77569307,
+      "residualPopulation": 12988112,
+      "residualPopulationRegisteredPct": 27.29616672,
+      "residualPopulationT2": 12974622,
+      "uncoveredCandidatesExpressedPct": 4.05033295,
+      "uncoveredCandidatesVotes": 1460323,
+      "variant": "r1_7_r1_1"
+    }
+  },
+  "2022": {
+    "ifop_only": {
+      "coveredContributions": [
+        {
+          "appliedR17": false,
+          "candidateId": "melenchon",
+          "firstRoundVotes": 7712520,
+          "row": {
+            "antiRn": 42,
+            "nonExpressed": 45,
+            "rn": 13
+          },
+          "sourcesUsed": [
+            "ifop_2022"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 3239258.4,
+            "nonExpressed": 3470634,
+            "rn": 1002627.6
+          }
+        },
+        {
+          "appliedR17": false,
+          "candidateId": "jadot",
+          "firstRoundVotes": 1627853,
+          "row": {
+            "antiRn": 64,
+            "nonExpressed": 29,
+            "rn": 7
+          },
+          "sourcesUsed": [
+            "ifop_2022"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 1041825.92,
+            "nonExpressed": 472077.37,
+            "rn": 113949.71
+          }
+        },
+        {
+          "appliedR17": false,
+          "candidateId": "macron",
+          "firstRoundVotes": 9783058,
+          "row": {
+            "antiRn": 96,
+            "nonExpressed": 3,
+            "rn": 1
+          },
+          "sourcesUsed": [
+            "ifop_2022"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 9391735.68,
+            "nonExpressed": 293491.74,
+            "rn": 97830.58
+          }
+        },
+        {
+          "appliedR17": false,
+          "candidateId": "pecresse",
+          "firstRoundVotes": 1679001,
+          "row": {
+            "antiRn": 52,
+            "nonExpressed": 30,
+            "rn": 18
+          },
+          "sourcesUsed": [
+            "ifop_2022"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 873080.52,
+            "nonExpressed": 503700.3,
+            "rn": 302220.18
+          }
+        },
+        {
+          "appliedR17": false,
+          "candidateId": "lepen",
+          "firstRoundVotes": 8133828,
+          "row": {
+            "antiRn": 2,
+            "nonExpressed": 4,
+            "rn": 94
+          },
+          "sourcesUsed": [
+            "ifop_2022"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 162676.56,
+            "nonExpressed": 325353.12,
+            "rn": 7645798.32
+          }
+        },
+        {
+          "appliedR17": false,
+          "candidateId": "zemmour",
+          "firstRoundVotes": 2485226,
+          "row": {
+            "antiRn": 9,
+            "nonExpressed": 13,
+            "rn": 78
+          },
+          "sourcesUsed": [
+            "ifop_2022"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 223670.34,
+            "nonExpressed": 323079.38,
+            "rn": 1938476.28
+          }
+        }
+      ],
+      "coveredFirstRoundExpressedPct": 89.4359531,
+      "coveredFirstRoundVotes": 31421486,
+      "coveredTotals": {
+        "antiRn": 14932247.42,
+        "nonExpressed": 5388335.91,
+        "rn": 11100902.67
+      },
+      "fallbackCandidates": [],
+      "feasibility": {
+        "feasible": true,
+        "strictlyFeasible": true,
+        "toleranceVotes": 4463,
+        "violations": []
+      },
+      "firstRoundNonExpressedRegisteredPct": 27.92927634,
+      "firstRoundNonExpressedVotes": 13614929,
+      "label": "Présidentielle 2022",
+      "officialSecondRound": {
+        "antiRn": 18768639,
+        "nonExpressed": 16695014,
+        "rn": 13288686
+      },
+      "registeredDiff": 4463,
+      "residual": {
+        "antiRn": 3836391.58,
+        "nonExpressed": 11306678.09,
+        "rn": 2187783.33
+      },
+      "residualAntiRnOfExpressedPct": 63.68327011,
+      "residualExpressedSharePct": 34.76878282,
+      "residualPopulation": 17326390,
+      "residualPopulationRegisteredPct": 35.5428614,
+      "residualPopulationT2": 17330853,
+      "uncoveredCandidatesExpressedPct": 10.5640469,
+      "uncoveredCandidatesVotes": 3711461,
+      "variant": "ifop_only"
+    },
+    "ipsos_only": {
+      "coveredContributions": [
+        {
+          "appliedR17": false,
+          "candidateId": "melenchon",
+          "firstRoundVotes": 7712520,
+          "row": {
+            "antiRn": 42,
+            "nonExpressed": 41,
+            "rn": 17
+          },
+          "sourcesUsed": [
+            "ipsos_2022"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 3239258.4,
+            "nonExpressed": 3162133.2,
+            "rn": 1311128.4
+          }
+        },
+        {
+          "appliedR17": false,
+          "candidateId": "jadot",
+          "firstRoundVotes": 1627853,
+          "row": {
+            "antiRn": 65,
+            "nonExpressed": 29,
+            "rn": 6
+          },
+          "sourcesUsed": [
+            "ipsos_2022"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 1058104.45,
+            "nonExpressed": 472077.37,
+            "rn": 97671.18
+          }
+        },
+        {
+          "appliedR17": false,
+          "candidateId": "macron",
+          "firstRoundVotes": 9783058,
+          "row": {
+            "antiRn": 98,
+            "nonExpressed": 1,
+            "rn": 1
+          },
+          "sourcesUsed": [
+            "ipsos_2022"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 9587396.84,
+            "nonExpressed": 97830.58,
+            "rn": 97830.58
+          }
+        },
+        {
+          "appliedR17": false,
+          "candidateId": "pecresse",
+          "firstRoundVotes": 1679001,
+          "row": {
+            "antiRn": 53,
+            "nonExpressed": 29,
+            "rn": 18
+          },
+          "sourcesUsed": [
+            "ipsos_2022"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 889870.53,
+            "nonExpressed": 486910.29,
+            "rn": 302220.18
+          }
+        },
+        {
+          "appliedR17": false,
+          "candidateId": "lepen",
+          "firstRoundVotes": 8133828,
+          "row": {
+            "antiRn": 3,
+            "nonExpressed": 6,
+            "rn": 91
+          },
+          "sourcesUsed": [
+            "ipsos_2022"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 244014.84,
+            "nonExpressed": 488029.68,
+            "rn": 7401783.48
+          }
+        },
+        {
+          "appliedR17": false,
+          "candidateId": "zemmour",
+          "firstRoundVotes": 2485226,
+          "row": {
+            "antiRn": 10,
+            "nonExpressed": 17,
+            "rn": 73
+          },
+          "sourcesUsed": [
+            "ipsos_2022"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 248522.6,
+            "nonExpressed": 422488.42,
+            "rn": 1814214.98
+          }
+        }
+      ],
+      "coveredFirstRoundExpressedPct": 89.4359531,
+      "coveredFirstRoundVotes": 31421486,
+      "coveredTotals": {
+        "antiRn": 15267167.66,
+        "nonExpressed": 5129469.54,
+        "rn": 11024848.8
+      },
+      "fallbackCandidates": [],
+      "feasibility": {
+        "feasible": true,
+        "strictlyFeasible": true,
+        "toleranceVotes": 4463,
+        "violations": []
+      },
+      "firstRoundNonExpressedRegisteredPct": 27.92927634,
+      "firstRoundNonExpressedVotes": 13614929,
+      "label": "Présidentielle 2022",
+      "officialSecondRound": {
+        "antiRn": 18768639,
+        "nonExpressed": 16695014,
+        "rn": 13288686
+      },
+      "registeredDiff": 4463,
+      "residual": {
+        "antiRn": 3501471.34,
+        "nonExpressed": 11565544.46,
+        "rn": 2263837.2
+      },
+      "residualAntiRnOfExpressedPct": 60.73345972,
+      "residualExpressedSharePct": 33.27472451,
+      "residualPopulation": 17326390,
+      "residualPopulationRegisteredPct": 35.5428614,
+      "residualPopulationT2": 17330853,
+      "uncoveredCandidatesExpressedPct": 10.5640469,
+      "uncoveredCandidatesVotes": 3711461,
+      "variant": "ipsos_only"
+    },
+    "r1_1": {
+      "coveredContributions": [
+        {
+          "appliedR17": false,
+          "candidateId": "melenchon",
+          "firstRoundVotes": 7712520,
+          "row": {
+            "antiRn": 42,
+            "nonExpressed": 43,
+            "rn": 15
+          },
+          "sourcesUsed": [
+            "ipsos_2022",
+            "ifop_2022"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 3239258.4,
+            "nonExpressed": 3316383.6,
+            "rn": 1156878
+          }
+        },
+        {
+          "appliedR17": false,
+          "candidateId": "jadot",
+          "firstRoundVotes": 1627853,
+          "row": {
+            "antiRn": 64.5,
+            "nonExpressed": 29,
+            "rn": 6.5
+          },
+          "sourcesUsed": [
+            "ipsos_2022",
+            "ifop_2022"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 1049965.185,
+            "nonExpressed": 472077.37,
+            "rn": 105810.445
+          }
+        },
+        {
+          "appliedR17": false,
+          "candidateId": "macron",
+          "firstRoundVotes": 9783058,
+          "row": {
+            "antiRn": 97,
+            "nonExpressed": 2,
+            "rn": 1
+          },
+          "sourcesUsed": [
+            "ipsos_2022",
+            "ifop_2022"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 9489566.26,
+            "nonExpressed": 195661.16,
+            "rn": 97830.58
+          }
+        },
+        {
+          "appliedR17": false,
+          "candidateId": "pecresse",
+          "firstRoundVotes": 1679001,
+          "row": {
+            "antiRn": 52.5,
+            "nonExpressed": 29.5,
+            "rn": 18
+          },
+          "sourcesUsed": [
+            "ipsos_2022",
+            "ifop_2022"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 881475.525,
+            "nonExpressed": 495305.295,
+            "rn": 302220.18
+          }
+        },
+        {
+          "appliedR17": false,
+          "candidateId": "lepen",
+          "firstRoundVotes": 8133828,
+          "row": {
+            "antiRn": 2.5,
+            "nonExpressed": 5,
+            "rn": 92.5
+          },
+          "sourcesUsed": [
+            "ipsos_2022",
+            "ifop_2022"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 203345.7,
+            "nonExpressed": 406691.4,
+            "rn": 7523790.9
+          }
+        },
+        {
+          "appliedR17": false,
+          "candidateId": "zemmour",
+          "firstRoundVotes": 2485226,
+          "row": {
+            "antiRn": 9.5,
+            "nonExpressed": 15,
+            "rn": 75.5
+          },
+          "sourcesUsed": [
+            "ipsos_2022",
+            "ifop_2022"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 236096.47,
+            "nonExpressed": 372783.9,
+            "rn": 1876345.63
+          }
+        }
+      ],
+      "coveredFirstRoundExpressedPct": 89.4359531,
+      "coveredFirstRoundVotes": 31421486,
+      "coveredTotals": {
+        "antiRn": 15099707.54,
+        "nonExpressed": 5258902.725,
+        "rn": 11062875.73
+      },
+      "fallbackCandidates": [],
+      "feasibility": {
+        "feasible": true,
+        "strictlyFeasible": true,
+        "toleranceVotes": 4463,
+        "violations": []
+      },
+      "firstRoundNonExpressedRegisteredPct": 27.92927634,
+      "firstRoundNonExpressedVotes": 13614929,
+      "label": "Présidentielle 2022",
+      "officialSecondRound": {
+        "antiRn": 18768639,
+        "nonExpressed": 16695014,
+        "rn": 13288686
+      },
+      "registeredDiff": 4463,
+      "residual": {
+        "antiRn": 3668931.46,
+        "nonExpressed": 11436111.27,
+        "rn": 2225810.265
+      },
+      "residualAntiRnOfExpressedPct": 62.24075,
+      "residualExpressedSharePct": 34.02175367,
+      "residualPopulation": 17326390,
+      "residualPopulationRegisteredPct": 35.5428614,
+      "residualPopulationT2": 17330853,
+      "uncoveredCandidatesExpressedPct": 10.5640469,
+      "uncoveredCandidatesVotes": 3711461,
+      "variant": "r1_1"
+    },
+    "r1_7_ifop_only": {
+      "coveredContributions": [
+        {
+          "appliedR17": true,
+          "candidateId": "melenchon",
+          "firstRoundVotes": 7712520,
+          "row": {
+            "antiRn": 41.23636364,
+            "nonExpressed": 46,
+            "rn": 12.76363636
+          },
+          "sourcesUsed": [
+            "ifop_2022"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 3180362.793,
+            "nonExpressed": 3547759.2,
+            "rn": 984398.0073
+          }
+        },
+        {
+          "appliedR17": true,
+          "candidateId": "jadot",
+          "firstRoundVotes": 1627853,
+          "row": {
+            "antiRn": 62.1971831,
+            "nonExpressed": 31,
+            "rn": 6.802816901
+          },
+          "sourcesUsed": [
+            "ifop_2022"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 1012478.711,
+            "nonExpressed": 504634.43,
+            "rn": 110739.859
+          }
+        },
+        {
+          "appliedR17": true,
+          "candidateId": "macron",
+          "firstRoundVotes": 9783058,
+          "row": {
+            "antiRn": 91.05154639,
+            "nonExpressed": 8,
+            "rn": 0.9484536082
+          },
+          "sourcesUsed": [
+            "ifop_2022"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 8907625.593,
+            "nonExpressed": 782644.64,
+            "rn": 92787.7666
+          }
+        },
+        {
+          "appliedR17": true,
+          "candidateId": "pecresse",
+          "firstRoundVotes": 1679001,
+          "row": {
+            "antiRn": 57.2,
+            "nonExpressed": 23,
+            "rn": 19.8
+          },
+          "sourcesUsed": [
+            "ifop_2022"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 960388.572,
+            "nonExpressed": 386170.23,
+            "rn": 332442.198
+          }
+        },
+        {
+          "appliedR17": true,
+          "candidateId": "lepen",
+          "firstRoundVotes": 8133828,
+          "row": {
+            "antiRn": 1.8125,
+            "nonExpressed": 13,
+            "rn": 85.1875
+          },
+          "sourcesUsed": [
+            "ifop_2022"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 147425.6325,
+            "nonExpressed": 1057397.64,
+            "rn": 6929004.728
+          }
+        },
+        {
+          "appliedR17": true,
+          "candidateId": "zemmour",
+          "firstRoundVotes": 2485226,
+          "row": {
+            "antiRn": 8.793103448,
+            "nonExpressed": 15,
+            "rn": 76.20689655
+          },
+          "sourcesUsed": [
+            "ifop_2022"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 218528.4931,
+            "nonExpressed": 372783.9,
+            "rn": 1893913.607
+          }
+        }
+      ],
+      "coveredFirstRoundExpressedPct": 89.4359531,
+      "coveredFirstRoundVotes": 31421486,
+      "coveredTotals": {
+        "antiRn": 14426809.79,
+        "nonExpressed": 6651390.04,
+        "rn": 10343286.17
+      },
+      "fallbackCandidates": [],
+      "feasibility": {
+        "feasible": true,
+        "strictlyFeasible": true,
+        "toleranceVotes": 4463,
+        "violations": []
+      },
+      "firstRoundNonExpressedRegisteredPct": 27.92927634,
+      "firstRoundNonExpressedVotes": 13614929,
+      "label": "Présidentielle 2022",
+      "officialSecondRound": {
+        "antiRn": 18768639,
+        "nonExpressed": 16695014,
+        "rn": 13288686
+      },
+      "registeredDiff": 4463,
+      "residual": {
+        "antiRn": 4341829.205,
+        "nonExpressed": 10043623.96,
+        "rn": 2945399.835
+      },
+      "residualAntiRnOfExpressedPct": 59.58134678,
+      "residualExpressedSharePct": 42.05855369,
+      "residualPopulation": 17326390,
+      "residualPopulationRegisteredPct": 35.5428614,
+      "residualPopulationT2": 17330853,
+      "uncoveredCandidatesExpressedPct": 10.5640469,
+      "uncoveredCandidatesVotes": 3711461,
+      "variant": "r1_7_ifop_only"
+    },
+    "r1_7_r1_1": {
+      "coveredContributions": [
+        {
+          "appliedR17": true,
+          "candidateId": "melenchon",
+          "firstRoundVotes": 7712520,
+          "row": {
+            "antiRn": 41.61818182,
+            "nonExpressed": 43.5,
+            "rn": 14.88181818
+          },
+          "sourcesUsed": [
+            "ipsos_2022",
+            "ifop_2022"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 3209810.596,
+            "nonExpressed": 3354946.2,
+            "rn": 1147763.204
+          }
+        },
+        {
+          "appliedR17": true,
+          "candidateId": "jadot",
+          "firstRoundVotes": 1627853,
+          "row": {
+            "antiRn": 63.59859155,
+            "nonExpressed": 30,
+            "rn": 6.401408451
+          },
+          "sourcesUsed": [
+            "ipsos_2022",
+            "ifop_2022"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 1035291.58,
+            "nonExpressed": 488355.9,
+            "rn": 104205.5195
+          }
+        },
+        {
+          "appliedR17": true,
+          "candidateId": "macron",
+          "firstRoundVotes": 9783058,
+          "row": {
+            "antiRn": 94.5257732,
+            "nonExpressed": 4.5,
+            "rn": 0.9742268041
+          },
+          "sourcesUsed": [
+            "ipsos_2022",
+            "ifop_2022"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 9247511.217,
+            "nonExpressed": 440237.61,
+            "rn": 95309.1733
+          }
+        },
+        {
+          "appliedR17": true,
+          "candidateId": "pecresse",
+          "firstRoundVotes": 1679001,
+          "row": {
+            "antiRn": 55.1,
+            "nonExpressed": 26,
+            "rn": 18.9
+          },
+          "sourcesUsed": [
+            "ipsos_2022",
+            "ifop_2022"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 925129.551,
+            "nonExpressed": 436540.26,
+            "rn": 317331.189
+          }
+        },
+        {
+          "appliedR17": true,
+          "candidateId": "lepen",
+          "firstRoundVotes": 8133828,
+          "row": {
+            "antiRn": 2.40625,
+            "nonExpressed": 9.5,
+            "rn": 88.09375
+          },
+          "sourcesUsed": [
+            "ipsos_2022",
+            "ifop_2022"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 195720.2362,
+            "nonExpressed": 772713.66,
+            "rn": 7165394.104
+          }
+        },
+        {
+          "appliedR17": true,
+          "candidateId": "zemmour",
+          "firstRoundVotes": 2485226,
+          "row": {
+            "antiRn": 9.396551724,
+            "nonExpressed": 16,
+            "rn": 74.60344828
+          },
+          "sourcesUsed": [
+            "ipsos_2022",
+            "ifop_2022"
+          ],
+          "usedFallback": false,
+          "votes": {
+            "antiRn": 233525.5466,
+            "nonExpressed": 397636.16,
+            "rn": 1854064.293
+          }
+        }
+      ],
+      "coveredFirstRoundExpressedPct": 89.4359531,
+      "coveredFirstRoundVotes": 31421486,
+      "coveredTotals": {
+        "antiRn": 14846988.73,
+        "nonExpressed": 5890429.79,
+        "rn": 10684067.48
+      },
+      "fallbackCandidates": [],
+      "feasibility": {
+        "feasible": true,
+        "strictlyFeasible": true,
+        "toleranceVotes": 4463,
+        "violations": []
+      },
+      "firstRoundNonExpressedRegisteredPct": 27.92927634,
+      "firstRoundNonExpressedVotes": 13614929,
+      "label": "Présidentielle 2022",
+      "officialSecondRound": {
+        "antiRn": 18768639,
+        "nonExpressed": 16695014,
+        "rn": 13288686
+      },
+      "registeredDiff": 4463,
+      "residual": {
+        "antiRn": 3921650.273,
+        "nonExpressed": 10804584.21,
+        "rn": 2604618.517
+      },
+      "residualAntiRnOfExpressedPct": 60.09023531,
+      "residualExpressedSharePct": 37.6666391,
+      "residualPopulation": 17326390,
+      "residualPopulationRegisteredPct": 35.5428614,
+      "residualPopulationT2": 17330853,
+      "uncoveredCandidatesExpressedPct": 10.5640469,
+      "uncoveredCandidatesVotes": 3711461,
+      "variant": "r1_7_r1_1"
+    }
+  }
+}

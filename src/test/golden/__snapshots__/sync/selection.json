@@ -1,0 +1,955 @@
+{
+  "duels": [
+    {
+      "fieldwork": {
+        "end": "2026-10-15",
+        "start": "2026-10-12"
+      },
+      "institute": "YouGov",
+      "origin": "wikipedia",
+      "sampleSize": 1094,
+      "scores": {
+        "lepen": 52,
+        "philippe": 48
+      },
+      "sponsor": "Le HuffPost",
+      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf"
+    },
+    {
+      "fieldwork": {
+        "end": "2026-10-08",
+        "start": "2026-10-05"
+      },
+      "institute": "Harris Interactive (Toluna)",
+      "sampleSize": 2004,
+      "scores": {
+        "lepen": 56,
+        "philippe": 44
+      },
+      "sponsor": "M6 / RTL",
+      "url": "https://tolunacorporate.com/wp-content/uploads/2026/10/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-7-M6-RTL-12-octobre-2026.pdf"
+    },
+    {
+      "fieldwork": {
+        "end": "2026-10-08",
+        "start": "2026-10-05"
+      },
+      "institute": "Harris Interactive (Toluna)",
+      "sampleSize": 2004,
+      "scores": {
+        "lepen": 67,
+        "melenchon": 33
+      },
+      "sponsor": "M6 / RTL",
+      "url": "https://tolunacorporate.com/wp-content/uploads/2026/10/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-7-M6-RTL-12-octobre-2026.pdf"
+    },
+    {
+      "fieldwork": {
+        "end": "2026-10-07",
+        "start": "2026-09-24"
+      },
+      "institute": "Odoxa",
+      "sampleSize": 12005,
+      "scores": {
+        "lepen": 53,
+        "philippe": 47
+      },
+      "sponsor": "Presse régionale, Public Sénat, Le Nouvel Obs, Backbone",
+      "url": "https://www.odoxa.fr/sondage/melenchon-est-passe-devant-philippe-au-premier-tour-marine-le-pen-est-plus-que-jamais-la-grande-favorite-pour-2027-a-la-fois-au-premier-et-au-second-tour/"
+    },
+    {
+      "fieldwork": {
+        "end": "2026-10-07",
+        "start": "2026-09-24"
+      },
+      "institute": "Odoxa",
+      "sampleSize": 12005,
+      "scores": {
+        "lepen": 68,
+        "melenchon": 32
+      },
+      "sponsor": "Presse régionale, Public Sénat, Le Nouvel Obs, Backbone",
+      "url": "https://www.odoxa.fr/sondage/melenchon-est-passe-devant-philippe-au-premier-tour-marine-le-pen-est-plus-que-jamais-la-grande-favorite-pour-2027-a-la-fois-au-premier-et-au-second-tour/"
+    },
+    {
+      "fieldwork": {
+        "end": "2026-09-10",
+        "start": "2026-09-08"
+      },
+      "institute": "Harris Interactive (Toluna)",
+      "sampleSize": 2052,
+      "scores": {
+        "attal": 44,
+        "lepen": 56
+      },
+      "sponsor": "M6 / RTL",
+      "url": "https://tolunacorporate.com/wp-content/uploads/2026/09/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-5-M6-RTL-14-septembre-2026.pdf"
+    },
+    {
+      "fieldwork": {
+        "end": "2026-08-28",
+        "start": "2026-08-26"
+      },
+      "institute": "Elabe",
+      "sampleSize": 1501,
+      "scores": {
+        "glucksmann": 43,
+        "lepen": 57
+      },
+      "sponsor": "BFMTV / La Tribune Dimanche",
+      "url": "https://elabe.fr/presidentielle-2027-aout/"
+    }
+  ],
+  "latest": [
+    "elabe-20261016",
+    "yougov-20261015",
+    "ifop-20261014",
+    "opinionway-20261014",
+    "harris-20261008",
+    "odoxa-20261007",
+    "cluster17-20260916"
+  ],
+  "selected": [
+    {
+      "fieldwork": {
+        "end": "2026-10-16",
+        "start": "2026-10-14"
+      },
+      "hypotheses": [
+        {
+          "id": "H1",
+          "label": "Philippe, Villepin",
+          "scores": {
+            "arthaud": 1,
+            "dupont-aignan": 2.5,
+            "glucksmann": 15.5,
+            "lepen": 32.5,
+            "melenchon": 15,
+            "philippe": 16.5,
+            "retailleau": 7,
+            "roussel": 1.5,
+            "tondelier": 3,
+            "villepin": 2,
+            "zemmour": 3.5
+          }
+        },
+        {
+          "id": "H2",
+          "label": "Attal, Villepin",
+          "scores": {
+            "arthaud": 1,
+            "attal": 10.5,
+            "dupont-aignan": 2,
+            "glucksmann": 16.5,
+            "lepen": 33.5,
+            "melenchon": 16,
+            "retailleau": 9.5,
+            "roussel": 2,
+            "tondelier": 2.5,
+            "villepin": 3,
+            "zemmour": 3.5
+          }
+        },
+        {
+          "id": "H3",
+          "label": "Philippe, Lisnard",
+          "scores": {
+            "arthaud": 0.5,
+            "dupont-aignan": 3,
+            "glucksmann": 15,
+            "lepen": 31.5,
+            "lisnard": 5.5,
+            "melenchon": 15.5,
+            "philippe": 15.5,
+            "retailleau": 6.5,
+            "roussel": 1.5,
+            "tondelier": 2.5,
+            "zemmour": 3
+          }
+        },
+        {
+          "id": "H4",
+          "label": "Attal, Ruffin, Lisnard",
+          "scores": {
+            "arthaud": 1,
+            "attal": 9.5,
+            "dupont-aignan": 2.5,
+            "glucksmann": 16.5,
+            "lepen": 31,
+            "lisnard": 6.5,
+            "melenchon": 16,
+            "retailleau": 9,
+            "roussel": 1.5,
+            "ruffin": 3,
+            "zemmour": 3.5
+          }
+        },
+        {
+          "id": "H5",
+          "label": "Philippe et Attal",
+          "scores": {
+            "arthaud": 1.5,
+            "attal": 4.5,
+            "dupont-aignan": 3,
+            "glucksmann": 15.5,
+            "lepen": 32.5,
+            "melenchon": 15.5,
+            "philippe": 13.5,
+            "retailleau": 7.5,
+            "roussel": 1.5,
+            "tondelier": 2.5,
+            "zemmour": 3.5
+          }
+        },
+        {
+          "id": "H6",
+          "label": "Philippe, Polony",
+          "scores": {
+            "arthaud": 1,
+            "dupont-aignan": 2.5,
+            "glucksmann": 16,
+            "lepen": 33.5,
+            "melenchon": 15,
+            "philippe": 16.5,
+            "polony": 1.5,
+            "retailleau": 7.5,
+            "roussel": 1,
+            "tondelier": 2.5,
+            "zemmour": 3
+          }
+        }
+      ],
+      "id": "elabe-20261016",
+      "institute": "Elabe",
+      "note": "Chiffres repris de Wikipedia, non revérifiés (page BFMTV inaccessible lors de la collecte). Échantillon total.",
+      "sampleSize": 1701,
+      "sources": [
+        {
+          "label": "BFMTV – sondage Elabe",
+          "url": "https://www.bfmtv.com/politique/elections/presidentielle/sondage-bfmtv-presidentielle-2027-edouard-philippe-raphael-glucksmann-et-jean-luc-melenchon-donnes-au-coude-a-coude-derriere-marine-le-pen_AN-202610170298.html"
+        }
+      ],
+      "sponsor": "BFMTV"
+    },
+    {
+      "fieldwork": {
+        "end": "2026-10-15",
+        "start": "2026-10-12"
+      },
+      "hypotheses": [
+        {
+          "id": "H1",
+          "label": "Glucksmann, Lisnard, Bouamrane",
+          "scores": {
+            "bouamrane": 0.5,
+            "glucksmann": 15.5,
+            "lepen": 40,
+            "lisnard": 4,
+            "melenchon": 20,
+            "philippe": 20
+          }
+        },
+        {
+          "id": "H2",
+          "label": "Hollande",
+          "replacing": {
+            "hollande": "glucksmann"
+          },
+          "scores": {
+            "hollande": 9,
+            "lepen": 45,
+            "melenchon": 21,
+            "philippe": 25
+          }
+        }
+      ],
+      "id": "yougov-20261015",
+      "institute": "YouGov",
+      "note": "Repris de Wikipedia : chiffres non revérifiés.",
+      "origin": "wikipedia",
+      "sampleSize": 1094,
+      "sources": [
+        {
+          "kind": "notice",
+          "label": "Notice (Commission des sondages)",
+          "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf"
+        },
+        {
+          "label": "Wikipedia – liste des sondages",
+          "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+        }
+      ],
+      "sponsor": "Le HuffPost"
+    },
+    {
+      "fieldwork": {
+        "end": "2026-10-14",
+        "start": "2026-10-12"
+      },
+      "hypotheses": [
+        {
+          "id": "H1",
+          "scores": {
+            "faure": 4,
+            "glucksmann": 12,
+            "lepen": 40,
+            "melenchon": 20,
+            "philippe": 24
+          }
+        }
+      ],
+      "id": "ifop-20261014",
+      "institute": "Ifop-Fiducial",
+      "note": "Repris de Wikipedia : chiffres non revérifiés.",
+      "origin": "wikipedia",
+      "sampleSize": 1390,
+      "sources": [
+        {
+          "label": "Publication",
+          "url": "https://example.org"
+        },
+        {
+          "label": "Wikipedia – liste des sondages",
+          "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+        }
+      ],
+      "sponsor": "Non indiqué"
+    },
+    {
+      "fieldwork": {
+        "end": "2026-10-14",
+        "start": "2026-10-13"
+      },
+      "hypotheses": [
+        {
+          "id": "H1",
+          "scores": {
+            "glucksmann": 15,
+            "lepen": 40,
+            "melenchon": 20,
+            "philippe": 25
+          }
+        },
+        {
+          "id": "H2",
+          "scores": {
+            "glucksmann": 14,
+            "lepen": 40,
+            "melenchon": 22,
+            "philippe": 24
+          }
+        }
+      ],
+      "id": "opinionway-20261014",
+      "institute": "OpinionWay",
+      "note": "Repris de Wikipedia : chiffres non revérifiés.",
+      "origin": "wikipedia",
+      "sampleSize": 1043,
+      "sources": [
+        {
+          "kind": "notice",
+          "label": "Notice (Commission des sondages)",
+          "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10319-pres-iv-opinionway-cnews-15-octobre.pdf"
+        },
+        {
+          "kind": "notice",
+          "label": "Notice (Commission des sondages)",
+          "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10318-pres-presitrack-v3-opinionway-15-octobre.pdf"
+        },
+        {
+          "label": "Wikipedia – liste des sondages",
+          "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+        }
+      ],
+      "sponsor": "CNews"
+    },
+    {
+      "fieldwork": {
+        "end": "2026-10-08",
+        "start": "2026-10-05"
+      },
+      "hypotheses": [
+        {
+          "id": "H1",
+          "label": "Philippe et Attal",
+          "scores": {
+            "arthaud": 1,
+            "attal": 5,
+            "dupont-aignan": 2,
+            "glucksmann": 10,
+            "lepen": 35,
+            "melenchon": 18,
+            "philippe": 13,
+            "retailleau": 7,
+            "roussel": 2,
+            "tondelier": 2,
+            "zemmour": 5
+          }
+        },
+        {
+          "id": "H2",
+          "label": "Philippe",
+          "scores": {
+            "arthaud": 1,
+            "dupont-aignan": 2,
+            "glucksmann": 10,
+            "lepen": 36,
+            "melenchon": 18,
+            "philippe": 17,
+            "retailleau": 7,
+            "roussel": 2,
+            "tondelier": 3,
+            "zemmour": 4
+          }
+        },
+        {
+          "id": "H3",
+          "label": "Attal",
+          "scores": {
+            "arthaud": 1,
+            "attal": 12,
+            "dupont-aignan": 2,
+            "glucksmann": 11,
+            "lepen": 36,
+            "melenchon": 18,
+            "retailleau": 10,
+            "roussel": 2,
+            "tondelier": 3,
+            "zemmour": 5
+          }
+        },
+        {
+          "id": "H4",
+          "label": "Hollande, Philippe",
+          "scores": {
+            "arthaud": 1,
+            "dupont-aignan": 2,
+            "hollande": 7,
+            "lepen": 36,
+            "melenchon": 18,
+            "philippe": 17,
+            "retailleau": 8,
+            "roussel": 3,
+            "tondelier": 4,
+            "zemmour": 4
+          }
+        },
+        {
+          "id": "H5",
+          "label": "Hollande, Attal",
+          "scores": {
+            "arthaud": 1,
+            "attal": 12,
+            "dupont-aignan": 2,
+            "hollande": 7,
+            "lepen": 37,
+            "melenchon": 19,
+            "retailleau": 10,
+            "roussel": 2,
+            "tondelier": 5,
+            "zemmour": 5
+          }
+        }
+      ],
+      "id": "harris-20261008",
+      "institute": "Harris Interactive (Toluna)",
+      "note": "Chiffres repris de Wikipedia (rapport PDF non lisible automatiquement).",
+      "sampleSize": 2004,
+      "sources": [
+        {
+          "label": "Toluna Harris Interactive – baromètre vague 7 (PDF)",
+          "url": "https://tolunacorporate.com/wp-content/uploads/2026/10/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-7-M6-RTL-12-octobre-2026.pdf"
+        }
+      ],
+      "sponsor": "M6 / RTL"
+    },
+    {
+      "fieldwork": {
+        "end": "2026-10-07",
+        "start": "2026-09-24"
+      },
+      "hypotheses": [
+        {
+          "id": "H1",
+          "scores": {
+            "glucksmann": 12,
+            "lepen": 45,
+            "melenchon": 18,
+            "philippe": 25
+          }
+        }
+      ],
+      "id": "odoxa-20261007",
+      "institute": "Odoxa",
+      "note": "Repris de Wikipedia : chiffres non revérifiés.",
+      "origin": "wikipedia",
+      "sampleSize": 12005,
+      "sources": [
+        {
+          "label": "Publication",
+          "url": "https://www.odoxa.fr/sondage"
+        },
+        {
+          "label": "Wikipedia – liste des sondages",
+          "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+        }
+      ],
+      "sponsor": "Non indiqué"
+    }
+  ],
+  "selectedFromPreviousPeriod": [
+    {
+      "fieldwork": {
+        "end": "2026-10-16",
+        "start": "2026-10-14"
+      },
+      "hypotheses": [
+        {
+          "id": "H1",
+          "label": "Philippe, Villepin",
+          "scores": {
+            "arthaud": 1,
+            "dupont-aignan": 2.5,
+            "glucksmann": 15.5,
+            "lepen": 32.5,
+            "melenchon": 15,
+            "philippe": 16.5,
+            "retailleau": 7,
+            "roussel": 1.5,
+            "tondelier": 3,
+            "villepin": 2,
+            "zemmour": 3.5
+          }
+        },
+        {
+          "id": "H2",
+          "label": "Attal, Villepin",
+          "scores": {
+            "arthaud": 1,
+            "attal": 10.5,
+            "dupont-aignan": 2,
+            "glucksmann": 16.5,
+            "lepen": 33.5,
+            "melenchon": 16,
+            "retailleau": 9.5,
+            "roussel": 2,
+            "tondelier": 2.5,
+            "villepin": 3,
+            "zemmour": 3.5
+          }
+        },
+        {
+          "id": "H3",
+          "label": "Philippe, Lisnard",
+          "scores": {
+            "arthaud": 0.5,
+            "dupont-aignan": 3,
+            "glucksmann": 15,
+            "lepen": 31.5,
+            "lisnard": 5.5,
+            "melenchon": 15.5,
+            "philippe": 15.5,
+            "retailleau": 6.5,
+            "roussel": 1.5,
+            "tondelier": 2.5,
+            "zemmour": 3
+          }
+        },
+        {
+          "id": "H4",
+          "label": "Attal, Ruffin, Lisnard",
+          "scores": {
+            "arthaud": 1,
+            "attal": 9.5,
+            "dupont-aignan": 2.5,
+            "glucksmann": 16.5,
+            "lepen": 31,
+            "lisnard": 6.5,
+            "melenchon": 16,
+            "retailleau": 9,
+            "roussel": 1.5,
+            "ruffin": 3,
+            "zemmour": 3.5
+          }
+        },
+        {
+          "id": "H5",
+          "label": "Philippe et Attal",
+          "scores": {
+            "arthaud": 1.5,
+            "attal": 4.5,
+            "dupont-aignan": 3,
+            "glucksmann": 15.5,
+            "lepen": 32.5,
+            "melenchon": 15.5,
+            "philippe": 13.5,
+            "retailleau": 7.5,
+            "roussel": 1.5,
+            "tondelier": 2.5,
+            "zemmour": 3.5
+          }
+        },
+        {
+          "id": "H6",
+          "label": "Philippe, Polony",
+          "scores": {
+            "arthaud": 1,
+            "dupont-aignan": 2.5,
+            "glucksmann": 16,
+            "lepen": 33.5,
+            "melenchon": 15,
+            "philippe": 16.5,
+            "polony": 1.5,
+            "retailleau": 7.5,
+            "roussel": 1,
+            "tondelier": 2.5,
+            "zemmour": 3
+          }
+        }
+      ],
+      "id": "elabe-20261016",
+      "institute": "Elabe",
+      "note": "Chiffres repris de Wikipedia, non revérifiés (page BFMTV inaccessible lors de la collecte). Échantillon total.",
+      "sampleSize": 1701,
+      "sources": [
+        {
+          "label": "BFMTV – sondage Elabe",
+          "url": "https://www.bfmtv.com/politique/elections/presidentielle/sondage-bfmtv-presidentielle-2027-edouard-philippe-raphael-glucksmann-et-jean-luc-melenchon-donnes-au-coude-a-coude-derriere-marine-le-pen_AN-202610170298.html"
+        }
+      ],
+      "sponsor": "BFMTV"
+    },
+    {
+      "fieldwork": {
+        "end": "2026-10-15",
+        "start": "2026-10-12"
+      },
+      "hypotheses": [
+        {
+          "id": "H1",
+          "label": "Glucksmann, Lisnard, Bouamrane",
+          "scores": {
+            "bouamrane": 0.5,
+            "glucksmann": 15.5,
+            "lepen": 40,
+            "lisnard": 4,
+            "melenchon": 20,
+            "philippe": 20
+          }
+        },
+        {
+          "id": "H2",
+          "label": "Hollande",
+          "replacing": {
+            "hollande": "glucksmann"
+          },
+          "scores": {
+            "hollande": 9,
+            "lepen": 45,
+            "melenchon": 21,
+            "philippe": 25
+          }
+        }
+      ],
+      "id": "yougov-20261015",
+      "institute": "YouGov",
+      "note": "Repris de Wikipedia : chiffres non revérifiés.",
+      "origin": "wikipedia",
+      "sampleSize": 1094,
+      "sources": [
+        {
+          "kind": "notice",
+          "label": "Notice (Commission des sondages)",
+          "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf"
+        },
+        {
+          "label": "Wikipedia – liste des sondages",
+          "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+        }
+      ],
+      "sponsor": "Le HuffPost"
+    },
+    {
+      "fieldwork": {
+        "end": "2026-10-14",
+        "start": "2026-10-12"
+      },
+      "hypotheses": [
+        {
+          "id": "H1",
+          "scores": {
+            "faure": 4,
+            "glucksmann": 12,
+            "lepen": 40,
+            "melenchon": 20,
+            "philippe": 24
+          }
+        }
+      ],
+      "id": "ifop-20261014",
+      "institute": "Ifop-Fiducial",
+      "note": "Repris de Wikipedia : chiffres non revérifiés.",
+      "origin": "wikipedia",
+      "sampleSize": 1390,
+      "sources": [
+        {
+          "label": "Publication",
+          "url": "https://example.org"
+        },
+        {
+          "label": "Wikipedia – liste des sondages",
+          "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+        }
+      ],
+      "sponsor": "Non indiqué"
+    },
+    {
+      "fieldwork": {
+        "end": "2026-10-14",
+        "start": "2026-10-13"
+      },
+      "hypotheses": [
+        {
+          "id": "H1",
+          "scores": {
+            "glucksmann": 15,
+            "lepen": 40,
+            "melenchon": 20,
+            "philippe": 25
+          }
+        },
+        {
+          "id": "H2",
+          "scores": {
+            "glucksmann": 14,
+            "lepen": 40,
+            "melenchon": 22,
+            "philippe": 24
+          }
+        }
+      ],
+      "id": "opinionway-20261014",
+      "institute": "OpinionWay",
+      "note": "Repris de Wikipedia : chiffres non revérifiés.",
+      "origin": "wikipedia",
+      "sampleSize": 1043,
+      "sources": [
+        {
+          "kind": "notice",
+          "label": "Notice (Commission des sondages)",
+          "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10319-pres-iv-opinionway-cnews-15-octobre.pdf"
+        },
+        {
+          "kind": "notice",
+          "label": "Notice (Commission des sondages)",
+          "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10318-pres-presitrack-v3-opinionway-15-octobre.pdf"
+        },
+        {
+          "label": "Wikipedia – liste des sondages",
+          "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+        }
+      ],
+      "sponsor": "CNews"
+    },
+    {
+      "fieldwork": {
+        "end": "2026-10-08",
+        "start": "2026-10-05"
+      },
+      "hypotheses": [
+        {
+          "id": "H1",
+          "label": "Philippe et Attal",
+          "scores": {
+            "arthaud": 1,
+            "attal": 5,
+            "dupont-aignan": 2,
+            "glucksmann": 10,
+            "lepen": 35,
+            "melenchon": 18,
+            "philippe": 13,
+            "retailleau": 7,
+            "roussel": 2,
+            "tondelier": 2,
+            "zemmour": 5
+          }
+        },
+        {
+          "id": "H2",
+          "label": "Philippe",
+          "scores": {
+            "arthaud": 1,
+            "dupont-aignan": 2,
+            "glucksmann": 10,
+            "lepen": 36,
+            "melenchon": 18,
+            "philippe": 17,
+            "retailleau": 7,
+            "roussel": 2,
+            "tondelier": 3,
+            "zemmour": 4
+          }
+        },
+        {
+          "id": "H3",
+          "label": "Attal",
+          "scores": {
+            "arthaud": 1,
+            "attal": 12,
+            "dupont-aignan": 2,
+            "glucksmann": 11,
+            "lepen": 36,
+            "melenchon": 18,
+            "retailleau": 10,
+            "roussel": 2,
+            "tondelier": 3,
+            "zemmour": 5
+          }
+        },
+        {
+          "id": "H4",
+          "label": "Hollande, Philippe",
+          "scores": {
+            "arthaud": 1,
+            "dupont-aignan": 2,
+            "hollande": 7,
+            "lepen": 36,
+            "melenchon": 18,
+            "philippe": 17,
+            "retailleau": 8,
+            "roussel": 3,
+            "tondelier": 4,
+            "zemmour": 4
+          }
+        },
+        {
+          "id": "H5",
+          "label": "Hollande, Attal",
+          "scores": {
+            "arthaud": 1,
+            "attal": 12,
+            "dupont-aignan": 2,
+            "hollande": 7,
+            "lepen": 37,
+            "melenchon": 19,
+            "retailleau": 10,
+            "roussel": 2,
+            "tondelier": 5,
+            "zemmour": 5
+          }
+        }
+      ],
+      "id": "harris-20261008",
+      "institute": "Harris Interactive (Toluna)",
+      "note": "Chiffres repris de Wikipedia (rapport PDF non lisible automatiquement).",
+      "sampleSize": 2004,
+      "sources": [
+        {
+          "label": "Toluna Harris Interactive – baromètre vague 7 (PDF)",
+          "url": "https://tolunacorporate.com/wp-content/uploads/2026/10/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-7-M6-RTL-12-octobre-2026.pdf"
+        }
+      ],
+      "sponsor": "M6 / RTL"
+    },
+    {
+      "fieldwork": {
+        "end": "2026-10-07",
+        "start": "2026-09-24"
+      },
+      "hypotheses": [
+        {
+          "id": "H1",
+          "scores": {
+            "glucksmann": 12,
+            "lepen": 45,
+            "melenchon": 18,
+            "philippe": 25
+          }
+        }
+      ],
+      "id": "odoxa-20261007",
+      "institute": "Odoxa",
+      "note": "Repris de Wikipedia : chiffres non revérifiés.",
+      "origin": "wikipedia",
+      "sampleSize": 12005,
+      "sources": [
+        {
+          "label": "Publication",
+          "url": "https://www.odoxa.fr/sondage"
+        },
+        {
+          "label": "Wikipedia – liste des sondages",
+          "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+        }
+      ],
+      "sponsor": "Non indiqué"
+    },
+    {
+      "fieldwork": {
+        "end": "2026-09-16",
+        "start": "2026-09-15"
+      },
+      "hypotheses": [
+        {
+          "id": "H1",
+          "label": "Philippe",
+          "scores": {
+            "arthaud": 0.5,
+            "dupont-aignan": 3,
+            "glucksmann": 12,
+            "lepen": 31,
+            "melenchon": 19,
+            "philippe": 19,
+            "retailleau": 7.5,
+            "roussel": 2,
+            "tondelier": 2.5,
+            "zemmour": 3.5
+          }
+        },
+        {
+          "id": "H2",
+          "label": "Attal",
+          "scores": {
+            "arthaud": 0.5,
+            "attal": 13.5,
+            "dupont-aignan": 3,
+            "glucksmann": 14,
+            "lepen": 31.5,
+            "melenchon": 20,
+            "retailleau": 9.5,
+            "roussel": 2.5,
+            "tondelier": 2.5,
+            "zemmour": 3.5
+          }
+        },
+        {
+          "id": "H3",
+          "label": "Hollande, Philippe, Lisnard",
+          "scores": {
+            "arthaud": 1,
+            "dupont-aignan": 4,
+            "hollande": 7.5,
+            "lepen": 30,
+            "lisnard": 5,
+            "melenchon": 19.5,
+            "philippe": 19.5,
+            "retailleau": 7.5,
+            "roussel": 3,
+            "tondelier": 3
+          }
+        }
+      ],
+      "id": "cluster17-20260916",
+      "institute": "Cluster17",
+      "note": "Dernier sondage Cluster17 disponible : hors de la fenêtre de 21 jours, donc non retenu.",
+      "sampleSize": 1943,
+      "sources": [
+        {
+          "label": "Cluster17 – « Le Pen largement en tête, Mélenchon et Philippe au coude-à-coude »",
+          "url": "https://cluster17.com/presidentielle-2027-le-pen-largement-en-tete-melenchon-et-philippe-au-coude-a-coude/"
+        }
+      ],
+      "sponsor": "Politico"
+    }
+  ]
+}
