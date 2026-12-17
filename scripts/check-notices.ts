@@ -4,7 +4,7 @@
 // Usage : bun run check-notices [--offline]
 import { readFile } from 'node:fs/promises'
 import { daysBetween } from '../src/domain/pollAverage'
-import type { DeclaredTransfersData, PollsData } from '../src/domain/types'
+import type { ChoiceUncertaintyData, DeclaredTransfersData, PollsData } from '../src/domain/types'
 import { FEEDS, canonicalInstitute } from '../src/sync/feeds'
 import { addSecondRoundNotices, parseNoticeIndex } from '../src/sync/links'
 
@@ -15,6 +15,12 @@ const today = new Date().toISOString().slice(0, 10)
 const polls = JSON.parse(
   await readFile(new URL('../src/data/polls-2027.json', import.meta.url), 'utf8'),
 ) as PollsData
+const choiceUncertainty = JSON.parse(
+  await readFile(new URL('../src/data/choice-uncertainty-2027.json', import.meta.url), 'utf8'),
+) as ChoiceUncertaintyData
+const choiceUncertaintyKey = (institute: string, fieldworkEnd: string) =>
+  `${canonicalInstitute(institute)}|${fieldworkEnd}`
+const entered = new Set(choiceUncertainty.entries.map((e) => choiceUncertaintyKey(e.institute, e.fieldworkEnd)))
 const declared = JSON.parse(
   await readFile(new URL('../src/data/transfers-2027-declared.json', import.meta.url), 'utf8'),
 ) as DeclaredTransfersData
@@ -80,11 +86,12 @@ if (!declared.updatedAt) {
   )
 }
 
-console.log('\n=== Incertitude du choix au 1er tour (choiceUncertainty) ===')
-const withUncertainty = polls.polls.filter((p) => p.choiceUncertainty)
-const withoutUncertainty = polls.polls.filter((p) => !p.choiceUncertainty)
+console.log('\n=== Incertitude du choix au 1er tour (src/data/choice-uncertainty-2027.json) ===')
+const isEntered = (p: PollsData['polls'][number]) => entered.has(choiceUncertaintyKey(p.institute, p.fieldwork.end))
+const withUncertainty = polls.polls.filter(isEntered)
+const withoutUncertainty = polls.polls.filter((p) => !isEntered(p))
 console.log(
-  `Sondages 1er tour suivis : ${polls.polls.length} · avec choiceUncertainty : ${withUncertainty.length} · sans : ${withoutUncertainty.length}`,
+  `Sondages 1er tour suivis : ${polls.polls.length} · avec saisie : ${withUncertainty.length} · sans : ${withoutUncertainty.length}`,
 )
 for (const p of withoutUncertainty) {
   const link =

@@ -6,6 +6,7 @@ import { parseData } from '../data/schema'
 import frozenPolls from '../data/__fixtures__/polls-2027-20261018.json'
 import frozenPollsDecember from '../data/__fixtures__/polls-2027-20261210.json'
 import frozenPollHistoryDecember from '../data/__fixtures__/polls-history-2027-20261210.json'
+import frozenChoiceUncertaintyDecember from '../data/__fixtures__/choice-uncertainty-2027-20261210.json'
 import reference2012 from '../data/reference-2012.json'
 import reference2017 from '../data/reference-2017.json'
 import reference2022 from '../data/reference-2022.json'
@@ -34,6 +35,7 @@ export const frozenData = parseData({
 /** Sondages et historique au 10/12/2026 (avec l'incertitude du choix d'Ifop-Fiducial et d'Elabe). */
 export const frozenDataDecember = parseData({
   polls: frozenPollsDecember,
+  choiceUncertainty: frozenChoiceUncertaintyDecember,
   pollHistory: frozenPollHistoryDecember,
   ...staticData,
 })

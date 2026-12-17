@@ -279,15 +279,31 @@ describe('données', () => {
     ])
   })
 
-  it('valide choiceUncertainty et rejette un candidat inconnu ou un tableau vide', () => {
+  it('valide les saisies d’incertitude du choix : candidat inconnu, tableau vide, doublon', () => {
     const unknown = structuredClone(frozenDataDecember)
-    const withCu = unknown.polls.polls.find((p) => p.choiceUncertainty)!
-    withCu.choiceUncertainty!.byCandidate.inconnu = 40
-    expect(validateData(unknown)).toEqual([expect.stringMatching(/candidat inconnu « inconnu » dans choiceUncertainty/)])
+    unknown.choiceUncertainty.entries[0]!.byCandidate.inconnu = 40
+    expect(validateData(unknown)).toEqual([expect.stringMatching(/candidat inconnu « inconnu »/)])
 
     const empty = structuredClone(frozenDataDecember)
-    const withCuEmpty = empty.polls.polls.find((p) => p.choiceUncertainty)!
-    withCuEmpty.choiceUncertainty!.byCandidate = {}
-    expect(validateData(empty)).toEqual([expect.stringMatching(/choiceUncertainty\.byCandidate vide/)])
+    empty.choiceUncertainty.entries[0]!.byCandidate = {}
+    expect(validateData(empty)).toEqual([expect.stringMatching(/byCandidate vide/)])
+
+    // Même institut (appellation différente) et même fin de terrain
+    const dup = structuredClone(frozenDataDecember)
+    dup.choiceUncertainty.entries.push({ ...dup.choiceUncertainty.entries[0]!, institute: 'Ifop' })
+    expect(validateData(dup)).toEqual([expect.stringMatching(/saisie en double/)])
+  })
+
+  it('rattache la saisie aux sondages de la vague, ignore celles dont la vague a disparu et refuse la saisie en ligne', () => {
+    const [first, second] = frozenDataDecember.choiceUncertainty.entries
+    const stale = { ...first!, institute: 'Ifop-Fiducial', fieldworkEnd: '2026-01-01' }
+    const withStale = { ...frozenDataDecember.choiceUncertainty, entries: [first!, second!, stale] }
+    const data = parseData({ ...frozenDataDecember, polls: frozenPollsJson, choiceUncertainty: withStale })
+    expect(data.polls.polls.filter((p) => p.choiceUncertainty)).toHaveLength(2)
+    expect(data.polls.polls.find((p) => p.fieldwork.end === '2026-01-01')).toBeUndefined()
+
+    const inline = structuredClone(frozenPollsJson)
+    ;(inline.polls[0] as Record<string, unknown>).choiceUncertainty = first
+    expect(() => parseData({ ...frozenDataDecember, polls: inline })).toThrow(/choice-uncertainty-2027\.json/)
   })
 })

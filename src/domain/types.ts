@@ -92,6 +92,19 @@ export interface ChoiceUncertainty {
   source: SourceLink
 }
 
+/** Saisie d'incertitude du choix d'une vague : institut (comme écrit dans les sondages) et fin de terrain. */
+export interface ChoiceUncertaintyEntry extends ChoiceUncertainty {
+  institute: string
+  /** Fin de terrain de la vague, AAAA-MM-JJ. */
+  fieldworkEnd: string
+}
+
+/** Contenu de `choice-uncertainty-2027.json` : saisies à la main, jamais écrites par la synchronisation. */
+export interface ChoiceUncertaintyData {
+  description: string
+  entries: ChoiceUncertaintyEntry[]
+}
+
 export interface Poll {
   id: string
   origin?: PollOrigin
@@ -613,6 +626,8 @@ export interface PollBiasGap {
 
 export interface SimulationData {
   polls: PollsData
+  /** Saisies d'incertitude du choix (déjà rattachées à `polls.polls[].choiceUncertainty` quand la vague y figure). */
+  choiceUncertainty: ChoiceUncertaintyData
   pollHistory: PollHistoryData
   reference2022: Reference2022
   reference2017: Reference2017
@@ -923,6 +938,8 @@ export interface MonteCarloSummary {
 }
 
 export interface SimulationResult {
+  /** Instituts (noms des saisies) ayant au moins une saisie d'incertitude du choix, pour signaler les vagues non saisies. */
+  choiceUncertaintyInstitutes: string[]
   hypothesisSet: HypothesisSet
   allianceIds: string[]
   pollUsage: PollUsage[]

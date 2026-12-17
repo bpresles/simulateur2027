@@ -1191,30 +1191,7 @@
             "zemmour": 2.5
           }
         }
-      ],
-      "choiceUncertainty": {
-        "overall": 30,
-        "byCandidate": {
-          "melenchon": 21,
-          "roussel": 59,
-          "glucksmann": 34,
-          "attal": 46,
-          "philippe": 49,
-          "villepin": 76,
-          "retailleau": 49,
-          "lisnard": 49,
-          "dupont-aignan": 27,
-          "lepen": 13,
-          "zemmour": 21,
-          "polony": 60,
-          "riner": 45
-        },
-        "note": "Base : électeurs ayant exprimé l’intention de voter pour un candidat (hypothèse offre élargie). Question : « Diriez-vous que vous êtes sûr(e) de votre choix ou que vous pouvez encore changer d’avis ? »",
-        "source": {
-          "label": "Rapport Ifop-Fiducial vague 9 (p. 8)",
-          "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123025-resultats-ensemble.pdf"
-        }
-      }
+      ]
     },
     {
       "id": "opinionway-20261215",
@@ -1374,25 +1351,7 @@
             "zemmour": 4
           }
         }
-      ],
-      "choiceUncertainty": {
-        "overall": 42,
-        "byCandidate": {
-          "melenchon": 25,
-          "glucksmann": 55,
-          "villepin": 84,
-          "philippe": 63,
-          "retailleau": 60,
-          "lisnard": 58,
-          "lepen": 15,
-          "zemmour": 25
-        },
-        "note": "Base : intentions de vote exprimées (probabilité d’aller voter 8 à 10, configuration 1 « offre large »). Complément à 100 % de « Je suis sûr(e) de mon choix ».",
-        "source": {
-          "label": "Rapport Elabe décembre 2026 (slide 10)",
-          "url": "https://elabe.fr/fichier-pdf/13479-20261212_elabe_bfmtv_la-tribune-dimanche_les-francais-et-lelection-presidentielle-2027/"
-        }
-      }
+      ]
     },
     {
       "id": "harris-interactive-toluna-20261203",

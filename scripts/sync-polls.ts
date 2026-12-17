@@ -9,6 +9,7 @@ import type { PollHistoryData, PollsData } from '../src/domain/types'
 import { FEEDS, SYNTHESES } from '../src/sync/feeds'
 import { parseFeed, parseNoticeIndex } from '../src/sync/links'
 import { mergePollHistory, syncPolls } from '../src/sync/sync'
+import choiceUncertainty from '../src/data/choice-uncertainty-2027.json'
 import reference2012 from '../src/data/reference-2012.json'
 import reference2017 from '../src/data/reference-2017.json'
 import reference2022 from '../src/data/reference-2022.json'
@@ -66,6 +67,7 @@ const current = JSON.parse(await readFile(POLLS_FILE, 'utf8')) as PollsData
 const currentHistory = JSON.parse(await readFile(HISTORY_FILE, 'utf8')) as PollHistoryData
 parseData({
   polls: current,
+  choiceUncertainty,
   pollHistory: currentHistory,
   reference2022,
   reference2017,
@@ -83,6 +85,7 @@ const { data: historyData, changed: historyChanged } = mergePollHistory(currentH
 // Les données obtenues doivent passer la même validation que celle de l'application.
 parseData({
   polls: data,
+  choiceUncertainty,
   pollHistory: historyData,
   reference2022,
   reference2017,

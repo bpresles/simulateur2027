@@ -1,6 +1,9 @@
 import { z } from 'zod'
 import { BLOCS } from '../domain/types'
+import { canonicalInstitute } from '../sync/feeds'
 import type {
+  ChoiceUncertaintyData,
+  ChoiceUncertaintyEntry,
   DeclaredTransfersData,
   LegislativeDuelPolls2024Data,
   PastElectionReference,
@@ -15,6 +18,7 @@ import type {
   SimulationData,
   TransfersData,
 } from '../domain/types'
+import choiceUncertaintyJson from './choice-uncertainty-2027.json'
 import legislativeDuelPolls2024Json from './legislative-duel-polls-2024.json'
 import pollsJson from './polls-2027.json'
 import pollsHistoryJson from './polls-history-2027.json'
@@ -126,14 +130,8 @@ const pollsSchema: z.ZodType<PollsData> = z.object({
           }),
         )
         .min(1),
-      choiceUncertainty: z
-        .object({
-          overall: percent,
-          byCandidate: z.record(z.string(), percent),
-          note: z.string(),
-          source: sourceLink,
-        })
-        .optional(),
+      // Saisie dans choice-uncertainty-2027.json, rattachée au chargement (attachChoiceUncertainty).
+      choiceUncertainty: z.never({ error: 'à saisir dans choice-uncertainty-2027.json, pas dans polls-2027.json' }).optional(),
     }),
   ),
   secondRoundPolls: z.array(
@@ -157,6 +155,40 @@ const pollsSchema: z.ZodType<PollsData> = z.object({
     }),
   ),
 })
+
+const choiceUncertaintySchema: z.ZodType<ChoiceUncertaintyData> = z.object({
+  description: z.string(),
+  entries: z.array(
+    z.object({
+      institute: z.string().min(1),
+      fieldworkEnd: isoDate,
+      overall: percent,
+      byCandidate: z.record(z.string(), percent),
+      note: z.string(),
+      source: sourceLink,
+    }),
+  ),
+})
+
+const choiceUncertaintyKey = (e: { institute: string; fieldworkEnd: string }) =>
+  `${canonicalInstitute(e.institute)}|${e.fieldworkEnd}`
+
+/**
+ * Rattache à chaque sondage la saisie d'incertitude du choix de sa vague (institut canonique + fin de
+ * terrain). Les saisies dont la vague n'est plus dans les sondages sont ignorées.
+ */
+export function attachChoiceUncertainty(polls: PollsData, entries: ChoiceUncertaintyEntry[]): PollsData {
+  const byKey = new Map(entries.map((e) => [choiceUncertaintyKey(e), e]))
+  return {
+    ...polls,
+    polls: polls.polls.map((p) => {
+      const entry = byKey.get(choiceUncertaintyKey({ institute: p.institute, fieldworkEnd: p.fieldwork.end }))
+      if (!entry) return p
+      const { institute: _institute, fieldworkEnd: _fieldworkEnd, ...choiceUncertainty } = entry
+      return { ...p, choiceUncertainty }
+    }),
+  }
+}
 
 const pastElectionShape = {
   electionDate: isoDate,
@@ -485,12 +517,17 @@ export function validateData(data: SimulationData): string[] {
         if (!known.has(id)) errors.push(`${poll.id}/${h.id} : candidat inconnu « ${id} »`)
       }
     }
-    if (poll.choiceUncertainty) {
-      const ids = Object.keys(poll.choiceUncertainty.byCandidate)
-      if (ids.length === 0) errors.push(`Sondage ${poll.id} : choiceUncertainty.byCandidate vide`)
-      for (const id of ids) {
-        if (!known.has(id)) errors.push(`Sondage ${poll.id} : candidat inconnu « ${id} » dans choiceUncertainty`)
-      }
+  }
+  const seenChoiceUncertainty = new Set<string>()
+  for (const e of data.choiceUncertainty.entries) {
+    const label = `Incertitude du choix ${e.institute} ${e.fieldworkEnd}`
+    const key = choiceUncertaintyKey(e)
+    if (seenChoiceUncertainty.has(key)) errors.push(`${label} : saisie en double`)
+    seenChoiceUncertainty.add(key)
+    const ids = Object.keys(e.byCandidate)
+    if (ids.length === 0) errors.push(`${label} : byCandidate vide`)
+    for (const id of ids) {
+      if (!known.has(id)) errors.push(`${label} : candidat inconnu « ${id} »`)
     }
   }
   for (const p of polls.secondRoundPolls) {
@@ -633,6 +670,7 @@ const pollHistorySchema: z.ZodType<PollHistoryData> = z.object({
 
 export function parseData(raw: {
   polls: unknown
+  choiceUncertainty?: unknown
   pollHistory: unknown
   reference2022: unknown
   reference2017: unknown
@@ -642,8 +680,10 @@ export function parseData(raw: {
   secondRoundDropout: unknown
   secondRoundPollBias: unknown
 }): SimulationData {
+  const choiceUncertainty = choiceUncertaintySchema.parse(raw.choiceUncertainty ?? { description: '', entries: [] })
   const data: SimulationData = {
-    polls: pollsSchema.parse(raw.polls),
+    polls: attachChoiceUncertainty(pollsSchema.parse(raw.polls), choiceUncertainty.entries),
+    choiceUncertainty,
     pollHistory: pollHistorySchema.parse(raw.pollHistory),
     reference2022: referenceSchema.parse(raw.reference2022),
     reference2017: reference2017Schema.parse(raw.reference2017),
@@ -803,6 +843,7 @@ export function parseSecondRoundReferenceMatrices(
 
 export const simulationData: SimulationData = parseData({
   polls: pollsJson,
+  choiceUncertainty: choiceUncertaintyJson,
   pollHistory: pollsHistoryJson,
   reference2022: referenceJson,
   reference2017: reference2017Json,

@@ -312,6 +312,7 @@ export function simulate(data: SimulationData, settings: Settings, options: Simu
   }
 
   return {
+    choiceUncertaintyInstitutes: [...new Set(data.choiceUncertainty.entries.map((e) => e.institute))],
     hypothesisSet,
     allianceIds,
     pollUsage: usage,
