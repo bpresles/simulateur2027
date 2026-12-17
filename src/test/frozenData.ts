@@ -2,7 +2,7 @@
 // identifiants de sondages, effectifs, dates) s'appuient dessus, pour ne pas casser à chaque
 // synchronisation quotidienne des données vivantes (polls-2027.json, polls-history-2027.json).
 // Les tests sur `simulationData` ne doivent vérifier que des invariants (validité, sommes, tris…).
-import { parseData } from '../data/schema'
+import { parseData } from '../infra/data/parsers'
 import frozenPolls from '../data/__fixtures__/polls-2027-20261018.json'
 import frozenPollsDecember from '../data/__fixtures__/polls-2027-20261210.json'
 import frozenPollHistoryDecember from '../data/__fixtures__/polls-history-2027-20261210.json'

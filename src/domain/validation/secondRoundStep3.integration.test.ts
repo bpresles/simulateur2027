@@ -1,4 +1,4 @@
-import { secondRoundReferenceMatrices, simulationData } from '../../data/schema'
+import { secondRoundReferenceMatrices, simulationData } from '../../infra/data/bundledData'
 import { computeR114ExtremeDroiteRow, computeStep3Report } from './secondRoundStep3'
 
 describe('P1 étape 3 — sélection R1.3, ligne R1.14 et évaluation R1.4 (archive v2.2)', () => {

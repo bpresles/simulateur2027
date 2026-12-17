@@ -3,7 +3,7 @@
 // Exécution : bun scripts/evaluate-p3.ts [--write]
 import { writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { secondRoundReferenceMatrices, simulationData } from '../src/data/schema'
+import { secondRoundReferenceMatrices, simulationData } from '../src/infra/data/bundledData'
 import { computeP3Report, serializeP3AuditJson } from '../src/domain/validation/secondRoundP3'
 import type { EtaCalibrationCurve } from '../src/domain/validation/secondRoundP3'
 

@@ -1,4 +1,4 @@
-import { simulationData } from '../data/schema'
+import { simulationData } from '../infra/data/bundledData'
 import { defaultSettings, simulate } from '../domain/simulation/simulate'
 import { layoutSankey, placeLabels, ribbonPath } from './sankey'
 import type { SankeyInput, SankeyLayout, SankeyLink, SankeyOptions } from './sankey'

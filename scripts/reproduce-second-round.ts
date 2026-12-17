@@ -1,7 +1,7 @@
 // P1, étape 1 : reproduction partielle en voix des seconds tours 2017 et 2022 sans le moteur
 // (règles R1.1, R1.6, R1.7 et R1.8, docs/plan-front-republicain.md).
 // Usage : bun scripts/reproduce-second-round.ts [--json]
-import { secondRoundReferenceMatrices, simulationData } from '../src/data/schema'
+import { secondRoundReferenceMatrices, simulationData } from '../src/infra/data/bundledData'
 import { newVoterRates } from '../src/domain/simulation/newVoters'
 import {
   ALL_REPRODUCTION_VARIANTS,

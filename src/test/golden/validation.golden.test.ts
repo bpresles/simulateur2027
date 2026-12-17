@@ -1,7 +1,7 @@
 // Tests de référence (golden master) de la validation historique : backtest, calibrage de σ, sensibilité et
 // évaluations du 2nd tour (P1-bis, P2, étapes 2 et 3, P3, reproduction partielle). Données figées uniquement ;
 // les références 2012/2017/2022 et les matrices historiques sont des fichiers statiques que le robot ne touche pas.
-import { secondRoundReferenceMatrices } from '../../data/schema'
+import { secondRoundReferenceMatrices } from '../../infra/data/bundledData'
 import { buildSigmaCalibrationCases, computeBacktest, computeUsefulVoteVariants, sigmaCalibrationMcInput } from '../../domain/validation/backtest'
 import { runMonteCarlo } from '../../domain/simulation/monteCarlo'
 import { newVoterRates } from '../../domain/simulation/newVoters'

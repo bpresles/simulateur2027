@@ -2,7 +2,7 @@
 // Alliances testées par les sondeurs : activation, combinaisons et exclusivité.
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { act } from 'react'
-import { simulationData } from '../../data/schema'
+import { simulationData } from '../../infra/data/bundledData'
 import { availableAlliances, testedOptions } from '../../domain/polls/alliances'
 import { simulate } from '../../domain/simulation/simulate'
 import { selectSettings, useSettings } from '../../state/settingsStore'

@@ -1,4 +1,4 @@
-import { simulationData as liveData } from '../../data/schema'
+import { simulationData as liveData } from '../../infra/data/bundledData'
 import { frozenData } from '../../test/frozenData'
 import { measurePairTransfers, projectHypothesis } from './offerProjection'
 import type { Hypothesis, Poll } from '../shared/types'

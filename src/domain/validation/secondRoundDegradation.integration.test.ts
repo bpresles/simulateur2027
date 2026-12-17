@@ -1,4 +1,4 @@
-import { secondRoundReferenceMatrices, simulationData } from '../../data/schema'
+import { secondRoundReferenceMatrices, simulationData } from '../../infra/data/bundledData'
 import { computeSecondRound } from '../secondRound/secondRound'
 import {
   CURRENT_ENGINE_FLAGS,

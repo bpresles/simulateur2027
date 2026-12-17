@@ -3,7 +3,7 @@
 // Hors exécution de l'application : écrit src/data/sigma-calibration.json (versionné), lu par la page Méthodologie.
 // Usage : bun scripts/calibrate-sigma.ts [--out chemin.json]
 import { writeFile } from 'node:fs/promises'
-import { simulationData } from '../src/data/schema'
+import { simulationData } from '../src/infra/data/bundledData'
 import { buildSigmaCalibrationCases, sigmaCalibrationMcInput } from '../src/domain/validation/backtest'
 import type { SigmaCalibrationCase } from '../src/domain/validation/backtest'
 import { runMonteCarlo } from '../src/domain/simulation/monteCarlo'

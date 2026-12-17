@@ -5,7 +5,7 @@
 // que si les données changent ; échoue si la page est injoignable, si son format n'est plus reconnu ou si les
 // données obtenues sont invalides.
 import { appendFile, readFile, writeFile } from 'node:fs/promises'
-import { parseData } from '../src/data/schema'
+import { parseData } from '../src/infra/data/parsers'
 import { daysBetween } from '../src/domain/shared/dates'
 import type { ChoiceUncertaintyData, PollHistoryData, PollsData } from '../src/domain/shared/types'
 import { FEEDS, SYNTHESES } from '../src/domain/sync/sourceCatalog'

@@ -1,5 +1,5 @@
 import p3AuditJson from '../../data/second-round-p3-audit.json'
-import { secondRoundReferenceMatrices, simulationData } from '../../data/schema'
+import { secondRoundReferenceMatrices, simulationData } from '../../infra/data/bundledData'
 import { parseP3AuditJson } from '../../infra/data/calibrationFiles'
 import {
   CURRENT_SIGMA_ETA_NON_RN,

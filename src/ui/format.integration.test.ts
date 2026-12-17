@@ -1,4 +1,4 @@
-import { simulationData } from '../data/schema'
+import { simulationData } from '../infra/data/bundledData'
 import { defaultSettings, simulate } from '../domain/simulation/simulate'
 import { noIntentionLabel, points, range, roundToTotal, shownScore } from './format'
 

@@ -1,7 +1,7 @@
 // P1, étape 2 : configuration de référence (contrôle R1.2), dégradations (a), (b), (d), (f)
 // dans les deux ordres et borne de (c) (R1.9), docs/plan-front-republicain.md.
 // Usage : bun scripts/step2-degradation.ts [--json] [--strict]
-import { secondRoundReferenceMatrices, simulationData } from '../src/data/schema'
+import { secondRoundReferenceMatrices, simulationData } from '../src/infra/data/bundledData'
 import { computeStep2Report } from '../src/domain/validation/secondRoundDegradation'
 import { ALL_REPRODUCTION_VARIANTS } from '../src/domain/validation/secondRoundReproduction'
 import type { ReferenceMatrixYear } from '../src/domain/shared/types'

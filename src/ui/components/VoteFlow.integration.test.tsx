@@ -3,7 +3,7 @@
 import * as Tooltip from '@radix-ui/react-tooltip'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { act } from 'react'
-import { simulationData } from '../../data/schema'
+import { simulationData } from '../../infra/data/bundledData'
 import { defaultSettings, simulate } from '../../domain/simulation/simulate'
 import { cand } from '../candidates'
 import { pct, shownScore } from '../format'

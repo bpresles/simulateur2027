@@ -1,4 +1,4 @@
-import { simulationData as liveData } from '../../data/schema'
+import { simulationData as liveData } from '../../infra/data/bundledData'
 import {
   acceptAlliances,
   allianceCombos,

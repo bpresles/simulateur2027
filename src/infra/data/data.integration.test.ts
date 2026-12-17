@@ -11,17 +11,9 @@ import { aggregatedProfileDropout } from '../../domain/secondRound/secondRound'
 import { defaultSettings, simulate } from '../../domain/simulation/simulate'
 import type { Alliance, Poll } from '../../domain/shared/types'
 import frozenPollsJson from '../../data/__fixtures__/polls-2027-20261210.json'
-import {
-  legislativeDuelPolls2024,
-  parseData,
-  parseLegislativeDuelPolls2024,
-  parseSecondRoundReferenceMatrices,
-  secondRoundReferenceMatrices,
-  simulationData,
-  validateData,
-  validateLegislativeDuelPolls2024,
-  validateSecondRoundReferenceMatrices,
-} from '../../data/schema'
+import { legislativeDuelPolls2024, secondRoundReferenceMatrices, simulationData } from '../../infra/data/bundledData'
+import { parseData, parseLegislativeDuelPolls2024, parseSecondRoundReferenceMatrices } from '../../infra/data/parsers'
+import { validateData, validateLegislativeDuelPolls2024, validateSecondRoundReferenceMatrices } from '../../domain/shared/dataValidation'
 import { frozenDataDecember } from '../../test/frozenData'
 
 describe('données', () => {
