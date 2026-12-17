@@ -87,6 +87,18 @@ interface Row {
   change: number
 }
 
+/**
+ * Les lignes sont lues « sûr » puis « changer d'avis » : l'en-tête « sûr » doit précéder l'en-tête « changer
+ * d'avis » sur une même ligne de la page, car sûr + changer = 100 ne détecte pas deux colonnes inversées.
+ */
+function checkColumnOrder(pageLines: readonly string[], sure: string, change: string): string | undefined {
+  const header = pageLines.map(plain).find((l) => l.includes(sure) && l.includes(change))
+  if (!header) return 'en-têtes de colonnes « sûr » / « changer d’avis » introuvables'
+  return header.lastIndexOf(sure) < header.lastIndexOf(change)
+    ? undefined
+    : 'colonnes « sûr » et « changer d’avis » dans un ordre inattendu'
+}
+
 /** Associe chaque ligne à un candidat connu et vérifie sûr + changer = 100 ; un nom inconnu fait tout échouer. */
 function toByCandidate(rows: readonly Row[], candidates: readonly KnownCandidate[]): Record<string, number> | string {
   const byName = new Map(candidates.map((c) => [fold(c.name), c.id]))
@@ -133,6 +145,8 @@ export const extractIfop: Extractor = (input) => {
   const index = input.pages.findIndex((p) => plain(p).includes(IFOP_QUESTION))
   if (index < 0) return fail('question sur la sûreté du choix absente du rapport')
   const pageLines = lines(input.pages[index]!)
+  const columns = checkColumnOrder(pageLines, 'vous etes sur', 'vous pouvez encore')
+  if (columns) return fail(columns)
   const rowRe = /^\s*(.+?)\s*\.{2,}\s*(\d{1,3})\s+(\d{1,3})\s+(\d{1,3})\s*$/
   let totalAt = -1
   let total: { sure: number; change: number } | undefined
@@ -182,6 +196,8 @@ export const extractElabe: Extractor = (input) => {
   const index = input.pages.findIndex((p) => plain(p).includes(ELABE_QUESTION))
   if (index < 0) return fail('question sur la sûreté du choix absente du rapport')
   const pageLines = lines(input.pages[index]!)
+  const columns = checkColumnOrder(pageLines, 'je suis sur', 'je pourrais changer')
+  if (columns) return fail(columns)
   const rows: Row[] = []
   const loose: number[] = []
   for (const line of pageLines) {

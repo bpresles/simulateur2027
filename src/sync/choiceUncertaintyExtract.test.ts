@@ -112,6 +112,13 @@ describe('extraction de l’incertitude du choix : Ifop-Fiducial', () => {
     expect(reason(extractIfop(ifopInput({ pages })))).toContain('moins de 5')
   })
 
+  it('échoue si les colonnes « sûr » et « changer d’avis » sont inversées', () => {
+    const pages = ifop123025.pages.map((p) =>
+      p.replace(/Vous êtes sûr\(e\) de(\s+)Vous pouvez encore/, 'Vous pouvez encore$1Vous êtes sûr(e) de'),
+    )
+    expect(reason(extractIfop(ifopInput({ pages })))).toContain('ordre inattendu')
+  })
+
   it('accepte « du 30 novembre au 2 décembre 2026 »', () => {
     const pages = ifop123025.pages.map((p) => p.replace('du 14 au 16 décembre 2026', 'du 30 novembre au 2 décembre 2026'))
     const poll = { institute: 'Ifop-Fiducial', fieldwork: { start: '2026-11-30', end: '2026-12-02' } }
@@ -143,6 +150,13 @@ describe('extraction de l’incertitude du choix : Elabe', () => {
   it('échoue si le total de la synthèse n’est pas celui de la diapositive', () => {
     const synthesisText = SYNTHESIS.replace('42', '37')
     expect(reason(extractElabe(elabeInput({ synthesisText })))).toContain('absent de la diapositive')
+  })
+
+  it('échoue si les colonnes « sûr » et « changer d’avis » sont inversées', () => {
+    const pages = elabeReport.pages.map((p) =>
+      p.replace(/Je suis sûr\(e\)(\s+)Je pourrais changer d’avis/, 'Je pourrais changer d’avis$1Je suis sûr(e)'),
+    )
+    expect(reason(extractElabe(elabeInput({ pages })))).toContain('ordre inattendu')
   })
 
   it('échoue si les dates diffèrent, la question manque, une ligne ≠ 100 ou un nom est inconnu', () => {
