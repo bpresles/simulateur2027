@@ -5,7 +5,8 @@
 import { readFile } from 'node:fs/promises'
 import { daysBetween } from '../src/domain/shared/dates'
 import type { ChoiceUncertaintyData, DeclaredTransfersData, PollsData } from '../src/domain/shared/types'
-import { FEEDS, canonicalInstitute } from '../src/sync/feeds'
+import { canonicalInstitute } from '../src/domain/polls/identity'
+import { FEEDS } from '../src/domain/sync/sourceCatalog'
 import { addSecondRoundNotices, parseNoticeIndex } from '../src/sync/links'
 
 const USER_AGENT = 'simulateur2027-check-notices (+https://github.com/bpresles/simulateur2027)'

@@ -8,7 +8,7 @@ import { appendFile, readFile, writeFile } from 'node:fs/promises'
 import { parseData } from '../src/data/schema'
 import { daysBetween } from '../src/domain/shared/dates'
 import type { ChoiceUncertaintyData, PollHistoryData, PollsData } from '../src/domain/shared/types'
-import { FEEDS, SYNTHESES } from '../src/sync/feeds'
+import { FEEDS, SYNTHESES } from '../src/domain/sync/sourceCatalog'
 import { parseFeed, parseNoticeIndex } from '../src/sync/links'
 import {
   appendChoiceUncertainty,
@@ -18,7 +18,7 @@ import {
   syncPolls,
   wavesWithoutChoiceUncertainty,
 } from '../src/sync/sync'
-import { canonicalInstitute } from '../src/sync/feeds'
+import { canonicalInstitute } from '../src/domain/polls/identity'
 import { extractChoiceUncertainty, waveLabel } from './extract-choice-uncertainty'
 import choiceUncertainty from '../src/data/choice-uncertainty-2027.json'
 import reference2012 from '../src/data/reference-2012.json'

@@ -1,6 +1,6 @@
 import { frozenData } from '../test/frozenData'
 import { HEADER, NOTICE, WIKITEXT, row } from '../test/wikipediaFixture'
-import { CandidateResolver } from './feeds'
+import { CandidateResolver } from '../domain/polls/identity'
 import { NO_SPONSOR, fromWikipedia, parseFieldwork, parsePercent, sponsorFromNotice } from './wikipedia'
 
 const { polls: current } = frozenData

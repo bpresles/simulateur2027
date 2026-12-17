@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { BLOCS } from '../domain/shared/types'
-import { canonicalInstitute } from '../sync/feeds'
+import { canonicalInstitute } from '../domain/polls/identity'
 import type {
   ChoiceUncertaintyData,
   ChoiceUncertaintyEntry,

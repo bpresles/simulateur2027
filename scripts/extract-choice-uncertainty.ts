@@ -8,7 +8,8 @@ import { promisify } from 'node:util'
 import type { ChoiceUncertaintyEntry, Poll } from '../src/domain/shared/types'
 import { MAX_REPORT_LINKS, extractorFor, findReportLinks, htmlToText } from '../src/sync/choiceUncertaintyExtract'
 import type { KnownCandidate } from '../src/sync/choiceUncertaintyExtract'
-import { FEEDS, canonicalInstitute } from '../src/sync/feeds'
+import { canonicalInstitute } from '../src/domain/polls/identity'
+import { FEEDS } from '../src/domain/sync/sourceCatalog'
 
 /** Pages d'index des rapports d'un institut (nom canonique), en plus des sources du sondage. */
 const INDEX_PAGES: Record<string, string[]> = {

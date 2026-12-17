@@ -1,4 +1,4 @@
-import { canonicalInstitute } from '../../sync/feeds'
+import { canonicalInstitute } from '../polls/identity'
 import { newestFirst } from '../polls/pollAverage'
 import type { CandidateId, Entrant, Fieldwork, PollUsage, SourceLink } from '../shared/types'
 

@@ -3,7 +3,7 @@
 // d'alerte et d'incertitude du choix. Aucun JSON vivant, aucune date du jour (la date de synchronisation est passée en argument).
 import type { Poll, SecondRoundPoll } from '../../domain/shared/types'
 import { fromWikipedia } from '../../sync/wikipedia'
-import { CandidateResolver } from '../../sync/feeds'
+import { CandidateResolver } from '../../domain/polls/identity'
 import {
   appendChoiceUncertainty,
   autoCandidate,

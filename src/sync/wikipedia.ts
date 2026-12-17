@@ -2,7 +2,9 @@
 // à partir de son wikitext : sondages de 1er tour de la période la plus récente, duels de 2nd tour.
 import { addDays } from '../domain/shared/dates'
 import type { Fieldwork, HistoricalPoll, Hypothesis, Poll, SecondRoundPoll } from '../domain/shared/types'
-import { CandidateResolver, FEEDS, isoDate, knownInstitute, pollId } from './feeds'
+import { CandidateResolver, knownInstitute, pollId } from '../domain/polls/identity'
+import { FEEDS } from '../domain/sync/sourceCatalog'
+import { isoDate, month } from '../infra/sources/frenchDates'
 
 /** Fenêtre glissante par défaut (jours) pour relier deux sections consécutives (ex. fin décembre → début janvier). */
 export const ROLLING_BRIDGE_DAYS = 21
@@ -195,13 +197,6 @@ const fold = (s: string) =>
     .normalize('NFD')
     .replace(/\p{Diacritic}/gu, '')
     .toLowerCase()
-
-const MONTHS = ['jan', 'fev', 'mar', 'avr', 'mai', 'juin', 'juil', 'aou', 'sep', 'oct', 'nov', 'dec']
-/** Numéro du mois (0 à 11) d'un nom de mois, éventuellement abrégé (« sept. »), sinon -1. */
-export const month = (name: string) => {
-  const m = fold(name).replace(/\./g, '')
-  return MONTHS.findIndex((p) => m.startsWith(p))
-}
 
 /**
  * Dates de terrain : « 14-16 octobre », « 24 septembre - 7 octobre », « 1er-3 octobre 2026 ».
