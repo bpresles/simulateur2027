@@ -103,47 +103,61 @@ const clean = (s: string) =>
     .replace(/\s+/g, ' ')
     .trim()
 
+/** État de la lecture ligne à ligne du wikitext : tableaux terminés, titres en cours et tableau ouvert. */
+interface TableReader {
+  tables: Table[]
+  headings: string[]
+  table?: Table
+  row: Row
+  depth: number
+}
+
+function closeTable(st: TableReader): void {
+  if (--st.depth === 0 && st.table) {
+    if (st.row.length) st.table.rows.push(st.row)
+    st.tables.push(st.table)
+    st.table = undefined
+  }
+}
+
+/** Ligne à l'intérieur d'un tableau de premier niveau : nouvelle ligne `|-`, cellules d'en-tête `!` ou de données `|`. */
+function addTableLine(st: TableReader, table: Table, line: string): void {
+  if (line.startsWith('|-')) {
+    if (st.row.length) table.rows.push(st.row)
+    st.row = []
+  } else if (line.startsWith('!')) {
+    st.row.push(
+      ...splitTopLevel(line.slice(1), '!!')
+        .flatMap((p) => splitTopLevel(p, '||'))
+        .map((p) => cell(p, true)),
+    )
+  } else if (line.startsWith('|')) {
+    st.row.push(...splitTopLevel(line.slice(1), '||').map((p) => cell(p, false)))
+  } else if (st.row.length) {
+    st.row.at(-1)!.text += `\n${line}`
+  }
+}
+
+function readLine(st: TableReader, line: string): void {
+  const heading = st.depth === 0 ? line.match(/^(={2,6})\s*(.+?)\s*\1$/) : null
+  if (heading) {
+    const level = heading[1]!.length
+    st.headings.length = level
+    st.headings[level] = clean(heading[2]!)
+  } else if (line.startsWith('{|')) {
+    if (++st.depth === 1) [st.table, st.row] = [{ headings: [...st.headings], rows: [] }, []]
+  } else if (line.startsWith('|}')) {
+    closeTable(st)
+  } else if (st.table && st.depth <= 1 && !line.startsWith('|+')) {
+    addTableLine(st, st.table, line)
+  }
+}
+
 /** Tous les tableaux de la page, avec les titres des sections qui les contiennent. */
 function readTables(text: string): Table[] {
-  const tables: Table[] = []
-  const headings: string[] = []
-  let table: Table | undefined
-  let row: Row = []
-  let depth = 0
-  for (const line of text.split('\n').map((l) => l.trim())) {
-    const heading = depth === 0 ? line.match(/^(={2,6})\s*(.+?)\s*\1$/) : null
-    if (heading) {
-      const level = heading[1]!.length
-      headings.length = level
-      headings[level] = clean(heading[2]!)
-      continue
-    }
-    if (line.startsWith('{|')) {
-      if (++depth === 1) [table, row] = [{ headings: [...headings], rows: [] }, []]
-    } else if (line.startsWith('|}')) {
-      if (--depth === 0 && table) {
-        if (row.length) table.rows.push(row)
-        tables.push(table)
-        table = undefined
-      }
-    } else if (!table || depth > 1 || line.startsWith('|+')) {
-      continue
-    } else if (line.startsWith('|-')) {
-      if (row.length) table.rows.push(row)
-      row = []
-    } else if (line.startsWith('!')) {
-      row.push(
-        ...splitTopLevel(line.slice(1), '!!')
-          .flatMap((p) => splitTopLevel(p, '||'))
-          .map((p) => cell(p, true)),
-      )
-    } else if (line.startsWith('|')) {
-      row.push(...splitTopLevel(line.slice(1), '||').map((p) => cell(p, false)))
-    } else if (row.length) {
-      row.at(-1)!.text += `\n${line}`
-    }
-  }
-  return tables
+  const st: TableReader = { tables: [], headings: [], row: [], depth: 0 }
+  for (const line of text.split('\n').map((l) => l.trim())) readLine(st, line)
+  return st.tables
 }
 
 /** Développe les cellules fusionnées : chaque ligne reçoit une cellule par colonne (la même si fusionnée). */
@@ -193,7 +207,11 @@ export function parseFieldwork(raw: string, year?: number): Fieldwork | undefine
   const endMonth = month(t[4]!)
   if (!endYear || endMonth < 0) return undefined
   const end = isoDate(endYear, endMonth, Number(t[3]))
-  if (!end) return undefined
+  return end ? fieldworkRange(t, endYear, endMonth, end) : undefined
+}
+
+/** Terrain complet à partir de sa fin ; le début est lu dans `t` (« 14-16 », « 24 septembre - 7 »). */
+function fieldworkRange(t: RegExpMatchArray, endYear: number, endMonth: number, end: string): Fieldwork | undefined {
   if (!t[1]) return { start: end, end }
   const startMonth = t[2] ? month(t[2]) : endMonth
   if (startMonth < 0) return undefined
@@ -273,6 +291,88 @@ const frDate = (iso: string) => iso.split('-').reverse().join('/')
 
 // ——— Tableaux ———
 
+/** Colonnes de candidats d'un tableau de sondages ; null (et une alerte) si les colonnes de tête sont inattendues. */
+function readPollHeaders(
+  table: Table,
+  skipped: string[],
+): { grid: Row[]; width: number; candidates: (Person | null)[] } | null {
+  const grid = expand(table.rows)
+  const headers = grid.filter((r) => r.every((c) => c.header))
+  const meta = (headers[0] ?? []).slice(0, 3).map((c) => fold(clean(c.text)))
+  if (!/sondeur/.test(meta[0] ?? '') || !/date/.test(meta[1] ?? '') || !/echantillon/.test(meta[2] ?? '')) {
+    skipped.push(`Tableau « ${table.headings.at(-1)} » ignoré : colonnes inattendues (${meta.join(', ')})`)
+    return null
+  }
+  const width = Math.max(...headers.map((r) => r.length))
+  const candidates = Array.from(
+    { length: width },
+    (_, i) => headers.map((r) => (r[i] ? person(r[i].text) : undefined)).find(Boolean) ?? null,
+  )
+  return { grid, width, candidates }
+}
+
+/** Valeurs d'une ligne par colonne ; une cellule fusionnée sur plusieurs colonnes (colonne PS double) ne compte qu'une fois. */
+type RawColumn = { candidate: Person | null; entries: (Entry | null | undefined)[] }
+
+function rowColumns(values: Cell[], candidates: (Person | null)[]): RawColumn[] {
+  return values.flatMap((c, i) =>
+    i > 0 && values[i - 1] === c
+      ? []
+      : [{ candidate: candidates[i + 3] ?? null, entries: cellEntries(c.text) }],
+  )
+}
+
+/** Ligne de couleurs (aucune valeur chiffrée) ou d'événement (une cellule sur toute la largeur). */
+const isDataRow = (row: Row, width: number): boolean =>
+  row.slice(3).some((c) => /\d/.test(clean(c.text))) && !row.some((c) => span(c, 'colspan') >= width - 3)
+
+/** Raison pour laquelle l'échantillon ou les scores d'une ligne sont inutilisables ; undefined si tout est lisible. */
+function scoreProblem(sampleSize: number, columns: RawColumn[], tolerance: number): string | undefined {
+  const entries = columns.flatMap((col) => col.entries)
+  if (!sampleSize || entries.some((e) => e === undefined)) return `${sampleSize ? 'score' : 'échantillon'} illisible`
+  const total = entries.reduce((s, e) => s + (e?.value ?? 0), 0)
+  return Math.abs(total - 100) > tolerance ? `total de ${Math.round(total * 10) / 10} %` : undefined
+}
+
+/** Ligne de sondage lue, ou null après avoir consigné dans `skipped` la raison de son rejet. */
+function readPollRow(
+  row: Row,
+  year: number | undefined,
+  tolerance: number,
+  skipped: string[],
+  head: { width: number; candidates: (Person | null)[] },
+): PollRow | null {
+  const { width, candidates } = head
+  const { label, url } = firm(row[0]?.text ?? '')
+  const fieldwork = row[1] && parseFieldwork(row[1].text, year)
+  const skip = (problem: string): null => {
+    skipped.push(`${label || '?'}${fieldwork ? ` (${frDate(fieldwork.end)})` : ''} : ${problem}`)
+    return null
+  }
+  if (row.length !== width) return skip(`${row.length} cellules pour ${width} colonnes`)
+  if (!fieldwork) return skip(`dates illisibles (« ${clean(row[1]!.text)} »)`)
+  const institute = knownInstitute(label)
+  if (!institute) return skip('institut inconnu')
+  const sampleSize = Number(clean(row[2]!.text).replace(/\D/g, ''))
+  const columns = rowColumns(row.slice(3), candidates)
+  const problem = scoreProblem(sampleSize, columns, tolerance)
+  if (problem) return skip(problem)
+  return {
+    head: row
+      .slice(0, 3)
+      .map((c) => c.text)
+      .join('|'),
+    institute,
+    url,
+    fieldwork,
+    sampleSize,
+    columns: columns.map((col) => ({
+      candidate: col.candidate,
+      entries: col.entries.filter((e): e is Entry => !!e),
+    })),
+  }
+}
+
 /** Lignes de sondages d'un tableau « sondeur | dates | échantillon | un candidat par colonne | autres ». */
 function readPollRows(
   table: Table,
@@ -280,73 +380,13 @@ function readPollRows(
   tolerance: number,
   skipped: string[],
 ): PollRow[] {
-  const grid = expand(table.rows)
-  const headers = grid.filter((r) => r.every((c) => c.header))
-  const meta = (headers[0] ?? []).slice(0, 3).map((c) => fold(clean(c.text)))
-  if (!/sondeur/.test(meta[0] ?? '') || !/date/.test(meta[1] ?? '') || !/echantillon/.test(meta[2] ?? '')) {
-    skipped.push(`Tableau « ${table.headings.at(-1)} » ignoré : colonnes inattendues (${meta.join(', ')})`)
-    return []
-  }
-  const width = Math.max(...headers.map((r) => r.length))
-  const candidates = Array.from(
-    { length: width },
-    (_, i) => headers.map((r) => (r[i] ? person(r[i].text) : undefined)).find(Boolean) ?? null,
-  )
-
+  const head = readPollHeaders(table, skipped)
+  if (!head) return []
   const result: PollRow[] = []
-  for (const row of grid.filter((r) => !r.every((c) => c.header))) {
-    const values = row.slice(3)
-    // Lignes de couleurs (aucune valeur chiffrée) ou d'événement (une cellule sur toute la largeur).
-    if (!values.some((c) => /\d/.test(clean(c.text))) || row.some((c) => span(c, 'colspan') >= width - 3))
-      continue
-    const { label, url } = firm(row[0]?.text ?? '')
-    const fieldwork = row[1] && parseFieldwork(row[1].text, year)
-    const skip = (problem: string) =>
-      skipped.push(`${label || '?'}${fieldwork ? ` (${frDate(fieldwork.end)})` : ''} : ${problem}`)
-    if (row.length !== width) {
-      skip(`${row.length} cellules pour ${width} colonnes`)
-      continue
-    }
-    if (!fieldwork) {
-      skip(`dates illisibles (« ${clean(row[1]!.text)} »)`)
-      continue
-    }
-    const institute = knownInstitute(label)
-    if (!institute) {
-      skip('institut inconnu')
-      continue
-    }
-    const sampleSize = Number(clean(row[2]!.text).replace(/\D/g, ''))
-    // Une cellule fusionnée sur plusieurs colonnes (colonne PS double) ne compte qu'une fois.
-    const columns = values.flatMap((c, i) =>
-      i > 0 && values[i - 1] === c
-        ? []
-        : [{ candidate: candidates[i + 3] ?? null, entries: cellEntries(c.text) }],
-    )
-    const entries = columns.flatMap((col) => col.entries)
-    if (!sampleSize || entries.some((e) => e === undefined)) {
-      skip(`${sampleSize ? 'score' : 'échantillon'} illisible`)
-      continue
-    }
-    const total = entries.reduce((s, e) => s + (e?.value ?? 0), 0)
-    if (Math.abs(total - 100) > tolerance) {
-      skip(`total de ${Math.round(total * 10) / 10} %`)
-      continue
-    }
-    result.push({
-      head: row
-        .slice(0, 3)
-        .map((c) => c.text)
-        .join('|'),
-      institute,
-      url,
-      fieldwork,
-      sampleSize,
-      columns: columns.map((col) => ({
-        candidate: col.candidate,
-        entries: col.entries.filter((e): e is Entry => !!e),
-      })),
-    })
+  for (const row of head.grid.filter((r) => !r.every((c) => c.header))) {
+    if (!isDataRow(row, head.width)) continue
+    const pollRow = readPollRow(row, year, tolerance, skipped, head)
+    if (pollRow) result.push(pollRow)
   }
   return result
 }
@@ -366,63 +406,76 @@ function periodStart(label: string): { year?: number; start?: string } {
 const OFFICIAL_LIST_HEADING = /liste officielle|campagne officielle|candidats officiels|depuis l.officialisation/
 const EXCLUDED_FIRST_ROUND_HEADING = /^autres\b|vote blanc/
 
-export function fromWikipedia(
-  text: string,
-  resolver: CandidateResolver,
-  simulated: ReadonlySet<string>,
-  rollingWindowDays = ROLLING_BRIDGE_DAYS,
-  rnIds: ReadonlySet<string> = new Set(['lepen']),
-): WikipediaPolls | undefined {
-  const tables = readTables(text)
-  const idOf = (p: Person) => resolver.resolve(p.keys, p.name, surname(p.name))
-  const names = new Map<string, string>()
+type IdOf = (p: Person) => string
 
-  // 1er tour : sections « Année AAAA » et sections de campagne/liste officielle (hors section « Autres » / vote blanc).
+/** Période d'un tableau de 1er tour (section « Année AAAA » ou liste officielle), ou undefined s'il est hors périmètre. */
+function periodHeading(table: Table): { label: string; isOfficialList: boolean } | undefined {
+  if (!/premier tour/i.test(table.headings[2] ?? '')) return undefined
+  const h3 = fold(table.headings[3] ?? '')
+  if (EXCLUDED_FIRST_ROUND_HEADING.test(h3)) return undefined
+  const isYearSection = /^annee \d{4}$/.test(h3)
+  const isOfficialList =
+    OFFICIAL_LIST_HEADING.test(h3) || table.headings.slice(3).some((h) => OFFICIAL_LIST_HEADING.test(fold(h ?? '')))
+  return isYearSection || isOfficialList ? { label: table.headings.at(-1)!, isOfficialList } : undefined
+}
+
+/** Période nouvellement ouverte pour le tableau (année et premier jour lus dans son titre le plus précis). */
+function newPeriod(table: Table, label: string, isOfficialList: boolean): Period {
+  const yearHeading =
+    [...table.headings].reverse().find((h) => h && /\b\d{4}\b/.test(h)) ?? (isOfficialList ? '2027' : '')
+  const parsedStart = periodStart(yearHeading)
+  return {
+    label,
+    year: parsedStart.year ?? (isOfficialList ? 2027 : undefined),
+    start: parsedStart.start,
+    isOfficialList,
+    rows: [],
+    skipped: [],
+  }
+}
+
+/** 1er tour : sections « Année AAAA » et sections de campagne/liste officielle (hors section « Autres » / vote blanc). */
+function readPeriods(tables: Table[]): Map<string, Period> {
   const periods = new Map<string, Period>()
   for (const table of tables) {
-    if (!/premier tour/i.test(table.headings[2] ?? '')) continue
-    const h3 = fold(table.headings[3] ?? '')
-    if (EXCLUDED_FIRST_ROUND_HEADING.test(h3)) continue
-    const isYearSection = /^annee \d{4}$/.test(h3)
-    const isOfficialList =
-      OFFICIAL_LIST_HEADING.test(h3) || table.headings.slice(3).some((h) => OFFICIAL_LIST_HEADING.test(fold(h ?? '')))
-    if (!isYearSection && !isOfficialList) continue
-
-    const label = table.headings.at(-1)!
-    const yearHeading =
-      [...table.headings].reverse().find((h) => h && /\b\d{4}\b/.test(h)) ?? (isOfficialList ? '2027' : '')
-    const parsedStart = periodStart(yearHeading)
-    const period =
-      periods.get(label) ?? {
-        label,
-        year: parsedStart.year ?? (isOfficialList ? 2027 : undefined),
-        start: parsedStart.start,
-        isOfficialList,
-        rows: [],
-        skipped: [],
-      }
+    const heading = periodHeading(table)
+    if (!heading) continue
+    const period = periods.get(heading.label) ?? newPeriod(table, heading.label, heading.isOfficialList)
     period.rows.push(...readPollRows(table, period.year, TOTAL_TOLERANCE.firstRound, period.skipped))
-    periods.set(label, period)
+    periods.set(heading.label, period)
   }
-  const latestEnd = (p: Period) => p.rows.reduce((m, r) => (r.fieldwork.end > m ? r.fieldwork.end : m), '')
-  // La période la plus récente est celle dont un sondage se termine le plus tard, quel que soit son titre.
-  const current = [...periods.values()]
+  return periods
+}
+
+const latestEnd = (p: Period) => p.rows.reduce((m, r) => (r.fieldwork.end > m ? r.fieldwork.end : m), '')
+
+/** La période la plus récente est celle dont un sondage se termine le plus tard, quel que soit son titre. */
+function currentPeriodOf(periods: Map<string, Period>): Period | undefined {
+  return [...periods.values()]
     .filter((p) => p.rows.length > 0)
     .reduce<Period | undefined>((best, p) => (!best || latestEnd(p) > latestEnd(best) ? p : best), undefined)
-  if (!current) return undefined
+}
 
-  // Pont glissant inter-sections (ex. fin décembre 2026 → premier sondage de janvier 2027) :
-  // évite de retomber à 1 seul institut lors d'un changement de section, sauf dès que ≥ 3 instituts
-  // publient sur la liste officielle des candidats.
+interface ActiveRow {
+  periodLabel: string
+  row: PollRow
+}
+
+/**
+ * Lignes de la période courante, plus celles des autres périodes dans la fenêtre glissante (ex. fin décembre 2026 →
+ * premier sondage de janvier 2027) : évite de retomber à 1 seul institut lors d'un changement de section, sauf dès que
+ * ≥ 3 instituts publient sur la liste officielle des candidats.
+ */
+function activeRowsOf(
+  periods: Map<string, Period>,
+  current: Period,
+  rollingWindowDays: number,
+  officialList: boolean,
+): { activeRows: ActiveRow[]; bridgedDates: string[] } {
   const maxEnd = latestEnd(current)
-  const officialInstitutes = new Set(current.rows.map((r) => r.institute)).size
-  const officialList = current.isOfficialList && officialInstitutes >= 3
   const bridgePrevious = rollingWindowDays > 0 && !officialList
   const bridgeCutoff = addDays(maxEnd, -rollingWindowDays)
-  const activeRows: { periodLabel: string; row: PollRow }[] = current.rows.map((row) => ({
-    periodLabel: current.label,
-    row,
-  }))
+  const activeRows: ActiveRow[] = current.rows.map((row) => ({ periodLabel: current.label, row }))
   const bridgedDates: string[] = []
   if (bridgePrevious) {
     for (const p of periods.values()) {
@@ -435,26 +488,73 @@ export function fromWikipedia(
       }
     }
   }
+  return { activeRows, bridgedDates }
+}
 
+/** Cumule les valeurs d'une colonne dans `scores`/`replacing` ; renvoie true si un candidat apparaît deux fois. */
+function readColumn(
+  column: PollRow['columns'][number],
+  idOf: IdOf,
+  names: Map<string, string>,
+  scores: Record<string, number>,
+  replacing: Record<string, string>,
+): boolean {
+  const { candidate, entries } = column
+  const columnId = candidate ? idOf(candidate) : undefined
+  let duplicate = false
+  for (const { value, person: named } of entries) {
+    const p = named ?? candidate
+    // Valeur non nommée de la colonne « Autres » : comptée dans le total seulement.
+    if (!p) continue
+    const id = idOf(p)
+    if (id in scores) duplicate = true
+    scores[id] = value
+    names.set(id, clean(p.keys[1] ?? p.name))
+    if (columnId && id !== columnId) replacing[id] = columnId
+  }
+  return duplicate
+}
+
+/** Scores d'une hypothèse (ligne) et candidats remplacés ; `duplicate` signale un candidat présent deux fois. */
+function readScores(
+  row: PollRow,
+  idOf: IdOf,
+  names: Map<string, string>,
+): { scores: Record<string, number>; replacing: Record<string, string>; duplicate: boolean } {
+  const scores: Record<string, number> = {}
+  const replacing: Record<string, string> = {}
+  let duplicate = false
+  for (const column of row.columns) {
+    if (readColumn(column, idOf, names, scores, replacing)) duplicate = true
+  }
+  return { scores, replacing, duplicate }
+}
+
+/** Sources d'un sondage : notice ou publication de l'institut, puis la page Wikipedia. */
+function pollSources(url: string | undefined): Poll['sources'] {
+  return [
+    ...(url
+      ? [
+          {
+            label: /commission-des-sondages/.test(url) ? 'Notice (Commission des sondages)' : 'Publication',
+            url,
+          },
+        ]
+      : []),
+    { label: 'Wikipedia – liste des sondages', url: FEEDS.wikipedia.page },
+  ]
+}
+
+/** Sondages de 1er tour de la période (une hypothèse par ligne, regroupées par en-tête institut/dates/échantillon). */
+function buildPolls(
+  activeRows: ActiveRow[],
+  idOf: IdOf,
+  names: Map<string, string>,
+  skipped: string[],
+): Poll[] {
   const byHead = new Map<string, Poll>()
-  const skipped = [...current.skipped]
   for (const { periodLabel, row } of activeRows) {
-    const scores: Record<string, number> = {}
-    const replacing: Record<string, string> = {}
-    let duplicate = false
-    for (const { candidate, entries } of row.columns) {
-      const columnId = candidate ? idOf(candidate) : undefined
-      for (const { value, person: named } of entries) {
-        const p = named ?? candidate
-        // Valeur non nommée de la colonne « Autres » : comptée dans le total seulement.
-        if (!p) continue
-        const id = idOf(p)
-        if (id in scores) duplicate = true
-        scores[id] = value
-        names.set(id, clean(p.keys[1] ?? p.name))
-        if (columnId && id !== columnId) replacing[id] = columnId
-      }
-    }
+    const { scores, replacing, duplicate } = readScores(row, idOf, names)
     if (duplicate) {
       skipped.push(`${row.institute} (${frDate(row.fieldwork.end)}) : candidat en double`)
       continue
@@ -469,19 +569,7 @@ export function fromWikipedia(
       sponsor: sponsorFromNotice(row.url),
       fieldwork: row.fieldwork,
       sampleSize: row.sampleSize,
-      sources: [
-        ...(row.url
-          ? [
-              {
-                label: /commission-des-sondages/.test(row.url)
-                  ? 'Notice (Commission des sondages)'
-                  : 'Publication',
-                url: row.url,
-              },
-            ]
-          : []),
-        { label: 'Wikipedia – liste des sondages', url: FEEDS.wikipedia.page },
-      ],
+      sources: pollSources(row.url),
       note: 'Repris de Wikipedia : chiffres non revérifiés.',
       hypotheses: [],
     }
@@ -492,58 +580,102 @@ export function fromWikipedia(
     })
     byHead.set(headKey, poll)
   }
-  const polls = [...byHead.values()].map((p) => ({ ...p, hypotheses: labelHypotheses(p.hypotheses, names) }))
+  return [...byHead.values()].map((p) => ({ ...p, hypotheses: labelHypotheses(p.hypotheses, names) }))
+}
 
-  // Historique des vagues de 1er tour (à partir de 2025) : UNE SEULE hypothèse par vague (institut + date de fin),
-  // celle qui est la plus proche de l'offre simulée (exige le candidat RN actif `rnIds` et Mélenchon, exclut les
-  // remplacements majeurs non actifs et rejette les lignes où moins de 75 % des voix appartiennent à l'offre simulée).
+interface HistoryCandidate {
+  institute: string
+  fieldwork: Fieldwork
+  sampleSize: number
+  scores: Record<string, number>
+  quality: number
+}
+
+/** Scores simulés d'une ligne et masse hors offre ; null si un candidat apparaît deux fois. */
+function historyScores(
+  row: PollRow,
+  idOf: IdOf,
+  simulated: ReadonlySet<string>,
+): { scores: Record<string, number>; offTargetMass: number } | null {
+  const scores: Record<string, number> = {}
+  let offTargetMass = 0
+  let duplicate = false
+  for (const { candidate, entries } of row.columns) {
+    for (const { value, person: named } of entries) {
+      const p = named ?? candidate
+      if (!p) continue
+      const id = idOf(p)
+      if (id in scores) duplicate = true
+      if (simulated.has(id)) scores[id] = value
+      else offTargetMass += value
+    }
+  }
+  return duplicate ? null : { scores, offTargetMass }
+}
+
+/** Vague retenue pour l'historique, ou null si elle est hors offre (RN actif et Mélenchon exigés, ≥ 75 % des voix). */
+function historyCandidateOf(
+  row: PollRow,
+  idOf: IdOf,
+  simulated: ReadonlySet<string>,
+  activeRnIds: string[],
+  coreHistoryIds: string[],
+): { scores: Record<string, number>; total: number; quality: number } | null {
+  const read = historyScores(row, idOf, simulated)
+  if (!read) return null
+  const { scores, offTargetMass } = read
+  // Exiger la présence du candidat RN actif et du principal pôle de gauche (évite les vagues hors offre)
+  if (!activeRnIds.some((id) => id in scores) || !('melenchon' in scores)) return null
+  const total = Object.values(scores).reduce((s, v) => s + v, 0)
+  if (total < 75) return null
+  const corePresent = coreHistoryIds.filter((id) => id in scores).length
+  return { scores, total, quality: corePresent * 25 + Object.keys(scores).length * 2 - offTargetMass * 2 }
+}
+
+/** Garde, pour une vague (institut + date de fin), l'hypothèse de meilleure qualité, normalisée à 100. */
+function keepBestWave(
+  historyBest: Map<string, HistoryCandidate>,
+  row: PollRow,
+  found: { scores: Record<string, number>; total: number; quality: number },
+): void {
+  const key = `${row.institute}|${row.fieldwork.end}`
+  const prev = historyBest.get(key)
+  if (prev && found.quality <= prev.quality) return
+  const norm = Object.fromEntries(
+    Object.entries(found.scores).map(([id, v]) => [id, Math.round(((v * 100) / found.total) * 10) / 10]),
+  )
+  historyBest.set(key, {
+    institute: row.institute,
+    fieldwork: row.fieldwork,
+    sampleSize: Math.max(prev?.sampleSize ?? 0, row.sampleSize),
+    scores: norm,
+    quality: found.quality,
+  })
+}
+
+/**
+ * Historique des vagues de 1er tour (à partir de 2025) : UNE SEULE hypothèse par vague (institut + date de fin),
+ * celle qui est la plus proche de l'offre simulée (exige le candidat RN actif `rnIds` et Mélenchon, exclut les
+ * remplacements majeurs non actifs et rejette les lignes où moins de 75 % des voix appartiennent à l'offre simulée).
+ */
+function buildHistory(
+  periods: Map<string, Period>,
+  idOf: IdOf,
+  simulated: ReadonlySet<string>,
+  rnIds: ReadonlySet<string>,
+): HistoricalPoll[] {
   const activeRnIds = rnIds.size > 0 ? [...rnIds] : ['lepen']
   const coreHistoryIds = [...new Set([...activeRnIds, 'melenchon', 'philippe', 'glucksmann', 'retailleau'])]
-  const historyBest = new Map<
-    string,
-    { institute: string; fieldwork: Fieldwork; sampleSize: number; scores: Record<string, number>; quality: number }
-  >()
+  const historyBest = new Map<string, HistoryCandidate>()
   for (const period of periods.values()) {
     if ((period.year ?? 0) < 2025) continue
     for (const row of period.rows) {
       if (row.fieldwork.end < '2025-01-01') continue
-      const scores: Record<string, number> = {}
-      let offTargetMass = 0
-      let duplicate = false
-      for (const { candidate, entries } of row.columns) {
-        for (const { value, person: named } of entries) {
-          const p = named ?? candidate
-          if (!p) continue
-          const id = idOf(p)
-          if (id in scores) duplicate = true
-          if (simulated.has(id)) scores[id] = value
-          else offTargetMass += value
-        }
-      }
-      if (duplicate) continue
-      // Exiger la présence du candidat RN actif et du principal pôle de gauche (évite les vagues hors offre)
-      if (!activeRnIds.some((id) => id in scores) || !('melenchon' in scores)) continue
-      const total = Object.values(scores).reduce((s, v) => s + v, 0)
-      if (total < 75) continue
-      const corePresent = coreHistoryIds.filter((id) => id in scores).length
-      const quality = corePresent * 25 + Object.keys(scores).length * 2 - offTargetMass * 2
-      const key = `${row.institute}|${row.fieldwork.end}`
-      const prev = historyBest.get(key)
-      if (!prev || quality > prev.quality) {
-        const norm = Object.fromEntries(
-          Object.entries(scores).map(([id, v]) => [id, Math.round(((v * 100) / total) * 10) / 10]),
-        )
-        historyBest.set(key, {
-          institute: row.institute,
-          fieldwork: row.fieldwork,
-          sampleSize: Math.max(prev?.sampleSize ?? 0, row.sampleSize),
-          scores: norm,
-          quality,
-        })
-      }
+      const found = historyCandidateOf(row, idOf, simulated, activeRnIds, coreHistoryIds)
+      if (found) keepBestWave(historyBest, row, found)
     }
   }
-  const history: HistoricalPoll[] = [...historyBest.values()]
+  return [...historyBest.values()]
     .map((b) => ({
       id: pollId(b.institute, b.fieldwork.end),
       institute: b.institute,
@@ -552,32 +684,73 @@ export function fromWikipedia(
       scores: b.scores,
     }))
     .sort((a, b) => b.fieldwork.end.localeCompare(a.fieldwork.end) || a.institute.localeCompare(b.institute))
+}
 
-  // 2nd tour : un duel par ligne, à partir du début de la période (étendu au pont glissant si actif).
-  const start = [current.start, ...current.rows.map((r) => r.fieldwork.end), ...bridgedDates]
-    .filter((d): d is string => !!d)
-    .sort()[0]!
+/** Duel de 2nd tour d'une ligne ; null hors duel entre deux candidats simulés distincts. */
+function secondRoundPollOf(row: PollRow, idOf: IdOf, simulated: ReadonlySet<string>): SecondRoundPoll | null {
+  const entries = row.columns.flatMap((col) =>
+    col.entries.map((e) => ({ value: e.value, person: e.person ?? col.candidate })),
+  )
+  const ids = entries.map((e) => (e.person ? idOf(e.person) : ''))
+  // Comme au 1er tour, seuls les duels entre candidats simulés servent de repères.
+  if (ids.length !== 2 || ids[0] === ids[1] || !ids.every((id) => simulated.has(id))) return null
+  return {
+    origin: 'wikipedia',
+    institute: row.institute,
+    sponsor: sponsorFromNotice(row.url),
+    fieldwork: row.fieldwork,
+    sampleSize: row.sampleSize,
+    url: row.url ?? FEEDS.wikipedia.page,
+    scores: Object.fromEntries(ids.map((id, i) => [id, entries[i]!.value])),
+  }
+}
+
+/** 2nd tour : un duel par ligne, à partir du début de la période (étendu au pont glissant si actif). */
+function buildSecondRound(
+  tables: Table[],
+  current: Period,
+  start: string,
+  idOf: IdOf,
+  simulated: ReadonlySet<string>,
+): SecondRoundPoll[] {
   const secondRound: SecondRoundPoll[] = []
   for (const table of tables.filter((t) => /second tour/i.test(t.headings[2] ?? ''))) {
     for (const row of readPollRows(table, current.year, TOTAL_TOLERANCE.secondRound, [])) {
       if (row.fieldwork.end < start) continue
-      const entries = row.columns.flatMap((col) =>
-        col.entries.map((e) => ({ value: e.value, person: e.person ?? col.candidate })),
-      )
-      const ids = entries.map((e) => (e.person ? idOf(e.person) : ''))
-      // Comme au 1er tour, seuls les duels entre candidats simulés servent de repères.
-      if (ids.length !== 2 || ids[0] === ids[1] || !ids.every((id) => simulated.has(id))) continue
-      secondRound.push({
-        origin: 'wikipedia',
-        institute: row.institute,
-        sponsor: sponsorFromNotice(row.url),
-        fieldwork: row.fieldwork,
-        sampleSize: row.sampleSize,
-        url: row.url ?? FEEDS.wikipedia.page,
-        scores: Object.fromEntries(ids.map((id, i) => [id, entries[i]!.value])),
-      })
+      const poll = secondRoundPollOf(row, idOf, simulated)
+      if (poll) secondRound.push(poll)
     }
   }
+  return secondRound
+}
+
+export function fromWikipedia(
+  text: string,
+  resolver: CandidateResolver,
+  simulated: ReadonlySet<string>,
+  rollingWindowDays = ROLLING_BRIDGE_DAYS,
+  rnIds: ReadonlySet<string> = new Set(['lepen']),
+): WikipediaPolls | undefined {
+  const tables = readTables(text)
+  const idOf: IdOf = (p) => resolver.resolve(p.keys, p.name, surname(p.name))
+  const names = new Map<string, string>()
+
+  const periods = readPeriods(tables)
+  const current = currentPeriodOf(periods)
+  if (!current) return undefined
+
+  const officialInstitutes = new Set(current.rows.map((r) => r.institute)).size
+  const officialList = current.isOfficialList && officialInstitutes >= 3
+  const { activeRows, bridgedDates } = activeRowsOf(periods, current, rollingWindowDays, officialList)
+
+  const skipped = [...current.skipped]
+  const polls = buildPolls(activeRows, idOf, names, skipped)
+  const history = buildHistory(periods, idOf, simulated, rnIds)
+
+  const start = [current.start, ...current.rows.map((r) => r.fieldwork.end), ...bridgedDates]
+    .filter((d): d is string => !!d)
+    .sort()[0]!
+  const secondRound = buildSecondRound(tables, current, start, idOf, simulated)
   return { period: { label: current.label, start }, officialList, polls, history, secondRound, skipped }
 }
 
