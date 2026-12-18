@@ -28,6 +28,7 @@ import {
 } from '../secondRound/transfers'
 import { BLOCS } from '../shared/types'
 import type {
+  ResolvedDuel,
   Bloc,
   Candidate,
   CandidateId,
@@ -494,6 +495,354 @@ interface FixedR1SimInput {
   seed?: number
 }
 
+type BlocValues = Record<Bloc, number>
+const zeroBlocs = (): BlocValues => ({ gauche: 0, centre: 0, droite: 0, extreme_droite: 0 })
+
+/** Données figées d'une simulation à 1er tour fixé (candidats, fidélités, ancres LOO, coupe d'aléa). */
+interface FixedR1Context {
+  data: SimulationData
+  settings: Settings
+  a: CandidateId
+  b: CandidateId
+  candidatesById: Map<CandidateId, Candidate>
+  minorTransfers: Record<CandidateId, readonly ReferencePart[]>
+  duel: ResolvedDuel
+  isRnDuel: boolean
+  profileId: ProfileId
+  rawProfile: SimulationData['transfers']['profiles'][number]
+  challengerIsA: boolean
+  aIsLeft: boolean
+  fidA0: FidelitySplit
+  fidB0: FidelitySplit
+  lfiLeftMin: number
+  lfiLeftMax: number
+  bnClamped: number
+  firstRoundTurnout: number
+  ens24: Record<Bloc, TransferValues>
+  looExcludeYear: '2017' | '2022' | undefined
+  looUncertain: boolean
+  looLowRows: Record<Bloc, TransferValues> | null
+  looMinPos: number
+  looMaxPos: number
+  cut: SecondRoundShockKey
+  rng: () => number
+  nextNormal: () => number
+}
+
+/** Tirages d'une itération après application de la coupe d'aléa `cut`. */
+interface FixedR1Draws {
+  rawUncertainU: number
+  rfShock: number
+  lfiLeftU: number
+  edU: number
+  scale: number
+  nonExpressed1: number
+  mob: number
+  qDelta: number
+  fidDeltaA: number
+  fidDeltaB: number
+  zRn: number
+  zNonRn: number
+}
+
+/** Choc du front républicain : nul si coupé, tirage uniforme si front incertain, sinon normal borné. */
+function frontShockOf(ctx: FixedR1Context, rawUncertainU: number, rawNormalRf: number): number {
+  if (ctx.cut === 'rfShock') return 0
+  return ctx.settings.republicanFront.uncertain || ctx.looUncertain ? rawUncertainU - 0.5 : rawNormalRf
+}
+
+/** Tirages communs (CRN : le PRNG est toujours consommé, chaque coupe met simplement l'écart à zéro). */
+function drawFixedR1(ctx: FixedR1Context): FixedR1Draws {
+  const { settings, cut, rng, nextNormal } = ctx
+  const rawNormalRf = clamp(nextNormal() * 0.25, -0.5, 0.5)
+  const rawUncertainU = rng()
+  const rawLfiLeftU = rng()
+  const rawEdU = rng()
+  const rawTurnoutDelta = rng() * 10 - 5
+  const rawMobDelta = rng() * 0.17 - 0.085
+  const rawQDelta = rng() * 0.16 - 0.08
+  const rawFidDeltaA = rng() * 5 - 2.5
+  const rawFidDeltaB = rng() * 5 - 2.5
+  const zRn = nextNormal()
+  const zNonRn = nextNormal()
+
+  const turnout = clamp(ctx.firstRoundTurnout + (cut === 'turnout' ? 0 : rawTurnoutDelta), 55, 88)
+  const expressed1 = turnout * (1 - ctx.bnClamped)
+  return {
+    rawUncertainU,
+    rfShock: frontShockOf(ctx, rawUncertainU, rawNormalRf),
+    lfiLeftU: cut === 'lfiLeftU' ? -1 : rawLfiLeftU,
+    edU: cut === 'edU' ? 0.5 : rawEdU,
+    scale: expressed1 / 100,
+    nonExpressed1: 100 - expressed1,
+    mob: clamp(settings.abstainerMobilization + (cut === 'mob' ? 0 : rawMobDelta), 0.05, 0.45),
+    qDelta: cut === 'qDelta' ? 0 : rawQDelta,
+    fidDeltaA: cut === 'fidelity' ? 0 : rawFidDeltaA,
+    fidDeltaB: cut === 'fidelity' ? 0 : rawFidDeltaB,
+    zRn,
+    zNonRn,
+  }
+}
+
+/** Ligne de reports d'un bloc en mode leave-one-out R2.4 : interpolation logit sur [looMinPos ; 1]. */
+function looRow(ctx: FixedR1Context, bloc: Bloc, draws: FixedR1Draws): TransferValues {
+  const { ens24, looLowRows, looMinPos, looMaxPos, settings, cut } = ctx
+  if (bloc === 'centre') return { ...ens24.centre }
+  let pos: number
+  if (ctx.looUncertain) {
+    pos = cut === 'rfShock' ? (looMinPos + looMaxPos) / 2 : looMinPos + draws.rawUncertainU * (looMaxPos - looMinPos)
+  } else {
+    const basePos = clamp(frontStrengthForBloc(bloc, settings.republicanFront), looMinPos, looMaxPos)
+    pos = clamp(basePos + draws.rfShock, looMinPos, looMaxPos)
+  }
+  const t = looMaxPos > looMinPos ? (pos - looMinPos) / (looMaxPos - looMinPos) : 1
+  const { df, dr } = logitDelta(looLowRows![bloc], ens24[bloc])
+  return shiftTransferLogit(looLowRows![bloc], df * t, dr * t)
+}
+
+/** Ligne de reports d'un bloc hors LOO : front républicain, puis tirage du report gauche hors LFI si applicable. */
+function standardRow(ctx: FixedR1Context, bloc: Bloc, draws: FixedR1Draws): TransferValues {
+  const { data, settings, profileId } = ctx
+  const strength = clamp(frontStrengthForBloc(bloc, settings.republicanFront) + draws.rfShock, 0, 1)
+  const shifted = applyRepublicanFrontRow(profileId, bloc, ctx.rawProfile.rows[bloc], data.transfers, strength)
+  if (profileId === 'lfi_rn' && bloc === 'gauche' && draws.lfiLeftU >= 0) {
+    const rate = sampleTriangular(ctx.lfiLeftMin, ctx.lfiLeftMax, shifted.finalist, draws.lfiLeftU)
+    return lfiLeftTransferRow(rate, data.transfers, data.declaredTransfers)
+  }
+  return shifted
+}
+
+/** Reports tirés (Dirichlet) pour un duel face au RN : part vers le finaliste et vers le RN, par bloc. */
+function sampleRnProfileRows(ctx: FixedR1Context, draws: FixedR1Draws): { profF: BlocValues; profR: BlocValues } {
+  const profF = zeroBlocs()
+  const profR = zeroBlocs()
+  for (const bloc of BLOCS) {
+    let row: TransferValues
+    if (bloc === 'extreme_droite') {
+      row = interpolateExtremeDroite(ctx.data.transfers, draws.edU)
+    } else if (ctx.looExcludeYear && ctx.looLowRows) {
+      row = looRow(ctx, bloc, draws)
+    } else {
+      row = standardRow(ctx, bloc, draws)
+    }
+    const [df, dr] = sampleDirichlet3(row.finalist, row.rn, row.abstention, DIRICHLET_CONCENTRATION, ctx.rng, ctx.nextNormal)
+    profF[bloc] = ctx.cut === 'dirichlet' ? row.finalist / 100 : df
+    profR[bloc] = ctx.cut === 'dirichlet' ? row.rn / 100 : dr
+  }
+  return { profF, profR }
+}
+
+/** Reports tirés (Dirichlet) pour un duel gauche contre centre/droite hors RN : parts gauche et droite, par bloc. */
+function sampleNonRnRows(ctx: FixedR1Context): { nrL: BlocValues; nrR: BlocValues } {
+  const nrL = zeroBlocs()
+  const nrR = zeroBlocs()
+  for (const bloc of BLOCS) {
+    const row = ctx.data.transfers.nonRnPresidential.leftVsCenterRight[bloc]
+    const [dl, dr] = sampleDirichlet3(row.left, row.right, row.abstention, DIRICHLET_CONCENTRATION, ctx.rng, ctx.nextNormal)
+    nrL[bloc] = ctx.cut === 'dirichlet' ? row.left / 100 : dl
+    nrR[bloc] = ctx.cut === 'dirichlet' ? row.right / 100 : dr
+  }
+  return { nrL, nrR }
+}
+
+/** Reports par bloc tirés pour l'itération, selon le type de duel (les autres tableaux restent à zéro). */
+function sampleBlocRows(ctx: FixedR1Context, draws: FixedR1Draws) {
+  const empty = { profF: zeroBlocs(), profR: zeroBlocs(), nrL: zeroBlocs(), nrR: zeroBlocs() }
+  if (ctx.isRnDuel) return { ...empty, ...sampleRnProfileRows(ctx, draws) }
+  if (ctx.duel.kind === 'non-rn-presidential') return { ...empty, ...sampleNonRnRows(ctx) }
+  return empty
+}
+
+type SampledBlocRows = ReturnType<typeof sampleBlocRows>
+
+/** Fidélités des deux finalistes après choc : loyaux et fuites vers l'adversaire (en %). */
+function shockedFinalists(ctx: FixedR1Context, draws: FixedR1Draws) {
+  const loyalA = clamp(ctx.fidA0.loyal + draws.fidDeltaA, 80, 99)
+  const baseRestA = ctx.fidA0.cross + ctx.fidA0.abstention
+  const crossA = baseRestA > 0 ? ((100 - loyalA) * ctx.fidA0.cross) / baseRestA : 0
+  const loyalB = clamp(ctx.fidB0.loyal + draws.fidDeltaB, 80, 99)
+  const baseRestB = ctx.fidB0.cross + ctx.fidB0.abstention
+  const crossB = baseRestB > 0 ? ((100 - loyalB) * ctx.fidB0.cross) / baseRestB : 0
+  return { loyalA, crossA, loyalB, crossB }
+}
+
+type ShockedFinalists = ReturnType<typeof shockedFinalists>
+
+/** Flux d'un électorat de bloc (non finaliste) vers A et B. */
+function blocElectorateFlow(
+  ctx: FixedR1Context,
+  rows: SampledBlocRows,
+  cid: CandidateId,
+  share: number,
+): [number, number] {
+  const bloc = ctx.candidatesById.get(cid)?.bloc ?? 'centre'
+  if (ctx.isRnDuel) {
+    return ctx.challengerIsA
+      ? [share * rows.profF[bloc], share * rows.profR[bloc]]
+      : [share * rows.profR[bloc], share * rows.profF[bloc]]
+  }
+  if (ctx.duel.kind === 'non-rn-presidential') {
+    return ctx.aIsLeft ? [share * rows.nrL[bloc], share * rows.nrR[bloc]] : [share * rows.nrR[bloc], share * rows.nrL[bloc]]
+  }
+  return sameSideFlow(ctx, bloc, share)
+}
+
+/** Flux d'un électorat de bloc dans un duel hors RN sans opposition gauche/centre-droite : matrice de repli. */
+function sameSideFlow(ctx: FixedR1Context, bloc: Bloc, share: number): [number, number] {
+  const sp = nonRnSplit(
+    bloc,
+    ctx.candidatesById.get(ctx.a)?.bloc ?? null,
+    ctx.candidatesById.get(ctx.b)?.bloc ?? null,
+    ctx.data.transfers.nonRnPresidential,
+  )
+  return [share * (sp.toA / 100), share * (sp.toB / 100)]
+}
+
+/** Flux d'un électorat vers A et B : finalistes (fidélité), sinon reports de son bloc. */
+function fixedR1CandidateFlow(
+  ctx: FixedR1Context,
+  rows: SampledBlocRows,
+  fid: ShockedFinalists,
+  cid: CandidateId,
+  share: number,
+): [number, number] {
+  if (cid === ctx.a) return [share * (fid.loyalA / 100), share * (fid.crossA / 100)]
+  if (cid === ctx.b) return [share * (fid.crossB / 100), share * (fid.loyalB / 100)]
+  return blocElectorateFlow(ctx, rows, cid, share)
+}
+
+/** Voix de 1er tour reportées vers A et B (les petits candidats suivent leurs électorats de référence). */
+function fixedR1Flows(
+  ctx: FixedR1Context,
+  activeEntries: [string, number][],
+  rows: SampledBlocRows,
+  fid: ShockedFinalists,
+  scale: number,
+): [number, number] {
+  let totA = 0
+  let totB = 0
+  for (const [cid, pctScore] of activeEntries) {
+    const share = pctScore * scale
+    const isFin = cid === ctx.a || cid === ctx.b
+    const like = isFin ? null : ctx.minorTransfers[cid]
+    if (!like || like.length === 0) {
+      const [ta, tb] = fixedR1CandidateFlow(ctx, rows, fid, cid, share)
+      totA += ta
+      totB += tb
+    } else {
+      for (const p of like) {
+        const [ta, tb] = fixedR1CandidateFlow(ctx, rows, fid, p.id, share * p.weight)
+        totA += ta
+        totB += tb
+      }
+    }
+  }
+  return [totA, totB]
+}
+
+/** Part des nouveaux votants allant à A : surcharge manuelle face au RN, sinon partage neutre + choc. */
+function fixedR1NewVotersShareA(ctx: FixedR1Context, qNeutralA: number, qDelta: number): number {
+  const manual = ctx.settings.abstainerAntiRnShare
+  if (ctx.isRnDuel && manual !== null) {
+    const antiRnQ = clamp(manual + qDelta, 0.2, 0.85)
+    return ctx.challengerIsA ? antiRnQ : 1 - antiRnQ
+  }
+  return clamp(qNeutralA + qDelta, 0.2, 0.8)
+}
+
+/** Fidélités de base des deux finalistes (surcharge R2.5 ou fidélités du réglage actif). */
+function baseFidelities(input: FixedR1SimInput, isRnDuel: boolean): { fidA0: FidelitySplit; fidB0: FidelitySplit } {
+  const { data, settings, candidatesById, a, b, fidelityOverride } = input
+  const fidelityOf = (id: CandidateId) =>
+    fidelityFor(id, data.transfers, settings.fidelity, {
+      declaredTransfers: data.declaredTransfers,
+      transferSource: settings.transferSource,
+      declaredWeight: settings.declaredWeight,
+      isRnDuel,
+      isRnFinalist: Boolean(candidatesById.get(id)?.isRN),
+    })
+  return { fidA0: fidelityOverride?.fidA ?? fidelityOf(a), fidB0: fidelityOverride?.fidB ?? fidelityOf(b) }
+}
+
+/** Ancres LOO R2.4 : ancre basse = l'autre présidentielle (null hors LOO), ancre haute = Lég. 2024. */
+function looAnchors(
+  data: SimulationData,
+  looExcludeYear: '2017' | '2022' | undefined,
+): { looLowRows: Record<Bloc, TransferValues> | null; looMinPos: number; looMaxPos: number } {
+  return {
+    looLowRows: looExcludeYear
+      ? data.transfers.presidentialCenterRn.elections[looExcludeYear === '2017' ? '2022' : '2017']
+      : null,
+    looMinPos: looExcludeYear === '2022' ? data.transfers.presidentialCenterRn.anchor2017Position : 0,
+    looMaxPos: 1,
+  }
+}
+
+/** Données figées de la simulation : duel, fidélités de base, bornes LFI, ancres LOO. */
+function createFixedR1Context(input: FixedR1SimInput): FixedR1Context {
+  const { data, settings, candidatesById, minorTransfers, a, b, firstRoundTurnout, blankNullShare } = input
+  const rng = mulberry32(input.seed ?? MONTE_CARLO_SEED)
+  const duel = resolveDuel(a, b, candidatesById)
+  const isRnDuel = duel.kind === 'rn-sourced'
+  const profileId: ProfileId = duel.profileWeights[0]?.profileId ?? 'ensemble_rn'
+  const [lfiLo, lfiHi] = settings.lfiLeftTransferRange
+  return {
+    data,
+    settings,
+    a,
+    b,
+    candidatesById,
+    minorTransfers,
+    duel,
+    isRnDuel,
+    profileId,
+    rawProfile: data.transfers.profiles.find((p) => p.id === profileId)!,
+    challengerIsA: duel.challengerId === a,
+    aIsLeft: candidatesById.get(a)?.bloc === 'gauche',
+    ...baseFidelities(input, isRnDuel),
+    lfiLeftMin: clamp(Math.min(lfiLo, lfiHi), 5, 95),
+    lfiLeftMax: clamp(Math.max(lfiLo, lfiHi), 5, 95),
+    bnClamped: clamp(blankNullShare, 0, 0.5),
+    firstRoundTurnout,
+    ens24: data.transfers.profiles.find((p) => p.id === 'ensemble_rn')!.rows,
+    looExcludeYear: input.looExcludeYear,
+    looUncertain: input.looUncertain ?? false,
+    ...looAnchors(data, input.looExcludeYear),
+    cut: input.cut ?? 'none',
+    rng,
+    nextNormal: createNormalSampler(rng),
+  }
+}
+
+/** σ_η appliqué : nul si l'aléa η est coupé, sinon celui du duel (face au RN ou non). */
+function fixedR1Sigma(ctx: FixedR1Context, input: FixedR1SimInput): number {
+  if (ctx.cut === 'eta') return 0
+  return ctx.isRnDuel
+    ? (input.sigmaEtaRn ?? CURRENT_SIGMA_ETA_RN)
+    : (input.sigmaEtaNonRn ?? CURRENT_SIGMA_ETA_NON_RN)
+}
+
+/** Une itération : score brut de A (% des exprimés T2) et choc commun normalisé orienté vers A. */
+function fixedR1Iteration(ctx: FixedR1Context, activeEntries: [string, number][]): { raw: number; z: number } {
+  const draws = drawFixedR1(ctx)
+  const rows = sampleBlocRows(ctx, draws)
+  const fid = shockedFinalists(ctx, draws)
+
+  let [totA, totB] = fixedR1Flows(ctx, activeEntries, rows, fid, draws.scale)
+
+  const r1Expr2 = totA + totB
+  const qNeutralA = r1Expr2 > 0 ? totA / r1Expr2 : 0.5
+  const newVoters = draws.nonExpressed1 * draws.mob
+  const qA = fixedR1NewVotersShareA(ctx, qNeutralA, draws.qDelta)
+  totA += newVoters * qA
+  totB += newVoters * (1 - qA)
+
+  const expr2 = totA + totB
+  const raw = expr2 > 0 ? (100 * totA) / expr2 : 50
+  const z = ctx.isRnDuel ? (ctx.challengerIsA ? draws.zRn : -draws.zRn) : draws.zNonRn
+  return { raw, z }
+}
+
 /**
  * Simule la distribution conditionnelle du score du candidat `a` (% des exprimés T2) à 1er tour fixé,
  * avec exactement les mêmes distributions que `monteCarlo.ts` et nombres aléatoires communs (CRN)
@@ -504,219 +853,18 @@ export function simulateFixedR1Distribution(input: FixedR1SimInput): {
   zEta: Float64Array
   finalPctA: Float64Array
 } {
-  const {
-    data,
-    settings,
-    electorate,
-    candidatesById,
-    minorTransfers,
-    a,
-    b,
-    firstRoundTurnout,
-    blankNullShare,
-    fidelityOverride,
-    looExcludeYear,
-    looUncertain = false,
-    sigmaEtaRn = CURRENT_SIGMA_ETA_RN,
-    sigmaEtaNonRn = CURRENT_SIGMA_ETA_NON_RN,
-    cut = 'none',
-    iterations = MONTE_CARLO_ITERATIONS,
-    seed = MONTE_CARLO_SEED,
-  } = input
-
-  const rng = mulberry32(seed)
-  const nextNormal = createNormalSampler(rng)
-  const duel = resolveDuel(a, b, candidatesById)
-  const isRnDuel = duel.kind === 'rn-sourced'
-  const profileId: ProfileId = duel.profileWeights[0]?.profileId ?? 'ensemble_rn'
-  const rawProfile = data.transfers.profiles.find((p) => p.id === profileId)!
-  const challengerIsA = duel.challengerId === a
-  const candA = candidatesById.get(a)
-  const candB = candidatesById.get(b)
-  const aIsLeft = candA?.bloc === 'gauche'
-
-  const fidA0 =
-    fidelityOverride?.fidA ??
-    fidelityFor(a, data.transfers, settings.fidelity, {
-      declaredTransfers: data.declaredTransfers,
-      transferSource: settings.transferSource,
-      declaredWeight: settings.declaredWeight,
-      isRnDuel,
-      isRnFinalist: Boolean(candA?.isRN),
-    })
-  const fidB0 =
-    fidelityOverride?.fidB ??
-    fidelityFor(b, data.transfers, settings.fidelity, {
-      declaredTransfers: data.declaredTransfers,
-      transferSource: settings.transferSource,
-      declaredWeight: settings.declaredWeight,
-      isRnDuel,
-      isRnFinalist: Boolean(candB?.isRN),
-    })
-
-  const [lfiLeftMin, lfiLeftMax] = [
-    clamp(Math.min(settings.lfiLeftTransferRange[0], settings.lfiLeftTransferRange[1]), 5, 95),
-    clamp(Math.max(settings.lfiLeftTransferRange[0], settings.lfiLeftTransferRange[1]), 5, 95),
-  ]
-  const bnClamped = clamp(blankNullShare, 0, 0.5)
-
-  // Ancres LOO R2.4 (pour 2017/2022) : ancre basse = l'autre présidentielle, ancre haute = Lég. 2024
-  const ens24 = data.transfers.profiles.find((p) => p.id === 'ensemble_rn')!.rows
-  const looLowRows = looExcludeYear
-    ? data.transfers.presidentialCenterRn.elections[looExcludeYear === '2017' ? '2022' : '2017']
-    : null
-  const looMinPos = looExcludeYear === '2022' ? data.transfers.presidentialCenterRn.anchor2017Position : 0
-  const looMaxPos = 1
+  const iterations = input.iterations ?? MONTE_CARLO_ITERATIONS
+  const ctx = createFixedR1Context(input)
+  const sigma = fixedR1Sigma(ctx, input)
 
   const rawPctA = new Float64Array(iterations)
   const zEta = new Float64Array(iterations)
   const finalPctA = new Float64Array(iterations)
 
-  const activeEntries = Object.entries(electorate).filter(([, v]) => v > 0)
+  const activeEntries = Object.entries(input.electorate).filter(([, v]) => v > 0)
 
   for (let iter = 0; iter < iterations; iter++) {
-    // Consommation constante du PRNG (CRN) : chaque coupe met simplement l'écart à zéro sans décaler la graine.
-    const rawNormalRf = clamp(nextNormal() * 0.25, -0.5, 0.5)
-    const rawUncertainU = rng()
-    const rawLfiLeftU = rng()
-    const rawEdU = rng()
-    const rawTurnoutDelta = rng() * 10 - 5
-    const rawMobDelta = rng() * 0.17 - 0.085
-    const rawQDelta = rng() * 0.16 - 0.08
-    const rawFidDeltaA = rng() * 5 - 2.5
-    const rawFidDeltaB = rng() * 5 - 2.5
-    const zRn = nextNormal()
-    const zNonRn = nextNormal()
-
-    const rfShock =
-      cut === 'rfShock'
-        ? 0
-        : settings.republicanFront.uncertain || looUncertain
-          ? rawUncertainU - 0.5
-          : rawNormalRf
-    const lfiLeftU = cut === 'lfiLeftU' ? -1 : rawLfiLeftU
-    const edU = cut === 'edU' ? 0.5 : rawEdU
-    const turnout = clamp(firstRoundTurnout + (cut === 'turnout' ? 0 : rawTurnoutDelta), 55, 88)
-    const expressed1 = turnout * (1 - bnClamped)
-    const nonExpressed1 = 100 - expressed1
-    const scale = expressed1 / 100
-    const mob = clamp(settings.abstainerMobilization + (cut === 'mob' ? 0 : rawMobDelta), 0.05, 0.45)
-    const qDelta = cut === 'qDelta' ? 0 : rawQDelta
-    const fidDeltaA = cut === 'fidelity' ? 0 : rawFidDeltaA
-    const fidDeltaB = cut === 'fidelity' ? 0 : rawFidDeltaB
-
-    // Tirage des lignes de report (toujours tirées en CRN pour la Dirichlet, ignorées si cut === 'dirichlet')
-    const profF: Record<Bloc, number> = { gauche: 0, centre: 0, droite: 0, extreme_droite: 0 }
-    const profR: Record<Bloc, number> = { gauche: 0, centre: 0, droite: 0, extreme_droite: 0 }
-    const nrL: Record<Bloc, number> = { gauche: 0, centre: 0, droite: 0, extreme_droite: 0 }
-    const nrR: Record<Bloc, number> = { gauche: 0, centre: 0, droite: 0, extreme_droite: 0 }
-
-    if (isRnDuel) {
-      for (const bloc of BLOCS) {
-        let row: TransferValues
-        if (bloc === 'extreme_droite') {
-          row = interpolateExtremeDroite(data.transfers, edU)
-        } else if (looExcludeYear && looLowRows) {
-          if (bloc === 'centre') {
-            row = { ...ens24.centre }
-          } else {
-            // LOO R2.4 sur [looMinPos ; 1]
-            let pos: number
-            if (looUncertain) {
-              pos = cut === 'rfShock' ? (looMinPos + looMaxPos) / 2 : looMinPos + rawUncertainU * (looMaxPos - looMinPos)
-            } else {
-              const basePos = clamp(frontStrengthForBloc(bloc, settings.republicanFront), looMinPos, looMaxPos)
-              pos = clamp(basePos + rfShock, looMinPos, looMaxPos)
-            }
-            const t = looMaxPos > looMinPos ? (pos - looMinPos) / (looMaxPos - looMinPos) : 1
-            const { df, dr } = logitDelta(looLowRows[bloc], ens24[bloc])
-            row = shiftTransferLogit(looLowRows[bloc], df * t, dr * t)
-          }
-        } else {
-          const strength = clamp(frontStrengthForBloc(bloc, settings.republicanFront) + rfShock, 0, 1)
-          const shifted = applyRepublicanFrontRow(profileId, bloc, rawProfile.rows[bloc], data.transfers, strength)
-          if (profileId === 'lfi_rn' && bloc === 'gauche') {
-            if (lfiLeftU < 0) {
-              row = shifted
-            } else {
-              const rate = sampleTriangular(lfiLeftMin, lfiLeftMax, shifted.finalist, lfiLeftU)
-              row = lfiLeftTransferRow(rate, data.transfers, data.declaredTransfers)
-            }
-          } else {
-            row = shifted
-          }
-        }
-        const [df, dr] = sampleDirichlet3(row.finalist, row.rn, row.abstention, DIRICHLET_CONCENTRATION, rng, nextNormal)
-        profF[bloc] = cut === 'dirichlet' ? row.finalist / 100 : df
-        profR[bloc] = cut === 'dirichlet' ? row.rn / 100 : dr
-      }
-    } else if (duel.kind === 'non-rn-presidential') {
-      for (const bloc of BLOCS) {
-        const row = data.transfers.nonRnPresidential.leftVsCenterRight[bloc]
-        const [dl, dr] = sampleDirichlet3(row.left, row.right, row.abstention, DIRICHLET_CONCENTRATION, rng, nextNormal)
-        nrL[bloc] = cut === 'dirichlet' ? row.left / 100 : dl
-        nrR[bloc] = cut === 'dirichlet' ? row.right / 100 : dr
-      }
-    }
-
-    const loyalA = clamp(fidA0.loyal + fidDeltaA, 80, 99)
-    const baseRestA = fidA0.cross + fidA0.abstention
-    const crossA = baseRestA > 0 ? ((100 - loyalA) * fidA0.cross) / baseRestA : 0
-    const loyalB = clamp(fidB0.loyal + fidDeltaB, 80, 99)
-    const baseRestB = fidB0.cross + fidB0.abstention
-    const crossB = baseRestB > 0 ? ((100 - loyalB) * fidB0.cross) / baseRestB : 0
-
-    const addCandFlow = (cid: CandidateId, share: number): [number, number] => {
-      if (cid === a) return [share * (loyalA / 100), share * (crossA / 100)]
-      if (cid === b) return [share * (crossB / 100), share * (loyalB / 100)]
-      const bloc = candidatesById.get(cid)?.bloc ?? 'centre'
-      if (isRnDuel) {
-        return challengerIsA ? [share * profF[bloc], share * profR[bloc]] : [share * profR[bloc], share * profF[bloc]]
-      }
-      if (duel.kind === 'non-rn-presidential') {
-        return aIsLeft ? [share * nrL[bloc], share * nrR[bloc]] : [share * nrR[bloc], share * nrL[bloc]]
-      }
-      const sp = nonRnSplit(bloc, candA?.bloc ?? null, candB?.bloc ?? null, data.transfers.nonRnPresidential)
-      return [share * (sp.toA / 100), share * (sp.toB / 100)]
-    }
-
-    let totA = 0
-    let totB = 0
-    for (const [cid, pctScore] of activeEntries) {
-      const share = pctScore * scale
-      const isFin = cid === a || cid === b
-      const like = isFin ? null : minorTransfers[cid]
-      if (!like || like.length === 0) {
-        const [ta, tb] = addCandFlow(cid, share)
-        totA += ta
-        totB += tb
-      } else {
-        for (const p of like) {
-          const [ta, tb] = addCandFlow(p.id, share * p.weight)
-          totA += ta
-          totB += tb
-        }
-      }
-    }
-
-    const r1Expr2 = totA + totB
-    const qNeutralA = r1Expr2 > 0 ? totA / r1Expr2 : 0.5
-    const newVoters = nonExpressed1 * mob
-    let qA: number
-    if (isRnDuel && settings.abstainerAntiRnShare !== null) {
-      const antiRnQ = clamp(settings.abstainerAntiRnShare + qDelta, 0.2, 0.85)
-      qA = challengerIsA ? antiRnQ : 1 - antiRnQ
-    } else {
-      qA = clamp(qNeutralA + qDelta, 0.2, 0.8)
-    }
-    totA += newVoters * qA
-    totB += newVoters * (1 - qA)
-
-    const expr2 = totA + totB
-    const raw = expr2 > 0 ? (100 * totA) / expr2 : 50
-    const z = isRnDuel ? (challengerIsA ? zRn : -zRn) : zNonRn
-    const sigma = cut === 'eta' ? 0 : isRnDuel ? sigmaEtaRn : sigmaEtaNonRn
-
+    const { raw, z } = fixedR1Iteration(ctx, activeEntries)
     rawPctA[iter] = raw
     zEta[iter] = z
     finalPctA[iter] = clamp(raw + sigma * z, 1, 99)
@@ -762,6 +910,36 @@ function runVarianceDecomp(
   }
 }
 
+/** Distribution finale à σ_η donné et position du résultat réel : intervalle 80 %, couverture et CRPS. */
+function evalYear(raw: Float64Array, z: Float64Array, sigma: number, actual: number): YearGridPoint {
+  const out = new Float64Array(raw.length)
+  for (let i = 0; i < raw.length; i++) out[i] = clamp(raw[i]! + sigma * z[i]!, 1, 99)
+  const st = summarizeSamples(out)
+  return {
+    p10: st.p10,
+    median: st.median,
+    p90: st.p90,
+    width80: st.width80,
+    covered: actual >= st.p10 && actual <= st.p90,
+    crps: crpsFromSamples(out, actual),
+  }
+}
+
+/** Critères d'adoption d'un σ_η candidat par rapport à la valeur courante (σ_η = 3). */
+function adoptionCriteriaOf(selected: EtaGridRow | null, currentAt3: EtaGridRow): EtaCalibrationCurve['adoptionCriteria'] {
+  const hasFeasibleSigma = selected !== null
+  const bothCoveredMaintained = Boolean(selected?.bothCovered)
+  const meanWidthStrictlyReduced = Boolean(selected && selected.meanWidth80 < currentAt3.meanWidth80 - 1e-9)
+  const crpsDegradationWithin2Pct = Boolean(selected && selected.crpsDeltaVs3Pct <= 2.0 + 1e-9)
+  return {
+    hasFeasibleSigma,
+    bothCoveredMaintained,
+    meanWidthStrictlyReduced,
+    crpsDegradationWithin2Pct,
+    allPassed: hasFeasibleSigma && bothCoveredMaintained && meanWidthStrictlyReduced && crpsDegradationWithin2Pct,
+  }
+}
+
 /** Balaye σ_η ∈ [0 ; 5] (pas 0,25) en CRN sur 2017 et 2022 conditionnels (1er tour réel fixé, LOO R2.4). */
 export function evaluateEtaCalibrationCurve(
   data: SimulationData,
@@ -783,54 +961,26 @@ export function evaluateEtaCalibrationCurve(
       frontMode === 'uncertain_loo' ? REPUBLICAN_FRONT_PRESETS.uncertain : REPUBLICAN_FRONT_PRESETS.leg2024,
   }
 
-  const sim17 = simulateFixedR1Distribution({
-    data,
-    settings,
-    electorate: firstRoundShares(ref17),
-    candidatesById: buildHistoricalCandidates(ref17),
-    minorTransfers: {},
-    a: 'macron',
-    b: 'lepen',
-    firstRoundTurnout: (100 * ref17.voters) / ref17.registered,
-    blankNullShare: (ref17.voters - ref17.expressed) / ref17.voters,
-    fidelityOverride: getFinalistFidelities('2017', fidelityMode, data.transfers, matrices),
-    looExcludeYear: '2017',
-    looUncertain: frontMode === 'uncertain_loo',
-    sigmaEtaRn: 0,
-    iterations,
-    seed,
-  })
-  const sim22 = simulateFixedR1Distribution({
-    data,
-    settings,
-    electorate: firstRoundShares(ref22),
-    candidatesById: buildHistoricalCandidates(ref22),
-    minorTransfers: {},
-    a: 'macron',
-    b: 'lepen',
-    firstRoundTurnout: (100 * ref22.voters) / ref22.registered,
-    blankNullShare: (ref22.voters - ref22.expressed) / ref22.voters,
-    fidelityOverride: getFinalistFidelities('2022', fidelityMode, data.transfers, matrices),
-    looExcludeYear: '2022',
-    looUncertain: frontMode === 'uncertain_loo',
-    sigmaEtaRn: 0,
-    iterations,
-    seed,
-  })
-
-  const evalYear = (raw: Float64Array, z: Float64Array, sigma: number, actual: number): YearGridPoint => {
-    const out = new Float64Array(raw.length)
-    for (let i = 0; i < raw.length; i++) out[i] = clamp(raw[i]! + sigma * z[i]!, 1, 99)
-    const st = summarizeSamples(out)
-    return {
-      p10: st.p10,
-      median: st.median,
-      p90: st.p90,
-      width80: st.width80,
-      covered: actual >= st.p10 && actual <= st.p90,
-      crps: crpsFromSamples(out, actual),
-    }
-  }
+  const simYear = (year: '2017' | '2022', ref: typeof ref17) =>
+    simulateFixedR1Distribution({
+      data,
+      settings,
+      electorate: firstRoundShares(ref),
+      candidatesById: buildHistoricalCandidates(ref),
+      minorTransfers: {},
+      a: 'macron',
+      b: 'lepen',
+      firstRoundTurnout: (100 * ref.voters) / ref.registered,
+      blankNullShare: (ref.voters - ref.expressed) / ref.voters,
+      fidelityOverride: getFinalistFidelities(year, fidelityMode, data.transfers, matrices),
+      looExcludeYear: year,
+      looUncertain: frontMode === 'uncertain_loo',
+      sigmaEtaRn: 0,
+      iterations,
+      seed,
+    })
+  const sim17 = simYear('2017', ref17)
+  const sim22 = simYear('2022', ref22)
 
   const rawRows = P3_SIGMA_ETA_GRID.map((sigmaEta) => {
     const y2017 = evalYear(sim17.rawPctA, sim17.zEta, sigmaEta, act17)
@@ -858,25 +1008,13 @@ export function evaluateEtaCalibrationCurve(
     if (!selected || r.meanCrps < selected.meanCrps - 1e-12) selected = r
   }
 
-  const hasFeasibleSigma = selected !== null
-  const bothCoveredMaintained = Boolean(selected?.bothCovered)
-  const meanWidthStrictlyReduced = Boolean(selected && selected.meanWidth80 < currentAt3.meanWidth80 - 1e-9)
-  const crpsDegradationWithin2Pct = Boolean(selected && selected.crpsDeltaVs3Pct <= 2.0 + 1e-9)
-
   return {
     frontMode,
     fidelityMode,
     iterations,
     currentAt3,
     selected,
-    adoptionCriteria: {
-      hasFeasibleSigma,
-      bothCoveredMaintained,
-      meanWidthStrictlyReduced,
-      crpsDegradationWithin2Pct,
-      allPassed:
-        hasFeasibleSigma && bothCoveredMaintained && meanWidthStrictlyReduced && crpsDegradationWithin2Pct,
-    },
+    adoptionCriteria: adoptionCriteriaOf(selected, currentAt3),
     grid,
   }
 }

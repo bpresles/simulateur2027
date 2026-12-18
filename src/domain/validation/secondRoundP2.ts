@@ -244,6 +244,42 @@ function closestPresetFor(s: number): 'pres2022' | 'midpoint' | 'leg2024' {
   return 'leg2024'
 }
 
+/**
+ * Balayage fin sur [-1 ; 3] pour repérer le premier croisement de `target` et le pic
+ * (droite 2024 a un dr > df au-delà de s ≈ 1,8).
+ */
+function scanForBracket(
+  evalAt: (s: number) => number,
+  target: number,
+): { bracket: [number, number] | null; peak: { s: number; pred: number } } {
+  let bracket: [number, number] | null = null
+  let peak = { s: -1, pred: evalAt(-1) }
+  let prevS = -1
+  let prevVal = peak.pred
+  const step = 0.02
+  for (let s = -1 + step; s <= 3 + 1e-9; s += step) {
+    const val = evalAt(s)
+    if (val > peak.pred) peak = { s, pred: val }
+    if (!bracket && prevVal <= target && val >= target) {
+      bracket = [prevS, s]
+    }
+    prevS = s
+    prevVal = val
+  }
+  return { bracket, peak }
+}
+
+/** Dichotomie (64 itérations) sur l'intervalle encadrant le croisement de `target`. */
+function bisectCrossing(evalAt: (s: number) => number, bracket: [number, number], target: number): number {
+  let [lo, hi] = bracket
+  for (let i = 0; i < 64; i++) {
+    const mid = (lo + hi) / 2
+    if (evalAt(mid) < target) lo = mid
+    else hi = mid
+  }
+  return (lo + hi) / 2
+}
+
 /** Résout la position s_2017 sur l'échelle logit 2022 (0) ↔ 2024 (1) reproduisant le résultat 2017. */
 export function solveS2017(
   data: SimulationData,
@@ -270,32 +306,11 @@ export function solveS2017(
     return evalPresidentialOnRows(ref17, data.transfers, rows, fidMacron, fidLePen)
   }
 
-  // Balayage fin sur [-1 ; 3] pour repérer le premier croisement et le pic (droite 2024 a un dr > df au-delà de s ≈ 1,8)
-  let bracket: [number, number] | null = null
-  let peak = { s: -1, pred: evalAt(-1) }
-  let prevS = -1
-  let prevVal = peak.pred
-  const step = 0.02
-  for (let s = -1 + step; s <= 3 + 1e-9; s += step) {
-    const val = evalAt(s)
-    if (val > peak.pred) peak = { s, pred: val }
-    if (!bracket && prevVal <= actual2017Pct && val >= actual2017Pct) {
-      bracket = [prevS, s]
-    }
-    prevS = s
-    prevVal = val
-  }
-
+  const { bracket, peak } = scanForBracket(evalAt, actual2017Pct)
   let s2017: number | null = null
   let predAtS2017: number | null = null
   if (bracket) {
-    let [lo, hi] = bracket
-    for (let i = 0; i < 64; i++) {
-      const mid = (lo + hi) / 2
-      if (evalAt(mid) < actual2017Pct) lo = mid
-      else hi = mid
-    }
-    s2017 = (lo + hi) / 2
+    s2017 = bisectCrossing(evalAt, bracket, actual2017Pct)
     predAtS2017 = evalAt(s2017)
   }
 

@@ -645,6 +645,78 @@ function evaluate2012Diagnostic(data: SimulationData, symmetricFidelity: Fidelit
   }
 }
 
+type P1BisPrimary = ReturnType<typeof evaluateVariantBlock>
+type P1BisStep3 = ReturnType<typeof computeStep3Report>
+
+/** Ligne extrême droite des variantes admissibles 2017 et 2022, et leur moyenne. */
+function admissibleEdRowOf(rows2017: Record<Bloc, TransferValues>, rows2022: Record<Bloc, TransferValues>): P1BisReport['admissibleEdRow'] {
+  const ed17 = rows2017.extreme_droite
+  const ed22 = rows2022.extreme_droite
+  return {
+    row2017: ed17,
+    row2022: ed22,
+    pooled: {
+      finalist: (ed17.finalist + ed22.finalist) / 2,
+      rn: (ed17.rn + ed22.rn) / 2,
+      abstention: (ed17.abstention + ed22.abstention) / 2,
+    },
+  }
+}
+
+/** Tolérances du critère R1.2-bis (partage neutre) sur le score et les deux volumes. */
+function neutralWithinTolerance(n: { errorPts: number; errVolA: number; errVolB: number }): boolean {
+  return (
+    Math.abs(n.errorPts) <= R12_BIS_NEUTRAL_SHARE_TOL_PTS &&
+    Math.abs(n.errVolA) <= R12_BIS_NEUTRAL_VOL_TOL_PTS &&
+    Math.abs(n.errVolB) <= R12_BIS_NEUTRAL_VOL_TOL_PTS
+  )
+}
+
+function buildR12Bis(primary: P1BisPrimary, step3: P1BisStep3): P1BisReport['r12Bis'] {
+  const strict17Ok = primary.inSampleStrictMeasuredFid['2017'].check.passed
+  const strict22Ok = primary.inSampleStrictMeasuredFid['2022'].check.passed
+  const n17 = primary.inSampleNeutral['2017']
+  const n22 = primary.inSampleNeutral['2022']
+  const neutral2017Ok = neutralWithinTolerance(n17)
+  const neutral2022Ok = neutralWithinTolerance(n22)
+  const neutralImprovedBothYears =
+    Math.abs(n17.errorPts) < Math.abs(step3.baseline.inSample['2017'].errorPts) &&
+    Math.abs(n22.errorPts) < Math.abs(step3.baseline.inSample['2022'].errorPts)
+
+  return {
+    strictMeasured2017Ok: strict17Ok,
+    strictMeasured2022Ok: strict22Ok,
+    strictAccountingPassed: strict17Ok && strict22Ok,
+    neutral2017Ok,
+    neutral2022Ok,
+    neutralImprovedBothYears,
+    neutralPassed: neutral2017Ok && neutral2022Ok && neutralImprovedBothYears,
+    passed: strict17Ok && strict22Ok && neutral2017Ok && neutral2022Ok && neutralImprovedBothYears,
+  }
+}
+
+function buildR14Bis(
+  primary: P1BisPrimary,
+  baseCross: ReturnType<typeof summarizeCross>,
+  leg2024: P1BisReport['leg2024'],
+): P1BisReport['r14Bis'] {
+  const cm = primary.crossNeutral.metrics
+  const signedBiasUnder15AndOpposite = cm.absSignedBiasPts <= R14_BIS_MAX_SIGNED_BIAS_PTS && cm.oppositeSigns
+  const worstCrossReduced = cm.worstAbsErrorPts < baseCross.worstAbsErrorPts
+  const crossRmseNotDegraded = cm.rmsePts <= baseCross.rmsePts + 1e-9
+  const leg2024Ok =
+    leg2024.maePts <= R14_BIS_LEG2024_MAX_MAE_PTS + 1e-9 &&
+    leg2024.maxAbsDegradationPts <= R14_BIS_LEG2024_MAX_PROFILE_DEGRADATION_PTS + 1e-9
+
+  return {
+    signedBiasUnder15AndOpposite,
+    worstCrossReduced,
+    crossRmseNotDegraded,
+    leg2024Ok,
+    passed: signedBiasUnder15AndOpposite && worstCrossReduced && crossRmseNotDegraded && leg2024Ok,
+  }
+}
+
 /** Exécute l'évaluation complète P1-bis (Option B, étape B2) sans modifier le moteur par défaut. */
 export function computeP1BisReport(
   data: SimulationData,
@@ -667,15 +739,7 @@ export function computeP1BisReport(
     kind: 'admissible',
     allowed: allowedSet,
   })
-  const admissibleEdRow = {
-    row2017: b17Adm.blocRows.extreme_droite,
-    row2022: b22Adm.blocRows.extreme_droite,
-    pooled: {
-      finalist: (b17Adm.blocRows.extreme_droite.finalist + b22Adm.blocRows.extreme_droite.finalist) / 2,
-      rn: (b17Adm.blocRows.extreme_droite.rn + b22Adm.blocRows.extreme_droite.rn) / 2,
-      abstention: (b17Adm.blocRows.extreme_droite.abstention + b22Adm.blocRows.extreme_droite.abstention) / 2,
-    },
-  }
+  const admissibleEdRow = admissibleEdRowOf(b17Adm.blocRows, b22Adm.blocRows)
 
   void existingBacktest
   const step3 = computeStep3Report(data, matrices)
@@ -703,48 +767,8 @@ export function computeP1BisReport(
 
   const diagnostic2012 = evaluate2012Diagnostic(data, symmetricFidelity)
 
-  const strict17Ok = primary.inSampleStrictMeasuredFid['2017'].check.passed
-  const strict22Ok = primary.inSampleStrictMeasuredFid['2022'].check.passed
-  const n17 = primary.inSampleNeutral['2017']
-  const n22 = primary.inSampleNeutral['2022']
-  const neutral2017Ok =
-    Math.abs(n17.errorPts) <= R12_BIS_NEUTRAL_SHARE_TOL_PTS &&
-    Math.abs(n17.errVolA) <= R12_BIS_NEUTRAL_VOL_TOL_PTS &&
-    Math.abs(n17.errVolB) <= R12_BIS_NEUTRAL_VOL_TOL_PTS
-  const neutral2022Ok =
-    Math.abs(n22.errorPts) <= R12_BIS_NEUTRAL_SHARE_TOL_PTS &&
-    Math.abs(n22.errVolA) <= R12_BIS_NEUTRAL_VOL_TOL_PTS &&
-    Math.abs(n22.errVolB) <= R12_BIS_NEUTRAL_VOL_TOL_PTS
-  const neutralImprovedBothYears =
-    Math.abs(n17.errorPts) < Math.abs(step3.baseline.inSample['2017'].errorPts) &&
-    Math.abs(n22.errorPts) < Math.abs(step3.baseline.inSample['2022'].errorPts)
-
-  const r12Bis = {
-    strictMeasured2017Ok: strict17Ok,
-    strictMeasured2022Ok: strict22Ok,
-    strictAccountingPassed: strict17Ok && strict22Ok,
-    neutral2017Ok,
-    neutral2022Ok,
-    neutralImprovedBothYears,
-    neutralPassed: neutral2017Ok && neutral2022Ok && neutralImprovedBothYears,
-    passed: strict17Ok && strict22Ok && neutral2017Ok && neutral2022Ok && neutralImprovedBothYears,
-  }
-
-  const cm = primary.crossNeutral.metrics
-  const signedBiasUnder15AndOpposite = cm.absSignedBiasPts <= R14_BIS_MAX_SIGNED_BIAS_PTS && cm.oppositeSigns
-  const worstCrossReduced = cm.worstAbsErrorPts < baseCross.worstAbsErrorPts
-  const crossRmseNotDegraded = cm.rmsePts <= baseCross.rmsePts + 1e-9
-  const leg2024Ok =
-    leg2024.maePts <= R14_BIS_LEG2024_MAX_MAE_PTS + 1e-9 &&
-    leg2024.maxAbsDegradationPts <= R14_BIS_LEG2024_MAX_PROFILE_DEGRADATION_PTS + 1e-9
-
-  const r14Bis = {
-    signedBiasUnder15AndOpposite,
-    worstCrossReduced,
-    crossRmseNotDegraded,
-    leg2024Ok,
-    passed: signedBiasUnder15AndOpposite && worstCrossReduced && crossRmseNotDegraded && leg2024Ok,
-  }
+  const r12Bis = buildR12Bis(primary, step3)
+  const r14Bis = buildR14Bis(primary, baseCross, leg2024)
 
   return {
     admissibility,

@@ -140,79 +140,78 @@ export function resolveReferenceRows(
   ifopParticipation?: Record<CandidateId, number>,
 ): ResolvedCandidateRow[] {
   const surveyById = new Map(surveys.map((s) => [s.id, s]))
-
   return rows.map((entry) => {
-    let ipsos: { id: string; row: ReferenceTransferTriplet } | null = null
-    let ifop: { id: string; row: ReferenceTransferTriplet; appliedR17: boolean } | null = null
-
-    for (const [surveyId, triplet] of Object.entries(entry.bySurvey)) {
-      if (triplet === null) continue
-      const survey = surveyById.get(surveyId)
-      if (!survey) throw new Error(`Enquête non déclarée : ${surveyId}`)
-      if (survey.institute === 'Ipsos Sopra Steria') {
-        ipsos = { id: surveyId, row: triplet }
-      } else {
-        const useR17 = variant === 'r1_7_r1_1' || variant === 'r1_7_ifop_only'
-        const partAbst = ifopParticipation?.[entry.candidateId]
-        if (useR17 && partAbst !== undefined) {
-          ifop = { id: surveyId, row: applyIfopParticipationR17(triplet, partAbst), appliedR17: true }
-        } else {
-          ifop = { id: surveyId, row: triplet, appliedR17: false }
-        }
-      }
-    }
-
-    if (variant === 'ipsos_only') {
-      if (ipsos) {
-        return {
-          candidateId: entry.candidateId,
-          row: ipsos.row,
-          sourcesUsed: [ipsos.id],
-          usedFallback: false,
-          appliedR17: false,
-        }
-      }
-      if (!ifop) throw new Error(`Aucune enquête disponible pour ${entry.candidateId}`)
-      return {
-        candidateId: entry.candidateId,
-        row: ifop.row,
-        sourcesUsed: [ifop.id],
-        usedFallback: true,
-        appliedR17: false,
-      }
-    }
-
+    const { ipsos, ifop } = pickSurveyRows(entry, surveyById, variant, ifopParticipation)
+    if (variant === 'ipsos_only') return singleSourceRow(entry.candidateId, ipsos && { ...ipsos, applied: false }, ifop)
     if (variant === 'ifop_only' || variant === 'r1_7_ifop_only') {
-      if (ifop) {
-        return {
-          candidateId: entry.candidateId,
-          row: ifop.row,
-          sourcesUsed: [ifop.id],
-          usedFallback: false,
-          appliedR17: ifop.appliedR17,
-        }
-      }
-      if (!ipsos) throw new Error(`Aucune enquête disponible pour ${entry.candidateId}`)
-      return {
-        candidateId: entry.candidateId,
-        row: ipsos.row,
-        sourcesUsed: [ipsos.id],
-        usedFallback: true,
-        appliedR17: false,
-      }
+      return singleSourceRow(entry.candidateId, ifop && { id: ifop.id, row: ifop.row, applied: ifop.appliedR17 }, ipsos)
     }
-
-    // r1_1 ou r1_7_r1_1 : moyenne des deux instituts si tous deux existent, sinon le seul disponible.
-    const available = [ipsos, ifop].filter((x): x is NonNullable<typeof x> => x !== null)
-    if (available.length === 0) throw new Error(`Aucune enquête disponible pour ${entry.candidateId}`)
-    return {
-      candidateId: entry.candidateId,
-      row: averageTriplets(available.map((x) => x.row)),
-      sourcesUsed: available.map((x) => x.id),
-      usedFallback: false,
-      appliedR17: Boolean(ifop?.appliedR17),
-    }
+    return averagedRow(entry.candidateId, ipsos, ifop)
   })
+}
+
+type SurveyRow = { id: string; row: ReferenceTransferTriplet }
+type IfopRow = SurveyRow & { appliedR17: boolean }
+
+/** Lignes Ipsos et Ifop d'un candidat (R1.7 : colonne non-exprimé d'Ifop remplacée par l'abstention de participation). */
+function pickSurveyRows(
+  entry: ReferenceMatrixRow,
+  surveyById: Map<string, ReferenceMatrixSurvey>,
+  variant: ReproductionVariant,
+  ifopParticipation: Record<CandidateId, number> | undefined,
+): { ipsos: SurveyRow | null; ifop: IfopRow | null } {
+  let ipsos: SurveyRow | null = null
+  let ifop: IfopRow | null = null
+
+  for (const [surveyId, triplet] of Object.entries(entry.bySurvey)) {
+    if (triplet === null) continue
+    const survey = surveyById.get(surveyId)
+    if (!survey) throw new Error(`Enquête non déclarée : ${surveyId}`)
+    if (survey.institute === 'Ipsos Sopra Steria') {
+      ipsos = { id: surveyId, row: triplet }
+    } else {
+      const useR17 = variant === 'r1_7_r1_1' || variant === 'r1_7_ifop_only'
+      const partAbst = ifopParticipation?.[entry.candidateId]
+      if (useR17 && partAbst !== undefined) {
+        ifop = { id: surveyId, row: applyIfopParticipationR17(triplet, partAbst), appliedR17: true }
+      } else {
+        ifop = { id: surveyId, row: triplet, appliedR17: false }
+      }
+    }
+  }
+  return { ipsos, ifop }
+}
+
+/** Source unique préférée ; repli signalé sur l'autre institut si la ligne manque. */
+function singleSourceRow(
+  candidateId: CandidateId,
+  preferred: (SurveyRow & { applied: boolean }) | null,
+  fallback: SurveyRow | null,
+): ResolvedCandidateRow {
+  if (preferred) {
+    return {
+      candidateId,
+      row: preferred.row,
+      sourcesUsed: [preferred.id],
+      usedFallback: false,
+      appliedR17: preferred.applied,
+    }
+  }
+  if (!fallback) throw new Error(`Aucune enquête disponible pour ${candidateId}`)
+  return { candidateId, row: fallback.row, sourcesUsed: [fallback.id], usedFallback: true, appliedR17: false }
+}
+
+/** r1_1 ou r1_7_r1_1 : moyenne des deux instituts si tous deux existent, sinon le seul disponible. */
+function averagedRow(candidateId: CandidateId, ipsos: SurveyRow | null, ifop: IfopRow | null): ResolvedCandidateRow {
+  const available = [ipsos, ifop].filter((x): x is NonNullable<typeof x> => x !== null)
+  if (available.length === 0) throw new Error(`Aucune enquête disponible pour ${candidateId}`)
+  return {
+    candidateId,
+    row: averageTriplets(available.map((x) => x.row)),
+    sourcesUsed: available.map((x) => x.id),
+    usedFallback: false,
+    appliedR17: Boolean(ifop?.appliedR17),
+  }
 }
 
 /** Contrôle de réalisabilité du résidu selon la règle R1.8. */

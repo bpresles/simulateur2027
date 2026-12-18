@@ -128,6 +128,32 @@ function buildR11BlocRows(
   }
 }
 
+/** Voix de 1er tour (% des inscrits) reportées vers A (anti-RN) et B (RN) : finalistes puis lignes de blocs. */
+function firstRoundFlowsToFinalists(
+  ref: Reference2017 | Reference2022,
+  rows: Record<Bloc, TransferValues>,
+  fidMacron: { loyal: number; cross: number },
+  fidLePen: { loyal: number; cross: number },
+): [number, number] {
+  let totA = 0
+  let totB = 0
+  for (const c of ref.candidates) {
+    const share = (100 * c.votes) / ref.registered
+    if (c.id === 'macron') {
+      totA += (share * fidMacron.loyal) / 100
+      totB += (share * fidMacron.cross) / 100
+    } else if (c.id === 'lepen') {
+      totA += (share * fidLePen.cross) / 100
+      totB += (share * fidLePen.loyal) / 100
+    } else {
+      const row = rows[historicalBloc(c.id)]
+      totA += (share * row.finalist) / 100
+      totB += (share * row.rn) / 100
+    }
+  }
+  return [totA, totB]
+}
+
 /**
  * Évalue une présidentielle selon la formule v2.2 archivée (`abstention1` seul, `blankNull1` à 0 %, `q` exogène)
  * pour garantir l'immutabilité de l'audit P1 du 24/11/2026.
@@ -149,22 +175,7 @@ function evalPresidentialWithBlocRows(
   const mob = options.mobilization ?? CURRENT_MOBILIZATION
   const q = options.antiRnShare ?? CURRENT_ANTI_RN_SHARE
   const abstention1 = (100 * (ref.registered - ref.voters)) / ref.registered
-  let totA = 0
-  let totB = 0
-  for (const c of ref.candidates) {
-    const share = (100 * c.votes) / ref.registered
-    if (c.id === 'macron') {
-      totA += (share * fidMacron.loyal) / 100
-      totB += (share * fidMacron.cross) / 100
-    } else if (c.id === 'lepen') {
-      totA += (share * fidLePen.cross) / 100
-      totB += (share * fidLePen.loyal) / 100
-    } else {
-      const row = rows[historicalBloc(c.id)]
-      totA += (share * row.finalist) / 100
-      totB += (share * row.rn) / 100
-    }
-  }
+  let [totA, totB] = firstRoundFlowsToFinalists(ref, rows, fidMacron, fidLePen)
   const nv = abstention1 * mob
   totA += nv * q
   totB += nv * (1 - q)

@@ -201,6 +201,91 @@ export function computeR19BlocRows(
   }
 }
 
+type DegradationFlags = Step2Flags
+
+/** Reports d'un finaliste du 2nd tour (Macron ou Le Pen) : fidélités 2027 ou lignes de l'enquête ; null pour les autres. */
+function finalistRow(
+  id: string,
+  flags: DegradationFlags,
+  resolvedById: Map<string, ReferenceTransferTriplet>,
+): ReferenceTransferTriplet | null {
+  if (id === 'macron') {
+    return flags.f
+      ? { antiRn: V22_FIDELITY_DEFAULT.loyal, rn: V22_FIDELITY_DEFAULT.cross, nonExpressed: V22_FIDELITY_DEFAULT.abstention }
+      : resolvedById.get('macron')!
+  }
+  if (id === 'lepen') {
+    return flags.f
+      ? { antiRn: V22_FIDELITY_LEPEN.cross, rn: V22_FIDELITY_LEPEN.loyal, nonExpressed: V22_FIDELITY_LEPEN.abstention }
+      : resolvedById.get('lepen')!
+  }
+  return null
+}
+
+/** Ligne de reports d'un candidat 1er tour selon les interrupteurs de dégradation (finalistes puis blocs). */
+function candidateRow(
+  id: string,
+  flags: DegradationFlags,
+  resolvedById: Map<string, ReferenceTransferTriplet>,
+  r19Rows: ReturnType<typeof computeR19BlocRows>,
+  repoRows: (typeof V22_PRESIDENTIAL_ELECTIONS)[ReferenceMatrixYear],
+  rnCampRow: ReferenceTransferTriplet,
+): ReferenceTransferTriplet {
+  const finalist = finalistRow(id, flags, resolvedById)
+  if (finalist) return finalist
+  const bloc = historicalBloc(id)
+  if (bloc === 'extreme_droite') return flags.b ? rnCampRow : (resolvedById.get(id) ?? r19Rows.extreme_droite)
+  if (bloc === 'centre') return TRANSPOSED_CENTER_ROW
+  if (flags.a) {
+    const repo = repoRows[bloc]
+    return { antiRn: repo.finalist, rn: repo.rn, nonExpressed: repo.abstention }
+  }
+  return resolvedById.get(id) ?? r19Rows[bloc]
+}
+
+/** Flux bruts (% des inscrits T1) vers A, vers B (candidats couverts par l'enquête ou non) et vers la non-expression. */
+function accumulateReferenceFlows(
+  ref: Reference2017 | Reference2022,
+  scale: number,
+  resolvedById: Map<string, ReferenceTransferTriplet>,
+  rowOf: (id: string) => ReferenceTransferTriplet,
+): { coveredA: number; coveredB: number; smallA: number; smallB: number; totNon: number } {
+  let coveredA = 0
+  let coveredB = 0
+  let smallA = 0
+  let smallB = 0
+  let totNon = 0
+  for (const c of ref.candidates) {
+    const firstRoundPct = (100 * c.votes) / ref.expressed
+    const share = firstRoundPct * scale // = 100 * c.votes / ref.registered
+    const row = rowOf(c.id)
+    const toA = (share * row.antiRn) / 100
+    const toB = (share * row.rn) / 100
+    const toNon = (share * row.nonExpressed) / 100
+    if (resolvedById.has(c.id)) {
+      coveredA += toA
+      coveredB += toB
+    } else {
+      smallA += toA
+      smallB += toB
+    }
+    totNon += toNon
+  }
+  return { coveredA, coveredB, smallA, smallB, totNon }
+}
+
+/** Résultat réel du 2nd tour (score anti-RN et volumes en % des inscrits). */
+function actualSecondRound(ref: Reference2017 | Reference2022): Step2EvalResult['actual'] {
+  const actualMacron = ref.secondRound.candidates.find((c) => c.id === 'macron')!.votes
+  const actualLePen = ref.secondRound.candidates.find((c) => c.id === 'lepen')!.votes
+  return {
+    antiRnPct: (100 * actualMacron) / ref.secondRound.expressed,
+    antiRnVolumePct: (100 * actualMacron) / ref.secondRound.registered,
+    rnVolumePct: (100 * actualLePen) / ref.secondRound.registered,
+    expressed2VolumePct: (100 * ref.secondRound.expressed) / ref.secondRound.registered,
+  }
+}
+
 /**
  * Évalue le moteur du 2nd tour (en flux bruts, % des inscrits T1) sur une élection de référence
  * avec les interrupteurs de dégradation `flags` et la variante de source `variant`.
@@ -231,7 +316,6 @@ export function evaluateSecondRoundConfig(
   const r19Rows = computeR19BlocRows(ref, resolvedById)
 
   const repoRows = V22_PRESIDENTIAL_ELECTIONS[year]
-  const fidMacron2027 = V22_FIDELITY_DEFAULT
   const fidLePen2027 = V22_FIDELITY_LEPEN
   const rnCampRow: ReferenceTransferTriplet = {
     antiRn: 0,
@@ -247,51 +331,13 @@ export function evaluateSecondRoundConfig(
   const expressed1 = participation - blankNull1
   const scale = expressed1 / 100
 
-  let coveredA = 0
-  let coveredB = 0
-  let smallA = 0
-  let smallB = 0
-  let totNon = 0
-
-  for (const c of ref.candidates) {
-    const firstRoundPct = (100 * c.votes) / ref.expressed
-    const share = firstRoundPct * scale // = 100 * c.votes / ref.registered
-    let row: ReferenceTransferTriplet
-
-    if (c.id === 'macron') {
-      row = flags.f
-        ? { antiRn: fidMacron2027.loyal, rn: fidMacron2027.cross, nonExpressed: fidMacron2027.abstention }
-        : resolvedById.get('macron')!
-    } else if (c.id === 'lepen') {
-      row = flags.f
-        ? { antiRn: fidLePen2027.cross, rn: fidLePen2027.loyal, nonExpressed: fidLePen2027.abstention }
-        : resolvedById.get('lepen')!
-    } else {
-      const bloc = historicalBloc(c.id)
-      if (bloc === 'extreme_droite') {
-        row = flags.b ? rnCampRow : (resolvedById.get(c.id) ?? r19Rows.extreme_droite)
-      } else if (bloc === 'centre') {
-        row = TRANSPOSED_CENTER_ROW
-      } else if (flags.a) {
-        const repo = repoRows[bloc]
-        row = { antiRn: repo.finalist, rn: repo.rn, nonExpressed: repo.abstention }
-      } else {
-        row = resolvedById.get(c.id) ?? r19Rows[bloc]
-      }
-    }
-
-    const toA = (share * row.antiRn) / 100
-    const toB = (share * row.rn) / 100
-    const toNon = (share * row.nonExpressed) / 100
-    if (resolvedById.has(c.id)) {
-      coveredA += toA
-      coveredB += toB
-    } else {
-      smallA += toA
-      smallB += toB
-    }
-    totNon += toNon
-  }
+  const { coveredA, coveredB, smallA, smallB, totNon: totNonCovered } = accumulateReferenceFlows(
+    ref,
+    scale,
+    resolvedById,
+    (id) => candidateRow(id, flags, resolvedById, r19Rows, repoRows, rnCampRow),
+  )
+  let totNon = totNonCovered
 
   const mobilization = flags.d ? CURRENT_MOBILIZATION : refMob
   const antiRnShare = flags.d ? CURRENT_ANTI_RN_SHARE : refQ
@@ -308,14 +354,7 @@ export function evaluateSecondRoundConfig(
   const expressed2 = totals.a + totals.b
   const antiRnPct = expressed2 > 0 ? (100 * totals.a) / expressed2 : 50
 
-  const actualMacron = ref.secondRound.candidates.find((c) => c.id === 'macron')!.votes
-  const actualLePen = ref.secondRound.candidates.find((c) => c.id === 'lepen')!.votes
-  const actual = {
-    antiRnPct: (100 * actualMacron) / ref.secondRound.expressed,
-    antiRnVolumePct: (100 * actualMacron) / ref.secondRound.registered,
-    rnVolumePct: (100 * actualLePen) / ref.secondRound.registered,
-    expressed2VolumePct: (100 * ref.secondRound.expressed) / ref.secondRound.registered,
-  }
+  const actual = actualSecondRound(ref)
 
   return {
     year,

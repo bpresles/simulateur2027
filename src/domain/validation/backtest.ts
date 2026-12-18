@@ -320,6 +320,378 @@ function neutralBacktestSettings(): Settings {
   }
 }
 
+type BacktestRefYear = 2012 | 2017 | 2022
+
+/** Une élection de référence avec les deux autres (leave-one-out : paramètres mesurés sur les autres). */
+interface BacktestRef {
+  year: BacktestRefYear
+  ref: PastElectionReference
+  others: PastElectionReference[]
+}
+
+function backtestRefs(data: SimulationData): BacktestRef[] {
+  const all = [
+    { year: 2012 as const, ref: data.reference2012 as PastElectionReference },
+    { year: 2017 as const, ref: data.reference2017 as PastElectionReference },
+    { year: 2022 as const, ref: data.reference2022 as PastElectionReference },
+  ]
+  return all.map(({ year, ref }) => ({ year, ref, others: all.filter((x) => x.year !== year).map((x) => x.ref) }))
+}
+
+/** 1. Sondages de la dernière semaine : bruts vs correction par ratio croisée (hors échantillon). */
+function eveBacktestYear({ year, ref, others }: BacktestRef): EveBacktestYear {
+  const actual = actualScores(ref)
+  const poll = evePollAverage(ref)
+  const otherStats = others.map((o) => ({ actual: actualScores(o), poll: evePollAverage(o) }))
+  const crossAdjusted = normalize(
+    Object.fromEntries(
+      Object.entries(poll).map(([id, score]) => {
+        const factors = otherStats
+          .filter((o) => o.actual[id] !== undefined && (o.poll[id] ?? 0) > 0)
+          .map((o) => o.actual[id]! / o.poll[id]!)
+        const factor = factors.length > 0 ? factors.reduce((a, v) => a + v, 0) / factors.length : 1
+        return [id, score * factor]
+      }),
+    ),
+  )
+  return {
+    year,
+    pollCount: ref.polls.length,
+    rawRmse: rmse(actual, poll),
+    rawMaxError: maxError(actual, poll),
+    crossCorrectedRmse: rmse(actual, crossAdjusted),
+  }
+}
+
+type CampaignAverage = ReturnType<typeof averageHypothesisPolls>
+
+/**
+ * Date d'évaluation retenue : J−d demandé, ou à défaut la première date disposant d'au moins 3 instituts distincts
+ * à offre stabilisée (ex. primaires 2017 non tranchées en novembre 2016), sinon la meilleure date trouvée.
+ */
+function stabilizedHorizon(
+  ref: PastElectionReference,
+  requestedDate: string,
+  runAvgAt: (dt: string) => CampaignAverage,
+): { targetDate: string; avg: CampaignAverage; usedStabilizedHorizon: boolean } {
+  const avg = runAvgAt(requestedDate)
+  if (avg.institutesUsed !== 0) return { targetDate: requestedDate, avg, usedStabilizedHorizon: false }
+  const candidateDates = [
+    ...new Set(
+      ref.campaignPolls.polls.map((p) => p.fieldwork.end).filter((d) => d >= requestedDate && d < ref.electionDate),
+    ),
+  ].sort()
+  let fallbackDate: string | null = null
+  let fallbackAvg = avg
+  for (const dt of candidateDates) {
+    const probe = runAvgAt(dt)
+    if (probe.institutesUsed >= 3) return { targetDate: dt, avg: probe, usedStabilizedHorizon: true }
+    if (probe.institutesUsed > fallbackAvg.institutesUsed) {
+      fallbackDate = dt
+      fallbackAvg = probe
+    }
+  }
+  if (fallbackDate !== null) return { targetDate: fallbackDate, avg: fallbackAvg, usedStabilizedHorizon: true }
+  return { targetDate: requestedDate, avg, usedStabilizedHorizon: false }
+}
+
+/** Résultat de la campagne 1er tour d'une élection, réutilisé par le contrôle de couverture. */
+interface CampaignYearContext {
+  row: CampaignBacktestYear
+  avg: CampaignAverage
+  crossProjected: Record<string, number>
+  candMap: Map<string, Candidate>
+  actual: Record<string, number>
+}
+
+/** 2. Campagne 1er tour à J−d (ou à offre stabilisée) : brut, projeté et projeté avec cibles croisées. */
+function campaignBacktestYear(entry: BacktestRef, daysBefore: number): CampaignYearContext {
+  const { year, ref, others } = entry
+  const requestedDate = addDays(ref.electionDate, -daysBefore)
+  const actual = actualScores(ref)
+  const allKnown = new Set([
+    ...ref.candidates.map((c) => c.id),
+    ...ref.campaignPolls.otherCandidates.map((c) => c.id),
+  ])
+  const runAvgAt = (dt: string) =>
+    averageHypothesisPolls(
+      ref.campaignPolls.polls,
+      dt,
+      ref.campaignPolls.windowDays,
+      { require: ref.campaignPolls.require, exclude: ref.campaignPolls.exclude },
+      allKnown,
+      undefined,
+      [],
+      {},
+      { weighted: true, offerProjection: false },
+    )
+
+  const { targetDate, avg, usedStabilizedHorizon } = stabilizedHorizon(ref, requestedDate, runAvgAt)
+
+  const effectiveDaysBefore = Math.max(0, daysBetween(targetDate, ref.electionDate))
+  const logitDiffs = ref.candidates
+    .filter((c) => actual[c.id]! >= 3 && (avg.average[c.id] ?? 0) >= 3)
+    .map((c) => logit(actual[c.id]! / 100) - logit((avg.average[c.id] ?? 0) / 100))
+  const empiricalLogitRms =
+    logitDiffs.length > 0 ? Math.sqrt(logitDiffs.reduce((s, d) => s + d * d, 0) / logitDiffs.length) : 0
+  const leftActual = Object.entries(actual)
+    .filter(([id]) => LEFT_IDS.has(id))
+    .reduce((s, [, v]) => s + v, 0)
+  const leftAtHorizon = Object.entries(avg.average)
+    .filter(([id]) => LEFT_IDS.has(id))
+    .reduce((s, [, v]) => s + v, 0)
+
+  const candMap = historicalCandidatesMap(ref, allKnown)
+  const campaignCands = [...candMap.values()]
+  const projSettings = { ...defaultProjectionSettings(), enabled: true, meanReversion: 0, dampedTrend: 0 }
+  const hasPolls = avg.institutesUsed > 0
+
+  const projected = hasPolls
+    ? projectCampaign(avg.average, campaignCands, projSettings, [], targetDate, ref.electionDate).projectedScores
+    : avg.average
+
+  const crossTargets = pooledBlocTargets(others)
+  const crossProjected = hasPolls
+    ? projectCampaign(avg.average, campaignCands, projSettings, [], targetDate, ref.electionDate, 1, crossTargets)
+        .projectedScores
+    : avg.average
+
+  const ifPolls = (value: () => number) => (hasPolls ? value() : 0)
+  const row: CampaignBacktestYear = {
+    year,
+    daysBefore,
+    effectiveDaysBefore,
+    usedStabilizedHorizon,
+    targetDate,
+    institutesUsed: avg.institutesUsed,
+    rmse: ifPolls(() => rmse(actual, avg.average)),
+    projectedRmse: ifPolls(() => rmse(actual, projected)),
+    crossProjectedRmse: ifPolls(() => rmse(actual, crossProjected)),
+    empiricalLogitRms,
+    leftShiftPts: ifPolls(() => leftActual - leftAtHorizon),
+  }
+  return { row, avg, crossProjected, candMap, actual }
+}
+
+/** Nombre de candidats évalués dont le score réel tombe dans [P10 ; P90] du Monte-Carlo. */
+function countCovered(
+  evaluated: { id: string }[],
+  candidates: ReturnType<typeof runMonteCarlo>['candidates'],
+  actual: Record<string, number>,
+): number {
+  return evaluated.filter((c) => {
+    const u = candidates[c.id]
+    const act = actual[c.id]!
+    return u !== undefined && act >= u.p10 && act <= u.p90
+  }).length
+}
+
+type SecondRoundCoverage = Pick<
+  CoverageBacktestYear,
+  | 'secondRoundCovered'
+  | 'secondRoundP10'
+  | 'secondRoundP90'
+  | 'secondRoundWidth80'
+  | 'secondRoundCrps'
+  | 'secondRoundActual'
+>
+
+/** Couverture du 2nd tour (duel affiché) : null partout si l'élection n'a pas de 2nd tour RN de référence. */
+function secondRoundCoverage(mc: ReturnType<typeof runMonteCarlo>, actualAntiRn: number | null): SecondRoundCoverage {
+  if (actualAntiRn === null) {
+    return {
+      secondRoundCovered: null,
+      secondRoundP10: null,
+      secondRoundP90: null,
+      secondRoundWidth80: null,
+      secondRoundCrps: null,
+      secondRoundActual: null,
+    }
+  }
+  const srP10 = mc.displayedDuel.aScoreP10
+  const srP90 = mc.displayedDuel.aScoreP90
+  return {
+    secondRoundCovered: actualAntiRn >= srP10 && actualAntiRn <= srP90,
+    secondRoundP10: srP10,
+    secondRoundP90: srP90,
+    secondRoundWidth80: srP90 - srP10,
+    secondRoundCrps: mc.displayedDuelSamples ? crpsFromSamples(mc.displayedDuelSamples, actualAntiRn) : null,
+    secondRoundActual: actualAntiRn,
+  }
+}
+
+/** Contrôle de couverture empirique des intervalles Monte-Carlo à 80 % ([P10, P90]) d'une élection. */
+function coverageBacktestYear(
+  data: SimulationData,
+  entry: BacktestRef,
+  campaign: CampaignYearContext,
+  options: { sigmaCampaignRef?: number },
+  mcSettings: Settings,
+): CoverageBacktestYear {
+  const { year, ref } = entry
+  const { avg, crossProjected, candMap, actual } = campaign
+  const { effectiveDaysBefore, targetDate, usedStabilizedHorizon } = campaign.row
+  const sr2 = year === 2022 ? data.reference2022.secondRound : year === 2017 ? data.reference2017.secondRound : null
+  const actualAntiRn =
+    sr2 === null ? null : (100 * sr2.candidates.find((c) => c.id === 'macron')!.votes) / sr2.expressed
+  const duel: [string, string] = year === 2012 ? ['hollande', 'sarkozy'] : ['macron', 'lepen']
+
+  const bnShare = (ref.voters - ref.expressed) / ref.voters
+  const mcInput = {
+    data,
+    settings: mcSettings,
+    candidatesById: candMap,
+    minorTransfers: {},
+    blankNullShare: bnShare,
+    displayedDuel: duel,
+    sigmaCampaignRefOverride: options.sigmaCampaignRef,
+    asOfOverride: targetDate,
+    electionDateOverride: ref.electionDate,
+    iterations: COVERAGE_MC_ITERATIONS,
+    seed: COVERAGE_MC_SEED,
+  }
+  const mcRaw = runMonteCarlo({ ...mcInput, baseScores: avg.average, returnSamples: true })
+  const mcCross = runMonteCarlo({ ...mcInput, baseScores: crossProjected })
+  const evaluated = ref.candidates.filter((c) => actual[c.id]! >= 2 && avg.average[c.id] !== undefined)
+  return {
+    year,
+    effectiveDaysBefore,
+    targetDate,
+    usedStabilizedHorizon,
+    sigmaLogit: mcRaw.sigmaLogit,
+    evaluatedCount: evaluated.length,
+    coveredRaw: countCovered(evaluated, mcRaw.candidates, actual),
+    coveredCrossProjected: countCovered(evaluated, mcCross.candidates, actual),
+    ...secondRoundCoverage(mcRaw, actualAntiRn),
+  }
+}
+
+/** Lignes de reports du 2nd tour présidentiel 2022 reconstituées depuis les législatives 2024 (front républicain à 0). */
+function pres2022RowsOf(data: SimulationData, leg2024Ensemble: Record<Bloc, TransferValues>): Record<Bloc, TransferValues> {
+  return Object.fromEntries(
+    BLOCS.map((b) => [
+      b,
+      b === 'extreme_droite'
+        ? data.transfers.presidentialCenterRn.elections['2022'].extreme_droite
+        : applyRepublicanFrontRow('ensemble_rn', b, leg2024Ensemble[b], data.transfers, 0),
+    ]),
+  ) as Record<Bloc, TransferValues>
+}
+
+/** Leave-one-out R2.4 : milieu logit entre les deux ancres restantes (sans l'ancre de l'élection évaluée). */
+function looMidRowsOf(
+  otherPres: Record<Bloc, TransferValues>,
+  leg2024Ensemble: Record<Bloc, TransferValues>,
+): Record<Bloc, TransferValues> {
+  return Object.fromEntries(
+    BLOCS.map((b) => {
+      if (b === 'gauche' || b === 'droite') {
+        const { df, dr } = logitDelta(otherPres[b], leg2024Ensemble[b])
+        return [b, shiftTransferLogit(otherPres[b], df * 0.5, dr * 0.5)]
+      }
+      return [b, leg2024Ensemble[b]]
+    }),
+  ) as Record<Bloc, TransferValues>
+}
+
+/** 3. Second tour présidentiel 2017 ou 2022 (en connaissant le 1er tour réel). */
+function presidentialBacktestYear(
+  data: SimulationData,
+  { year, ref }: { year: 2017 | 2022; ref: PastElectionReference },
+  leg2024Ensemble: Record<Bloc, TransferValues>,
+  pres2022Rows: Record<Bloc, TransferValues>,
+  gaps: ReturnType<typeof pollBiasGaps>,
+): SecondRoundBacktestYear {
+  const sr2 = year === 2022 ? data.reference2022.secondRound : data.reference2017.secondRound
+  const actualAntiRn = (100 * sr2.candidates.find((c) => c.id === 'macron')!.votes) / sr2.expressed
+  const otherPres = data.transfers.presidentialCenterRn.elections[year === 2017 ? '2022' : '2017']
+  const looAnchors: ('2022' | '2017' | '2024')[] = year === 2017 ? ['2022', '2024'] : ['2017', '2024']
+  return {
+    year,
+    actualAntiRn,
+    predLeg2024: evaluatePresidentialT2(ref, data, leg2024Ensemble),
+    predCrossPresidential: evaluatePresidentialT2(ref, data, otherPres),
+    predPres2022: evaluatePresidentialT2(ref, data, pres2022Rows),
+    looAnchors,
+    predLooUncertainMidpoint: evaluatePresidentialT2(ref, data, looMidRowsOf(otherPres, leg2024Ensemble)),
+    directPollsAtDistance: gaps.find((g) => g.year === year)?.estimate ?? null,
+  }
+}
+
+/** Candidats synthétiques (un par bloc) pour le contrôle agrégé des législatives 2024. */
+function syntheticBlocCandidates(finalistBloc: Bloc, profileId: ProfileId): Map<string, Candidate> {
+  return new Map<string, Candidate>(
+    (['gauche', 'centre', 'droite', 'extreme_droite'] as const).map((b) => [
+      b,
+      {
+        id: b,
+        name: b,
+        shortName: b,
+        party: '',
+        bloc: b,
+        color: '#000000',
+        colorDark: '#ffffff',
+        duelProfile: b === finalistBloc ? profileId : null,
+        isRN: b === 'extreme_droite',
+      },
+    ]),
+  )
+}
+
+/** 4. Contrôle de cohérence agrégé d'un profil de duels des législatives 2024 (en échantillon). */
+function coherence2024Row(data: SimulationData, profile: SimulationData['transfers']['profiles'][number]): Coherence2024Row {
+  const fidDefault = data.transfers.fidelity.default
+  const fidRn = fidelityFor('lepen', data.transfers, null)
+  const legTurnout2024 = 66.7
+  const legBnShare2024 =
+    (data.secondRoundDropout.newVoters.legislatives2024.votersFirstRound -
+      data.secondRoundDropout.newVoters.legislatives2024.expressedFirstRound) /
+    data.secondRoundDropout.newVoters.legislatives2024.votersFirstRound
+  const agg = data.secondRoundDropout.legislatives2024.profiles[profile.id]
+  const total1 = Object.values(agg.firstRoundVotesByBloc).reduce((s, v) => s + v, 0)
+  const finalistBloc = agg.finalistBlocs.find((b) => b !== 'extreme_droite')!
+  const electorate: Record<string, number> = Object.fromEntries(
+    Object.entries(agg.firstRoundVotesByBloc).map(([b, v]) => [b, total1 > 0 ? (100 * v) / total1 : 0]),
+  )
+  const table: ProfileTable = {
+    lfi_rn: profile.rows,
+    ecolo_ps_pcf_rn: profile.rows,
+    ensemble_rn: profile.rows,
+    lr_rn: profile.rows,
+  }
+  const pred = computeSecondRound({
+    electorate,
+    a: finalistBloc,
+    b: 'extreme_droite',
+    duel: {
+      kind: 'rn-sourced',
+      challengerId: finalistBloc,
+      rnId: 'extreme_droite',
+      profileWeights: [{ profileId: profile.id, weight: 1 }],
+    },
+    profiles: table,
+    nonRnPresidential: data.transfers.nonRnPresidential,
+    fidelityA: fidDefault,
+    fidelityB: fidRn,
+    candidatesById: syntheticBlocCandidates(finalistBloc, profile.id),
+    firstRoundTurnout: legTurnout2024,
+    blankNullShare: legBnShare2024,
+    abstainerMobilization: 0.225,
+    abstainerAntiRnShare: null,
+    secondRoundPolls: [],
+  })
+  const actualFinalistPct = (100 * agg.secondRoundVotes.finalist) / agg.secondRoundExpressed
+  return {
+    profileId: profile.id,
+    label: agg.label,
+    constituenciesCount: agg.constituenciesCount,
+    actualFinalistPct,
+    predictedFinalistPct: pred.pct.a,
+    gapPts: pred.pct.a - actualFinalistPct,
+    actualNetDropout: aggregatedProfileDropout(agg),
+  }
+}
+
 /**
  * Validation historique automatisée sur 2017, 2022 et les 342 circonscriptions agrégées de 2024.
  * Distingue explicitement les évaluations hors échantillon (ratio croisé, cibles de l'autre élection,
@@ -332,13 +704,8 @@ export function computeBacktest(
   options: { sigmaCampaignRef?: number } = {},
 ): BacktestReport {
   const daysBefore = Math.max(0, daysBetween(pollsRef.asOf, pollsRef.electionDate))
-  const all = [
-    { year: 2012 as const, ref: data.reference2012 as PastElectionReference },
-    { year: 2017 as const, ref: data.reference2017 as PastElectionReference },
-    { year: 2022 as const, ref: data.reference2022 as PastElectionReference },
-  ]
   // Leave-one-out : chaque élection est évaluée avec les paramètres mesurés sur les deux autres.
-  const refs = all.map(({ year, ref }) => ({ year, ref, others: all.filter((x) => x.year !== year).map((x) => x.ref) }))
+  const refs = backtestRefs(data)
   // Le 2nd tour 2012 (Hollande–Sarkozy, sans RN) est exclu du backtest du front républicain.
   const presidentialRefs = refs.filter((r) => r.year !== 2012) as {
     year: 2017 | 2022
@@ -346,317 +713,25 @@ export function computeBacktest(
     others: PastElectionReference[]
   }[]
 
-  // 1. Sondages de la dernière semaine (2017 & 2022) : bruts vs correction par ratio croisée (hors échantillon)
-  const firstRoundEve: EveBacktestYear[] = refs.map(({ year, ref, others }) => {
-    const actual = actualScores(ref)
-    const poll = evePollAverage(ref)
-    const otherStats = others.map((o) => ({ actual: actualScores(o), poll: evePollAverage(o) }))
-    const crossAdjusted = normalize(
-      Object.fromEntries(
-        Object.entries(poll).map(([id, score]) => {
-          const factors = otherStats
-            .filter((o) => o.actual[id] !== undefined && (o.poll[id] ?? 0) > 0)
-            .map((o) => o.actual[id]! / o.poll[id]!)
-          const factor = factors.length > 0 ? factors.reduce((a, v) => a + v, 0) / factors.length : 1
-          return [id, score * factor]
-        }),
-      ),
-    )
-    return {
-      year,
-      pollCount: ref.polls.length,
-      rawRmse: rmse(actual, poll),
-      rawMaxError: maxError(actual, poll),
-      crossCorrectedRmse: rmse(actual, crossAdjusted),
-    }
-  })
+  const firstRoundEve = refs.map(eveBacktestYear)
 
-  // 2. Campagne 1er tour à J−d (ou 1re date à offre stabilisée ≥ 3 instituts si aucune vague stricte à J−d)
-  //    + contrôle de couverture empirique des intervalles à 80 % (Monte-Carlo)
   const mcSettings = neutralBacktestSettings()
   const firstRoundCampaign: CampaignBacktestYear[] = []
   const coverage80: CoverageBacktestYear[] = []
-
-  for (const { year, ref, others } of refs) {
-    const requestedDate = addDays(ref.electionDate, -daysBefore)
-    const actual = actualScores(ref)
-    const allKnown = new Set([
-      ...ref.candidates.map((c) => c.id),
-      ...ref.campaignPolls.otherCandidates.map((c) => c.id),
-    ])
-    const runAvgAt = (dt: string) =>
-      averageHypothesisPolls(
-        ref.campaignPolls.polls,
-        dt,
-        ref.campaignPolls.windowDays,
-        { require: ref.campaignPolls.require, exclude: ref.campaignPolls.exclude },
-        allKnown,
-        undefined,
-        [],
-        {},
-        { weighted: true, offerProjection: false },
-      )
-
-    let targetDate = requestedDate
-    let avg = runAvgAt(targetDate)
-    let usedStabilizedHorizon = false
-
-    // Si aucun sondage ne correspond au filtre strict à J−d (ex. primaires 2017 non tranchées en novembre 2016),
-    // on avance à la première date disposant d'au moins 3 instituts distincts à offre stabilisée.
-    if (avg.institutesUsed === 0) {
-      const candidateDates = [
-        ...new Set(
-          ref.campaignPolls.polls
-            .map((p) => p.fieldwork.end)
-            .filter((d) => d >= requestedDate && d < ref.electionDate),
-        ),
-      ].sort()
-      let fallbackDate: string | null = null
-      let fallbackAvg = avg
-      for (const dt of candidateDates) {
-        const probe = runAvgAt(dt)
-        if (probe.institutesUsed >= 3) {
-          targetDate = dt
-          avg = probe
-          usedStabilizedHorizon = true
-          break
-        }
-        if (probe.institutesUsed > fallbackAvg.institutesUsed) {
-          fallbackDate = dt
-          fallbackAvg = probe
-        }
-      }
-      if (!usedStabilizedHorizon && fallbackDate !== null) {
-        targetDate = fallbackDate
-        avg = fallbackAvg
-        usedStabilizedHorizon = true
-      }
-    }
-
-    const effectiveDaysBefore = Math.max(0, daysBetween(targetDate, ref.electionDate))
-    const logitDiffs = ref.candidates
-      .filter((c) => actual[c.id]! >= 3 && (avg.average[c.id] ?? 0) >= 3)
-      .map((c) => logit(actual[c.id]! / 100) - logit((avg.average[c.id] ?? 0) / 100))
-    const empiricalLogitRms =
-      logitDiffs.length > 0 ? Math.sqrt(logitDiffs.reduce((s, d) => s + d * d, 0) / logitDiffs.length) : 0
-    const leftActual = Object.entries(actual)
-      .filter(([id]) => LEFT_IDS.has(id))
-      .reduce((s, [, v]) => s + v, 0)
-    const leftAtHorizon = Object.entries(avg.average)
-      .filter(([id]) => LEFT_IDS.has(id))
-      .reduce((s, [, v]) => s + v, 0)
-
-    const candMap = historicalCandidatesMap(ref, allKnown)
-    const campaignCands = [...candMap.values()]
-    const projSettings = { ...defaultProjectionSettings(), enabled: true, meanReversion: 0, dampedTrend: 0 }
-
-    const projected =
-      avg.institutesUsed > 0
-        ? projectCampaign(avg.average, campaignCands, projSettings, [], targetDate, ref.electionDate).projectedScores
-        : avg.average
-
-    const crossTargets = pooledBlocTargets(others)
-    const crossProjected =
-      avg.institutesUsed > 0
-        ? projectCampaign(avg.average, campaignCands, projSettings, [], targetDate, ref.electionDate, 1, crossTargets)
-            .projectedScores
-        : avg.average
-
-    firstRoundCampaign.push({
-      year,
-      daysBefore,
-      effectiveDaysBefore,
-      usedStabilizedHorizon,
-      targetDate,
-      institutesUsed: avg.institutesUsed,
-      rmse: avg.institutesUsed > 0 ? rmse(actual, avg.average) : 0,
-      projectedRmse: avg.institutesUsed > 0 ? rmse(actual, projected) : 0,
-      crossProjectedRmse: avg.institutesUsed > 0 ? rmse(actual, crossProjected) : 0,
-      empiricalLogitRms,
-      leftShiftPts: avg.institutesUsed > 0 ? leftActual - leftAtHorizon : 0,
-    })
-
-    // Couverture empirique des intervalles Monte-Carlo à 80 % ([P10, P90])
-    const sr2 = year === 2022 ? data.reference2022.secondRound : year === 2017 ? data.reference2017.secondRound : null
-    const actualAntiRn =
-      sr2 === null ? null : (100 * sr2.candidates.find((c) => c.id === 'macron')!.votes) / sr2.expressed
-    const duel: [string, string] = year === 2012 ? ['hollande', 'sarkozy'] : ['macron', 'lepen']
-
-    if (avg.institutesUsed > 0) {
-      const bnShare = (ref.voters - ref.expressed) / ref.voters
-      const mcRaw = runMonteCarlo({
-        data,
-        settings: mcSettings,
-        baseScores: avg.average,
-        candidatesById: candMap,
-        minorTransfers: {},
-        blankNullShare: bnShare,
-        displayedDuel: duel,
-        sigmaCampaignRefOverride: options.sigmaCampaignRef,
-        asOfOverride: targetDate,
-        electionDateOverride: ref.electionDate,
-        iterations: COVERAGE_MC_ITERATIONS,
-        seed: COVERAGE_MC_SEED,
-        returnSamples: true,
-      })
-      const mcCross = runMonteCarlo({
-        data,
-        settings: mcSettings,
-        baseScores: crossProjected,
-        candidatesById: candMap,
-        minorTransfers: {},
-        blankNullShare: bnShare,
-        displayedDuel: duel,
-        sigmaCampaignRefOverride: options.sigmaCampaignRef,
-        asOfOverride: targetDate,
-        electionDateOverride: ref.electionDate,
-        iterations: COVERAGE_MC_ITERATIONS,
-        seed: COVERAGE_MC_SEED,
-      })
-      const evaluated = ref.candidates.filter((c) => actual[c.id]! >= 2 && avg.average[c.id] !== undefined)
-      const coveredRaw = evaluated.filter((c) => {
-        const u = mcRaw.candidates[c.id]
-        const act = actual[c.id]!
-        return u !== undefined && act >= u.p10 && act <= u.p90
-      }).length
-      const coveredCrossProjected = evaluated.filter((c) => {
-        const u = mcCross.candidates[c.id]
-        const act = actual[c.id]!
-        return u !== undefined && act >= u.p10 && act <= u.p90
-      }).length
-      const srP10 = mcRaw.displayedDuel.aScoreP10
-      const srP90 = mcRaw.displayedDuel.aScoreP90
-      const srCrps =
-        actualAntiRn === null || !mcRaw.displayedDuelSamples
-          ? null
-          : crpsFromSamples(mcRaw.displayedDuelSamples, actualAntiRn)
-      coverage80.push({
-        year,
-        effectiveDaysBefore,
-        targetDate,
-        usedStabilizedHorizon,
-        sigmaLogit: mcRaw.sigmaLogit,
-        evaluatedCount: evaluated.length,
-        coveredRaw,
-        coveredCrossProjected,
-        secondRoundCovered: actualAntiRn === null ? null : actualAntiRn >= srP10 && actualAntiRn <= srP90,
-        secondRoundP10: actualAntiRn === null ? null : srP10,
-        secondRoundP90: actualAntiRn === null ? null : srP90,
-        secondRoundWidth80: actualAntiRn === null ? null : srP90 - srP10,
-        secondRoundCrps: srCrps,
-        secondRoundActual: actualAntiRn,
-      })
+  for (const entry of refs) {
+    const campaign = campaignBacktestYear(entry, daysBefore)
+    firstRoundCampaign.push(campaign.row)
+    if (campaign.avg.institutesUsed > 0) {
+      coverage80.push(coverageBacktestYear(data, entry, campaign, options, mcSettings))
     }
   }
 
-  // 3. Second tour présidentiel 2017 & 2022 (en connaissant le 1er tour réel)
   const leg2024Ensemble = data.transfers.profiles.find((p) => p.id === 'ensemble_rn')!.rows
-  const pres2022Rows = Object.fromEntries(
-    BLOCS.map((b) => [
-      b,
-      b === 'extreme_droite'
-        ? data.transfers.presidentialCenterRn.elections['2022'].extreme_droite
-        : applyRepublicanFrontRow('ensemble_rn', b, leg2024Ensemble[b], data.transfers, 0),
-    ]),
-  ) as Record<Bloc, TransferValues>
+  const pres2022Rows = pres2022RowsOf(data, leg2024Ensemble)
   const gaps = pollBiasGaps(data.secondRoundPollBias, pollsRef)
-  const secondRoundPresidential: SecondRoundBacktestYear[] = presidentialRefs.map(({ year, ref }) => {
-    const sr2 = year === 2022 ? data.reference2022.secondRound : data.reference2017.secondRound
-    const actualAntiRn = (100 * sr2.candidates.find((c) => c.id === 'macron')!.votes) / sr2.expressed
-    const otherPres = data.transfers.presidentialCenterRn.elections[year === 2017 ? '2022' : '2017']
-    const looAnchors: ('2022' | '2017' | '2024')[] = year === 2017 ? ['2022', '2024'] : ['2017', '2024']
-    // Leave-one-out R2.4 : milieu logit entre les deux ancres restantes (sans l'ancre de l'élection évaluée)
-    const looMidRows: Record<Bloc, TransferValues> = Object.fromEntries(
-      BLOCS.map((b) => {
-        if (b === 'gauche' || b === 'droite') {
-          const { df, dr } = logitDelta(otherPres[b], leg2024Ensemble[b])
-          return [b, shiftTransferLogit(otherPres[b], df * 0.5, dr * 0.5)]
-        }
-        return [b, leg2024Ensemble[b]]
-      }),
-    ) as Record<Bloc, TransferValues>
-    return {
-      year,
-      actualAntiRn,
-      predLeg2024: evaluatePresidentialT2(ref, data, leg2024Ensemble),
-      predCrossPresidential: evaluatePresidentialT2(ref, data, otherPres),
-      predPres2022: evaluatePresidentialT2(ref, data, pres2022Rows),
-      looAnchors,
-      predLooUncertainMidpoint: evaluatePresidentialT2(ref, data, looMidRows),
-      directPollsAtDistance: gaps.find((g) => g.year === year)?.estimate ?? null,
-    }
-  })
-
-  // 4. Contrôle de cohérence agrégé sur les 342 duels des législatives 2024 (en échantillon)
-  const fidDefault = data.transfers.fidelity.default
-  const fidRn = fidelityFor('lepen', data.transfers, null)
-  const legTurnout2024 = 66.7
-  const legBnShare2024 =
-    (data.secondRoundDropout.newVoters.legislatives2024.votersFirstRound -
-      data.secondRoundDropout.newVoters.legislatives2024.expressedFirstRound) /
-    data.secondRoundDropout.newVoters.legislatives2024.votersFirstRound
-
-  const legislatives2024Coherence: Coherence2024Row[] = data.transfers.profiles.map((profile) => {
-    const agg = data.secondRoundDropout.legislatives2024.profiles[profile.id]
-    const total1 = Object.values(agg.firstRoundVotesByBloc).reduce((s, v) => s + v, 0)
-    const finalistBloc = agg.finalistBlocs.find((b) => b !== 'extreme_droite')!
-    const electorate: Record<string, number> = Object.fromEntries(
-      Object.entries(agg.firstRoundVotesByBloc).map(([b, v]) => [b, total1 > 0 ? (100 * v) / total1 : 0]),
-    )
-    const syntheticCandidates = new Map<string, Candidate>(
-      (['gauche', 'centre', 'droite', 'extreme_droite'] as const).map((b) => [
-        b,
-        {
-          id: b,
-          name: b,
-          shortName: b,
-          party: '',
-          bloc: b,
-          color: '#000000',
-          colorDark: '#ffffff',
-          duelProfile: b === finalistBloc ? profile.id : null,
-          isRN: b === 'extreme_droite',
-        },
-      ]),
-    )
-    const table: ProfileTable = {
-      lfi_rn: profile.rows,
-      ecolo_ps_pcf_rn: profile.rows,
-      ensemble_rn: profile.rows,
-      lr_rn: profile.rows,
-    }
-    const pred = computeSecondRound({
-      electorate,
-      a: finalistBloc,
-      b: 'extreme_droite',
-      duel: {
-        kind: 'rn-sourced',
-        challengerId: finalistBloc,
-        rnId: 'extreme_droite',
-        profileWeights: [{ profileId: profile.id, weight: 1 }],
-      },
-      profiles: table,
-      nonRnPresidential: data.transfers.nonRnPresidential,
-      fidelityA: fidDefault,
-      fidelityB: fidRn,
-      candidatesById: syntheticCandidates,
-      firstRoundTurnout: legTurnout2024,
-      blankNullShare: legBnShare2024,
-      abstainerMobilization: 0.225,
-      abstainerAntiRnShare: null,
-      secondRoundPolls: [],
-    })
-    const actualFinalistPct = (100 * agg.secondRoundVotes.finalist) / agg.secondRoundExpressed
-    return {
-      profileId: profile.id,
-      label: agg.label,
-      constituenciesCount: agg.constituenciesCount,
-      actualFinalistPct,
-      predictedFinalistPct: pred.pct.a,
-      gapPts: pred.pct.a - actualFinalistPct,
-      actualNetDropout: aggregatedProfileDropout(agg),
-    }
-  })
+  const secondRoundPresidential = presidentialRefs.map((r) =>
+    presidentialBacktestYear(data, r, leg2024Ensemble, pres2022Rows, gaps),
+  )
 
   return {
     daysBefore,
@@ -664,7 +739,7 @@ export function computeBacktest(
     firstRoundCampaign,
     coverage80,
     secondRoundPresidential,
-    legislatives2024Coherence,
+    legislatives2024Coherence: data.transfers.profiles.map((profile) => coherence2024Row(data, profile)),
   }
 }
 
