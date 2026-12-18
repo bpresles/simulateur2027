@@ -325,19 +325,32 @@ export function fidelityFor(
   if (!declaredTransfers || !transferSource || transferSource === 'legislatives2024') {
     return hist
   }
+  const corrDecl = correctedDeclaredFidelity(candidateId, declaredTransfers, options)
+  if (transferSource === 'declared2027') return corrDecl
+  return blendFidelity(hist, corrDecl, clamp(options.declaredWeight ?? 0.5, 0, 1))
+}
+
+/** Fidélité déclarée du candidat, corrigée en logit selon le contexte du duel. */
+function correctedDeclaredFidelity(
+  candidateId: CandidateId,
+  declaredTransfers: DeclaredTransfersData,
+  options: FidelitySourceOptions,
+): FidelitySplit {
   const rawDecl = declaredTransfers.fidelity.byCandidate[candidateId] ?? declaredTransfers.fidelity.default
-  const corrDecl = correctDeclaredFidelityLogit(
+  return correctDeclaredFidelityLogit(
     rawDecl,
     Boolean(options.isRnFinalist),
     Boolean(options.isRnDuel),
     declaredTransfers.logitCorrection,
   )
-  if (transferSource === 'declared2027') return corrDecl
-  const w = clamp(options.declaredWeight ?? 0.5, 0, 1)
+}
+
+/** Mélange linéaire entre fidélité historique et déclarée corrigée (poids `w` sur la déclarée). */
+function blendFidelity(hist: FidelitySplit, declared: FidelitySplit, w: number): FidelitySplit {
   return {
-    loyal: hist.loyal * (1 - w) + corrDecl.loyal * w,
-    cross: hist.cross * (1 - w) + corrDecl.cross * w,
-    abstention: hist.abstention * (1 - w) + corrDecl.abstention * w,
+    loyal: hist.loyal * (1 - w) + declared.loyal * w,
+    cross: hist.cross * (1 - w) + declared.cross * w,
+    abstention: hist.abstention * (1 - w) + declared.abstention * w,
   }
 }
 
@@ -438,31 +451,40 @@ export function resolveDuel(
 ): ResolvedDuel {
   const a = candidatesById.get(aId)
   const b = candidatesById.get(bId)
-  const aRN = Boolean(a?.isRN)
-  const bRN = Boolean(b?.isRN)
 
-  if (aRN !== bRN) {
-    const [rnId, challengerId] = aRN ? [aId, bId] : [bId, aId]
-    const profile = candidatesById.get(challengerId)?.duelProfile
-    if (profile) {
-      return {
-        kind: 'rn-sourced',
-        challengerId,
-        rnId,
-        profileWeights: [{ profileId: profile, weight: 1 }],
-      }
-    }
-  }
+  const rnSourced = rnSourcedDuel(aId, bId, Boolean(a?.isRN), Boolean(b?.isRN), candidatesById)
+  if (rnSourced) return rnSourced
 
-  const blocA = a?.bloc ?? null
-  const blocB = b?.bloc ?? null
-  const isLeft = (bloc: Bloc | null) => bloc === 'gauche'
-  const isCenterRight = (bloc: Bloc | null) => bloc === 'centre' || bloc === 'droite'
-  if ((isLeft(blocA) && isCenterRight(blocB)) || (isCenterRight(blocA) && isLeft(blocB))) {
+  if (isLeftVersusCenterRight(a?.bloc ?? null, b?.bloc ?? null)) {
     return { kind: 'non-rn-presidential', challengerId: null, rnId: null, profileWeights: [] }
   }
 
   return { kind: 'non-rn-same-side', challengerId: null, rnId: null, profileWeights: [] }
+}
+
+const isLeft = (bloc: Bloc | null) => bloc === 'gauche'
+const isCenterRight = (bloc: Bloc | null) => bloc === 'centre' || bloc === 'droite'
+const isLeftVersusCenterRight = (blocA: Bloc | null, blocB: Bloc | null) =>
+  (isLeft(blocA) && isCenterRight(blocB)) || (isCenterRight(blocA) && isLeft(blocB))
+
+/** Duel `rn-sourced` : un seul finaliste RN face à un challenger doté d'un profil sourcé ; sinon null. */
+function rnSourcedDuel(
+  aId: CandidateId,
+  bId: CandidateId,
+  aRN: boolean,
+  bRN: boolean,
+  candidatesById: Map<CandidateId, Candidate>,
+): ResolvedDuel | null {
+  if (aRN === bRN) return null
+  const [rnId, challengerId] = aRN ? [aId, bId] : [bId, aId]
+  const profile = candidatesById.get(challengerId)?.duelProfile
+  if (!profile) return null
+  return {
+    kind: 'rn-sourced',
+    challengerId,
+    rnId,
+    profileWeights: [{ profileId: profile, weight: 1 }],
+  }
 }
 
 /**
@@ -477,10 +499,8 @@ export function nonRnSplit(
   nonRn: TransfersData['nonRnPresidential'],
 ): { toA: number; toB: number; abstention: number } {
   const voters = voterBloc ? [voterBloc] : BLOCS
-  const isLeft = (bloc: Bloc | null) => bloc === 'gauche'
-  const isCenterRight = (bloc: Bloc | null) => bloc === 'centre' || bloc === 'droite'
 
-  if ((isLeft(blocA) && isCenterRight(blocB)) || (isCenterRight(blocA) && isLeft(blocB))) {
+  if (isLeftVersusCenterRight(blocA, blocB)) {
     const aIsLeft = isLeft(blocA)
     const left = mean(voters.map((v) => nonRn.leftVsCenterRight[v].left))
     const right = mean(voters.map((v) => nonRn.leftVsCenterRight[v].right))

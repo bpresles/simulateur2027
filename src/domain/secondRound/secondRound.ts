@@ -21,6 +21,7 @@ import type {
   SecondRoundPoll,
   SecondRoundPollBiasData,
   SecondRoundResult,
+  TransferValues,
   TransfersData,
   VoteFlow,
 } from '../shared/types'
@@ -169,6 +170,22 @@ export function betweenRoundsLastDayGap(
   return summaries.find((s) => s.year === year)?.lastDayGap ?? 0
 }
 
+/** Sondage de duel orienté (A d'abord) si ses deux partis sont exactement `partyA` et `partyB`, sinon null. */
+function orientedDuelMatch(
+  poll: LegislativeDuelPolls2024Data['polls'][number],
+  partyA: string,
+  partyB: string,
+): LegislativeDuelMatch | null {
+  const [c1, c2] = poll.candidates
+  if (c1.party === partyA && c2.party === partyB) {
+    return { poll, candidateA: c1, candidateB: c2, gapA: c1.officialScore - c1.pollScore }
+  }
+  if (c1.party === partyB && c2.party === partyA) {
+    return { poll, candidateA: c2, candidateB: c1, gapA: c2.officialScore - c2.pollScore }
+  }
+  return null
+}
+
 /**
  * Règle d'identité stricte (P4) : retourne les sondages de circonscription d'entre-deux-tours des
  * législatives 2024 (duels uniquement) dont la paire non ordonnée de partis est strictement identique
@@ -188,12 +205,8 @@ export function matchingLegislativeDuelPolls(
   const matches: LegislativeDuelMatch[] = []
   for (const poll of data.polls) {
     if (poll.candidates.length !== 2) continue
-    const [c1, c2] = poll.candidates
-    if (c1.party === partyA && c2.party === partyB) {
-      matches.push({ poll, candidateA: c1, candidateB: c2, gapA: c1.officialScore - c1.pollScore })
-    } else if (c1.party === partyB && c2.party === partyA) {
-      matches.push({ poll, candidateA: c2, candidateB: c1, gapA: c2.officialScore - c2.pollScore })
-    }
+    const match = orientedDuelMatch(poll, partyA, partyB)
+    if (match) matches.push(match)
   }
   return matches.sort((x, y) => y.poll.fieldwork.end.localeCompare(x.poll.fieldwork.end))
 }
@@ -227,6 +240,9 @@ export type ImplicitNoIntention =
   | { kind: 'ok'; share: number }
   | { kind: 'impossible'; reason: 'no-room' | 'out-of-range'; share: number | null }
 
+const validNoIntentionInputs = (values: number[], share: number): boolean =>
+  values.every(Number.isFinite) && share >= 0 && share <= 100
+
 /**
  * Comportement implicite des personnes sans intention de vote : score q (0–100) que le modèle suppose
  * pour A parmi ceux qui votent sans avoir déclaré d'intention. Formule (m·E − p·I)/(E − I), avec m le score
@@ -242,7 +258,7 @@ export function implicitNoIntention(
 ): ImplicitNoIntention | undefined {
   if (!noIntention || !(noIntention.base === 'inscrits' || noIntention.base === 'votants')) return undefined
   const s = noIntention.share
-  if (![modelA, pollA, s, expressed2].every(Number.isFinite) || s < 0 || s > 100) return undefined
+  if (!validNoIntentionInputs([modelA, pollA, s, expressed2], s)) return undefined
   const I = 100 - s
   const E = noIntention.base === 'inscrits' ? expressed2 : 100
   if (E - I <= 1e-9) return { kind: 'impossible', reason: 'no-room', share: null }
@@ -294,6 +310,128 @@ export interface SecondRoundInput {
   minorTransfers?: Record<CandidateId, ReferencePart[]>
 }
 
+type FlowShares = { toA: number; toB: number; abstention: number }
+
+/** Répartition d'un électorat vers A, B ou l'abstention à partir d'une ligne de reports en pourcentage. */
+const sharesOf = (share: number, row: { toA: number; toB: number; abstention: number }): FlowShares => ({
+  toA: (share * row.toA) / 100,
+  toB: (share * row.toB) / 100,
+  abstention: (share * row.abstention) / 100,
+})
+
+/** Reports d'un électorat de bloc non finaliste : profil mélangé (duel RN) ou présidentielle hors RN. */
+function blocTransferOf(
+  input: SecondRoundInput,
+  blended: Record<Bloc, TransferValues> | null,
+  challengerIsA: boolean,
+): (share: number, voterBloc: Bloc | null) => FlowShares {
+  const { a, b, nonRnPresidential, candidatesById } = input
+  const blocOf = (id: CandidateId): Bloc | null => candidatesById.get(id)?.bloc ?? null
+  return (share, voterBloc) => {
+    if (blended) {
+      const row = blocRow(blended, voterBloc)
+      const toChallenger = (share * row.finalist) / 100
+      const toRN = (share * row.rn) / 100
+      return {
+        toA: challengerIsA ? toChallenger : toRN,
+        toB: challengerIsA ? toRN : toChallenger,
+        abstention: (share * row.abstention) / 100,
+      }
+    }
+    return sharesOf(share, nonRnSplit(voterBloc, blocOf(a), blocOf(b), nonRnPresidential))
+  }
+}
+
+/** Flux d'un électorat : finaliste (fidélité) ou, sinon, report de son bloc. */
+function flowFunction(input: SecondRoundInput, challengerIsA: boolean): (id: CandidateId, share: number) => FlowShares {
+  const { a, b, duel, profiles, fidelityA, fidelityB, candidatesById } = input
+  const blended = duel.kind === 'rn-sourced' ? blendProfiles(profiles, duel.profileWeights) : null
+  const blocTransfer = blocTransferOf(input, blended, challengerIsA)
+  return (candidateId, share) => {
+    if (candidateId === a) {
+      return sharesOf(share, { toA: fidelityA.loyal, toB: fidelityA.cross, abstention: fidelityA.abstention })
+    }
+    if (candidateId === b) {
+      return sharesOf(share, { toA: fidelityB.cross, toB: fidelityB.loyal, abstention: fidelityB.abstention })
+    }
+    return blocTransfer(share, candidatesById.get(candidateId)?.bloc ?? null)
+  }
+}
+
+/** Flux de chaque électorat exprimé du 1er tour (les petits candidats suivent leurs électorats de référence). */
+function buildFlows(input: SecondRoundInput, scale: number, challengerIsA: boolean): VoteFlow[] {
+  const { electorate, a, b, candidatesById } = input
+  const flowOf = flowFunction(input, challengerIsA)
+  return Object.entries(electorate).map(([candidateId, firstRoundPct]) => {
+    const share = firstRoundPct * scale
+    const isFinalistVoter = candidateId === a || candidateId === b
+    const like = isFinalistVoter ? undefined : input.minorTransfers?.[candidateId]
+    const base = {
+      candidateId,
+      share,
+      firstRoundPct,
+      bloc: candidatesById.get(candidateId)?.bloc ?? null,
+      isFinalistVoter,
+    }
+    if (!like) return { ...base, ...flowOf(candidateId, share) }
+    const parts = like.map((p) => flowOf(p.id, share * p.weight))
+    const sum = (key: 'toA' | 'toB' | 'abstention') => parts.reduce((s, f) => s + f[key], 0)
+    return { ...base, toA: sum('toA'), toB: sum('toB'), abstention: sum('abstention'), like }
+  })
+}
+
+/** Part des nouveaux votants allant à A (`qA`) et part effective allant à l'adversaire du RN. */
+function abstainerShares(
+  duel: ResolvedDuel,
+  abstainerAntiRnShare: number | null,
+  qNeutralA: number,
+  challengerIsA: boolean,
+): { qA: number; effectiveAntiRnShare: number } {
+  const manualAntiRn =
+    duel.kind === 'rn-sourced' && abstainerAntiRnShare !== null ? clamp(abstainerAntiRnShare, 0, 1) : null
+  const qA = manualAntiRn !== null ? (challengerIsA ? manualAntiRn : 1 - manualAntiRn) : qNeutralA
+  const effectiveAntiRnShare = duel.kind === 'rn-sourced' ? (challengerIsA ? qA : 1 - qA) : qA
+  return { qA, effectiveAntiRnShare }
+}
+
+/** Applique l'écart entre-deux-tours au score du challenger (borné entre 1 et 99). */
+function shiftedPct(rawPct: { a: number; b: number }, shift: number, challengerIsA: boolean): { a: number; b: number } {
+  if (shift === 0) return rawPct
+  if (challengerIsA) {
+    const aPct = clamp(rawPct.a + shift, 1, 99)
+    return { a: aPct, b: 100 - aPct }
+  }
+  const bPct = clamp(rawPct.b + shift, 1, 99)
+  return { a: 100 - bPct, b: bPct }
+}
+
+/** Score après écart entre-deux-tours (duel RN uniquement) et description de l'écart appliqué. */
+function betweenRoundsAdjustment(
+  input: SecondRoundInput,
+  rawPct: { a: number; b: number },
+  challengerIsA: boolean,
+): { pct: { a: number; b: number }; betweenRoundsBiasApplied: SecondRoundResult['betweenRoundsBiasApplied'] } {
+  const appliedShift =
+    input.duel.kind === 'rn-sourced' && input.betweenRoundsShiftPts ? input.betweenRoundsShiftPts : 0
+  const pct = shiftedPct(rawPct, appliedShift, challengerIsA)
+  const betweenRoundsBiasApplied =
+    appliedShift !== 0 && input.betweenRoundsBiasMode && input.betweenRoundsBiasMode !== 'none'
+      ? { mode: input.betweenRoundsBiasMode, shiftPts: appliedShift }
+      : null
+  return { pct, betweenRoundsBiasApplied }
+}
+
+/** Sondages directs du duel (exactement les deux finalistes), du plus récent au plus ancien. */
+function directPollsOf(polls: SecondRoundPoll[], a: CandidateId, b: CandidateId): SecondRoundPoll[] {
+  const duelIds = new Set([a, b])
+  return polls
+    .filter((p) => {
+      const ids = Object.keys(p.scores)
+      return ids.length === 2 && ids.every((id) => duelIds.has(id))
+    })
+    .sort((x, y) => y.fieldwork.end.localeCompare(x.fieldwork.end))
+}
+
 /**
  * Moteur unifié du 2nd tour en flux bruts (% des inscrits, refonte P1-bis S1–S4) :
  * - Chaque électorat exprimé du 1er tour (taille `x_c × E1 / 100`) applique directement ses taux de report
@@ -307,15 +445,11 @@ export interface SecondRoundInput {
  */
 export function computeSecondRound(input: SecondRoundInput): SecondRoundResult {
   const {
-    electorate,
     a,
     b,
     duel,
-    profiles,
-    nonRnPresidential,
     fidelityA,
     fidelityB,
-    candidatesById,
     firstRoundTurnout,
     blankNullShare,
     abstainerMobilization,
@@ -328,57 +462,8 @@ export function computeSecondRound(input: SecondRoundInput): SecondRoundResult {
   const expressed1 = participation - blankNull1
   const scale = expressed1 / 100
 
-  const blocOf = (id: CandidateId): Bloc | null => candidatesById.get(id)?.bloc ?? null
-  const blended = duel.kind === 'rn-sourced' ? blendProfiles(profiles, duel.profileWeights) : null
   const challengerIsA = duel.challengerId === a
-
-  const blocTransfer = (share: number, voterBloc: Bloc | null) => {
-    if (blended) {
-      const row = blocRow(blended, voterBloc)
-      const toChallenger = (share * row.finalist) / 100
-      const toRN = (share * row.rn) / 100
-      return {
-        toA: challengerIsA ? toChallenger : toRN,
-        toB: challengerIsA ? toRN : toChallenger,
-        abstention: (share * row.abstention) / 100,
-      }
-    }
-    const split = nonRnSplit(voterBloc, blocOf(a), blocOf(b), nonRnPresidential)
-    return {
-      toA: (share * split.toA) / 100,
-      toB: (share * split.toB) / 100,
-      abstention: (share * split.abstention) / 100,
-    }
-  }
-
-  const flowOf = (candidateId: CandidateId, share: number) => {
-    if (candidateId === a) {
-      return {
-        toA: (share * fidelityA.loyal) / 100,
-        toB: (share * fidelityA.cross) / 100,
-        abstention: (share * fidelityA.abstention) / 100,
-      }
-    }
-    if (candidateId === b) {
-      return {
-        toA: (share * fidelityB.cross) / 100,
-        toB: (share * fidelityB.loyal) / 100,
-        abstention: (share * fidelityB.abstention) / 100,
-      }
-    }
-    return blocTransfer(share, blocOf(candidateId))
-  }
-
-  const flows: VoteFlow[] = Object.entries(electorate).map(([candidateId, firstRoundPct]) => {
-    const share = firstRoundPct * scale
-    const isFinalistVoter = candidateId === a || candidateId === b
-    const like = isFinalistVoter ? undefined : input.minorTransfers?.[candidateId]
-    const base = { candidateId, share, firstRoundPct, bloc: blocOf(candidateId), isFinalistVoter }
-    if (!like) return { ...base, ...flowOf(candidateId, share) }
-    const parts = like.map((p) => flowOf(p.id, share * p.weight))
-    const sum = (key: 'toA' | 'toB' | 'abstention') => parts.reduce((s, f) => s + f[key], 0)
-    return { ...base, toA: sum('toA'), toB: sum('toB'), abstention: sum('abstention'), like }
-  })
+  const flows = buildFlows(input, scale, challengerIsA)
 
   const sumFlows = (key: 'toA' | 'toB' | 'abstention') => flows.reduce((t, f) => t + f[key], 0)
   const r1ToA = sumFlows('toA')
@@ -387,10 +472,7 @@ export function computeSecondRound(input: SecondRoundInput): SecondRoundResult {
   const qNeutralA = r1Expr2 > 0 ? r1ToA / r1Expr2 : 0.5
 
   const mob = clamp(abstainerMobilization, 0, 1)
-  const manualAntiRn =
-    duel.kind === 'rn-sourced' && abstainerAntiRnShare !== null ? clamp(abstainerAntiRnShare, 0, 1) : null
-  const qA = manualAntiRn !== null ? (challengerIsA ? manualAntiRn : 1 - manualAntiRn) : qNeutralA
-  const effectiveAntiRnShare = duel.kind === 'rn-sourced' ? (challengerIsA ? qA : 1 - qA) : qA
+  const { qA, effectiveAntiRnShare } = abstainerShares(duel, abstainerAntiRnShare, qNeutralA, challengerIsA)
 
   const absNewVoters = abstention1 * mob
   const bnNewVoters = blankNull1 * mob
@@ -417,31 +499,10 @@ export function computeSecondRound(input: SecondRoundInput): SecondRoundResult {
   const expressed2 = totals.a + totals.b
   const rawPct =
     expressed2 > 0 ? { a: (100 * totals.a) / expressed2, b: (100 * totals.b) / expressed2 } : { a: 50, b: 50 }
-  const appliedShift =
-    duel.kind === 'rn-sourced' && input.betweenRoundsShiftPts ? input.betweenRoundsShiftPts : 0
-  let pct = rawPct
-  if (appliedShift !== 0) {
-    if (challengerIsA) {
-      const aPct = clamp(rawPct.a + appliedShift, 1, 99)
-      pct = { a: aPct, b: 100 - aPct }
-    } else {
-      const bPct = clamp(rawPct.b + appliedShift, 1, 99)
-      pct = { a: 100 - bPct, b: bPct }
-    }
-  }
-  const betweenRoundsBiasApplied =
-    appliedShift !== 0 && input.betweenRoundsBiasMode && input.betweenRoundsBiasMode !== 'none'
-      ? { mode: input.betweenRoundsBiasMode, shiftPts: appliedShift }
-      : null
+  const { pct, betweenRoundsBiasApplied } = betweenRoundsAdjustment(input, rawPct, challengerIsA)
   const netDropout = expressed1 > 0 ? 100 * (1 - expressed2 / expressed1) : 0
 
-  const duelIds = new Set([a, b])
-  const directPolls = input.secondRoundPolls
-    .filter((p) => {
-      const ids = Object.keys(p.scores)
-      return ids.length === 2 && ids.every((id) => duelIds.has(id))
-    })
-    .sort((x, y) => y.fieldwork.end.localeCompare(x.fieldwork.end))
+  const directPolls = directPollsOf(input.secondRoundPolls, a, b)
 
   return {
     a,
