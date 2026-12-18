@@ -1,5 +1,5 @@
 import { MAX_REPORT_LINKS, waveLabel } from '../../domain/choiceUncertainty/extraction'
-import type { ExtractionOutcome, KnownCandidate } from '../../domain/choiceUncertainty/extraction'
+import type { ExtractionOutcome, Extractor, KnownCandidate } from '../../domain/choiceUncertainty/extraction'
 import { canonicalInstitute } from '../../domain/polls/identity'
 import type { ChoiceUncertaintyEntry, Poll } from '../../domain/shared/types'
 import { FEEDS, INDEX_PAGES } from '../../domain/sync/sourceCatalog'
@@ -12,6 +12,18 @@ export interface ExtractChoiceUncertaintyOptions {
   reports: ReportFetcher
   pdf: PdfTextReader
   reader: ReportReader
+}
+
+type WaveResult = { entry: ChoiceUncertaintyEntry } | { reason: string }
+
+/** Pages HTML à parcourir pour trouver les rapports d'une vague : sources et page d'index de l'institut, sans PDF ni doublon. */
+function pagesOf(p: Poll): { url: string; synthesis: boolean }[] {
+  return [
+    ...p.sources
+      .filter((s) => s.url !== FEEDS.wikipedia.page)
+      .map((s) => ({ url: s.url, synthesis: s.kind === 'synthese' })),
+    ...(INDEX_PAGES[canonicalInstitute(p.institute)] ?? []).map((url) => ({ url, synthesis: false })),
+  ].filter((s, i, all) => all.findIndex((x) => x.url === s.url) === i && !/\.pdf(\?|$)/i.test(s.url))
 }
 
 /**
@@ -29,7 +41,7 @@ export class ExtractChoiceUncertainty {
     waves: Poll[]
     candidates: readonly KnownCandidate[]
   }): Promise<ExtractionOutcome> {
-    const { reports, pdf, reader } = this.options
+    const { pdf } = this.options
     const outcome: ExtractionOutcome = { entries: [], warnings: [] }
     if (!waves.length) return outcome
     const warn = (p: Poll, reason: string) =>
@@ -39,52 +51,71 @@ export class ExtractChoiceUncertainty {
       return outcome
     }
     for (const p of waves) {
-      try {
-        const extract = reader.extractorFor(p.institute)!
-        const pages = [
-          ...p.sources
-            .filter((s) => s.url !== FEEDS.wikipedia.page)
-            .map((s) => ({ url: s.url, synthesis: s.kind === 'synthese' })),
-          ...(INDEX_PAGES[canonicalInstitute(p.institute)] ?? []).map((url) => ({ url, synthesis: false })),
-        ].filter((s, i, all) => all.findIndex((x) => x.url === s.url) === i && !/\.pdf(\?|$)/i.test(s.url))
-        const links: string[] = []
-        let synthesisText: string | undefined
-        const failures: string[] = []
-        for (const page of pages) {
-          try {
-            const html = await reports.html(page.url)
-            if (page.synthesis) synthesisText = reader.htmlToText(html)
-            for (const l of reader.findReportLinks(html, page.url)) if (!links.includes(l)) links.push(l)
-          } catch (e) {
-            failures.push(`${page.url} : ${reasonOf(e)}`)
-          }
-        }
-        if (!links.length) {
-          warn(p, `aucun rapport PDF trouvé${failures.length ? ` (${failures.join(' ; ')})` : ''}`)
-          continue
-        }
-        let found: ChoiceUncertaintyEntry | undefined
-        for (const url of links.slice(0, MAX_REPORT_LINKS)) {
-          try {
-            const bytes = await reports.pdf(url)
-            if (bytes.length > MAX_PDF_BYTES) throw new Error('PDF trop volumineux')
-            if (String.fromCharCode(...bytes.slice(0, 4)) !== '%PDF') throw new Error('ce n’est pas un PDF')
-            const result = extract({ poll: p, pages: await pdf.pages(bytes), pdfUrl: url, candidates, synthesisText })
-            if (result.ok) {
-              found = result.entry
-              break
-            }
-            failures.push(`${url} : ${result.reason}`)
-          } catch (e) {
-            failures.push(`${url} : ${reasonOf(e)}`)
-          }
-        }
-        if (found) outcome.entries.push(found)
-        else warn(p, failures.join(' ; '))
-      } catch (e) {
-        warn(p, reasonOf(e))
-      }
+      const result = await this.extractWave(p, candidates)
+      if ('entry' in result) outcome.entries.push(result.entry)
+      else warn(p, result.reason)
     }
     return outcome
+  }
+
+  /** Extrait la saisie d'une vague ; ne lève jamais (toute erreur devient la raison de l'échec). */
+  private async extractWave(p: Poll, candidates: readonly KnownCandidate[]): Promise<WaveResult> {
+    try {
+      const extract = this.options.reader.extractorFor(p.institute)!
+      const failures: string[] = []
+      const { links, synthesisText } = await this.findReportLinks(p, failures)
+      if (!links.length) {
+        return { reason: `aucun rapport PDF trouvé${failures.length ? ` (${failures.join(' ; ')})` : ''}` }
+      }
+      const found = await this.readReports(p, extract, links, candidates, synthesisText, failures)
+      return found ? { entry: found } : { reason: failures.join(' ; ') }
+    } catch (e) {
+      return { reason: reasonOf(e) }
+    }
+  }
+
+  /** Liens vers des rapports PDF trouvés dans les pages de la vague ; les pages illisibles alimentent `failures`. */
+  private async findReportLinks(
+    p: Poll,
+    failures: string[],
+  ): Promise<{ links: string[]; synthesisText: string | undefined }> {
+    const { reports, reader } = this.options
+    const links: string[] = []
+    let synthesisText: string | undefined
+    for (const page of pagesOf(p)) {
+      try {
+        const html = await reports.html(page.url)
+        if (page.synthesis) synthesisText = reader.htmlToText(html)
+        for (const l of reader.findReportLinks(html, page.url)) if (!links.includes(l)) links.push(l)
+      } catch (e) {
+        failures.push(`${page.url} : ${reasonOf(e)}`)
+      }
+    }
+    return { links, synthesisText }
+  }
+
+  /** Premier rapport dont l'extraction réussit ; les échecs sont consignés dans `failures`. */
+  private async readReports(
+    p: Poll,
+    extract: Extractor,
+    links: string[],
+    candidates: readonly KnownCandidate[],
+    synthesisText: string | undefined,
+    failures: string[],
+  ): Promise<ChoiceUncertaintyEntry | undefined> {
+    const { reports, pdf } = this.options
+    for (const url of links.slice(0, MAX_REPORT_LINKS)) {
+      try {
+        const bytes = await reports.pdf(url)
+        if (bytes.length > MAX_PDF_BYTES) throw new Error('PDF trop volumineux')
+        if (String.fromCharCode(...bytes.slice(0, 4)) !== '%PDF') throw new Error('ce n’est pas un PDF')
+        const result = extract({ poll: p, pages: await pdf.pages(bytes), pdfUrl: url, candidates, synthesisText })
+        if (result.ok) return result.entry
+        failures.push(`${url} : ${result.reason}`)
+      } catch (e) {
+        failures.push(`${url} : ${reasonOf(e)}`)
+      }
+    }
+    return undefined
   }
 }
