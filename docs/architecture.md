@@ -4,7 +4,7 @@ Plan de la partie 1 : passer à l'architecture hexagonale **par déplacements de
 fonctionnel. Les tests de référence de `src/test/golden/` (partie 0, `dcfffd7`) doivent rester identiques : seuls
 leurs chemins d'import changent. La complexité (partie 2) et les tests unitaires (partie 3) viennent après.
 
-> État : migration faite (étapes 0 à 11 du §6). Les décisions prises sont en §8, les écarts au plan en §9. Les garde-fous sont vérifiés par `bun run lint` (règle `no-restricted-imports` par zone dans `eslint.config.js`).
+> État : partie 1 faite (étapes 0 à 11 du §6) ; partie 2 faite (complexité ≤ 9 par fonction, §10). Les décisions prises sont en §8, les écarts au plan en §9. Les garde-fous sont vérifiés par `bun run lint` (règle `no-restricted-imports` par zone dans `eslint.config.js`).
 
 ## 1. Structure cible
 
@@ -606,7 +606,7 @@ peut venir que d'une source distante modifiée entre les deux lancements (relanc
 
 - **Complexité (partie 2)** : aucun découpage de fonction pour la complexité, même dans les fichiers déplacés
   (`syncPolls`, `fromWikipedia`, `simulate`, `runMonteCarlo`, extracteurs, `Methodology.tsx`). La structure les
-  isole déjà : la partie 2 découpera dans le fichier de chaque sous-domaine, sans franchir de couche.
+  isole déjà : la partie 2 découpe dans le fichier de chaque sous-domaine, sans franchir de couche (faite, §10).
 - **Tests et couverture (partie 3)** : aucun nouveau test ; les tests existants ne changent que par leurs imports
   (et l'adaptateur local de §5.3). Les ports étroits et les fabriques d'adaptateurs (`create…({ http })`) sont
   prévus pour les remplacer par des objets simulés typés à la partie 3. Les seuils de `vite.config.ts` ne changent
@@ -653,5 +653,55 @@ Réalisé tel que décrit en §1 à §5, avec ces écarts :
 ### Garde-fous ESLint
 
 `eslint.config.js` : `no-restricted-imports` par zone (domaine, application, infra, infra/node, composition,
-interface, scripts), fichiers `*.test.*` exemptés. Le nombre d'avertissements de complexité (67) ne doit pas
-augmenter avant la partie 2.
+interface, scripts), fichiers `*.test.*` exemptés. La règle `complexity: ['error', 9]` s'applique à tout le dépôt
+(§10).
+
+## 10. Partie 2 : complexité cyclomatique (≤ 9 par fonction)
+
+> État : faite. `bun run lint` ne signale plus aucun avertissement (67 au départ) et la règle `complexity` de
+> `eslint.config.js` est passée de `warn` à `error` (limite 9, sans `eslint-disable`).
+
+**Méthode.** Chaque fonction au-dessus de 9 est découpée en étapes nommées, dans le fichier du sous-domaine concerné
+et sans franchir de couche. Aucun comportement, paramètre, réglage, message ou ordre de tirage aléatoire ne change.
+
+**Répartition des 67 fonctions.**
+
+| Zone | Fonctions découpées |
+| --- | --- |
+| `domain/polls` | `majorityOfferSet`, `testedOptions`, `computeDampedTrend`, `projectCampaign`, `buildTrajectory`, `measurePairTransfers`, `projectHypothesis`, `observedDonors`, `averageHypothesisPolls` |
+| `domain/secondRound` | `matchingLegislativeDuelPolls`, `implicitNoIntention`, `computeSecondRound`, `fidelityFor`, `resolveDuel` |
+| `domain/shared` | `validateData` (18 contrôles nommés), `validatePastElection`, `validateSecondRoundReferenceMatrices`, `validateLegislativeDuelPolls2024` |
+| `domain/simulation` | `runMonteCarlo` (dont `evalPairFast` et `ensureProfile`), `computeSensitivity` (une fonction par ligne du tableau), `simulate` |
+| `domain/sync` | `addLinks`, `detectStructuralAlerts` |
+| `domain/validation` | `computeBacktest`, `evaluateSecondRoundConfig`, `computeP1BisReport`, `solveS2017`, `simulateFixedR1Distribution`, `evaluateEtaCalibrationCurve`, `resolveReferenceRows`, `evalPresidentialWithBlocRows` |
+| `application` | `SyncPolls.execute`, `ExtractChoiceUncertainty.execute` (méthodes privées de la classe) |
+| `infra` | `parseSigmaCalibration`, `parseNoticeIndex`, `checkFieldwork`, `extractIfop`, `extractElabe`, `readTables`, `parseFieldwork`, `readPollRows`, `fromWikipedia` |
+| `state` | `migrate` des réglages persistés |
+| `ui` | 10 composants et la page Méthodologie (sous-composants, sections de page) |
+| `scripts` | `printCurve` de `evaluate-p3.ts` |
+
+**Choix notables.**
+
+- `runMonteCarlo` et `simulateFixedR1Distribution` passent par un objet de contexte (`McSetup`, `PairEngine`,
+  `FixedR1Context`) au lieu de fermetures ; l'ordre des appels au générateur aléatoire et les expressions
+  flottantes sont conservés, ce qui garde les instantanés golden et la calibration de σ identiques. Le bench est
+  resté dans la fourchette de référence (médiane 18 à 21 ms).
+- `cleanPairAddition`, `pairDeltas` et `addNormalizedShares` sont portés par `domain/polls/pollAverage.ts` et
+  réutilisés par `offerProjection.ts` (la logique des paires propres y était dupliquée).
+- La migration des réglages persistés vit dans `src/state/settingsMigration.ts` (une fonction par version,
+  table `MIGRATIONS`) ; `settingsStore.ts` ne garde que `migrate: migrateSettings`.
+- `parseSigmaCalibration` évalue une liste ordonnée de vérifications (la première qui échoue désigne le champ).
+- `Methodology.tsx` : une section par étape (`Step1Polls` à `Step6Validation`, `LimitsAndSources`) reçoit un
+  `MethodContext` calculé une fois par la page.
+
+**Vérifications.** Lint (0 avertissement), typecheck, 38 fichiers / 359 tests, build : sans changement. Instantanés
+golden inchangés (aucun `-u`). Sorties identiques à la référence pour les six scripts d'évaluation et
+`calibrate-sigma` ; `check-notices` (en ligne et hors ligne), le lecteur Wikipedia (quatre fenêtres de pont) et
+`sync-polls` (journal, sortie GitHub, fichiers de données) identiques à ceux de `95910e8` sur les mêmes sources
+réseau ; migration des réglages identique pour les versions -1 à 23 ; HTML rendu identique pour les composants
+d'interface testés (quatre jeux de réglages).
+
+**Point ouvert (partie 3).** Les seuils de couverture de `vite.config.ts` (94 % lignes, 92 % fonctions, 79 %
+branches) ne sont pas atteints, avant comme après la partie 2 (89,2 % → 89,6 % lignes, 85,5 % → 87,0 % fonctions,
+77,3 % → 77,5 % branches). Les nouvelles fonctions nommées sont les cibles naturelles des tests unitaires de la
+partie 3.

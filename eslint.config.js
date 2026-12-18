@@ -28,8 +28,8 @@ export default tseslint.config(
     rules: {
       ...reactHooks.configs.recommended.rules,
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
-      // Complexité cyclomatique maximale : 9 (avertissement le temps du refactoring, à passer en erreur ensuite).
-      complexity: ['warn', 9],
+      // Complexité cyclomatique maximale : 9 par fonction (erreur ; découper en étapes nommées plutôt que relever la limite).
+      complexity: ['error', 9],
       '@typescript-eslint/no-unused-vars': ['error', { ignoreRestSiblings: true, varsIgnorePattern: '^_' }],
     },
   },  zone(['src/domain/**/*.{ts,tsx}'], [
