@@ -333,13 +333,19 @@ function ProjectionPanel({ result }: { result: SimulationResult }) {
   )
 }
 
-function SecondRoundParamsPanel({ result }: { result: SimulationResult }) {
-  const s = useSettings()
-  return (
-    <div className="space-y-5 border-b border-rule pb-6">
-      <RepublicanFrontControls compact result={result} />
-      <BetweenRoundsBiasControl idPrefix="settings" compact result={result} />
+type SettingsSnapshot = ReturnType<typeof useSettings.getState>
 
+/** Libellé de la fidélité active : uniforme, symétrique neutre (base historique) ou déclarée corrigée. */
+function fidelityLabel(s: SettingsSnapshot): string {
+  if (s.fidelity !== null) return `uniforme à ${pct(s.fidelity * 100, 0)}`
+  if (s.transferSource === 'legislatives2024') {
+    return `symétrique neutre (${num(transfers.fidelity.default.loyal, 2)} %, croisé ${num(transfers.fidelity.default.cross, 2)} %)`
+  }
+  return `déclarée 2027 corrigée en logit (Le Pen ${declaredTransfers.fidelity.byCandidate.lepen?.loyal} %, Mélenchon ${declaredTransfers.fidelity.byCandidate.melenchon?.loyal} %, autres ${declaredTransfers.fidelity.default.loyal} % bruts)`
+}
+
+function LfiLeftRangeControl({ s }: { s: SettingsSnapshot }) {
+  return (
       <div className="rounded-md border border-rule bg-surface px-3 py-2.5 text-xs">
         <div className="flex items-center justify-between gap-2">
           <p className="font-medium text-ink">Plage Monte-Carlo : gauche hors LFI → Mélenchon (%)</p>
@@ -377,6 +383,74 @@ function SecondRoundParamsPanel({ result }: { result: SimulationResult }) {
           </label>
         </div>
       </div>
+  )
+}
+
+function NewVotersOrientationControl({ s }: { s: SettingsSnapshot }) {
+  return (
+      <div>
+        <p className="text-sm font-medium">
+          Orientation des nouveaux votants (adversaire du RN) :{' '}
+          <span className="num">
+            {s.abstainerAntiRnShare === null ? 'miroir des exprimés (neutre)' : pct(s.abstainerAntiRnShare * 100, 0)}
+          </span>
+        </p>
+        <p className="mb-2 mt-0.5 text-xs text-ink-3">
+          Par défaut, les nouveaux votants suivent exactement le partage au 2nd tour des électeurs déjà exprimés au
+          1er tour (neutre, sans bonus de camp). Un réglage manuel ne s’applique qu’aux duels face au RN (repère Ifop
+          2022 : 59 %).
+        </p>
+        <Slider
+          label="Orientation des nouveaux votants face au RN"
+          value={(s.abstainerAntiRnShare ?? 0.5) * 100}
+          onValueChange={(v) => s.setAbstainerAntiRnShare(v / 100)}
+          min={30}
+          max={75}
+          step={1}
+        />
+        {s.abstainerAntiRnShare !== null && (
+          <TextButton className="mt-2" onClick={() => s.setAbstainerAntiRnShare(null)}>
+            Revenir au mode neutre (miroir des exprimés)
+          </TextButton>
+        )}
+      </div>
+  )
+}
+
+function FidelityControl({ s }: { s: SettingsSnapshot }) {
+  return (
+      <div>
+        <p className="text-sm font-medium">
+          Fidélité des finalistes : {fidelityLabel(s)}
+        </p>
+        <p className="mb-2 mt-0.5 text-xs text-ink-3">
+          {s.transferSource === 'legislatives2024' ? transfers.fidelity.note : declaredTransfers.fidelity.note}
+        </p>
+        <Slider
+          label="Fidélité uniforme des finalistes"
+          value={(s.fidelity ?? transfers.fidelity.default.loyal / 100) * 100}
+          onValueChange={(v) => s.setFidelity(v / 100)}
+          min={75}
+          max={100}
+          step={1}
+        />
+        {s.fidelity !== null && (
+          <TextButton className="mt-2" onClick={() => s.setFidelity(null)}>
+            Revenir à la fidélité par défaut
+          </TextButton>
+        )}
+      </div>
+  )
+}
+
+function SecondRoundParamsPanel({ result }: { result: SimulationResult }) {
+  const s = useSettings()
+  return (
+    <div className="space-y-5 border-b border-rule pb-6">
+      <RepublicanFrontControls compact result={result} />
+      <BetweenRoundsBiasControl idPrefix="settings" compact result={result} />
+
+      <LfiLeftRangeControl s={s} />
 
       <div>
         <p className="text-sm font-medium">
@@ -414,59 +488,9 @@ function SecondRoundParamsPanel({ result }: { result: SimulationResult }) {
         />
       </div>
 
-      <div>
-        <p className="text-sm font-medium">
-          Orientation des nouveaux votants (adversaire du RN) :{' '}
-          <span className="num">
-            {s.abstainerAntiRnShare === null ? 'miroir des exprimés (neutre)' : pct(s.abstainerAntiRnShare * 100, 0)}
-          </span>
-        </p>
-        <p className="mb-2 mt-0.5 text-xs text-ink-3">
-          Par défaut, les nouveaux votants suivent exactement le partage au 2nd tour des électeurs déjà exprimés au
-          1er tour (neutre, sans bonus de camp). Un réglage manuel ne s’applique qu’aux duels face au RN (repère Ifop
-          2022 : 59 %).
-        </p>
-        <Slider
-          label="Orientation des nouveaux votants face au RN"
-          value={(s.abstainerAntiRnShare ?? 0.5) * 100}
-          onValueChange={(v) => s.setAbstainerAntiRnShare(v / 100)}
-          min={30}
-          max={75}
-          step={1}
-        />
-        {s.abstainerAntiRnShare !== null && (
-          <TextButton className="mt-2" onClick={() => s.setAbstainerAntiRnShare(null)}>
-            Revenir au mode neutre (miroir des exprimés)
-          </TextButton>
-        )}
-      </div>
+      <NewVotersOrientationControl s={s} />
 
-      <div>
-        <p className="text-sm font-medium">
-          Fidélité des finalistes :{' '}
-          {s.fidelity === null
-            ? s.transferSource === 'legislatives2024'
-              ? `symétrique neutre (${num(transfers.fidelity.default.loyal, 2)} %, croisé ${num(transfers.fidelity.default.cross, 2)} %)`
-              : `déclarée 2027 corrigée en logit (Le Pen ${declaredTransfers.fidelity.byCandidate.lepen?.loyal} %, Mélenchon ${declaredTransfers.fidelity.byCandidate.melenchon?.loyal} %, autres ${declaredTransfers.fidelity.default.loyal} % bruts)`
-            : `uniforme à ${pct(s.fidelity * 100, 0)}`}
-        </p>
-        <p className="mb-2 mt-0.5 text-xs text-ink-3">
-          {s.transferSource === 'legislatives2024' ? transfers.fidelity.note : declaredTransfers.fidelity.note}
-        </p>
-        <Slider
-          label="Fidélité uniforme des finalistes"
-          value={(s.fidelity ?? transfers.fidelity.default.loyal / 100) * 100}
-          onValueChange={(v) => s.setFidelity(v / 100)}
-          min={75}
-          max={100}
-          step={1}
-        />
-        {s.fidelity !== null && (
-          <TextButton className="mt-2" onClick={() => s.setFidelity(null)}>
-            Revenir à la fidélité par défaut
-          </TextButton>
-        )}
-      </div>
+      <FidelityControl s={s} />
     </div>
   )
 }
@@ -527,6 +551,99 @@ function MinorTransfersPanel({ eligibleMinors }: { eligibleMinors: string[] }) {
   )
 }
 
+/** Sources et position d'interpolation affichées sous un électorat dont les reports ne sont pas modifiés. */
+function TransferProvenance({
+  s,
+  profileId,
+  bloc,
+  row,
+}: {
+  s: SettingsSnapshot
+  profileId: ProfileId
+  bloc: Bloc
+  row: (typeof transfers.profiles)[number]['rows'][Bloc]
+}) {
+  const isLfiLeft = profileId === 'lfi_rn' && bloc === 'gauche'
+  const isEd = bloc === 'extreme_droite'
+  const provList =
+    s.transferSource === 'declared2027' && !isEd
+      ? (['declare2027'] as const)
+      : [...new Set(Object.values(row.provenance))]
+  return (
+    <span className="block text-xs text-ink-3">
+      {provList.map((p, i) => (
+        <span key={p}>
+          {i > 0 && ', '}
+          <span className={provenanceClass(p)}>{transfers.sources[p].label}</span>
+        </span>
+      ))}
+      {isEd && <span> · MC 2017 ↔ 2022</span>}
+      {!isEd && s.transferSource !== 'declared2027' && (
+        <span>
+          {` · 2022 ↔ 2017 ↔ 2024 (${pct(frontStrengthForBloc(bloc, s.republicanFront) * 100, 0)}${
+            isLfiLeft ? `, MC ${s.lfiLeftTransferRange[0]}–${s.lfiLeftTransferRange[1]} %` : ''
+          })`}
+        </span>
+      )}
+    </span>
+  )
+}
+
+/** Ligne du tableau des reports : un électorat, ses taux finaliste / RN modifiables et l'abstention déduite. */
+function TransferRow({
+  s,
+  profileId,
+  bloc,
+  row,
+  current,
+  modified,
+  onUpdate,
+}: {
+  s: SettingsSnapshot
+  profileId: ProfileId
+  bloc: Bloc
+  row: (typeof transfers.profiles)[number]['rows'][Bloc]
+  current: TransferValues
+  modified: boolean
+  onUpdate: (key: 'finalist' | 'rn', v: number | undefined) => void
+}) {
+  return (
+    <tr className="border-b border-rule/70 align-middle">
+      <td className="py-1.5 pr-2">
+        {BLOC_VOTERS[bloc]}
+        {!modified && <TransferProvenance s={s} profileId={profileId} bloc={bloc} row={row} />}
+        {modified && <span className="block text-xs font-medium text-ballpoint">modifié</span>}
+      </td>
+      <td className="py-1 text-right">
+        <NumberInput
+          label={`${BLOC_VOTERS[bloc]} vers le finaliste, en %`}
+          value={current.finalist}
+          onChange={(v) => onUpdate('finalist', v)}
+          min={0}
+          max={100}
+          step={1}
+        />
+      </td>
+      <td className="py-1 text-right">
+        <NumberInput
+          label={`${BLOC_VOTERS[bloc]} vers le RN, en %`}
+          value={current.rn}
+          onChange={(v) => onUpdate('rn', v)}
+          min={0}
+          max={100}
+          step={1}
+        />
+      </td>
+      <td className="num py-1.5 text-right text-ink-2">{num(current.abstention)}</td>
+      <td className="py-1.5 pl-2 text-right">
+        {modified && (
+          <TextButton onClick={() => s.setTransferOverride(profileId, bloc, undefined)}>Rétablir</TextButton>
+        )}
+      </td>
+    </tr>
+  )
+}
+
 function TransfersEditor({ result }: { result: SimulationResult }) {
   const [profileId, setProfileId] = useState<ProfileId>('lfi_rn')
   const s = useSettings()
@@ -580,67 +697,18 @@ function TransfersEditor({ result }: { result: SimulationResult }) {
         </thead>
         <tbody>
           {BLOCS.map((bloc) => {
-            const row = profile.rows[bloc]
-            const def = effectiveWithoutOverrides[profileId][bloc]
-            const current = overrides[bloc] ?? def
-            const modified = overrides[bloc] !== undefined
-            const isLfiLeft = profileId === 'lfi_rn' && bloc === 'gauche'
-            const isEd = bloc === 'extreme_droite'
-            const provList =
-              s.transferSource === 'declared2027' && !isEd
-                ? (['declare2027'] as const)
-                : [...new Set(Object.values(row.provenance))]
+            const current = overrides[bloc] ?? effectiveWithoutOverrides[profileId][bloc]
             return (
-              <tr key={bloc} className="border-b border-rule/70 align-middle">
-                <td className="py-1.5 pr-2">
-                  {BLOC_VOTERS[bloc]}
-                  {!modified && (
-                    <span className="block text-xs text-ink-3">
-                      {provList.map((p, i) => (
-                        <span key={p}>
-                          {i > 0 && ', '}
-                          <span className={provenanceClass(p)}>{transfers.sources[p].label}</span>
-                        </span>
-                      ))}
-                      {isEd && <span> · MC 2017 ↔ 2022</span>}
-                      {!isEd && s.transferSource !== 'declared2027' && (
-                        <span>
-                          {` · 2022 ↔ 2017 ↔ 2024 (${pct(frontStrengthForBloc(bloc, s.republicanFront) * 100, 0)}${
-                            isLfiLeft ? `, MC ${s.lfiLeftTransferRange[0]}–${s.lfiLeftTransferRange[1]} %` : ''
-                          })`}
-                        </span>
-                      )}
-                    </span>
-                  )}
-                  {modified && <span className="block text-xs font-medium text-ballpoint">modifié</span>}
-                </td>
-                <td className="py-1 text-right">
-                  <NumberInput
-                    label={`${BLOC_VOTERS[bloc]} vers le finaliste, en %`}
-                    value={current.finalist}
-                    onChange={(v) => update(bloc, current, 'finalist', v)}
-                    min={0}
-                    max={100}
-                    step={1}
-                  />
-                </td>
-                <td className="py-1 text-right">
-                  <NumberInput
-                    label={`${BLOC_VOTERS[bloc]} vers le RN, en %`}
-                    value={current.rn}
-                    onChange={(v) => update(bloc, current, 'rn', v)}
-                    min={0}
-                    max={100}
-                    step={1}
-                  />
-                </td>
-                <td className="num py-1.5 text-right text-ink-2">{num(current.abstention)}</td>
-                <td className="py-1.5 pl-2 text-right">
-                  {modified && (
-                    <TextButton onClick={() => s.setTransferOverride(profileId, bloc, undefined)}>Rétablir</TextButton>
-                  )}
-                </td>
-              </tr>
+              <TransferRow
+                key={bloc}
+                s={s}
+                profileId={profileId}
+                bloc={bloc}
+                row={profile.rows[bloc]}
+                current={current}
+                modified={overrides[bloc] !== undefined}
+                onUpdate={(key, v) => update(bloc, current, key, v)}
+              />
             )
           })}
         </tbody>

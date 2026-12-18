@@ -101,15 +101,32 @@ export function SecondRoundDuel({ result }: { result: SimulationResult }) {
   )
 }
 
+/** Phrase sur le comportement implicite des sans-intention de vote (calculable ou non). */
+function implicitText(implicit: NonNullable<ReturnType<typeof implicitNoIntention>>, names: string): string {
+  if (implicit.kind === 'ok') {
+    return `Pour coïncider avec ces sondages, le modèle suppose que ${pct(implicit.share, 0)} des votants sans intention déclarée choisissent ${names}.`
+  }
+  const reason =
+    implicit.reason === 'no-room'
+      ? 'aucun électeur supplémentaire ne s’exprime au-delà des intentions déclarées'
+      : `valeur impossible : ${num(implicit.share ?? 0, 0)} %`
+  return `Le comportement des sans-intention n’est pas calculable pour ce sondage (${reason}).`
+}
+
+/** Comportement implicite des sans-intention d'après le premier sondage direct qui publie leur part. */
+function implicitOf(sr: SimulationResult['secondRound']): ReturnType<typeof implicitNoIntention> {
+  const withBase = sr.directPolls.find((p) => p.noIntention)
+  return withBase
+    ? implicitNoIntention(sr.pct.a, withBase.scores[sr.a] ?? NaN, withBase.noIntention, sr.expressed2)
+    : undefined
+}
+
 function GapAlert({ result }: { result: SimulationResult }) {
   const sr = result.secondRound
   const alert = directPollGapAlert(sr.pct.a, sr.directPolls, sr.a, POLL_RMSE)
   if (!alert) return null
   const names = `${cand(sr.a).shortName}`
-  const withBase = sr.directPolls.find((p) => p.noIntention)
-  const implicit = withBase
-    ? implicitNoIntention(sr.pct.a, withBase.scores[sr.a] ?? NaN, withBase.noIntention, sr.expressed2)
-    : undefined
+  const implicit = implicitOf(sr)
   return (
     <div className="mt-2 space-y-1 text-sm text-ink-3">
       {alert.exceeded && (
@@ -125,13 +142,7 @@ function GapAlert({ result }: { result: SimulationResult }) {
           {num(alert.threshold, 1)} pts).
         </p>
       )}
-      {implicit && (
-        <p>
-          {implicit.kind === 'ok'
-            ? `Pour coïncider avec ces sondages, le modèle suppose que ${pct(implicit.share, 0)} des votants sans intention déclarée choisissent ${names}.`
-            : `Le comportement des sans-intention n’est pas calculable pour ce sondage (${implicit.reason === 'no-room' ? 'aucun électeur supplémentaire ne s’exprime au-delà des intentions déclarées' : `valeur impossible : ${num(implicit.share ?? 0, 0)} %`}).`}
-        </p>
-      )}
+      {implicit && <p>{implicitText(implicit, names)}</p>}
     </div>
   )
 }
@@ -437,113 +448,165 @@ function SplitBar({
   )
 }
 
-function MethodLine({ result }: { result: SimulationResult }) {
-  const { duel, directPolls, a, b, republicanFrontStrength, lfiLeftSensitivity } = result.secondRound
-  const settings = useSettings()
+/** Reports utilisés pour un duel face au RN, selon la source des reports retenue. */
+function rnReportsText(
+  settings: { transferSource: string; declaredWeight: number },
+  profileId: Parameters<typeof profileLabel>[0],
+  republicanFrontStrength: number | null | undefined,
+): string {
+  const position = pct((republicanFrontStrength ?? 0) * 100, 0)
+  if (settings.transferSource === 'declared2027') {
+    return `déclarations 2027 corrigées en logit (profil « ${profileLabel(profileId)} »).`
+  }
+  if (settings.transferSource === 'blend') {
+    return `mélange ${pct((1 - settings.declaredWeight) * 100, 0)} base historique 2022 ↔ 2024 (position ${position}) / ${pct(settings.declaredWeight * 100, 0)} déclarations 2027 corrigées (« ${profileLabel(profileId)} »).`
+  }
+  return `base historique 2022 ↔ 2024 (« ${profileLabel(profileId)} », curseur à ${position} : 0 % = Prés. 2022, 100 % = Lég. 2024).`
+}
+
+/** Paragraphe « Reports utilisés » : duel face au RN, duel hors RN sourcé ou duel de même camp. */
+function ReportsUsedLine({
+  duel,
+  profileId,
+  settings,
+  republicanFrontStrength,
+}: {
+  duel: SimulationResult['secondRound']['duel']
+  profileId: Parameters<typeof profileLabel>[0] | undefined
+  settings: { transferSource: string; declaredWeight: number }
+  republicanFrontStrength: number | null | undefined
+}) {
+  if (duel.kind === 'rn-sourced' && profileId) {
+    return (
+      <p className="text-sm text-ink-2">
+        <span className="font-medium text-ink">Reports utilisés : </span>
+        {rnReportsText(settings, profileId, republicanFrontStrength)}{' '}
+        <Link to="methodologie" hash="reports" className="link">
+          Détail des reports
+        </Link>
+      </p>
+    )
+  }
+  if (duel.kind === 'non-rn-presidential') {
+    return (
+      <p className="text-sm text-ink-2">
+        <span className="font-medium text-ink">Reports utilisés (duel hors RN) : </span>
+        enquêtes « jour du vote » des seconds tours présidentiels 2007 (Sarkozy – Royal) et 2012 (Hollande –
+        Sarkozy).{' '}
+        <Link to="methodologie" hash="reports" className="link">
+          Détail des reports
+        </Link>
+      </p>
+    )
+  }
+  return (
+    <p className="text-sm text-ink-2">
+      <span className="font-medium text-hypo">Duel de même camp : </span>
+      aucune mesure historique directe ne couvre ce duel ; le calcul repose sur une matrice de repli symétrique.
+    </p>
+  )
+}
+
+/** Sensibilité au report « gauche hors LFI → Mélenchon » : plage de score du RN entre les deux bornes. */
+function LfiSensitivityNote({
+  sensitivity,
+  rnName,
+}: {
+  sensitivity: NonNullable<SimulationResult['secondRound']['lfiLeftSensitivity']>
+  rnName: string
+}) {
+  const lfiLeftSensitivity = sensitivity
+  return (
+    <div className="rounded-lg border border-rule bg-paper/70 px-3.5 py-2.5 text-xs text-ink-2">
+      <p className="font-semibold text-ink">
+        Sensibilité au report gauche hors LFI → Mélenchon (non mesuré en présidentielle)
+      </p>
+      <p className="mt-1">
+        Entre <strong className="num">{lfiLeftSensitivity.lowRate}&#8239;%</strong> (proche des déclarations
+        2027 corrigées) et <strong className="num">{lfiLeftSensitivity.highRate}&#8239;%</strong> (repère NFP
+        2024), {rnName} varie de{' '}
+        <strong className="num">{pct(Math.min(lfiLeftSensitivity.rnAtLow, lfiLeftSensitivity.rnAtHigh))}</strong>{' '}
+        à{' '}
+        <strong className="num">{pct(Math.max(lfiLeftSensitivity.rnAtLow, lfiLeftSensitivity.rnAtHigh))}</strong>{' '}
+        (écart de{' '}
+        <span className="num font-medium">
+          {num(Math.abs(lfiLeftSensitivity.rnAtLow - lfiLeftSensitivity.rnAtHigh), 1)} pts
+        </span>
+        , valeur centrale active : <span className="num">{lfiLeftSensitivity.currentRate}&#8239;%</span>). Cette
+        plage est couverte dans Monte-Carlo autour du niveau actif du curseur gauche.
+      </p>
+    </div>
+  )
+}
+
+/** Sondages de 2nd tour publiés pour le duel (les plus récents), avec l'écart au modèle. */
+function DirectPollsBlock({ result }: { result: SimulationResult }) {
+  const { directPolls, a, b } = result.secondRound
   const shown = directPolls.slice(0, MAX_DIRECT_POLLS)
+  return (
+    <div>
+      <p className="text-sm font-medium text-ink">Repère : sondages de 2nd tour publiés pour ce duel</p>
+      <ul className="mt-2 space-y-2">
+        {shown.map((p) => (
+          <li
+            key={`${p.institute}-${p.fieldwork.end}`}
+            className="grid grid-cols-[1fr_auto] items-center gap-x-3 text-sm"
+          >
+            <span className="text-ink-2">
+              {p.institute} ({fieldwork(p.fieldwork)})
+            </span>
+            <span className="num font-medium">
+              {cand(a).shortName} {pct(p.scores[a] ?? 0, 0)} – {cand(b).shortName}{' '}
+              {pct(p.scores[b] ?? 0, 0)}
+            </span>
+            {p.noIntention && (
+              <span className="col-span-2 text-xs text-ink-3">
+                Sans intention de vote :{' '}
+                <a href={p.noIntention.source.url} className="link" target="_blank" rel="noreferrer">
+                  {noIntentionLabel(p.noIntention)}
+                </a>
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+      <GapAlert result={result} />
+      {directPolls.length > MAX_DIRECT_POLLS && (
+        <p className="mt-1 text-xs text-ink-3">
+          Les {MAX_DIRECT_POLLS} plus récents sur {directPolls.length} sondages publiés pour ce duel.
+        </p>
+      )}
+      <p className="mt-2 text-sm text-ink-3">
+        Ces sondages directs ne servent jamais à recalibrer le modèle : la part élevée de personnes sans
+        intention de vote ({NO_INTENTION ? range(NO_INTENTION.min, NO_INTENTION.max) : 'élevée'}) est
+        écartée des pourcentages publiés. Au 2nd tour réel,{' '}
+        {pct(secondRoundDropout(simulationData.reference2022), 2)} des exprimés du 1er tour en 2022 et{' '}
+        {pct(secondRoundDropout(simulationData.reference2017), 2)} en 2017 ne se sont pas exprimés.
+      </p>
+    </div>
+  )
+}
+
+function MethodLine({ result }: { result: SimulationResult }) {
+  const { duel, directPolls, lfiLeftSensitivity, republicanFrontStrength } = result.secondRound
+  const settings = useSettings()
   const profileId = duel.profileWeights[0]?.profileId
   const rnCand = duel.rnId ? cand(duel.rnId) : null
 
   return (
     <div className="mt-6 space-y-4 border-t border-rule pt-4 lg:mt-0 lg:border-t-0 lg:pt-0">
-      {duel.kind === 'rn-sourced' && profileId ? (
-        <p className="text-sm text-ink-2">
-          <span className="font-medium text-ink">Reports utilisés : </span>
-          {settings.transferSource === 'declared2027'
-            ? `déclarations 2027 corrigées en logit (profil « ${profileLabel(profileId)} »).`
-            : settings.transferSource === 'blend'
-              ? `mélange ${pct((1 - settings.declaredWeight) * 100, 0)} base historique 2022 ↔ 2024 (position ${pct((republicanFrontStrength ?? 0) * 100, 0)}) / ${pct(settings.declaredWeight * 100, 0)} déclarations 2027 corrigées (« ${profileLabel(profileId)} »).`
-              : `base historique 2022 ↔ 2024 (« ${profileLabel(profileId)} », curseur à ${pct((republicanFrontStrength ?? 0) * 100, 0)} : 0 % = Prés. 2022, 100 % = Lég. 2024).`}{' '}
-          <Link to="methodologie" hash="reports" className="link">
-            Détail des reports
-          </Link>
-        </p>
-      ) : duel.kind === 'non-rn-presidential' ? (
-        <p className="text-sm text-ink-2">
-          <span className="font-medium text-ink">Reports utilisés (duel hors RN) : </span>
-          enquêtes « jour du vote » des seconds tours présidentiels 2007 (Sarkozy – Royal) et 2012 (Hollande –
-          Sarkozy).{' '}
-          <Link to="methodologie" hash="reports" className="link">
-            Détail des reports
-          </Link>
-        </p>
-      ) : (
-        <p className="text-sm text-ink-2">
-          <span className="font-medium text-hypo">Duel de même camp : </span>
-          aucune mesure historique directe ne couvre ce duel ; le calcul repose sur une matrice de repli
-          symétrique.
-        </p>
-      )}
+      <ReportsUsedLine
+        duel={duel}
+        profileId={profileId}
+        settings={settings}
+        republicanFrontStrength={republicanFrontStrength}
+      />
 
       {lfiLeftSensitivity && rnCand && (
-        <div className="rounded-lg border border-rule bg-paper/70 px-3.5 py-2.5 text-xs text-ink-2">
-          <p className="font-semibold text-ink">
-            Sensibilité au report gauche hors LFI → Mélenchon (non mesuré en présidentielle)
-          </p>
-          <p className="mt-1">
-            Entre <strong className="num">{lfiLeftSensitivity.lowRate}&#8239;%</strong> (proche des
-            déclarations 2027 corrigées) et{' '}
-            <strong className="num">{lfiLeftSensitivity.highRate}&#8239;%</strong> (repère NFP 2024),{' '}
-            {rnCand.shortName} varie de{' '}
-            <strong className="num">
-              {pct(Math.min(lfiLeftSensitivity.rnAtLow, lfiLeftSensitivity.rnAtHigh))}
-            </strong>{' '}
-            à{' '}
-            <strong className="num">
-              {pct(Math.max(lfiLeftSensitivity.rnAtLow, lfiLeftSensitivity.rnAtHigh))}
-            </strong>{' '}
-            (écart de{' '}
-            <span className="num font-medium">
-              {num(Math.abs(lfiLeftSensitivity.rnAtLow - lfiLeftSensitivity.rnAtHigh), 1)} pts
-            </span>
-            , valeur centrale active : <span className="num">{lfiLeftSensitivity.currentRate}&#8239;%</span>).
-            Cette plage est couverte dans Monte-Carlo autour du niveau actif du curseur gauche.
-          </p>
-        </div>
+        <LfiSensitivityNote sensitivity={lfiLeftSensitivity} rnName={rnCand.shortName} />
       )}
 
-      {directPolls.length > 0 && (
-        <div>
-          <p className="text-sm font-medium text-ink">Repère : sondages de 2nd tour publiés pour ce duel</p>
-          <ul className="mt-2 space-y-2">
-            {shown.map((p) => (
-              <li
-                key={`${p.institute}-${p.fieldwork.end}`}
-                className="grid grid-cols-[1fr_auto] items-center gap-x-3 text-sm"
-              >
-                <span className="text-ink-2">
-                  {p.institute} ({fieldwork(p.fieldwork)})
-                </span>
-                <span className="num font-medium">
-                  {cand(a).shortName} {pct(p.scores[a] ?? 0, 0)} – {cand(b).shortName}{' '}
-                  {pct(p.scores[b] ?? 0, 0)}
-                </span>
-                {p.noIntention && (
-                  <span className="col-span-2 text-xs text-ink-3">
-                    Sans intention de vote :{' '}
-                    <a href={p.noIntention.source.url} className="link" target="_blank" rel="noreferrer">
-                      {noIntentionLabel(p.noIntention)}
-                    </a>
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-          <GapAlert result={result} />
-          {directPolls.length > MAX_DIRECT_POLLS && (
-            <p className="mt-1 text-xs text-ink-3">
-              Les {MAX_DIRECT_POLLS} plus récents sur {directPolls.length} sondages publiés pour ce duel.
-            </p>
-          )}
-          <p className="mt-2 text-sm text-ink-3">
-            Ces sondages directs ne servent jamais à recalibrer le modèle : la part élevée de personnes sans
-            intention de vote ({NO_INTENTION ? range(NO_INTENTION.min, NO_INTENTION.max) : 'élevée'}) est
-            écartée des pourcentages publiés. Au 2nd tour réel,{' '}
-            {pct(secondRoundDropout(simulationData.reference2022), 2)} des exprimés du 1er tour en 2022 et{' '}
-            {pct(secondRoundDropout(simulationData.reference2017), 2)} en 2017 ne se sont pas exprimés.
-          </p>
-        </div>
-      )}
+      {directPolls.length > 0 && <DirectPollsBlock result={result} />}
     </div>
   )
 }

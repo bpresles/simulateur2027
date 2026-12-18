@@ -1,11 +1,23 @@
 import { motion } from 'motion/react'
 import { simulationData } from '../../composition/web'
-import type { SimulationResult } from '../../domain/shared/types'
+import type { Settings, SimulationResult } from '../../domain/shared/types'
 import { useSettings } from '../../state/settingsStore'
 import { cand, colorVars } from '../candidates'
 import { distance, integer, pct } from '../format'
 
 const spring = { type: 'spring', stiffness: 160, damping: 24 } as const
+
+/** Description de la source des reports de 2nd tour retenue dans les réglages. */
+function transferDescription(settings: Settings): string {
+  const rf = settings.republicanFront
+  if (settings.transferSource === 'legislatives2024') {
+    return `base historique 2022 ↔ 2024 (front républicain par électorat : gauche ${pct(rf.gauche * 100, 0)}, centre ${pct(rf.centre * 100, 0)}, droite ${pct(rf.droite * 100, 0)} ; plage MC gauche hors LFI : ${settings.lfiLeftTransferRange[0]}–${settings.lfiLeftTransferRange[1]} %)`
+  }
+  if (settings.transferSource === 'blend') {
+    return `mélange base historique / déclarations 2027 (${pct(settings.declaredWeight * 100, 0)})`
+  }
+  return 'déclarations 2027 corrigées en logit'
+}
 
 /** Synthèse probabiliste des issues simulées (Monte-Carlo) : remplace l'annonce déterministe « Président élu ». */
 export function ElectedPresident({ result }: { result: SimulationResult }) {
@@ -22,13 +34,7 @@ export function ElectedPresident({ result }: { result: SimulationResult }) {
   const alliances = simulationData.polls.alliances
     .filter((a) => result.allianceIds.includes(a.id))
     .map((a) => a.label)
-  const rf = settings.republicanFront
-  const transferDesc =
-    settings.transferSource === 'legislatives2024'
-      ? `base historique 2022 ↔ 2024 (front républicain par électorat : gauche ${pct(rf.gauche * 100, 0)}, centre ${pct(rf.centre * 100, 0)}, droite ${pct(rf.droite * 100, 0)} ; plage MC gauche hors LFI : ${settings.lfiLeftTransferRange[0]}–${settings.lfiLeftTransferRange[1]} %)`
-      : settings.transferSource === 'blend'
-        ? `mélange base historique / déclarations 2027 (${pct(settings.declaredWeight * 100, 0)})`
-        : 'déclarations 2027 corrigées en logit'
+  const transferDesc = transferDescription(settings)
 
   return (
     <section

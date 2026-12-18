@@ -28,6 +28,22 @@ type Active =
 
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v))
 
+/** Dimensions du diagramme selon la largeur disponible (mise en page compacte sous 520 px). */
+function sankeyMetrics(W: number) {
+  const compact = W < 520
+  const nodeWidth = compact ? 8 : 10
+  return {
+    compact,
+    nodeWidth,
+    labelGap: compact ? 10 : 12,
+    sourceX: Math.round(compact ? clamp(W * 0.41, 112, 176) : clamp(W * 0.4, 104, 230)),
+    targetX: Math.round(W - clamp(W * 0.26, 104, 150) - nodeWidth),
+    line: compact ? 16 : 20,
+    likeLine: compact ? 14 : 16,
+    rightHeight: compact ? 72 : 88,
+  }
+}
+
 function useWidth() {
   const [width, setWidth] = useState(640)
   const ref = useCallback((el: HTMLDivElement | null) => {
@@ -42,6 +58,56 @@ function useWidth() {
     return () => observer.disconnect()
   }, [])
   return [ref, width] as const
+}
+
+/** Contenu d'une étiquette de source : candidat (nom, score, « comme … ») ou groupe (abstention, blancs et nuls). */
+function SourceLabelLines({
+  flow,
+  id,
+  name,
+  score,
+  groupText,
+  line,
+  likeLine,
+  compact,
+}: {
+  flow: Flow | undefined
+  id: string
+  name: string
+  score: number
+  groupText: string
+  line: number
+  likeLine: number
+  compact: boolean
+}) {
+  return (
+    <>
+      <span className="flex justify-end gap-1" style={{ lineHeight: `${flow ? line : likeLine}px` }}>
+        {flow ? (
+          <>
+            <span className="truncate font-medium text-ink">{name}</span>
+            <span className="num shrink-0 text-ink-3">{pct(score)}</span>
+          </>
+        ) : (
+          <span className="text-right">
+            <span className="font-medium text-ink">
+              {id === ABSTENTION_1 ? 'Abstention' : 'Blancs et nuls'} <br />
+              au 1er tour
+            </span>
+            <span className="num block text-ink-3">{groupText}</span>
+          </span>
+        )}
+      </span>
+      {flow?.like && (
+        <span
+          className={`truncate text-ink-3 ${compact ? 'text-[11px]' : 'text-xs'}`}
+          style={{ lineHeight: `${likeLine}px` }}
+        >
+          comme {transferLabel(flow.like)}
+        </span>
+      )}
+    </>
+  )
 }
 
 /**
@@ -91,14 +157,7 @@ export function VoteFlowSankey({
     t === 'a' ? sr.totals.a : t === 'b' ? sr.totals.b : sr.totals.nonExpressed
 
   const W = Math.max(MIN_WIDTH, measured)
-  const compact = W < 520
-  const nodeWidth = compact ? 8 : 10
-  const labelGap = compact ? 10 : 12
-  const sourceX = Math.round(compact ? clamp(W * 0.41, 112, 176) : clamp(W * 0.4, 104, 230))
-  const targetX = Math.round(W - clamp(W * 0.26, 104, 150) - nodeWidth)
-  const line = compact ? 16 : 20
-  const likeLine = compact ? 14 : 16
-  const rightHeight = compact ? 72 : 88
+  const { compact, nodeWidth, labelGap, sourceX, targetX, line, likeLine, rightHeight } = sankeyMetrics(W)
   const labelHeight = (id: string) => (isGroup(id) ? 3 * likeLine : flowOf.get(id)!.like ? line + likeLine : line)
 
   const layout = layoutSankey(
@@ -319,32 +378,16 @@ export function VoteFlowSankey({
                   className={`absolute flex flex-col justify-center rounded-sm text-right ${compact ? 'text-xs' : 'text-sm'}`}
                   {...handlers(x)}
                 >
-                  <span className="flex justify-end gap-1" style={{ lineHeight: `${f ? line : likeLine}px` }}>
-                    {f ? (
-                      <>
-                        <span className="truncate font-medium text-ink">{sourceName(p.id)}</span>
-                        <span className="num shrink-0 text-ink-3">{pct(scores.get(p.id) ?? 0)}</span>
-                      </>
-                    ) : (
-                      <span className="text-right">
-                        <span className="font-medium text-ink">
-                          {p.id === ABSTENTION_1 ? 'Abstention' : 'Blancs et nuls'} <br />
-                          au 1er tour
-                        </span>
-                        <span className="num block text-ink-3">
-                          {p.id === ABSTENTION_1 ? `${pct(group(p.id))} des inscrits` : votants}
-                        </span>
-                      </span>
-                    )}
-                  </span>
-                  {f?.like && (
-                    <span
-                      className={`truncate text-ink-3 ${compact ? 'text-[11px]' : 'text-xs'}`}
-                      style={{ lineHeight: `${likeLine}px` }}
-                    >
-                      comme {transferLabel(f.like)}
-                    </span>
-                  )}
+                  <SourceLabelLines
+                    flow={f}
+                    id={p.id}
+                    name={sourceName(p.id)}
+                    score={scores.get(p.id) ?? 0}
+                    groupText={isGroup(p.id) ? (p.id === ABSTENTION_1 ? `${pct(group(p.id))} des inscrits` : votants) : ''}
+                    line={line}
+                    likeLine={likeLine}
+                    compact={compact}
+                  />
                 </button>
               </InfoTip>
             )

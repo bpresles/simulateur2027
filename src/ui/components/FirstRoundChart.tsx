@@ -113,6 +113,21 @@ export function FirstRoundChart({
   )
 }
 
+/** Bornes P10–P90 (le score lui-même sans incertitude) et probabilité de qualification. */
+const uncertaintyBand = (uncertainty: CandidateUncertainty | undefined, score: number) => ({
+  p10: uncertainty?.p10 ?? score,
+  p90: uncertainty?.p90 ?? score,
+  qualifProb: uncertainty?.qualifProb ?? 0,
+})
+
+function QualifProbCell({ qualifProb }: { qualifProb: number }) {
+  return (
+    <span className={`num hidden text-right text-sm sm:block ${qualifProb >= 5 ? 'text-ink-2' : 'text-ink-3'}`}>
+      {qualifProb >= 0.5 ? pct(qualifProb, 0) : '< 1 %'}
+    </span>
+  )
+}
+
 function CandidateRow({
   entrant,
   currentScore,
@@ -139,9 +154,7 @@ function CandidateRow({
   width: (v: number) => string
 }) {
   const info = cand(entrant.id)
-  const p10 = uncertainty?.p10 ?? entrant.score
-  const p90 = uncertainty?.p90 ?? entrant.score
-  const qualifProb = uncertainty?.qualifProb ?? 0
+  const { p10, p90, qualifProb } = uncertaintyBand(uncertainty, entrant.score)
 
   return (
     <InfoTip
@@ -191,13 +204,47 @@ function CandidateRow({
         </div>
 
         <span className="num text-right font-semibold">{pct(shown)}</span>
-        <span
-          className={`num hidden text-right text-sm sm:block ${qualifProb >= 5 ? 'text-ink-2' : 'text-ink-3'}`}
-        >
-          {qualifProb >= 0.5 ? pct(qualifProb, 0) : '< 1 %'}
-        </span>
+        <QualifProbCell qualifProb={qualifProb} />
       </div>
     </InfoTip>
+  )
+}
+
+function ProjectionRows({ projDelta }: { projDelta: CandidateProjectionDelta }) {
+  return (
+    <>
+      <dt className="text-ink-3">Vote utile</dt>
+      <dd className="num text-right">{pts(projDelta.usefulVoteDelta)}</dd>
+      {Math.abs(projDelta.reversionDelta) >= 0.05 && (
+        <>
+          <dt className="text-ink-3">Amortissement précoce</dt>
+          <dd className="num text-right">{pts(projDelta.reversionDelta)}</dd>
+        </>
+      )}
+      {Math.abs(projDelta.trendDelta) >= 0.05 && (
+        <>
+          <dt className="text-ink-3">Tendance amortie</dt>
+          <dd className="num text-right">{pts(projDelta.trendDelta)}</dd>
+        </>
+      )}
+      <dt className="font-medium text-ink">Score projeté avril 2027</dt>
+      <dd className="num text-right font-medium">{pct(projDelta.projected)}</dd>
+    </>
+  )
+}
+
+function UncertaintyRows({ uncertainty }: { uncertainty: CandidateUncertainty }) {
+  return (
+    <>
+      <dt className="text-ink-3">Intervalle 80 % (P10–P90)</dt>
+      <dd className="num text-right">
+        {pct(uncertainty.p10)} – {pct(uncertainty.p90)}
+      </dd>
+      <dt className="text-ink-3">Probabilité de qualification</dt>
+      <dd className="num text-right">{pct(uncertainty.qualifProb, 0)}</dd>
+      <dt className="text-ink-3">Probabilité de victoire</dt>
+      <dd className="num text-right">{pct(uncertainty.winProb, 0)}</dd>
+    </>
   )
 }
 
@@ -222,38 +269,8 @@ function RowDetails({
       <dt className="col-span-2 font-semibold">{c.name}</dt>
       <dt className="text-ink-3">{baseLabel}</dt>
       <dd className="num text-right">{pct(projDelta?.current ?? entrant.score)}</dd>
-      {projEnabled && projDelta && (
-        <>
-          <dt className="text-ink-3">Vote utile</dt>
-          <dd className="num text-right">{pts(projDelta.usefulVoteDelta)}</dd>
-          {Math.abs(projDelta.reversionDelta) >= 0.05 && (
-            <>
-              <dt className="text-ink-3">Amortissement précoce</dt>
-              <dd className="num text-right">{pts(projDelta.reversionDelta)}</dd>
-            </>
-          )}
-          {Math.abs(projDelta.trendDelta) >= 0.05 && (
-            <>
-              <dt className="text-ink-3">Tendance amortie</dt>
-              <dd className="num text-right">{pts(projDelta.trendDelta)}</dd>
-            </>
-          )}
-          <dt className="font-medium text-ink">Score projeté avril 2027</dt>
-          <dd className="num text-right font-medium">{pct(projDelta.projected)}</dd>
-        </>
-      )}
-      {uncertainty && (
-        <>
-          <dt className="text-ink-3">Intervalle 80 % (P10–P90)</dt>
-          <dd className="num text-right">
-            {pct(uncertainty.p10)} – {pct(uncertainty.p90)}
-          </dd>
-          <dt className="text-ink-3">Probabilité de qualification</dt>
-          <dd className="num text-right">{pct(uncertainty.qualifProb, 0)}</dd>
-          <dt className="text-ink-3">Probabilité de victoire</dt>
-          <dd className="num text-right">{pct(uncertainty.winProb, 0)}</dd>
-        </>
-      )}
+      {projEnabled && projDelta && <ProjectionRows projDelta={projDelta} />}
+      {uncertainty && <UncertaintyRows uncertainty={uncertainty} />}
       {c.minor && (
         <>
           <dt className="text-ink-3">Hypothèses sans {c.shortName}</dt>

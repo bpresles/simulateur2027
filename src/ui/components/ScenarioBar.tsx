@@ -10,6 +10,149 @@ import { Checkbox, Segmented, Switch } from './controls'
 import { RepublicanFrontControls } from './RepublicanFrontControls'
 import type { SettingsTab } from './SettingsSheet'
 
+type SettingsSnapshot = ReturnType<typeof useSettings.getState>
+
+/** Provenance de la moyenne : sondage seul, ou moyenne pondérée des instituts (dont projetés). */
+function basisOf(result: SimulationResult): string {
+  const singlePoll = result.institutesUsed === 1 ? result.pollUsage.find((u) => u.status === 'used')?.poll : undefined
+  if (singlePoll) return ` (sondage ${singlePoll.institute} seul, ${fieldwork(singlePoll.fieldwork)})`
+  const projected =
+    result.projectedInstitutes > 0
+      ? `, dont ${result.projectedInstitutes} projeté${result.projectedInstitutes > 1 ? 's' : ''}`
+      : ''
+  return ` (moyenne pondérée de ${result.institutesUsed} instituts${projected})`
+}
+
+/** Phrase de résumé de l'horizon : projection (blocs, pivot forcé, amortissement, tendance) ou photographie. */
+function horizonSummary(s: SettingsSnapshot, result: SimulationResult): string {
+  if (!s.projection.enabled) {
+    return 'Photographie pondérée des sondages actuels (sans projection temporelle). Activez la projection pour simuler le vote utile jusqu’à avril 2027.'
+  }
+  const customPivots = Object.values(s.projection.usefulVote)
+    .filter((u) => u.beneficiary !== 'auto')
+    .map((u) => cand(u.beneficiary).shortName)
+
+  const extraPillars = [
+    s.projection.meanReversion > 0 ? `amortissement ${num(s.projection.meanReversion * 100, 0)} %` : null,
+    s.projection.dampedTrend > 0 ? `tendance ${num(s.projection.dampedTrend * 100, 0)} %` : null,
+  ].filter(Boolean)
+  return `Projette le vote utile par bloc d’ici au 1er tour (J−${result.projection.daysRemaining}) : ${s.projection.mergeCenterRight ? 'Centre + Droite regroupés' : '4 blocs séparés'}${customPivots.length > 0 ? `, pivot forcé : ${customPivots.join(', ')}` : ''}${extraPillars.length > 0 ? ` + ${extraPillars.join(', ')}` : ''}.`
+}
+
+/** Horizon temporel : aujourd'hui vs projection avril 2027 (s'applique à toute la simulation et à la trajectoire). */
+function HorizonSection({
+  s,
+  result,
+  onOpenSettings,
+}: {
+  s: SettingsSnapshot
+  result: SimulationResult
+  onOpenSettings: (tab?: SettingsTab) => void
+}) {
+  return (
+    <div className="rounded-lg border border-rule bg-paper/60 p-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-[0.95rem] font-medium text-ink">Horizon temporel</p>
+        <Segmented<'now' | 'projected'>
+          label="Horizon temporel"
+          value={s.projection.enabled ? 'projected' : 'now'}
+          onValueChange={(v) => s.setProjectionEnabled(v === 'projected')}
+          options={[
+            { value: 'now', label: 'Aujourd’hui' },
+            { value: 'projected', label: 'Projection avril 2027' },
+          ]}
+        />
+      </div>
+      <p className="mt-1.5 text-xs text-ink-3">{horizonSummary(s, result)}</p>
+      <button type="button" className="link mt-2 block text-xs" onClick={() => onOpenSettings('projection')}>
+        Régler finement le vote utile par bloc et la projection (réglages avancés)
+      </button>
+    </div>
+  )
+}
+
+/** Explication de l'interrupteur des candidatures incertaines selon l'état (liste officielle, alliances, actif). */
+function candidacyDescription(result: SimulationResult): string {
+  if (simulationData.polls.officialList) {
+    return 'Inactif : la liste officielle des candidats du Conseil constitutionnel est arrêtée.'
+  }
+  if (result.allianceIds.length > 0) {
+    return 'Inactif lorsqu’une alliance est cochée : désactivez les alliances pour pondérer les 5 configurations de candidatures.'
+  }
+  return 'Tire à chaque simulation parmi 5 offres testées au centre et à droite (Philippe + Lisnard 40 %, Philippe seul 30 %, Philippe + Attal 15 %, Attal seul 10 %, Lagarde seule 5 %).'
+}
+
+function ModelAssumptions({
+  s,
+  result,
+  onOpenSettings,
+}: {
+  s: SettingsSnapshot
+  result: SimulationResult
+  onOpenSettings: (tab?: SettingsTab) => void
+}) {
+  return (
+    <fieldset className="md:col-start-2 md:row-start-1">
+      <legend className="mb-2 text-lg font-medium text-ink-2">Hypothèses du modèle</legend>
+      <div className="space-y-5">
+        <HorizonSection s={s} result={result} onOpenSettings={onOpenSettings} />
+
+        <Switch
+          id="offer-projection"
+          checked={s.offerProjectionEnabled}
+          onCheckedChange={s.setOfferProjectionEnabled}
+          label="Projeter les sondages à offre proche (paires propres)"
+          description="Intègre les instituts qui ne testent pas un candidat (ex. Attal dans Odoxa ou Cluster17) en appliquant 100 % des transferts mesurés sur paires exactes intra-institut."
+        />
+
+        <Switch
+          id="candidacy-uncertainty"
+          checked={s.candidacyUncertaintyEnabled && !simulationData.polls.officialList}
+          onCheckedChange={s.setCandidacyUncertaintyEnabled}
+          disabled={result.allianceIds.length > 0 || Boolean(simulationData.polls.officialList)}
+          label="Intégrer l’incertitude des candidatures (Monte-Carlo)"
+          description={candidacyDescription(result)}
+        />
+
+        {/* Source des reports (duels face au RN) et front républicain par électorat (2022 ↔ 2024) */}
+        <RepublicanFrontControls
+          result={result}
+          footer={
+            <button type="button" className="link block text-xs" onClick={() => onOpenSettings('reports')}>
+              Ajuster les reports, les plages d’incertitude, la fidélité et la participation
+            </button>
+          }
+        />
+
+        {/* Option activée par défaut (2022) : écart derniers sondages avant T2 → résultat réel */}
+        <BetweenRoundsBiasControl idPrefix="scenario" result={result} />
+      </div>
+    </fieldset>
+  )
+}
+
+function AlliancesSection({ result }: { result: SimulationResult }) {
+  return (
+    <details className="group/alliances rounded-lg border border-rule md:col-span-2">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg px-4 py-3 hover:bg-sunken/50 [&::-webkit-details-marker]:hidden">
+        <span className="text-lg font-medium text-ink-2">
+          Alliances testées par les sondeurs
+          {result.allianceIds.length > 0 && (
+            <span className="ml-2 text-sm font-normal text-ballpoint">
+              ({result.allianceIds.length} active{result.allianceIds.length > 1 ? 's' : ''})
+            </span>
+          )}
+        </span>
+        <ChevronIcon className="group-open/alliances:rotate-180" />
+      </summary>
+      <fieldset className="px-4 pb-4 pt-2">
+        <legend className="sr-only">Alliances testées par les sondeurs</legend>
+        <AllianceSwitches idPrefix="alliance" result={result} columns />
+      </fieldset>
+    </details>
+  )
+}
+
 export function ScenarioBar({
   result,
   onOpenSettings,
@@ -19,19 +162,6 @@ export function ScenarioBar({
 }) {
   const s = useSettings()
   const resetAll = useSettings((st) => st.resetAll)
-  const singlePoll = result.institutesUsed === 1 ? result.pollUsage.find((u) => u.status === 'used')?.poll : undefined
-  const basis = singlePoll
-    ? ` (sondage ${singlePoll.institute} seul, ${fieldwork(singlePoll.fieldwork)})`
-    : ` (moyenne pondérée de ${result.institutesUsed} instituts${result.projectedInstitutes > 0 ? `, dont ${result.projectedInstitutes} projeté${result.projectedInstitutes > 1 ? 's' : ''}` : ''})`
-
-  const customPivots = Object.values(s.projection.usefulVote)
-    .filter((u) => u.beneficiary !== 'auto')
-    .map((u) => cand(u.beneficiary).shortName)
-
-  const extraPillars = [
-    s.projection.meanReversion > 0 ? `amortissement ${num(s.projection.meanReversion * 100, 0)} %` : null,
-    s.projection.dampedTrend > 0 ? `tendance ${num(s.projection.dampedTrend * 100, 0)} %` : null,
-  ].filter(Boolean)
 
   return (
     <section aria-labelledby="scenario-title" className="rounded-xl bg-surface shadow-[var(--ballot-shadow)]">
@@ -52,97 +182,14 @@ export function ScenarioBar({
             <p className="mb-2 text-lg font-medium text-ink-2">Sondages de 1er tour</p>
             <p className="max-w-[26rem] text-sm text-ink-3">
               {result.hypothesisSet.description}
-              {basis}
+              {basisOf(result)}
             </p>
             <PollPicker result={result} />
           </div>
 
-          <fieldset className="md:col-start-2 md:row-start-1">
-            <legend className="mb-2 text-lg font-medium text-ink-2">Hypothèses du modèle</legend>
-            <div className="space-y-5">
-              {/* Horizon temporel : aujourd'hui vs projection avril 2027 (s'applique à toute la simulation et à la trajectoire) */}
-              <div className="rounded-lg border border-rule bg-paper/60 p-3.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-[0.95rem] font-medium text-ink">Horizon temporel</p>
-                  <Segmented<'now' | 'projected'>
-                    label="Horizon temporel"
-                    value={s.projection.enabled ? 'projected' : 'now'}
-                    onValueChange={(v) => s.setProjectionEnabled(v === 'projected')}
-                    options={[
-                      { value: 'now', label: 'Aujourd’hui' },
-                      { value: 'projected', label: 'Projection avril 2027' },
-                    ]}
-                  />
-                </div>
-                <p className="mt-1.5 text-xs text-ink-3">
-                  {s.projection.enabled
-                    ? `Projette le vote utile par bloc d’ici au 1er tour (J−${result.projection.daysRemaining}) : ${s.projection.mergeCenterRight ? 'Centre + Droite regroupés' : '4 blocs séparés'}${customPivots.length > 0 ? `, pivot forcé : ${customPivots.join(', ')}` : ''}${extraPillars.length > 0 ? ` + ${extraPillars.join(', ')}` : ''}.`
-                    : 'Photographie pondérée des sondages actuels (sans projection temporelle). Activez la projection pour simuler le vote utile jusqu’à avril 2027.'}
-                </p>
-                <button
-                  type="button"
-                  className="link mt-2 block text-xs"
-                  onClick={() => onOpenSettings('projection')}
-                >
-                  Régler finement le vote utile par bloc et la projection (réglages avancés)
-                </button>
-              </div>
+          <ModelAssumptions s={s} result={result} onOpenSettings={onOpenSettings} />
 
-              <Switch
-                id="offer-projection"
-                checked={s.offerProjectionEnabled}
-                onCheckedChange={s.setOfferProjectionEnabled}
-                label="Projeter les sondages à offre proche (paires propres)"
-                description="Intègre les instituts qui ne testent pas un candidat (ex. Attal dans Odoxa ou Cluster17) en appliquant 100 % des transferts mesurés sur paires exactes intra-institut."
-              />
-
-              <Switch
-                id="candidacy-uncertainty"
-                checked={s.candidacyUncertaintyEnabled && !simulationData.polls.officialList}
-                onCheckedChange={s.setCandidacyUncertaintyEnabled}
-                disabled={result.allianceIds.length > 0 || Boolean(simulationData.polls.officialList)}
-                label="Intégrer l’incertitude des candidatures (Monte-Carlo)"
-                description={
-                  simulationData.polls.officialList
-                    ? 'Inactif : la liste officielle des candidats du Conseil constitutionnel est arrêtée.'
-                    : result.allianceIds.length > 0
-                      ? 'Inactif lorsqu’une alliance est cochée : désactivez les alliances pour pondérer les 5 configurations de candidatures.'
-                      : 'Tire à chaque simulation parmi 5 offres testées au centre et à droite (Philippe + Lisnard 40 %, Philippe seul 30 %, Philippe + Attal 15 %, Attal seul 10 %, Lagarde seule 5 %).'
-                }
-              />
-
-              {/* Source des reports (duels face au RN) et front républicain par électorat (2022 ↔ 2024) */}
-              <RepublicanFrontControls
-                result={result}
-                footer={
-                  <button type="button" className="link block text-xs" onClick={() => onOpenSettings('reports')}>
-                    Ajuster les reports, les plages d’incertitude, la fidélité et la participation
-                  </button>
-                }
-              />
-
-              {/* Option activée par défaut (2022) : écart derniers sondages avant T2 → résultat réel */}
-              <BetweenRoundsBiasControl idPrefix="scenario" result={result} />
-            </div>
-          </fieldset>
-
-          <details className="group/alliances rounded-lg border border-rule md:col-span-2">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg px-4 py-3 hover:bg-sunken/50 [&::-webkit-details-marker]:hidden">
-              <span className="text-lg font-medium text-ink-2">
-                Alliances testées par les sondeurs
-                {result.allianceIds.length > 0 && (
-                  <span className="ml-2 text-sm font-normal text-ballpoint">
-                    ({result.allianceIds.length} active{result.allianceIds.length > 1 ? 's' : ''})
-                  </span>
-                )}
-              </span>
-              <ChevronIcon className="group-open/alliances:rotate-180" />
-            </summary>
-            <fieldset className="px-4 pb-4 pt-2">
-              <legend className="sr-only">Alliances testées par les sondeurs</legend>
-              <AllianceSwitches idPrefix="alliance" result={result} columns />
-            </fieldset>
-          </details>
+          <AlliancesSection result={result} />
 
           <div>
             <button type="button" className="link text-sm" onClick={resetAll}>

@@ -289,6 +289,45 @@ const P3_SHOCK_ROLES: { shock: string; role: string; overlap: string }[] = [
   },
 ]
 
+/** Paragraphe de synthèse de l'audit P3 : σ_η retenu par scénario, effet sur le CRPS et la largeur, décision. */
+type P3Curve = (typeof p3Audit.curves)[keyof typeof p3Audit.curves]
+
+const selectedSigma = (curve: P3Curve) => num(curve.selected?.sigmaEta ?? 0, 2)
+const num10k = (v: number | null | undefined) => num(v ?? 0, 2)
+
+function P3AuditSummary() {
+  const prim = p3Audit.curves.primary_leg2024_r25
+  const para = p3Audit.curves.parallel_uncertain_r25
+  const compS3 = p3Audit.curves.comparison_leg2024_s3
+  return (
+      <div className="prose-method">
+        <p>
+          <strong>
+            Audit P3 — Budget d’incertitude du 2nd tour et calage de σ_η (26/11/2026 — σ_η inchangé) :
+          </strong>{' '}
+          l’évaluation conditionnelle à 1er tour réel fixé en leave-one-out R2.4 (finalistes mesurés R2.5,{' '}
+          {integer(p3Audit.iterations)} tirages, graine {p3Audit.seed}) a balayé σ_η de 0 à 5 points (pas 0,25).
+          Contrairement à l’hypothèse initiale d’un surdimensionnement, σ_η = 3,0 pts ne couvre pas 2022 en LOO
+          (2022 à 58,55 % se situe hors de l’enveloppe des ancres restantes [2017, 2024]) et toute baisse sous 3,0 pts
+          dégrade strictement le CRPS. La règle CRPS + couverture 2/2 désigne{' '}
+          <strong>σ_η = {selectedSigma(prim)} pts</strong> en primaire (
+          {selectedSigma(para)} pts en mode <em>Incertain</em> LOO ;{' '}
+          {selectedSigma(compS3)} pts en comparaison S3 neutre ; contrôles à 10 000 tirages :{' '}
+          {num10k(p3Audit.control10k.leg2024_r25_selected)} et{' '}
+          {num10k(p3Audit.control10k.uncertain_r25_selected)} pts), ce qui améliore le CRPS (
+          {pts(prim.selected?.crpsDeltaVs3Pct ?? 0, 2)} %) mais <strong>augmente la largeur moyenne</strong> de{' '}
+          {num(prim.currentAt3.meanWidth80, 2)} à {num(prim.selected?.meanWidth80 ?? 0, 2)} pts. Le critère
+          pré-enregistré de baisse de largeur (§5.3) n’étant pas satisfait, la modification de σ_η est{' '}
+          <strong>rejetée</strong> : σ_η reste fixé à <strong>3,0 pts face au RN</strong> et{' '}
+          <strong>2,0 pts hors RN</strong> (non recalé sur 2012 car les matrices hors RN proviennent de 2007–2012).
+        </p>
+      </div>
+  )
+}
+
+/** Part de variance (%) ou tiret quand l'aléa n'est pas mesuré pour ce scénario. */
+const pctOrDash = (v: number | null) => (v !== null ? pct(v, 1) : '—')
+
 /** Audit P3 du budget d'incertitude du 2nd tour et courbe CRPS conditionnelle de σ_η (26/11/2026). */
 function SecondRoundP3BudgetBlock() {
   const prim = p3Audit.curves.primary_leg2024_r25
@@ -308,28 +347,7 @@ function SecondRoundP3BudgetBlock() {
 
   return (
     <>
-      <div className="prose-method">
-        <p>
-          <strong>
-            Audit P3 — Budget d’incertitude du 2nd tour et calage de σ_η (26/11/2026 — σ_η inchangé) :
-          </strong>{' '}
-          l’évaluation conditionnelle à 1er tour réel fixé en leave-one-out R2.4 (finalistes mesurés R2.5,{' '}
-          {integer(p3Audit.iterations)} tirages, graine {p3Audit.seed}) a balayé σ_η de 0 à 5 points (pas 0,25).
-          Contrairement à l’hypothèse initiale d’un surdimensionnement, σ_η = 3,0 pts ne couvre pas 2022 en LOO
-          (2022 à 58,55 % se situe hors de l’enveloppe des ancres restantes [2017, 2024]) et toute baisse sous 3,0 pts
-          dégrade strictement le CRPS. La règle CRPS + couverture 2/2 désigne{' '}
-          <strong>σ_η = {num(prim.selected?.sigmaEta ?? 0, 2)} pts</strong> en primaire (
-          {num(para.selected?.sigmaEta ?? 0, 2)} pts en mode <em>Incertain</em> LOO ;{' '}
-          {num(compS3.selected?.sigmaEta ?? 0, 2)} pts en comparaison S3 neutre ; contrôles à 10 000 tirages :{' '}
-          {num(p3Audit.control10k.leg2024_r25_selected ?? 0, 2)} et{' '}
-          {num(p3Audit.control10k.uncertain_r25_selected ?? 0, 2)} pts), ce qui améliore le CRPS (
-          {pts(prim.selected?.crpsDeltaVs3Pct ?? 0, 2)} %) mais <strong>augmente la largeur moyenne</strong> de{' '}
-          {num(prim.currentAt3.meanWidth80, 2)} à {num(prim.selected?.meanWidth80 ?? 0, 2)} pts. Le critère
-          pré-enregistré de baisse de largeur (§5.3) n’étant pas satisfait, la modification de σ_η est{' '}
-          <strong>rejetée</strong> : σ_η reste fixé à <strong>3,0 pts face au RN</strong> et{' '}
-          <strong>2,0 pts hors RN</strong> (non recalé sur 2012 car les matrices hors RN proviennent de 2007–2012).
-        </p>
-      </div>
+      <P3AuditSummary />
 
       <Table caption="Audit P3 — Décomposition de variance du 2nd tour à 1er tour fixé (% de variance T2 perdue en coupant chaque aléa, N = 2 000)">
         <thead>
@@ -354,10 +372,10 @@ function SecondRoundP3BudgetBlock() {
               <tr key={c.id} className="border-b border-rule/60">
                 <td className={td}>{c.label}</td>
                 <td className={`${td} num text-right font-medium`}>{num(c.width80, 2)} pts</td>
-                <td className={`${td} num text-right font-medium`}>{eta !== null ? pct(eta, 1) : '—'}</td>
-                <td className={`${td} num text-right`}>{dir !== null ? pct(dir, 1) : '—'}</td>
-                <td className={`${td} num text-right`}>{rf !== null ? pct(rf, 1) : '—'}</td>
-                <td className={`${td} num text-right`}>{ed !== null ? pct(ed, 1) : '—'}</td>
+                <td className={`${td} num text-right font-medium`}>{pctOrDash(eta)}</td>
+                <td className={`${td} num text-right`}>{pctOrDash(dir)}</td>
+                <td className={`${td} num text-right`}>{pctOrDash(rf)}</td>
+                <td className={`${td} num text-right`}>{pctOrDash(ed)}</td>
                 <td className={`${td} num text-right text-ink-3`}>{pct(small, 1)}</td>
               </tr>
             )
@@ -560,6 +578,1017 @@ function SecondRoundP1AuditBlock() {
   )
 }
 
+/** Données calculées une fois et partagées par les sections de la page. */
+interface MethodContext {
+  result: SimulationResult
+  settings: ReturnType<typeof useSettings.getState>
+  sr: SimulationResult['secondRound']
+  bt: typeof backtestReport
+  rates: typeof newVoterReferenceRates
+  inWindow: SimulationResult['pollUsage']
+  rnId: string
+  activeProfiles: ReturnType<typeof effectiveProfiles>
+  historyStart: string | undefined
+  historyEnd: string | undefined
+}
+
+/** Étape 1 : moyenne pondérée et projection d'offre. */
+function Step1Polls({ result, inWindow }: MethodContext) {
+  return (
+    <>
+    <Step id="sondages" n={1} title="Moyenne pondérée et projection d’offre">
+      <div className="prose-method">
+        <p>
+          Dans la fenêtre retenue ({windowDaysOf(polls)} jours jusqu’au {date(polls.asOf)}), on conserve
+          le dernier sondage de chaque institut. Chaque institut <em>i</em> reçoit un poids combiné
+          fraîcheur × échantillon :
+        </p>
+        <p className="font-mono text-sm">
+          w_i = 2<sup>−âge / {POLL_HALF_LIFE_DAYS}</sup> × √(min(n_i, {integer(SAMPLE_SIZE_CAP)}) / 1 000)
+        </p>
+        <p>
+          La demi-vie de {POLL_HALF_LIFE_DAYS} jours divise par deux le poids d’un sondage toutes les deux
+          semaines, tout en plafonnant l’effet de taille à {integer(SAMPLE_SIZE_CAP)} répondants afin
+          qu’une très grande enquête ancienne n’écrase pas les mesures récentes.
+        </p>
+        <p>
+          <strong>Candidats principaux et petits candidats :</strong> les candidats testés quasi
+          systématiquement (y compris David Lisnard, présent dans 7 instituts sur 8 et qui relève au 2nd
+          tour du bloc droite comme Bruno Retailleau) sont traités comme candidats principaux. Un petit
+          candidat n’entre dans l’offre de base que s’il est testé par au moins {MIN_MINOR_INSTITUTES}{' '}
+          instituts distincts ({result.eligibleMinors.length} retenus :{' '}
+          {result.eligibleMinors.map((id) => cand(id).shortName).join(', ') || 'aucun'} ;{' '}
+          {result.excludedMinors.length} écartés faute de recul suffisant :{' '}
+          {result.excludedMinors.map((id) => cand(id).shortName).join(', ') || 'aucun'}).
+        </p>
+        <p>
+          <strong>Projection d’offre intra-institut (paires propres) :</strong> lorsqu’un institut récent
+          ne teste pas exactement l’offre cible (par exemple Odoxa ou Cluster17 sans Gabriel Attal sur
+          leur hypothèse principale), le simulateur mesure les transferts sur paires strictement{' '}
+          <em>ceteris paribus</em> (un seul candidat d’écart au sein d’un même institut) et redistribue
+          100 % des voix selon ces poids mesurés, à distance ≤ 2 candidats.
+        </p>
+      </div>
+
+      <Table
+        caption={`Sondages dans la fenêtre (${inWindow.length} sondages, ${result.institutesUsed} instituts retenus)`}
+      >
+        <thead>
+          <tr className="border-b border-rule">
+            <th className={th}>Institut</th>
+            <th className={th}>Terrain</th>
+            <th className={`${th} text-right`}>Échantillon</th>
+            <th className={th}>Statut / Projection</th>
+            <th className={`${th} text-right`}>Poids</th>
+            <th className={th}>Origine</th>
+          </tr>
+        </thead>
+        <tbody>
+          {inWindow.map((u) => (
+            <tr key={u.poll.id} className="border-b border-rule/60">
+              <td className={`${td} font-medium`}>{u.poll.institute}</td>
+              <td className={`${td} num`}>{fieldwork(u.poll.fieldwork)}</td>
+              <td className={`${td} num text-right`}>{integer(u.poll.sampleSize)}</td>
+              <td className={td}>
+                {STATUS[u.status]}
+                {u.projected && (
+                  <span className="ml-1.5 rounded bg-sunken px-1.5 py-0.5 text-xs text-ink-2">
+                    projeté ({u.projectionSteps.join(', ')})
+                  </span>
+                )}
+                {!u.projected && u.matchedHypotheses.length > 0 && (
+                  <span className="ml-1.5 text-xs text-ink-3">({u.matchedHypotheses.join(', ')})</span>
+                )}
+              </td>
+              <td className={`${td} num text-right font-medium`}>
+                {u.weightShare > 0 ? pct(u.weightShare, 1) : '—'}
+              </td>
+              <td className={`${td} text-ink-3`}>{u.poll.origin ? ORIGIN[u.poll.origin] : '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </Table>
+    </Step>
+    </>
+  )
+}
+
+/** Étape 2 : alliances testées par les sondeurs. */
+function Step2Alliances() {
+  return (
+    <>
+    <Step id="alliances" n={2} title="Alliances testées par les sondeurs">
+      <div className="prose-method">
+        <p>
+          Seules les configurations effectivement testées par au moins un institut de la période sont
+          proposées ({PROPOSED_ALLIANCES.length} alliances simples et {TESTED_COMBOS.length} combinaisons,
+          accessibles dans la section repliable des paramètres). Activer une alliance sélectionne les
+          hypothèses où le candidat rallié est absent et où le leader reste seul candidat principal de son
+          camp : ce sont donc les sondés eux-mêmes qui répartissent ses voix.
+        </p>
+      </div>
+    </Step>
+    </>
+  )
+}
+
+/** Étape 3 : projection temporelle vers avril 2027. */
+function Step3Projection({ result, settings, historyStart, historyEnd }: MethodContext) {
+  return (
+    <>
+    <Step id="projection" n={3} title="Projection temporelle vers avril 2027">
+      <div className="prose-method">
+        <p>
+          La projection avril 2027 est <strong>activée par défaut</strong> (actuellement{' '}
+          <strong>{settings.projection.enabled ? 'activée' : 'désactivée'}</strong>, à J−
+          {result.projection.daysRemaining}, facteur d’horizon{' '}
+          <span className="num">{pct(result.projection.horizonFactor * 100, 0)}</span>), avec bascule en
+          un clic vers la <strong>photographie actuelle</strong> des sondages (« Aujourd’hui »). Limite
+          connue : en validation croisée leave-one-out, la projection ne bat pas la moyenne brute sur les
+          trois élections (au 23/11/2026 : égalité en 2012, moins bien en 2017, mieux en 2022) ; elle reste
+          activée par défaut par choix éditorial, et la photographie actuelle reste disponible. Le bénéficiaire du vote
+          utile « Auto » est le candidat le plus haut de son bloc à la date, sans tirage aléatoire
+          (variante retenue après comparaison A/B/C, voir le journal des changements). Tous les
+          mécanismes décroissent continûment et <strong>s’annulent exactement le jour du scrutin</strong>{' '}
+          (facteur{' '}
+          <span className="font-mono text-xs">h = min(1, joursRestants / {PROJECTION_HORIZON_DAYS})</span>
+          ) :
+        </p>
+        <ul>
+          <li>
+            <strong>Vote utile intra-bloc (actif par défaut quand la projection est activée) :</strong>{' '}
+            l’intensité (0 à 100 %) et le candidat pivot (<em>Auto</em> ou forcé) sont réglables par bloc
+            dans les réglages avancés. Les cibles de concentration retenues sont les moyennes observées en
+            2017 et 2022 : <strong>{pct(TARGET_CONCENTRATION.gauche * 100, 0)}</strong> à gauche (70,8 %
+            en 2017, 68,7 % en 2022), <strong>{pct(TARGET_CONCENTRATION.droite * 100, 0)}</strong> à
+            droite (94,3 % et 60,4 %),{' '}
+            <strong>{pct(TARGET_CONCENTRATION.extreme_droite * 100, 0)}</strong> à l’extrême droite (79,1
+            % et 71,7 %), et <strong>{pct(TARGET_CONCENTRATION.centre * 100, 0)}</strong> au centre
+            (<strong>hypothèse non sourcée</strong>, plage de sensibilité 65–85 % : le centre n’ayant eu qu’un
+            seul candidat principal en 2012, 2017 et 2022, aucune mesure). Une option regroupe centre et droite (cible{' '}
+            {pct(MERGED_CENTER_RIGHT_TARGET * 100, 0)}). Garde-fous :{' '}
+            <strong>{pct(CROSS_BLOC_LEAK * 100, 0)}</strong> de fuite vers les blocs voisins (hypothèse non
+            sourcée, plage de sensibilité 6–18 %), plancher de{' '}
+            <strong>{pct(CANDIDATE_FLOOR, 1)}</strong> par candidat et drainage réduit pour un co-favori
+            proche.
+          </li>
+          <li>
+            <strong>Amortissement vers les fondamentaux (option, 0 % par défaut) :</strong> le rappel des
+            totaux de blocs vers une moyenne 2017–2024 (poids maximal {pct(MAX_PRIOR_WEIGHT * 100, 0)} à
+            J−
+            {PROJECTION_HORIZON_DAYS}) est désactivé par défaut (curseur actuel :{' '}
+            <span className="num">{pct(settings.projection.meanReversion * 100, 0)}</span>), car ses poids
+            de blocs sont conventionnels et non validés hors échantillon.
+          </li>
+          <li>
+            <strong>
+              Tendance récente amortie sur {TREND_DAMPING_DAYS} jours (option, 0 % par défaut) :
+            </strong>{' '}
+            la synchronisation archive une seule hypothèse cohérente par vague depuis Wikipedia (
+            {pollHistory.polls.length} vagues
+            {historyStart && historyEnd ? ` du ${date(historyStart)} au ${date(historyEnd)}` : ''},
+            filtrées sur présence simultanée Le Pen + Mélenchon et masse couverte ≥ 75 %). L’extrapolation
+            de pente (plafonnée à ±{num(MAX_TREND_PTS, 1)} pts) est désactivée par défaut (curseur actuel
+            : <span className="num">{pct(settings.projection.dampedTrend * 100, 0)}</span>), car sur les
+            présidentielles 1995–2022 la corrélation entre pente sur 6 semaines et évolution jusqu’au
+            scrutin est négative et non significative (r = −0,26). L’historique sert principalement à
+            tracer la trajectoire passée.
+          </li>
+        </ul>
+      </div>
+
+      <Table
+        caption={`Paramètres structurels de la projection par pôle (${settings.projection.mergeCenterRight ? 'mode Centre + Droite regroupés' : '4 blocs séparés'})`}
+      >
+        <thead>
+          <tr className="border-b border-rule">
+            <th className={th}>Bloc / Pôle</th>
+            <th className={`${th} text-right`}>Cible vote utile</th>
+            <th className={`${th} text-right`}>Fondamental (option)</th>
+            <th className={th}>Pivot actuel</th>
+            <th className={`${th} text-right`}>Part du pivot (actuel → projeté)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {result.projection.poles.map((pole) => {
+            const label = pole.pole === 'centre_droite' ? 'Centre + Droite' : BLOC_LABELS[pole.pole]
+            const prior =
+              pole.pole === 'centre_droite'
+                ? PRIOR_BLOC_SHARES.centre + PRIOR_BLOC_SHARES.droite
+                : PRIOR_BLOC_SHARES[pole.pole]
+            return (
+              <tr key={pole.pole} className="border-b border-rule/60">
+                <td className={`${td} font-medium`}>{label}</td>
+                <td className={`${td} num text-right`}>{pct(pole.targetShare * 100, 0)}</td>
+                <td className={`${td} num text-right text-ink-3`}>{pct(prior, 0)}</td>
+                <td className={td}>{pole.beneficiary ? cand(pole.beneficiary).shortName : '—'}</td>
+                <td className={`${td} num text-right`}>
+                  {pole.saturated
+                    ? `${pct(pole.shareBefore * 100, 0)} (déjà au seuil)`
+                    : `${pct(pole.shareBefore * 100, 0)} → ${pct(pole.shareAfter * 100, 0)}`}
+                </td>
+              </tr>
+            )
+          })}
+        </tbody>
+      </Table>
+    </Step>
+    </>
+  )
+}
+
+/** Ligne du tableau des reports actifs : un électorat éliminé face à un type de finaliste. */
+function ActiveTransferRow({
+  pid,
+  bloc,
+  label,
+  settings,
+  activeProfiles,
+}: {
+  pid: ProfileId
+  bloc: 'gauche' | 'centre' | 'droite'
+  label: string
+  settings: MethodContext['settings']
+  activeProfiles: MethodContext['activeProfiles']
+}) {
+  const eff = activeProfiles[pid][bloc]
+  const strength = frontStrengthForBloc(bloc, settings.republicanFront)
+  const overridden = Boolean(settings.transferOverrides[pid]?.[bloc])
+  const isLfiLeft = pid === 'lfi_rn' && bloc === 'gauche'
+  return (
+    <tr className="border-b border-rule/60">
+      <td className={`${td} font-medium`}>{label}</td>
+      <td className={td}>
+        {isLfiLeft ? 'Électeurs de gauche (hors LFI)' : BLOC_VOTERS[bloc]}
+        {!overridden && settings.transferSource !== 'declared2027' && (
+          <span className="ml-1.5 text-xs text-ink-3">
+            ({pct(strength * 100, 0)}
+            {isLfiLeft ? `, MC ${settings.lfiLeftTransferRange[0]}–${settings.lfiLeftTransferRange[1]} %` : ''})
+          </span>
+        )}
+        {overridden && <span className="ml-1.5 text-xs text-ballpoint">(modifié)</span>}
+      </td>
+      <td className={`${td} num text-right font-medium`}>{num(eff.finalist, 1)} %</td>
+      <td className={`${td} num text-right`}>{num(eff.rn, 1)} %</td>
+      <td className={`${td} num text-right text-ink-3`}>{num(eff.abstention, 1)} %</td>
+    </tr>
+  )
+}
+
+/** Étape 4 : matrices de reports et front républicain (2022 ↔ 2024). */
+function Step4Transfers({ settings, activeProfiles }: MethodContext) {
+  return (
+    <>
+    <Step id="reports" n={4} title="Matrices de reports et front républicain (2022 ↔ 2024)">
+      <div className="prose-method">
+        <p>
+          Pour les duels face au RN, la <strong>base historique</strong> repose sur une{' '}
+          <strong>interpolation directe sur échelle logit entre deux scrutins réellement mesurés</strong>{' '}
+          — sans coefficients ad hoc ni extrapolation en dessous de 2022 :
+        </p>
+        <ul>
+          <li>
+            <strong>Repère 100 % — Législatives 2024 (défaut provisoire) :</strong> taux directs de
+            l’enquête Ipsos-Talan du 7 juillet 2024, seule enquête publique mesurant simultanément les 4
+            configurations de duels face au RN (<code>lfi_rn</code>, <code>ecolo_ps_pcf_rn</code>,{' '}
+            <code>ensemble_rn</code>, <code>lr_rn</code>).
+          </li>
+          <li>
+            <strong>Repère 0 % — Présidentielle 2022 (admissible R1.8) :</strong> pour <code>ensemble_rn</code>,
+            le modèle rejoint exactement les taux mesurés « jour du vote » admissibles en 2022 (gauche :
+            45,9 / 13,5 / 40,6 ; droite : 52,5 / 18,0 / 29,5).
+          </li>
+          <li>
+            <strong>Repère 55 % — Présidentielle 2017 (P2, <em>s</em>₂₀₁₇ = 0,5502) :</strong> les lignes
+            admissibles 2017 (Ipsos : gauche 56,7 / 5,8 / 37,6 ; droite 48,0 / 20,0 / 32,0) forment une
+            troisième ancre placée à la position reproduisant le résultat 2017 sous R2.5 (finalistes et
+            extrême droite mesurés en 2017). L’interpolation logit est linéaire par morceaux sur{' '}
+            <code>2022 (0 %) → 2017 (55 %) → 2024 (100 %)</code>, sans extrapolation hors [0 % ; 100 %]. Pour
+            les autres profils, le déplacement logit 2024 → position active de <code>ensemble_rn</code> est
+            appliqué (sur les lignes déjà à ≥ 10 % de vote RN en 2024, seul le décalage <em>df</em> vers
+            l’abstention est appliqué afin de ne pas gonfler artificiellement le vote RN).
+          </li>
+          <li>
+            <strong>Réglage global et par électorat qui se reporte :</strong> 4 préréglages (Présidentielle 2022,
+            Mi-chemin, Législatives 2024 maintenu par défaut, Incertain tirant uniformément sur [0 % ; 100 %]), un
+            curseur global et 3 curseurs par électorat éliminé du 1er tour. Réglage actif :{' '}
+            <strong>Électeurs de gauche {pct(settings.republicanFront.gauche * 100, 0)}</strong>,{' '}
+            <strong>Électeurs du centre {pct(settings.republicanFront.centre * 100, 0)}</strong>,{' '}
+            <strong>Électeurs de droite {pct(settings.republicanFront.droite * 100, 0)}</strong>.
+          </li>
+          <li>
+            <strong>
+              Cas particulier — Report gauche hors LFI → Mélenchon (<code>lfi_rn.gauche</code>) :
+            </strong>{' '}
+            le report des électeurs de gauche modérée / écologiste / communiste (Glucksmann, Tondelier,
+            Roussel) vers Jean-Luc Mélenchon face au RN n’a jamais été mesuré à une présidentielle (le
+            taux de 72 % des législatives 2024 portait sur des candidatures uniques NFP, alors que les
+            déclarations 2027 corrigées en logit donnent 36 %). Ce report est piloté directement par le
+            curseur <strong>Électeurs de gauche (hors LFI)</strong> selon la même règle à 3 ancres
+            (100 % = 72 % repère NFP 2024, 55 % = 56,7 % repère Prés. 2017, 0 % = 45,9 % niveau Prés. 2022 ; taux
+            actif :{' '}
+            <strong className="num">{num(activeProfiles.lfi_rn.gauche.finalist, 0)} %</strong>), complété
+            par une <strong>analyse de sensibilité affichée</strong> sur les duels LFI – RN et un{' '}
+            <strong>tirage triangulaire dans Monte-Carlo</strong> couvrant la plage{' '}
+            <strong className="num">
+              [{settings.lfiLeftTransferRange[0]} % ; {settings.lfiLeftTransferRange[1]} %]
+            </strong>{' '}
+            autour du taux actif (plage configurable dans les réglages).
+          </li>
+          <li>
+            <strong>Extrême droite hors finaliste RN (S4) :</strong> le rattachement forcé à la fidélité RN
+            (0 / 96 / 4) est supprimé ; la ligne unique mesurée est la moyenne simple des observations
+            présidentielles admissibles R1.8 de Dupont-Aignan 2017 (27 / 30 / 43) et Zemmour 2022
+            (9,5 / 75,5 / 15), soit <strong>18,25 / 52,75 / 29 %</strong>, avec tirage uniforme entre ces deux
+            bornes dans Monte-Carlo.
+          </li>
+        </ul>
+        <p>
+          <strong>Option déclarations 2027 (désactivée par défaut) :</strong> les reports déclarés à
+          l’automne 2026 (Harris Interactive / Odoxa) peuvent être activés seuls ou en mélange pondéré,
+          avec redressement sur échelle <em>logit multinomial</em> (δ_finaliste ={' '}
+          {num(declaredTransfers.logitCorrection.deltaFinalist, 2)}, δ_RN ={' '}
+          {num(declaredTransfers.logitCorrection.deltaRn, 2)} par rapport à l’abstention) d’après l’écart
+          moyen constaté entre campagne et jour du vote en 2017 et 2022.
+        </p>
+        <p>
+          <strong>Duels hors RN :</strong> pour un duel gauche contre centre ou droite, les reports
+          proviennent des enquêtes « jour du vote » des présidentielles 2007 (Sarkozy – Royal) et 2012
+          (Hollande – Sarkozy). Une matrice symétrique de repli ne s’applique qu’aux duels entre deux
+          candidats du même côté.
+        </p>
+      </div>
+
+      <Table caption="Préréglages du front républicain par électorat qui se reporte (interpolation directe 2022 ↔ 2024)">
+        <thead>
+          <tr className="border-b border-rule">
+            <th className={th}>Préréglage</th>
+            <th className={`${th} text-right`}>Élect. gauche</th>
+            <th className={`${th} text-right`}>Élect. centre</th>
+            <th className={`${th} text-right`}>Élect. droite</th>
+            <th className={th}>Interprétation</th>
+          </tr>
+        </thead>
+        <tbody>
+          {RF_PRESET_ROWS.map((row) => {
+            const p = REPUBLICAN_FRONT_PRESETS[row.id]
+            return (
+              <tr key={row.id} className="border-b border-rule/60">
+                <td className={`${td} font-medium`}>{row.label}</td>
+                <td className={`${td} num text-right`}>{pct(p.gauche * 100, 0)}</td>
+                <td className={`${td} num text-right`}>{pct(p.centre * 100, 0)}</td>
+                <td className={`${td} num text-right`}>{pct(p.droite * 100, 0)}</td>
+                <td className={`${td} text-ink-2`}>{row.desc}</td>
+              </tr>
+            )
+          })}
+        </tbody>
+      </Table>
+
+      <Table
+        caption={`Reports effectifs appliqués dans le scénario actif (${
+          settings.transferSource === 'declared2027'
+            ? 'source : déclarations 2027 corrigées en logit'
+            : settings.transferSource === 'blend'
+              ? `mélange ${pct((1 - settings.declaredWeight) * 100, 0)} base historique / ${pct(settings.declaredWeight * 100, 0)} déclarations 2027`
+              : 'base historique 2022 ↔ 2024 par paire exacte de finalistes'
+        })`}
+      >
+        <thead>
+          <tr className="border-b border-rule">
+            <th className={th}>Paire de finalistes</th>
+            <th className={th}>Électorat (curseur 2022 ↔ 2024)</th>
+            <th className={`${th} text-right`}>Finaliste</th>
+            <th className={`${th} text-right`}>RN</th>
+            <th className={`${th} text-right`}>Abst./BN</th>
+          </tr>
+        </thead>
+        <tbody>
+          {PROFILE_IDS.flatMap((pid) => {
+            const meta = transfers.profiles.find((p) => p.id === pid)!
+            return (['gauche', 'centre', 'droite'] as const).map((b, idx) => (
+              <ActiveTransferRow
+                key={`${pid}-${b}`}
+                pid={pid}
+                bloc={b}
+                label={idx === 0 ? meta.label : ''}
+                settings={settings}
+                activeProfiles={activeProfiles}
+              />
+            ))
+          })}
+        </tbody>
+      </Table>
+
+      <ProvenanceLegend />
+
+      <div className="grid gap-6 md:grid-cols-2">
+        {transfers.profiles.map((p) => (
+          <Table key={p.id} caption={`${p.label} — source brute Ipsos-Talan 2024 (ancre 100 %)`}>
+            <thead>
+              <tr className="border-b border-rule">
+                <th className={th}>Électorat</th>
+                <th className={`${th} text-right`}>Finaliste</th>
+                <th className={`${th} text-right`}>RN</th>
+                <th className={`${th} text-right`}>Abst./BN</th>
+              </tr>
+            </thead>
+            <tbody>
+              {BLOCS.map((b) => {
+                const r = p.rows[b]
+                return (
+                  <tr key={b} className="border-b border-rule/60">
+                    <td className={td}>{BLOC_VOTERS[b]}</td>
+                    <td className={`${td} text-right`}>
+                      <ProvenanceValue value={r.finalist} provenance={r.provenance.finalist} />
+                    </td>
+                    <td className={`${td} text-right`}>
+                      <ProvenanceValue value={r.rn} provenance={r.provenance.rn} />
+                    </td>
+                    <td className={`${td} text-right`}>
+                      <ProvenanceValue value={r.abstention} provenance={r.provenance.abstention} />
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </Table>
+        ))}
+      </div>
+
+      <div className="grid gap-6 md:grid-cols-2">
+        <Table caption="Repères présidentiels Macron – Le Pen : enquêtes « jour du vote » 2017 et 2022 (ancre 0 %)">
+          <thead>
+            <tr className="border-b border-rule">
+              <th className={th}>Électorat</th>
+              <th className={`${th} text-right`}>2017 (Mac / RN / Abst)</th>
+              <th className={`${th} text-right`}>2022 (Mac / RN / Abst)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {(['gauche', 'centre', 'droite', 'extreme_droite'] as const).map((b) => {
+              const r17 = transfers.presidentialCenterRn.elections['2017'][b]
+              const r22 = transfers.presidentialCenterRn.elections['2022'][b]
+              return (
+                <tr key={b} className="border-b border-rule/60">
+                  <td className={td}>{BLOC_VOTERS[b]}</td>
+                  <td className={`${td} num text-right`}>
+                    {num(r17.finalist, 1)} / {num(r17.rn, 1)} / {num(r17.abstention, 1)}
+                  </td>
+                  <td className={`${td} num text-right`}>
+                    {num(r22.finalist, 1)} / {num(r22.rn, 1)} / {num(r22.abstention, 1)}
+                  </td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </Table>
+
+        <Table caption="Duels hors RN (gauche vs centre/droite) : présidentielles 2007 et 2012">
+          <thead>
+            <tr className="border-b border-rule">
+              <th className={th}>Électorat</th>
+              <th className={`${th} text-right`}>Gauche</th>
+              <th className={`${th} text-right`}>Centre / Droite</th>
+              <th className={`${th} text-right`}>Abst./BN</th>
+            </tr>
+          </thead>
+          <tbody>
+            {BLOCS.map((b) => {
+              const r = transfers.nonRnPresidential.leftVsCenterRight[b]
+              return (
+                <tr key={b} className="border-b border-rule/60">
+                  <td className={td}>{BLOC_VOTERS[b]}</td>
+                  <td className={`${td} num text-right`}>{num(r.left)}</td>
+                  <td className={`${td} num text-right`}>{num(r.right)}</td>
+                  <td className={`${td} num text-right`}>{num(r.abstention)}</td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </Table>
+      </div>
+
+      <Table caption="Option déclarations 2027 (Harris / Odoxa) : valeurs brutes → après correction logit multinomial">
+        <thead>
+          <tr className="border-b border-rule">
+            <th className={th}>Profil / Électorat</th>
+            <th className={`${th} text-right`}>Brut (Fin / RN / Abst)</th>
+            <th className={`${th} text-right`}>Corrigé logit (Fin / RN / Abst)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {PROFILE_IDS.flatMap((pid) =>
+            (['gauche', 'centre', 'droite'] as const).map((b) => {
+              const raw = declaredTransfers.profiles[pid][b]
+              const corr = correctDeclaredRowLogit(raw, declaredTransfers.logitCorrection)
+              return (
+                <tr key={`${pid}-${b}`} className="border-b border-rule/60">
+                  <td className={td}>
+                    {pid.replace(/_/g, ' ')} · {BLOC_VOTERS[b]}
+                  </td>
+                  <td className={`${td} num text-right text-ink-3`}>
+                    {num(raw.finalist, 0)} / {num(raw.rn, 0)} / {num(raw.abstention, 0)}
+                  </td>
+                  <td className={`${td} num text-right font-medium`}>
+                    {num(corr.finalist, 1)} / {num(corr.rn, 1)} / {num(corr.abstention, 1)}
+                  </td>
+                </tr>
+              )
+            }),
+          )}
+        </tbody>
+      </Table>
+    </Step>
+    </>
+  )
+}
+
+/** Étape 5 : second tour unifié en flux bruts (% des inscrits). */
+function Step5RawFlows({ settings, sr, rates }: MethodContext) {
+  return (
+    <>
+    <Step id="flux" n={5} title="Second tour unifié en flux bruts (% des inscrits)">
+      <div className="prose-method">
+        <p>
+          Le second tour est calculé directement en pourcentage des électeurs inscrits, sans recalibrage
+          post-hoc par camp ni soustraction uniforme sur les électorats de premier tour. Avec une
+          participation au 1er tour <em>P</em> ({pct(sr.participation, 1)} dans ce scénario), une part de
+          blancs et nuls de {pct(rates.bnShare * 100, 1)} des votants ({pct(sr.blankNull1, 1)} des
+          inscrits) et <em>E</em>₁ = {pct(sr.expressed1, 1)} d’exprimés au 1er tour :
+        </p>
+        <p className="font-mono text-sm">V_A = E₁ · Σ x_c · π(c → A) + (100 − E₁) · a · q_A</p>
+        <p>
+          <strong>Fidélité des finalistes (S3) :</strong> en base historique (par défaut), la fidélité est
+          symétrique et issue des enquêtes « jour du vote » admissibles de 2022 (
+          {num(transfers.fidelity.default.loyal, 2)} % de fidélité, {num(transfers.fidelity.default.cross, 2)} %
+          de report croisé, {num(transfers.fidelity.default.abstention, 2)} % de non-exprimés), sans biais
+          nominal entre finalistes. Les fidélités déclarées d’automne 2026 (Harris : Le Pen{' '}
+          {declaredTransfers.fidelity.byCandidate.lepen?.loyal} %, Mélenchon{' '}
+          {declaredTransfers.fidelity.byCandidate.melenchon?.loyal} %, autres{' '}
+          {declaredTransfers.fidelity.default.loyal} % bruts) ne s’appliquent qu’en mode « Déclarations 2027 » ou
+          « Mélange », avec la même correction logit pré-campagne → jour du vote. Un réglage uniforme manuel reste
+          disponible. Les électeurs des petits candidats non qualifiés suivent les électorats de référence
+          documentés et ajustables dans les réglages.
+        </p>
+        <p>
+          <strong>Non-exprimés du 1er tour (S1 + S2) :</strong> les abstentionnistes ({pct(sr.abstention1, 1)} des
+          inscrits) et les blancs/nuls ({pct(sr.blankNull1, 1)} des inscrits, non mesurés séparément) forment un
+          réservoir unique de {pct(100 - sr.expressed1, 1)} des inscrits, qui revient voter valablement à hauteur de{' '}
+          <em>a</em> = {pct(settings.abstainerMobilization * 100, 1)} (repères : Ifop 2022 déclaratif{' '}
+          {pct(rates.rAbs * 100, 1)}, Insee 2017–2022 brut{' '}
+          {rates.insee.map((y) => `${y.year} : ${pct(y.share, 1)}`).join(', ')}, soit 21,8 % à 23,2 % en suffrages
+          exprimés, défaut 22,5 %). Par défaut, leur orientation est{' '}
+          {settings.abstainerAntiRnShare === null ? (
+            <>
+              <strong>endogène neutre</strong> (miroir exact des électeurs du 1er tour exprimés au 2nd tour, soit{' '}
+              <strong className="num">{pct(sr.effectiveAbstainerAntiRnShare * 100, 1)}</strong> dans ce scénario,
+              sans bonus de camp)
+            </>
+          ) : (
+            <>
+              réglée manuellement à{' '}
+              <strong className="num">{pct(settings.abstainerAntiRnShare * 100, 0)}</strong> vers l’adversaire du
+              RN (repère Ifop 2022 : 59 %)
+            </>
+          )}
+          . L’abandon net équivalent ({pct(sr.netDropout, 1)}) résulte naturellement du bilan comptable.
+        </p>
+      </div>
+
+      <Table caption="Repères historiques : participation au 1er tour et abandon net entre les deux tours (2002–2022)">
+        <thead>
+          <tr className="border-b border-rule">
+            <th className={th}>Scrutin</th>
+            <th className={th}>Duel</th>
+            <th className={`${th} text-right`}>Participation T1</th>
+            <th className={`${th} text-right`}>Abandon net (1 − E₂/E₁)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {PRESIDENTIAL_ROWS.map((r) => (
+            <tr key={r.year} className="border-b border-rule/60">
+              <td className={`${td} num font-medium`}>{r.year}</td>
+              <td className={td}>{r.duel}</td>
+              <td className={`${td} num text-right`}>{pct(r.turnout, 1)}</td>
+              <td className={`${td} num text-right`}>{pct(r.dropout, 2)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </Table>
+    </Step>
+    </>
+  )
+}
+
+/** Étape 6 : incertitude Monte-Carlo et validation historique. */
+function Step6Validation({ result, settings, bt }: MethodContext) {
+  return (
+    <>
+    <Step id="validation" n={6} title="Incertitude Monte-Carlo et validation historique">
+      <div className="prose-method">
+        <p>
+          À {distance(result.monteCarlo.daysToElection)} du 1er tour, le premier risque d’erreur n’est pas
+          la marge d’échantillonnage d’un sondage (±2 pts), mais l’évolution de la campagne électorale et
+          la variabilité des reports entre les deux tours. Le simulateur exécute{' '}
+          {integer(result.monteCarlo.iterations)} tirages déterministes (graine {result.monteCarlo.seed})
+          propageant :
+        </p>
+        <ul>
+          <li>
+            <strong>Chocs de campagne au 1er tour (règle écrite) :</strong> distribution Student-t à 8
+            degrés de liberté en log-ratio. L’écart-type de référence à J−{CAMPAIGN_REF_DAYS} est la valeur
+            dont les intervalles [P10 ; P90] des scores de 1er tour de la prévision par défaut couvrent le
+            résultat réel dans 80 % des cas, en moyenne simple des trois présidentielles du backtest (2012,
+            2017, 2022 ; dates J−150 à J−24 tous les 14 jours ; candidats ≥ 2 %), soit{' '}
+            <strong>σ_ref = {num(SIGMA_CAMPAIGN_REF, 3)}</strong> (donnant σ ={' '}
+            {num(result.monteCarlo.sigmaLogit, 2)} à J−{result.monteCarlo.daysToElection}, décroissant
+            vers un plancher de {num(SIGMA_POLLING_FLOOR, 2)} la dernière semaine). La variance est
+            répartie en choc de bloc (50 %), vote utile intra-bloc à somme nulle (30 %) et choc propre par
+            candidat (20 %).
+          </li>
+          <li>
+            <strong>Incertitude des candidatures (activée par défaut sans alliance forcée) :</strong>{' '}
+            chaque tirage échantillonne d’abord une offre parmi 5 configurations testées au centre et à
+            droite (Philippe + Lisnard 40 %, Philippe seul 30 %, Philippe + Attal 15 %, Attal seul 10 %,
+            Lagarde seule 5 %). Désactivable dans les paramètres.
+          </li>
+          <li>
+            <strong>Incertitude du 2nd tour :</strong> tirage Dirichlet (κ = 40, soit ±5 à 7 pts par ligne
+            de report), choc corrélé sur la position 2022 ↔ 2024 du front républicain (σ = 0,25, borné à
+            ±0,50),{' '}
+            <strong>
+              tirage uniforme explicite du report gauche hors LFI → Mélenchon sur [
+              {settings.lfiLeftTransferRange[0]} % ; {settings.lfiLeftTransferRange[1]} %]
+            </strong>
+            , tirage uniforme du report de l’extrême droite hors finaliste entre les deux bornes admissibles
+            2017 (27 / 30 / 43 %) et 2022 (9,5 / 75,5 / 15 %), participation (±5 pts), mobilisation des
+            non-exprimés (±8,5 pts, couvrant Ifop 14 % et Insee 25,3 %) et orientation (±8 pts centrée sur le
+            partage neutre ou manuel), fidélité (±2,5 pts) et choc commun national (σ = 3,0 pts face au RN, 2,0 pts
+            hors RN).
+          </li>
+          <li>
+            <strong>Échelles fixes 0–100 % :</strong> toutes les barres de probabilités de victoire («
+            Issues simulées ») et de scores du 1er tour sont tracées sur une échelle fixe de 0 % à 100 %
+            avec un repère à 50 %.
+          </li>
+        </ul>
+        <p>
+          <strong>Distinction stricte hors échantillon / en échantillon :</strong> les cinq tableaux
+          ci-dessous séparent explicitement les évaluations <em>hors échantillon</em> (aucun paramètre
+          estimé sur l’élection testée : ratio croisé 2017↔2022, vote utile avec cibles de l’autre
+          scrutin, reports 2024 et présidentielle croisée sur 2017 et 2022) des{' '}
+          <em>contrôles internes / de calibration</em> (cibles moyennes 2017–2022, ancre 2022 sur 2022,
+          cohérence agrégée des 342 duels 2024, couverture empirique à 80 %). Les élections évaluées sont les
+          présidentielles 2012, 2017 et 2022 (aucune autre élection), en validation croisée
+          « leave-one-out » ; le 2nd tour 2012 (Hollande – Sarkozy, sans RN) est exclu du backtest du front
+          républicain. Poids des scénarios de candidatures (40/30/15/10/5 %) : hypothèse non sourcée.
+        </p>
+        <p>
+          <strong>Aides à la lecture (v2.2) :</strong> le préréglage « Incertain » du front républicain tire
+          à chaque itération Monte-Carlo une position commune uniforme entre 2022 et 2024 pour les trois
+          électorats (0,5 en affichage déterministe ; défaut inchangé : législatives 2024). Le bloc
+          « Repère » du 2nd tour signale tout écart au sondage moyen supérieur à 2 × le RMSE historique des
+          sondages directs et indique le comportement implicite des sans-intention. Un tableau de
+          sensibilité repliable donne, sans Monte-Carlo, l’effet des réglages non mesurés (front républicain,
+          projection de campagne, fuite inter-blocs, concentration du centre, nouveaux votants,
+          mobilisation des abstentionnistes, fidélité des finalistes, report gauche hors LFI).
+        </p>
+        <p>
+          <strong>Sondages de l’entre-deux-tours (P4, moyenne 2017–2022 activée par défaut) :</strong> le bloc du 2nd tour
+          affiche deux tableaux distincts, jamais utilisés dans les mesures d’écart historique avant 1er tour
+          (<code>pollBiasGaps</code>, <code>directPollRmse</code>, backtest) : (i) l’ensemble des sondages
+          publiés entre les deux tours jusqu’à l’interdiction légale en 2017 (22 sondages, 23/04 au
+          05/05/2017) et 2022 (42 sondages, 10/04 au 22/04/2022) pour Macron – Le Pen (2002 exclu) ;
+          l’option (activée par défaut sur la moyenne des écarts « derniers » 2017 et 2022, soit +2,9 pts, et
+          modifiable vers 2022 à +2,4 pts, 2017 à +3,4 pts ou désactivable dans les paramètres de la
+          simulation et les réglages avancés) applique l’écart mesuré entre les derniers sondages avant
+          l’interdiction légale et le résultat officiel — 2022 (+2,3 pts) ou 2017 (+3,4 pts) — au score
+          simulé de l’adversaire du RN sur les duels face au RN (score central et Monte-Carlo, sans effet
+          hors duel RN), avec avertissement explicite sur le risque de double compte lorsque les matrices
+          historiques « jour du vote » sont actives ; (ii) les sondages de circonscription
+          d’entre-deux-tours des législatives 2024 (duels uniquement, triangulaires exclues, stockés dans{' '}
+          <code>legislative-duel-polls-2024.json</code>) selon une règle d’identité stricte des partis écrite
+          candidat par candidat (un allié ou une coalition ne compte pas), jamais utilisés dans le calcul. Après
+          inventaire (Wikipédia FR/EN, notices de la Commission des sondages n° 9865 à 9888 et publications
+          d’instituts de juillet 2024), seul un duel de circonscription d’entre-deux-tours a été identifié : la
+          6e circonscription du Calvados (Ifop-Fiducial pour Sud Radio, 02-03/07/2024, n = 611 inscrits,
+          Renaissance – RN : Élisabeth Borne 54 % contre 56,36 % au résultat officiel), affiché uniquement sur
+          le duel Attal – Le Pen. Aucun sondage de circonscription d’entre-deux-tours n’ayant été identifié pour
+          les autres paires de partis (notamment LFI – RN, Horizons – RN, LR – RN, Place publique – RN), rien
+          n’est affiché pour ces duels.
+        </p>
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Table caption="1er tour — Dernière semaine (hors échantillon sur le ratio croisé 2017 ↔ 2022)">
+          <thead>
+            <tr className="border-b border-rule">
+              <th className={th}>Année</th>
+              <th className={`${th} text-right`}>Sondages</th>
+              <th className={`${th} text-right`}>RMSE brut</th>
+              <th className={`${th} text-right`}>Écart max</th>
+              <th className={`${th} text-right`}>RMSE ratio croisé</th>
+            </tr>
+          </thead>
+          <tbody>
+            {bt.firstRoundEve.map((r) => (
+              <tr key={r.year} className="border-b border-rule/60">
+                <td className={`${td} num font-medium`}>{r.year}</td>
+                <td className={`${td} num text-right`}>{r.pollCount}</td>
+                <td className={`${td} num text-right font-medium`}>{num(r.rawRmse, 2)} pts</td>
+                <td className={`${td} num text-right`}>{num(r.rawMaxError, 2)} pts</td>
+                <td className={`${td} num text-right text-ink-3`}>{num(r.crossCorrectedRmse, 2)} pts</td>
+              </tr>
+            ))}
+          </tbody>
+        </Table>
+
+        <Table
+          caption={`1er tour en campagne (filtre strict sans mélange d’offres) : RMSE croisé = hors échantillon (cibles de l’autre élection) ; RMSE moy. 17–22 = en échantillon`}
+        >
+          <thead>
+            <tr className="border-b border-rule">
+              <th className={th}>Année (horizon)</th>
+              <th className={`${th} text-right`}>Inst.</th>
+              <th className={`${th} text-right`}>RMSE brut</th>
+              <th className={`${th} text-right`}>RMSE croisé (hors éch.)</th>
+              <th className={`${th} text-right`}>RMSE 17–22 (en éch.)</th>
+              <th className={`${th} text-right`}>RMS logit</th>
+            </tr>
+          </thead>
+          <tbody>
+            {bt.firstRoundCampaign.map((r) => (
+              <tr key={r.year} className="border-b border-rule/60">
+                <td className={`${td} font-medium`}>
+                  <span className="num">{r.year}</span>{' '}
+                  <span className="block text-xs font-normal text-ink-3">
+                    J−{r.effectiveDaysBefore} ({date(r.targetDate)})
+                    {r.usedStabilizedHorizon ? ' · offre stabilisée' : ''}
+                  </span>
+                </td>
+                <td className={`${td} num text-right`}>{r.institutesUsed}</td>
+                <td className={`${td} num text-right text-ink-3`}>{num(r.rmse, 2)} pts</td>
+                <td className={`${td} num text-right font-medium`}>{num(r.crossProjectedRmse, 2)} pts</td>
+                <td className={`${td} num text-right text-ink-3`}>{num(r.projectedRmse, 2)} pts</td>
+                <td className={`${td} num text-right`}>{num(r.empiricalLogitRms, 2)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </Table>
+      </div>
+
+      <Table caption="Contrôle de calibration — Couverture empirique des intervalles Monte-Carlo à 80 % ([P10 ; P90]) sur 2012, 2017 et 2022 (candidats ≥ 2 %, une date par élection, σ_ref actuel)">
+        <thead>
+          <tr className="border-b border-rule">
+            <th className={th}>Scrutin</th>
+            <th className={`${th} text-right`}>σ_logit</th>
+            <th className={`${th} text-right`}>1er tour (brut)</th>
+            <th className={`${th} text-right`}>1er tour (croisé)</th>
+            <th className={`${th} text-right`}>2nd tour (IC 80 %, largeur et CRPS vs réel)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {bt.coverage80.map((r) => (
+            <tr key={r.year} className="border-b border-rule/60">
+              <td className={`${td} font-medium`}>
+                <span className="num">{r.year}</span>{' '}
+                <span className="text-xs font-normal text-ink-3">
+                  (J−{r.effectiveDaysBefore}
+                  {r.usedStabilizedHorizon ? ', offre stabilisée' : ''})
+                </span>
+              </td>
+              <td className={`${td} num text-right`}>{num(r.sigmaLogit, 2)}</td>
+              <td className={`${td} num text-right`}>
+                {r.coveredRaw} / {r.evaluatedCount} ({pct((100 * r.coveredRaw) / r.evaluatedCount, 0)})
+              </td>
+              <td className={`${td} num text-right font-medium`}>
+                {r.coveredCrossProjected} / {r.evaluatedCount} (
+                {pct((100 * r.coveredCrossProjected) / r.evaluatedCount, 0)})
+              </td>
+              <td className={`${td} num text-right`}>
+                {r.secondRoundP10 === null || r.secondRoundP90 === null || r.secondRoundActual === null ? (
+                  <span className="text-ink-3">exclu (2nd tour sans RN)</span>
+                ) : (
+                  <>
+                    [{pct(r.secondRoundP10, 1)} ; {pct(r.secondRoundP90, 1)}] · réel{' '}
+                    {pct(r.secondRoundActual, 1)}{' '}
+                    <span className={r.secondRoundCovered ? 'font-medium text-ballpoint' : 'text-hypo'}>
+                      ({r.secondRoundCovered ? 'couvert' : 'hors IC'})
+                    </span>
+                    {r.secondRoundWidth80 !== null && r.secondRoundCrps !== null && (
+                      <span className="block text-xs font-normal text-ink-3">
+                        larg. {num(r.secondRoundWidth80, 1)} pts · CRPS {num(r.secondRoundCrps, 2)}
+                      </span>
+                    )}
+                  </>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </Table>
+
+      <SigmaCalibrationBlock />
+
+      <Table caption="2nd tour présidentiel (en connaissant le 1er tour réel) : score Macron (% exprimés, moteur P1-bis) — Lég. 2024, Prés. croisée et LOO R2.4 sont hors échantillon ; l’ancre 2022 est en échantillon sur 2022">
+        <thead>
+          <tr className="border-b border-rule">
+            <th className={th}>Année</th>
+            <th className={`${th} text-right`}>Résultat réel</th>
+            <th className={`${th} text-right`}>Ancre Lég. 2024 (100 %, hors éch.)</th>
+            <th className={`${th} text-right`}>LOO R2.4 (milieu hors ancre)</th>
+            <th className={`${th} text-right`}>Prés. croisée (hors éch.)</th>
+            <th className={`${th} text-right`}>Ancre Prés. 2022 (0 %)</th>
+            <th className={`${th} text-right`}>Sondages T2 à J−{bt.daysBefore}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {bt.secondRoundPresidential.map((r) => (
+            <tr key={r.year} className="border-b border-rule/60">
+              <td className={`${td} num font-medium`}>{r.year}</td>
+              <td className={`${td} num text-right font-semibold`}>{pct(r.actualAntiRn, 2)}</td>
+              <td className={`${td} num text-right`}>
+                {pct(r.predLeg2024, 2)} ({pts(r.predLeg2024 - r.actualAntiRn, 1)})
+              </td>
+              <td className={`${td} num text-right font-medium`}>
+                {pct(r.predLooUncertainMidpoint, 2)} ({pts(r.predLooUncertainMidpoint - r.actualAntiRn, 1)})
+                <span className="block text-xs font-normal text-ink-3">
+                  ancres {r.looAnchors.join(' ↔ ')}
+                </span>
+              </td>
+              <td className={`${td} num text-right`}>
+                {pct(r.predCrossPresidential, 2)} ({pts(r.predCrossPresidential - r.actualAntiRn, 1)})
+              </td>
+              <td className={`${td} num text-right`}>
+                {pct(r.predPres2022, 2)} ({pts(r.predPres2022 - r.actualAntiRn, 1)})
+                {r.year === 2022 && (
+                  <span className="block text-xs font-normal text-ink-3">(en échantillon)</span>
+                )}
+              </td>
+              <td className={`${td} num text-right text-ink-3`}>
+                {r.directPollsAtDistance !== null ? pct(r.directPollsAtDistance, 1) : '—'}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </Table>
+
+      <SecondRoundP1AuditBlock />
+      <SecondRoundP3BudgetBlock />
+
+      <Table caption="Contrôle interne (en échantillon) sur les 342 duels agrégés des législatives 2024 (Ipsos-Talan brute vs urnes)">
+        <thead>
+          <tr className="border-b border-rule">
+            <th className={th}>Type de duel</th>
+            <th className={`${th} text-right`}>Circos</th>
+            <th className={`${th} text-right`}>Finaliste réel</th>
+            <th className={`${th} text-right`}>Prédit (Ipsos brut)</th>
+            <th className={`${th} text-right`}>Écart</th>
+            <th className={`${th} text-right`}>Abandon net réel</th>
+          </tr>
+        </thead>
+        <tbody>
+          {bt.legislatives2024Coherence.map((r) => (
+            <tr key={r.profileId} className="border-b border-rule/60">
+              <td className={td}>{r.label}</td>
+              <td className={`${td} num text-right`}>{r.constituenciesCount}</td>
+              <td className={`${td} num text-right font-medium`}>{pct(r.actualFinalistPct, 2)}</td>
+              <td className={`${td} num text-right`}>{pct(r.predictedFinalistPct, 2)}</td>
+              <td className={`${td} num text-right`}>{pts(r.gapPts, 2)}</td>
+              <td className={`${td} num text-right text-ink-3`}>{pct(r.actualNetDropout, 2)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </Table>
+    </Step>
+    </>
+  )
+}
+
+/** Limites et sources. */
+function LimitsAndSources() {
+  return (
+    <>
+    <section
+      id="limites"
+      aria-labelledby="limites-title"
+      className="scroll-mt-6 border-t border-rule pt-8"
+    >
+      <h3 id="limites-title" className="text-xl font-bold tracking-tight">
+        Limites, non-réponses et sources
+      </h3>
+      <div className="prose-method mt-4">
+        <p>
+          <strong>Principales limites :</strong> l’offre de candidatures 2027 n’est pas arrêtée (des
+          candidats peuvent se retirer, fusionner ou apparaître ; l’option « incertitude des candidatures
+          » permet d’en mesurer l’impact) ; la projection temporelle reste conditionnelle et ne peut
+          anticiper un événement exogène de campagne ; le niveau réel du front républicain en mai 2027 et
+          surtout le report de la gauche hors LFI vers Jean-Luc Mélenchon n’ont pas été observés à une
+          présidentielle (d’où les curseurs dédiés, l’analyse de sensibilité et les tirages Monte-Carlo) ;
+          enfin, le devenir au 2nd tour des votants blancs et nuls du 1er tour n’est mesuré par aucune
+          enquête publique.
+        </p>
+        <p>
+          <strong>Incertitude du choix au 1er tour (affichage descriptif) :</strong> certains instituts
+          mesurent dans leurs vagues la part des électeurs exprimant une intention de vote qui déclarent
+          pouvoir encore changer d’avis (« sûreté du choix », complément à 100 % des électeurs « sûrs de leur
+          choix » ; actuellement Ifop-Fiducial et Elabe ; extraite chaque jour par la synchronisation du rapport PDF de l’institut, vague par vague, avec des contrôles stricts (dates de terrain, lignes à 100 %, candidats connus), et ajoutée à{' '}
+          <code>src/data/choice-uncertainty-2027.json</code>). Le simulateur présente ces résultats par candidat en
+          moyenne simple parmi les seuls sondeurs qui évaluent cet indicateur, à titre purement descriptif
+          et sans les utiliser dans les tirages Monte-Carlo ni dans les scores simulés.
+        </p>
+        {NO_INTENTION && (
+          <p>
+            <strong>Part sans intention de vote dans les sondages directs de 2nd tour :</strong> selon les
+            instituts et les duels, {range(NO_INTENTION.min, NO_INTENTION.max)} des personnes interrogées
+            n’expriment aucun choix :
+          </p>
+        )}
+      </div>
+
+      {NO_INTENTION && (
+        <div className="mt-4">
+          <Table caption="Sondages directs de 2nd tour publiant la part sans intention de vote">
+            <thead>
+              <tr className="border-b border-rule">
+                <th className={th}>Institut</th>
+                <th className={th}>Terrain</th>
+                <th className={th}>Duel</th>
+                <th className={th}>Sans intention de vote</th>
+              </tr>
+            </thead>
+            <tbody>
+              {NO_INTENTION.polls.map((p) => {
+                const [c1, c2] = Object.keys(p.scores)
+                return (
+                  <tr
+                    key={`${p.institute}-${p.fieldwork.end}-${c1}-${c2}`}
+                    className="border-b border-rule/60"
+                  >
+                    <td className={`${td} font-medium`}>{p.institute}</td>
+                    <td className={`${td} num`}>{fieldwork(p.fieldwork)}</td>
+                    <td className={td}>
+                      {cand(c1!).shortName} – {cand(c2!).shortName}
+                    </td>
+                    <td className={td}>
+                      <a
+                        href={p.noIntention!.source.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="link"
+                      >
+                        {noIntentionLabel(p.noIntention!)}
+                      </a>
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </Table>
+        </div>
+      )}
+
+      <div className="prose-method mt-6">
+        <h4 className="font-semibold text-ink">Sources principales</h4>
+        <ul>
+          {polls.collection.sources.map((s) => (
+            <li key={s.url}>
+              <a href={s.url} target="_blank" rel="noreferrer" className="link">
+                {s.label}
+              </a>
+            </li>
+          ))}
+          <li>
+            <strong>
+              Historique des vagues 2025–2027 ({pollHistory.polls.length} sondages archivés)
+            </strong>{' '}
+            — {pollHistory.description}
+          </li>
+          {Object.values(transfers.sources)
+            .filter((s) => s.url)
+            .map((s) => (
+              <li key={`${s.label}-${s.url}`}>
+                <a href={s.url} target="_blank" rel="noreferrer" className="link">
+                  {s.label}
+                </a>{' '}
+                — {s.description}
+              </li>
+            ))}
+          {declaredTransfers.sources.map((s) => (
+            <li key={s.url}>
+              <a href={s.url} target="_blank" rel="noreferrer" className="link">
+                {s.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+    </>
+  )
+}
+
 export function Methodology({ result }: { result: SimulationResult }) {
   const settings = useSettings()
   const sr = result.secondRound
@@ -570,6 +1599,18 @@ export function Methodology({ result }: { result: SimulationResult }) {
   const activeProfiles = effectiveProfiles(transfers, declaredTransfers, settings, { rnId })
   const historyStart = pollHistory.polls.at(-1)?.fieldwork.end
   const historyEnd = pollHistory.polls[0]?.fieldwork.end
+  const ctx: MethodContext = {
+    result,
+    settings,
+    sr,
+    bt,
+    rates,
+    inWindow,
+    rnId,
+    activeProfiles,
+    historyStart,
+    historyEnd,
+  }
 
   return (
     <article aria-labelledby="methodo-title">
@@ -617,938 +1658,19 @@ export function Methodology({ result }: { result: SimulationResult }) {
       </nav>
 
       <div className="mt-10 space-y-12">
-        {/* ÉTAPE 1 */}
-        <Step id="sondages" n={1} title="Moyenne pondérée et projection d’offre">
-          <div className="prose-method">
-            <p>
-              Dans la fenêtre retenue ({windowDaysOf(polls)} jours jusqu’au {date(polls.asOf)}), on conserve
-              le dernier sondage de chaque institut. Chaque institut <em>i</em> reçoit un poids combiné
-              fraîcheur × échantillon :
-            </p>
-            <p className="font-mono text-sm">
-              w_i = 2<sup>−âge / {POLL_HALF_LIFE_DAYS}</sup> × √(min(n_i, {integer(SAMPLE_SIZE_CAP)}) / 1 000)
-            </p>
-            <p>
-              La demi-vie de {POLL_HALF_LIFE_DAYS} jours divise par deux le poids d’un sondage toutes les deux
-              semaines, tout en plafonnant l’effet de taille à {integer(SAMPLE_SIZE_CAP)} répondants afin
-              qu’une très grande enquête ancienne n’écrase pas les mesures récentes.
-            </p>
-            <p>
-              <strong>Candidats principaux et petits candidats :</strong> les candidats testés quasi
-              systématiquement (y compris David Lisnard, présent dans 7 instituts sur 8 et qui relève au 2nd
-              tour du bloc droite comme Bruno Retailleau) sont traités comme candidats principaux. Un petit
-              candidat n’entre dans l’offre de base que s’il est testé par au moins {MIN_MINOR_INSTITUTES}{' '}
-              instituts distincts ({result.eligibleMinors.length} retenus :{' '}
-              {result.eligibleMinors.map((id) => cand(id).shortName).join(', ') || 'aucun'} ;{' '}
-              {result.excludedMinors.length} écartés faute de recul suffisant :{' '}
-              {result.excludedMinors.map((id) => cand(id).shortName).join(', ') || 'aucun'}).
-            </p>
-            <p>
-              <strong>Projection d’offre intra-institut (paires propres) :</strong> lorsqu’un institut récent
-              ne teste pas exactement l’offre cible (par exemple Odoxa ou Cluster17 sans Gabriel Attal sur
-              leur hypothèse principale), le simulateur mesure les transferts sur paires strictement{' '}
-              <em>ceteris paribus</em> (un seul candidat d’écart au sein d’un même institut) et redistribue
-              100 % des voix selon ces poids mesurés, à distance ≤ 2 candidats.
-            </p>
-          </div>
+        <Step1Polls {...ctx} />
 
-          <Table
-            caption={`Sondages dans la fenêtre (${inWindow.length} sondages, ${result.institutesUsed} instituts retenus)`}
-          >
-            <thead>
-              <tr className="border-b border-rule">
-                <th className={th}>Institut</th>
-                <th className={th}>Terrain</th>
-                <th className={`${th} text-right`}>Échantillon</th>
-                <th className={th}>Statut / Projection</th>
-                <th className={`${th} text-right`}>Poids</th>
-                <th className={th}>Origine</th>
-              </tr>
-            </thead>
-            <tbody>
-              {inWindow.map((u) => (
-                <tr key={u.poll.id} className="border-b border-rule/60">
-                  <td className={`${td} font-medium`}>{u.poll.institute}</td>
-                  <td className={`${td} num`}>{fieldwork(u.poll.fieldwork)}</td>
-                  <td className={`${td} num text-right`}>{integer(u.poll.sampleSize)}</td>
-                  <td className={td}>
-                    {STATUS[u.status]}
-                    {u.projected && (
-                      <span className="ml-1.5 rounded bg-sunken px-1.5 py-0.5 text-xs text-ink-2">
-                        projeté ({u.projectionSteps.join(', ')})
-                      </span>
-                    )}
-                    {!u.projected && u.matchedHypotheses.length > 0 && (
-                      <span className="ml-1.5 text-xs text-ink-3">({u.matchedHypotheses.join(', ')})</span>
-                    )}
-                  </td>
-                  <td className={`${td} num text-right font-medium`}>
-                    {u.weightShare > 0 ? pct(u.weightShare, 1) : '—'}
-                  </td>
-                  <td className={`${td} text-ink-3`}>{u.poll.origin ? ORIGIN[u.poll.origin] : '—'}</td>
-                </tr>
-              ))}
-            </tbody>
-          </Table>
-        </Step>
+        <Step2Alliances />
 
-        {/* ÉTAPE 2 */}
-        <Step id="alliances" n={2} title="Alliances testées par les sondeurs">
-          <div className="prose-method">
-            <p>
-              Seules les configurations effectivement testées par au moins un institut de la période sont
-              proposées ({PROPOSED_ALLIANCES.length} alliances simples et {TESTED_COMBOS.length} combinaisons,
-              accessibles dans la section repliable des paramètres). Activer une alliance sélectionne les
-              hypothèses où le candidat rallié est absent et où le leader reste seul candidat principal de son
-              camp : ce sont donc les sondés eux-mêmes qui répartissent ses voix.
-            </p>
-          </div>
-        </Step>
+        <Step3Projection {...ctx} />
 
-        {/* ÉTAPE 3 : PROJECTION TEMPORELLE */}
-        <Step id="projection" n={3} title="Projection temporelle vers avril 2027">
-          <div className="prose-method">
-            <p>
-              La projection avril 2027 est <strong>activée par défaut</strong> (actuellement{' '}
-              <strong>{settings.projection.enabled ? 'activée' : 'désactivée'}</strong>, à J−
-              {result.projection.daysRemaining}, facteur d’horizon{' '}
-              <span className="num">{pct(result.projection.horizonFactor * 100, 0)}</span>), avec bascule en
-              un clic vers la <strong>photographie actuelle</strong> des sondages (« Aujourd’hui »). Limite
-              connue : en validation croisée leave-one-out, la projection ne bat pas la moyenne brute sur les
-              trois élections (au 23/11/2026 : égalité en 2012, moins bien en 2017, mieux en 2022) ; elle reste
-              activée par défaut par choix éditorial, et la photographie actuelle reste disponible. Le bénéficiaire du vote
-              utile « Auto » est le candidat le plus haut de son bloc à la date, sans tirage aléatoire
-              (variante retenue après comparaison A/B/C, voir le journal des changements). Tous les
-              mécanismes décroissent continûment et <strong>s’annulent exactement le jour du scrutin</strong>{' '}
-              (facteur{' '}
-              <span className="font-mono text-xs">h = min(1, joursRestants / {PROJECTION_HORIZON_DAYS})</span>
-              ) :
-            </p>
-            <ul>
-              <li>
-                <strong>Vote utile intra-bloc (actif par défaut quand la projection est activée) :</strong>{' '}
-                l’intensité (0 à 100 %) et le candidat pivot (<em>Auto</em> ou forcé) sont réglables par bloc
-                dans les réglages avancés. Les cibles de concentration retenues sont les moyennes observées en
-                2017 et 2022 : <strong>{pct(TARGET_CONCENTRATION.gauche * 100, 0)}</strong> à gauche (70,8 %
-                en 2017, 68,7 % en 2022), <strong>{pct(TARGET_CONCENTRATION.droite * 100, 0)}</strong> à
-                droite (94,3 % et 60,4 %),{' '}
-                <strong>{pct(TARGET_CONCENTRATION.extreme_droite * 100, 0)}</strong> à l’extrême droite (79,1
-                % et 71,7 %), et <strong>{pct(TARGET_CONCENTRATION.centre * 100, 0)}</strong> au centre
-                (<strong>hypothèse non sourcée</strong>, plage de sensibilité 65–85 % : le centre n’ayant eu qu’un
-                seul candidat principal en 2012, 2017 et 2022, aucune mesure). Une option regroupe centre et droite (cible{' '}
-                {pct(MERGED_CENTER_RIGHT_TARGET * 100, 0)}). Garde-fous :{' '}
-                <strong>{pct(CROSS_BLOC_LEAK * 100, 0)}</strong> de fuite vers les blocs voisins (hypothèse non
-                sourcée, plage de sensibilité 6–18 %), plancher de{' '}
-                <strong>{pct(CANDIDATE_FLOOR, 1)}</strong> par candidat et drainage réduit pour un co-favori
-                proche.
-              </li>
-              <li>
-                <strong>Amortissement vers les fondamentaux (option, 0 % par défaut) :</strong> le rappel des
-                totaux de blocs vers une moyenne 2017–2024 (poids maximal {pct(MAX_PRIOR_WEIGHT * 100, 0)} à
-                J−
-                {PROJECTION_HORIZON_DAYS}) est désactivé par défaut (curseur actuel :{' '}
-                <span className="num">{pct(settings.projection.meanReversion * 100, 0)}</span>), car ses poids
-                de blocs sont conventionnels et non validés hors échantillon.
-              </li>
-              <li>
-                <strong>
-                  Tendance récente amortie sur {TREND_DAMPING_DAYS} jours (option, 0 % par défaut) :
-                </strong>{' '}
-                la synchronisation archive une seule hypothèse cohérente par vague depuis Wikipedia (
-                {pollHistory.polls.length} vagues
-                {historyStart && historyEnd ? ` du ${date(historyStart)} au ${date(historyEnd)}` : ''},
-                filtrées sur présence simultanée Le Pen + Mélenchon et masse couverte ≥ 75 %). L’extrapolation
-                de pente (plafonnée à ±{num(MAX_TREND_PTS, 1)} pts) est désactivée par défaut (curseur actuel
-                : <span className="num">{pct(settings.projection.dampedTrend * 100, 0)}</span>), car sur les
-                présidentielles 1995–2022 la corrélation entre pente sur 6 semaines et évolution jusqu’au
-                scrutin est négative et non significative (r = −0,26). L’historique sert principalement à
-                tracer la trajectoire passée.
-              </li>
-            </ul>
-          </div>
+        <Step4Transfers {...ctx} />
 
-          <Table
-            caption={`Paramètres structurels de la projection par pôle (${settings.projection.mergeCenterRight ? 'mode Centre + Droite regroupés' : '4 blocs séparés'})`}
-          >
-            <thead>
-              <tr className="border-b border-rule">
-                <th className={th}>Bloc / Pôle</th>
-                <th className={`${th} text-right`}>Cible vote utile</th>
-                <th className={`${th} text-right`}>Fondamental (option)</th>
-                <th className={th}>Pivot actuel</th>
-                <th className={`${th} text-right`}>Part du pivot (actuel → projeté)</th>
-              </tr>
-            </thead>
-            <tbody>
-              {result.projection.poles.map((pole) => {
-                const label = pole.pole === 'centre_droite' ? 'Centre + Droite' : BLOC_LABELS[pole.pole]
-                const prior =
-                  pole.pole === 'centre_droite'
-                    ? PRIOR_BLOC_SHARES.centre + PRIOR_BLOC_SHARES.droite
-                    : PRIOR_BLOC_SHARES[pole.pole]
-                return (
-                  <tr key={pole.pole} className="border-b border-rule/60">
-                    <td className={`${td} font-medium`}>{label}</td>
-                    <td className={`${td} num text-right`}>{pct(pole.targetShare * 100, 0)}</td>
-                    <td className={`${td} num text-right text-ink-3`}>{pct(prior, 0)}</td>
-                    <td className={td}>{pole.beneficiary ? cand(pole.beneficiary).shortName : '—'}</td>
-                    <td className={`${td} num text-right`}>
-                      {pole.saturated
-                        ? `${pct(pole.shareBefore * 100, 0)} (déjà au seuil)`
-                        : `${pct(pole.shareBefore * 100, 0)} → ${pct(pole.shareAfter * 100, 0)}`}
-                    </td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </Table>
-        </Step>
+        <Step5RawFlows {...ctx} />
 
-        {/* ÉTAPE 4 : REPORTS & FRONT RÉPUBLICAIN */}
-        <Step id="reports" n={4} title="Matrices de reports et front républicain (2022 ↔ 2024)">
-          <div className="prose-method">
-            <p>
-              Pour les duels face au RN, la <strong>base historique</strong> repose sur une{' '}
-              <strong>interpolation directe sur échelle logit entre deux scrutins réellement mesurés</strong>{' '}
-              — sans coefficients ad hoc ni extrapolation en dessous de 2022 :
-            </p>
-            <ul>
-              <li>
-                <strong>Repère 100 % — Législatives 2024 (défaut provisoire) :</strong> taux directs de
-                l’enquête Ipsos-Talan du 7 juillet 2024, seule enquête publique mesurant simultanément les 4
-                configurations de duels face au RN (<code>lfi_rn</code>, <code>ecolo_ps_pcf_rn</code>,{' '}
-                <code>ensemble_rn</code>, <code>lr_rn</code>).
-              </li>
-              <li>
-                <strong>Repère 0 % — Présidentielle 2022 (admissible R1.8) :</strong> pour <code>ensemble_rn</code>,
-                le modèle rejoint exactement les taux mesurés « jour du vote » admissibles en 2022 (gauche :
-                45,9 / 13,5 / 40,6 ; droite : 52,5 / 18,0 / 29,5).
-              </li>
-              <li>
-                <strong>Repère 55 % — Présidentielle 2017 (P2, <em>s</em>₂₀₁₇ = 0,5502) :</strong> les lignes
-                admissibles 2017 (Ipsos : gauche 56,7 / 5,8 / 37,6 ; droite 48,0 / 20,0 / 32,0) forment une
-                troisième ancre placée à la position reproduisant le résultat 2017 sous R2.5 (finalistes et
-                extrême droite mesurés en 2017). L’interpolation logit est linéaire par morceaux sur{' '}
-                <code>2022 (0 %) → 2017 (55 %) → 2024 (100 %)</code>, sans extrapolation hors [0 % ; 100 %]. Pour
-                les autres profils, le déplacement logit 2024 → position active de <code>ensemble_rn</code> est
-                appliqué (sur les lignes déjà à ≥ 10 % de vote RN en 2024, seul le décalage <em>df</em> vers
-                l’abstention est appliqué afin de ne pas gonfler artificiellement le vote RN).
-              </li>
-              <li>
-                <strong>Réglage global et par électorat qui se reporte :</strong> 4 préréglages (Présidentielle 2022,
-                Mi-chemin, Législatives 2024 maintenu par défaut, Incertain tirant uniformément sur [0 % ; 100 %]), un
-                curseur global et 3 curseurs par électorat éliminé du 1er tour. Réglage actif :{' '}
-                <strong>Électeurs de gauche {pct(settings.republicanFront.gauche * 100, 0)}</strong>,{' '}
-                <strong>Électeurs du centre {pct(settings.republicanFront.centre * 100, 0)}</strong>,{' '}
-                <strong>Électeurs de droite {pct(settings.republicanFront.droite * 100, 0)}</strong>.
-              </li>
-              <li>
-                <strong>
-                  Cas particulier — Report gauche hors LFI → Mélenchon (<code>lfi_rn.gauche</code>) :
-                </strong>{' '}
-                le report des électeurs de gauche modérée / écologiste / communiste (Glucksmann, Tondelier,
-                Roussel) vers Jean-Luc Mélenchon face au RN n’a jamais été mesuré à une présidentielle (le
-                taux de 72 % des législatives 2024 portait sur des candidatures uniques NFP, alors que les
-                déclarations 2027 corrigées en logit donnent 36 %). Ce report est piloté directement par le
-                curseur <strong>Électeurs de gauche (hors LFI)</strong> selon la même règle à 3 ancres
-                (100 % = 72 % repère NFP 2024, 55 % = 56,7 % repère Prés. 2017, 0 % = 45,9 % niveau Prés. 2022 ; taux
-                actif :{' '}
-                <strong className="num">{num(activeProfiles.lfi_rn.gauche.finalist, 0)} %</strong>), complété
-                par une <strong>analyse de sensibilité affichée</strong> sur les duels LFI – RN et un{' '}
-                <strong>tirage triangulaire dans Monte-Carlo</strong> couvrant la plage{' '}
-                <strong className="num">
-                  [{settings.lfiLeftTransferRange[0]} % ; {settings.lfiLeftTransferRange[1]} %]
-                </strong>{' '}
-                autour du taux actif (plage configurable dans les réglages).
-              </li>
-              <li>
-                <strong>Extrême droite hors finaliste RN (S4) :</strong> le rattachement forcé à la fidélité RN
-                (0 / 96 / 4) est supprimé ; la ligne unique mesurée est la moyenne simple des observations
-                présidentielles admissibles R1.8 de Dupont-Aignan 2017 (27 / 30 / 43) et Zemmour 2022
-                (9,5 / 75,5 / 15), soit <strong>18,25 / 52,75 / 29 %</strong>, avec tirage uniforme entre ces deux
-                bornes dans Monte-Carlo.
-              </li>
-            </ul>
-            <p>
-              <strong>Option déclarations 2027 (désactivée par défaut) :</strong> les reports déclarés à
-              l’automne 2026 (Harris Interactive / Odoxa) peuvent être activés seuls ou en mélange pondéré,
-              avec redressement sur échelle <em>logit multinomial</em> (δ_finaliste ={' '}
-              {num(declaredTransfers.logitCorrection.deltaFinalist, 2)}, δ_RN ={' '}
-              {num(declaredTransfers.logitCorrection.deltaRn, 2)} par rapport à l’abstention) d’après l’écart
-              moyen constaté entre campagne et jour du vote en 2017 et 2022.
-            </p>
-            <p>
-              <strong>Duels hors RN :</strong> pour un duel gauche contre centre ou droite, les reports
-              proviennent des enquêtes « jour du vote » des présidentielles 2007 (Sarkozy – Royal) et 2012
-              (Hollande – Sarkozy). Une matrice symétrique de repli ne s’applique qu’aux duels entre deux
-              candidats du même côté.
-            </p>
-          </div>
+        <Step6Validation {...ctx} />
 
-          <Table caption="Préréglages du front républicain par électorat qui se reporte (interpolation directe 2022 ↔ 2024)">
-            <thead>
-              <tr className="border-b border-rule">
-                <th className={th}>Préréglage</th>
-                <th className={`${th} text-right`}>Élect. gauche</th>
-                <th className={`${th} text-right`}>Élect. centre</th>
-                <th className={`${th} text-right`}>Élect. droite</th>
-                <th className={th}>Interprétation</th>
-              </tr>
-            </thead>
-            <tbody>
-              {RF_PRESET_ROWS.map((row) => {
-                const p = REPUBLICAN_FRONT_PRESETS[row.id]
-                return (
-                  <tr key={row.id} className="border-b border-rule/60">
-                    <td className={`${td} font-medium`}>{row.label}</td>
-                    <td className={`${td} num text-right`}>{pct(p.gauche * 100, 0)}</td>
-                    <td className={`${td} num text-right`}>{pct(p.centre * 100, 0)}</td>
-                    <td className={`${td} num text-right`}>{pct(p.droite * 100, 0)}</td>
-                    <td className={`${td} text-ink-2`}>{row.desc}</td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </Table>
-
-          <Table
-            caption={`Reports effectifs appliqués dans le scénario actif (${
-              settings.transferSource === 'declared2027'
-                ? 'source : déclarations 2027 corrigées en logit'
-                : settings.transferSource === 'blend'
-                  ? `mélange ${pct((1 - settings.declaredWeight) * 100, 0)} base historique / ${pct(settings.declaredWeight * 100, 0)} déclarations 2027`
-                  : 'base historique 2022 ↔ 2024 par paire exacte de finalistes'
-            })`}
-          >
-            <thead>
-              <tr className="border-b border-rule">
-                <th className={th}>Paire de finalistes</th>
-                <th className={th}>Électorat (curseur 2022 ↔ 2024)</th>
-                <th className={`${th} text-right`}>Finaliste</th>
-                <th className={`${th} text-right`}>RN</th>
-                <th className={`${th} text-right`}>Abst./BN</th>
-              </tr>
-            </thead>
-            <tbody>
-              {PROFILE_IDS.flatMap((pid) => {
-                const meta = transfers.profiles.find((p) => p.id === pid)!
-                return (['gauche', 'centre', 'droite'] as const).map((b, idx) => {
-                  const eff = activeProfiles[pid][b]
-                  const strength = frontStrengthForBloc(b, settings.republicanFront)
-                  const overridden = Boolean(settings.transferOverrides[pid]?.[b])
-                  return (
-                    <tr key={`${pid}-${b}`} className="border-b border-rule/60">
-                      <td className={`${td} font-medium`}>{idx === 0 ? meta.label : ''}</td>
-                      <td className={td}>
-                        {pid === 'lfi_rn' && b === 'gauche' ? 'Électeurs de gauche (hors LFI)' : BLOC_VOTERS[b]}
-                        {!overridden && settings.transferSource !== 'declared2027' && (
-                          <span className="ml-1.5 text-xs text-ink-3">
-                            ({pct(strength * 100, 0)}
-                            {pid === 'lfi_rn' && b === 'gauche'
-                              ? `, MC ${settings.lfiLeftTransferRange[0]}–${settings.lfiLeftTransferRange[1]} %`
-                              : ''}
-                            )
-                          </span>
-                        )}
-                        {overridden && <span className="ml-1.5 text-xs text-ballpoint">(modifié)</span>}
-                      </td>
-                      <td className={`${td} num text-right font-medium`}>{num(eff.finalist, 1)} %</td>
-                      <td className={`${td} num text-right`}>{num(eff.rn, 1)} %</td>
-                      <td className={`${td} num text-right text-ink-3`}>{num(eff.abstention, 1)} %</td>
-                    </tr>
-                  )
-                })
-              })}
-            </tbody>
-          </Table>
-
-          <ProvenanceLegend />
-
-          <div className="grid gap-6 md:grid-cols-2">
-            {transfers.profiles.map((p) => (
-              <Table key={p.id} caption={`${p.label} — source brute Ipsos-Talan 2024 (ancre 100 %)`}>
-                <thead>
-                  <tr className="border-b border-rule">
-                    <th className={th}>Électorat</th>
-                    <th className={`${th} text-right`}>Finaliste</th>
-                    <th className={`${th} text-right`}>RN</th>
-                    <th className={`${th} text-right`}>Abst./BN</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {BLOCS.map((b) => {
-                    const r = p.rows[b]
-                    return (
-                      <tr key={b} className="border-b border-rule/60">
-                        <td className={td}>{BLOC_VOTERS[b]}</td>
-                        <td className={`${td} text-right`}>
-                          <ProvenanceValue value={r.finalist} provenance={r.provenance.finalist} />
-                        </td>
-                        <td className={`${td} text-right`}>
-                          <ProvenanceValue value={r.rn} provenance={r.provenance.rn} />
-                        </td>
-                        <td className={`${td} text-right`}>
-                          <ProvenanceValue value={r.abstention} provenance={r.provenance.abstention} />
-                        </td>
-                      </tr>
-                    )
-                  })}
-                </tbody>
-              </Table>
-            ))}
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-2">
-            <Table caption="Repères présidentiels Macron – Le Pen : enquêtes « jour du vote » 2017 et 2022 (ancre 0 %)">
-              <thead>
-                <tr className="border-b border-rule">
-                  <th className={th}>Électorat</th>
-                  <th className={`${th} text-right`}>2017 (Mac / RN / Abst)</th>
-                  <th className={`${th} text-right`}>2022 (Mac / RN / Abst)</th>
-                </tr>
-              </thead>
-              <tbody>
-                {(['gauche', 'centre', 'droite', 'extreme_droite'] as const).map((b) => {
-                  const r17 = transfers.presidentialCenterRn.elections['2017'][b]
-                  const r22 = transfers.presidentialCenterRn.elections['2022'][b]
-                  return (
-                    <tr key={b} className="border-b border-rule/60">
-                      <td className={td}>{BLOC_VOTERS[b]}</td>
-                      <td className={`${td} num text-right`}>
-                        {num(r17.finalist, 1)} / {num(r17.rn, 1)} / {num(r17.abstention, 1)}
-                      </td>
-                      <td className={`${td} num text-right`}>
-                        {num(r22.finalist, 1)} / {num(r22.rn, 1)} / {num(r22.abstention, 1)}
-                      </td>
-                    </tr>
-                  )
-                })}
-              </tbody>
-            </Table>
-
-            <Table caption="Duels hors RN (gauche vs centre/droite) : présidentielles 2007 et 2012">
-              <thead>
-                <tr className="border-b border-rule">
-                  <th className={th}>Électorat</th>
-                  <th className={`${th} text-right`}>Gauche</th>
-                  <th className={`${th} text-right`}>Centre / Droite</th>
-                  <th className={`${th} text-right`}>Abst./BN</th>
-                </tr>
-              </thead>
-              <tbody>
-                {BLOCS.map((b) => {
-                  const r = transfers.nonRnPresidential.leftVsCenterRight[b]
-                  return (
-                    <tr key={b} className="border-b border-rule/60">
-                      <td className={td}>{BLOC_VOTERS[b]}</td>
-                      <td className={`${td} num text-right`}>{num(r.left)}</td>
-                      <td className={`${td} num text-right`}>{num(r.right)}</td>
-                      <td className={`${td} num text-right`}>{num(r.abstention)}</td>
-                    </tr>
-                  )
-                })}
-              </tbody>
-            </Table>
-          </div>
-
-          <Table caption="Option déclarations 2027 (Harris / Odoxa) : valeurs brutes → après correction logit multinomial">
-            <thead>
-              <tr className="border-b border-rule">
-                <th className={th}>Profil / Électorat</th>
-                <th className={`${th} text-right`}>Brut (Fin / RN / Abst)</th>
-                <th className={`${th} text-right`}>Corrigé logit (Fin / RN / Abst)</th>
-              </tr>
-            </thead>
-            <tbody>
-              {PROFILE_IDS.flatMap((pid) =>
-                (['gauche', 'centre', 'droite'] as const).map((b) => {
-                  const raw = declaredTransfers.profiles[pid][b]
-                  const corr = correctDeclaredRowLogit(raw, declaredTransfers.logitCorrection)
-                  return (
-                    <tr key={`${pid}-${b}`} className="border-b border-rule/60">
-                      <td className={td}>
-                        {pid.replace(/_/g, ' ')} · {BLOC_VOTERS[b]}
-                      </td>
-                      <td className={`${td} num text-right text-ink-3`}>
-                        {num(raw.finalist, 0)} / {num(raw.rn, 0)} / {num(raw.abstention, 0)}
-                      </td>
-                      <td className={`${td} num text-right font-medium`}>
-                        {num(corr.finalist, 1)} / {num(corr.rn, 1)} / {num(corr.abstention, 1)}
-                      </td>
-                    </tr>
-                  )
-                }),
-              )}
-            </tbody>
-          </Table>
-        </Step>
-
-        {/* ÉTAPE 5 : FLUX BRUTS */}
-        <Step id="flux" n={5} title="Second tour unifié en flux bruts (% des inscrits)">
-          <div className="prose-method">
-            <p>
-              Le second tour est calculé directement en pourcentage des électeurs inscrits, sans recalibrage
-              post-hoc par camp ni soustraction uniforme sur les électorats de premier tour. Avec une
-              participation au 1er tour <em>P</em> ({pct(sr.participation, 1)} dans ce scénario), une part de
-              blancs et nuls de {pct(rates.bnShare * 100, 1)} des votants ({pct(sr.blankNull1, 1)} des
-              inscrits) et <em>E</em>₁ = {pct(sr.expressed1, 1)} d’exprimés au 1er tour :
-            </p>
-            <p className="font-mono text-sm">V_A = E₁ · Σ x_c · π(c → A) + (100 − E₁) · a · q_A</p>
-            <p>
-              <strong>Fidélité des finalistes (S3) :</strong> en base historique (par défaut), la fidélité est
-              symétrique et issue des enquêtes « jour du vote » admissibles de 2022 (
-              {num(transfers.fidelity.default.loyal, 2)} % de fidélité, {num(transfers.fidelity.default.cross, 2)} %
-              de report croisé, {num(transfers.fidelity.default.abstention, 2)} % de non-exprimés), sans biais
-              nominal entre finalistes. Les fidélités déclarées d’automne 2026 (Harris : Le Pen{' '}
-              {declaredTransfers.fidelity.byCandidate.lepen?.loyal} %, Mélenchon{' '}
-              {declaredTransfers.fidelity.byCandidate.melenchon?.loyal} %, autres{' '}
-              {declaredTransfers.fidelity.default.loyal} % bruts) ne s’appliquent qu’en mode « Déclarations 2027 » ou
-              « Mélange », avec la même correction logit pré-campagne → jour du vote. Un réglage uniforme manuel reste
-              disponible. Les électeurs des petits candidats non qualifiés suivent les électorats de référence
-              documentés et ajustables dans les réglages.
-            </p>
-            <p>
-              <strong>Non-exprimés du 1er tour (S1 + S2) :</strong> les abstentionnistes ({pct(sr.abstention1, 1)} des
-              inscrits) et les blancs/nuls ({pct(sr.blankNull1, 1)} des inscrits, non mesurés séparément) forment un
-              réservoir unique de {pct(100 - sr.expressed1, 1)} des inscrits, qui revient voter valablement à hauteur de{' '}
-              <em>a</em> = {pct(settings.abstainerMobilization * 100, 1)} (repères : Ifop 2022 déclaratif{' '}
-              {pct(rates.rAbs * 100, 1)}, Insee 2017–2022 brut{' '}
-              {rates.insee.map((y) => `${y.year} : ${pct(y.share, 1)}`).join(', ')}, soit 21,8 % à 23,2 % en suffrages
-              exprimés, défaut 22,5 %). Par défaut, leur orientation est{' '}
-              {settings.abstainerAntiRnShare === null ? (
-                <>
-                  <strong>endogène neutre</strong> (miroir exact des électeurs du 1er tour exprimés au 2nd tour, soit{' '}
-                  <strong className="num">{pct(sr.effectiveAbstainerAntiRnShare * 100, 1)}</strong> dans ce scénario,
-                  sans bonus de camp)
-                </>
-              ) : (
-                <>
-                  réglée manuellement à{' '}
-                  <strong className="num">{pct(settings.abstainerAntiRnShare * 100, 0)}</strong> vers l’adversaire du
-                  RN (repère Ifop 2022 : 59 %)
-                </>
-              )}
-              . L’abandon net équivalent ({pct(sr.netDropout, 1)}) résulte naturellement du bilan comptable.
-            </p>
-          </div>
-
-          <Table caption="Repères historiques : participation au 1er tour et abandon net entre les deux tours (2002–2022)">
-            <thead>
-              <tr className="border-b border-rule">
-                <th className={th}>Scrutin</th>
-                <th className={th}>Duel</th>
-                <th className={`${th} text-right`}>Participation T1</th>
-                <th className={`${th} text-right`}>Abandon net (1 − E₂/E₁)</th>
-              </tr>
-            </thead>
-            <tbody>
-              {PRESIDENTIAL_ROWS.map((r) => (
-                <tr key={r.year} className="border-b border-rule/60">
-                  <td className={`${td} num font-medium`}>{r.year}</td>
-                  <td className={td}>{r.duel}</td>
-                  <td className={`${td} num text-right`}>{pct(r.turnout, 1)}</td>
-                  <td className={`${td} num text-right`}>{pct(r.dropout, 2)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </Table>
-        </Step>
-
-        {/* ÉTAPE 6 : MONTE-CARLO & BACKTEST */}
-        <Step id="validation" n={6} title="Incertitude Monte-Carlo et validation historique">
-          <div className="prose-method">
-            <p>
-              À {distance(result.monteCarlo.daysToElection)} du 1er tour, le premier risque d’erreur n’est pas
-              la marge d’échantillonnage d’un sondage (±2 pts), mais l’évolution de la campagne électorale et
-              la variabilité des reports entre les deux tours. Le simulateur exécute{' '}
-              {integer(result.monteCarlo.iterations)} tirages déterministes (graine {result.monteCarlo.seed})
-              propageant :
-            </p>
-            <ul>
-              <li>
-                <strong>Chocs de campagne au 1er tour (règle écrite) :</strong> distribution Student-t à 8
-                degrés de liberté en log-ratio. L’écart-type de référence à J−{CAMPAIGN_REF_DAYS} est la valeur
-                dont les intervalles [P10 ; P90] des scores de 1er tour de la prévision par défaut couvrent le
-                résultat réel dans 80 % des cas, en moyenne simple des trois présidentielles du backtest (2012,
-                2017, 2022 ; dates J−150 à J−24 tous les 14 jours ; candidats ≥ 2 %), soit{' '}
-                <strong>σ_ref = {num(SIGMA_CAMPAIGN_REF, 3)}</strong> (donnant σ ={' '}
-                {num(result.monteCarlo.sigmaLogit, 2)} à J−{result.monteCarlo.daysToElection}, décroissant
-                vers un plancher de {num(SIGMA_POLLING_FLOOR, 2)} la dernière semaine). La variance est
-                répartie en choc de bloc (50 %), vote utile intra-bloc à somme nulle (30 %) et choc propre par
-                candidat (20 %).
-              </li>
-              <li>
-                <strong>Incertitude des candidatures (activée par défaut sans alliance forcée) :</strong>{' '}
-                chaque tirage échantillonne d’abord une offre parmi 5 configurations testées au centre et à
-                droite (Philippe + Lisnard 40 %, Philippe seul 30 %, Philippe + Attal 15 %, Attal seul 10 %,
-                Lagarde seule 5 %). Désactivable dans les paramètres.
-              </li>
-              <li>
-                <strong>Incertitude du 2nd tour :</strong> tirage Dirichlet (κ = 40, soit ±5 à 7 pts par ligne
-                de report), choc corrélé sur la position 2022 ↔ 2024 du front républicain (σ = 0,25, borné à
-                ±0,50),{' '}
-                <strong>
-                  tirage uniforme explicite du report gauche hors LFI → Mélenchon sur [
-                  {settings.lfiLeftTransferRange[0]} % ; {settings.lfiLeftTransferRange[1]} %]
-                </strong>
-                , tirage uniforme du report de l’extrême droite hors finaliste entre les deux bornes admissibles
-                2017 (27 / 30 / 43 %) et 2022 (9,5 / 75,5 / 15 %), participation (±5 pts), mobilisation des
-                non-exprimés (±8,5 pts, couvrant Ifop 14 % et Insee 25,3 %) et orientation (±8 pts centrée sur le
-                partage neutre ou manuel), fidélité (±2,5 pts) et choc commun national (σ = 3,0 pts face au RN, 2,0 pts
-                hors RN).
-              </li>
-              <li>
-                <strong>Échelles fixes 0–100 % :</strong> toutes les barres de probabilités de victoire («
-                Issues simulées ») et de scores du 1er tour sont tracées sur une échelle fixe de 0 % à 100 %
-                avec un repère à 50 %.
-              </li>
-            </ul>
-            <p>
-              <strong>Distinction stricte hors échantillon / en échantillon :</strong> les cinq tableaux
-              ci-dessous séparent explicitement les évaluations <em>hors échantillon</em> (aucun paramètre
-              estimé sur l’élection testée : ratio croisé 2017↔2022, vote utile avec cibles de l’autre
-              scrutin, reports 2024 et présidentielle croisée sur 2017 et 2022) des{' '}
-              <em>contrôles internes / de calibration</em> (cibles moyennes 2017–2022, ancre 2022 sur 2022,
-              cohérence agrégée des 342 duels 2024, couverture empirique à 80 %). Les élections évaluées sont les
-              présidentielles 2012, 2017 et 2022 (aucune autre élection), en validation croisée
-              « leave-one-out » ; le 2nd tour 2012 (Hollande – Sarkozy, sans RN) est exclu du backtest du front
-              républicain. Poids des scénarios de candidatures (40/30/15/10/5 %) : hypothèse non sourcée.
-            </p>
-            <p>
-              <strong>Aides à la lecture (v2.2) :</strong> le préréglage « Incertain » du front républicain tire
-              à chaque itération Monte-Carlo une position commune uniforme entre 2022 et 2024 pour les trois
-              électorats (0,5 en affichage déterministe ; défaut inchangé : législatives 2024). Le bloc
-              « Repère » du 2nd tour signale tout écart au sondage moyen supérieur à 2 × le RMSE historique des
-              sondages directs et indique le comportement implicite des sans-intention. Un tableau de
-              sensibilité repliable donne, sans Monte-Carlo, l’effet des réglages non mesurés (front républicain,
-              projection de campagne, fuite inter-blocs, concentration du centre, nouveaux votants,
-              mobilisation des abstentionnistes, fidélité des finalistes, report gauche hors LFI).
-            </p>
-            <p>
-              <strong>Sondages de l’entre-deux-tours (P4, moyenne 2017–2022 activée par défaut) :</strong> le bloc du 2nd tour
-              affiche deux tableaux distincts, jamais utilisés dans les mesures d’écart historique avant 1er tour
-              (<code>pollBiasGaps</code>, <code>directPollRmse</code>, backtest) : (i) l’ensemble des sondages
-              publiés entre les deux tours jusqu’à l’interdiction légale en 2017 (22 sondages, 23/04 au
-              05/05/2017) et 2022 (42 sondages, 10/04 au 22/04/2022) pour Macron – Le Pen (2002 exclu) ;
-              l’option (activée par défaut sur la moyenne des écarts « derniers » 2017 et 2022, soit +2,9 pts, et
-              modifiable vers 2022 à +2,4 pts, 2017 à +3,4 pts ou désactivable dans les paramètres de la
-              simulation et les réglages avancés) applique l’écart mesuré entre les derniers sondages avant
-              l’interdiction légale et le résultat officiel — 2022 (+2,3 pts) ou 2017 (+3,4 pts) — au score
-              simulé de l’adversaire du RN sur les duels face au RN (score central et Monte-Carlo, sans effet
-              hors duel RN), avec avertissement explicite sur le risque de double compte lorsque les matrices
-              historiques « jour du vote » sont actives ; (ii) les sondages de circonscription
-              d’entre-deux-tours des législatives 2024 (duels uniquement, triangulaires exclues, stockés dans{' '}
-              <code>legislative-duel-polls-2024.json</code>) selon une règle d’identité stricte des partis écrite
-              candidat par candidat (un allié ou une coalition ne compte pas), jamais utilisés dans le calcul. Après
-              inventaire (Wikipédia FR/EN, notices de la Commission des sondages n° 9865 à 9888 et publications
-              d’instituts de juillet 2024), seul un duel de circonscription d’entre-deux-tours a été identifié : la
-              6e circonscription du Calvados (Ifop-Fiducial pour Sud Radio, 02-03/07/2024, n = 611 inscrits,
-              Renaissance – RN : Élisabeth Borne 54 % contre 56,36 % au résultat officiel), affiché uniquement sur
-              le duel Attal – Le Pen. Aucun sondage de circonscription d’entre-deux-tours n’ayant été identifié pour
-              les autres paires de partis (notamment LFI – RN, Horizons – RN, LR – RN, Place publique – RN), rien
-              n’est affiché pour ces duels.
-            </p>
-          </div>
-
-          <div className="grid gap-6 lg:grid-cols-2">
-            <Table caption="1er tour — Dernière semaine (hors échantillon sur le ratio croisé 2017 ↔ 2022)">
-              <thead>
-                <tr className="border-b border-rule">
-                  <th className={th}>Année</th>
-                  <th className={`${th} text-right`}>Sondages</th>
-                  <th className={`${th} text-right`}>RMSE brut</th>
-                  <th className={`${th} text-right`}>Écart max</th>
-                  <th className={`${th} text-right`}>RMSE ratio croisé</th>
-                </tr>
-              </thead>
-              <tbody>
-                {bt.firstRoundEve.map((r) => (
-                  <tr key={r.year} className="border-b border-rule/60">
-                    <td className={`${td} num font-medium`}>{r.year}</td>
-                    <td className={`${td} num text-right`}>{r.pollCount}</td>
-                    <td className={`${td} num text-right font-medium`}>{num(r.rawRmse, 2)} pts</td>
-                    <td className={`${td} num text-right`}>{num(r.rawMaxError, 2)} pts</td>
-                    <td className={`${td} num text-right text-ink-3`}>{num(r.crossCorrectedRmse, 2)} pts</td>
-                  </tr>
-                ))}
-              </tbody>
-            </Table>
-
-            <Table
-              caption={`1er tour en campagne (filtre strict sans mélange d’offres) : RMSE croisé = hors échantillon (cibles de l’autre élection) ; RMSE moy. 17–22 = en échantillon`}
-            >
-              <thead>
-                <tr className="border-b border-rule">
-                  <th className={th}>Année (horizon)</th>
-                  <th className={`${th} text-right`}>Inst.</th>
-                  <th className={`${th} text-right`}>RMSE brut</th>
-                  <th className={`${th} text-right`}>RMSE croisé (hors éch.)</th>
-                  <th className={`${th} text-right`}>RMSE 17–22 (en éch.)</th>
-                  <th className={`${th} text-right`}>RMS logit</th>
-                </tr>
-              </thead>
-              <tbody>
-                {bt.firstRoundCampaign.map((r) => (
-                  <tr key={r.year} className="border-b border-rule/60">
-                    <td className={`${td} font-medium`}>
-                      <span className="num">{r.year}</span>{' '}
-                      <span className="block text-xs font-normal text-ink-3">
-                        J−{r.effectiveDaysBefore} ({date(r.targetDate)})
-                        {r.usedStabilizedHorizon ? ' · offre stabilisée' : ''}
-                      </span>
-                    </td>
-                    <td className={`${td} num text-right`}>{r.institutesUsed}</td>
-                    <td className={`${td} num text-right text-ink-3`}>{num(r.rmse, 2)} pts</td>
-                    <td className={`${td} num text-right font-medium`}>{num(r.crossProjectedRmse, 2)} pts</td>
-                    <td className={`${td} num text-right text-ink-3`}>{num(r.projectedRmse, 2)} pts</td>
-                    <td className={`${td} num text-right`}>{num(r.empiricalLogitRms, 2)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </Table>
-          </div>
-
-          <Table caption="Contrôle de calibration — Couverture empirique des intervalles Monte-Carlo à 80 % ([P10 ; P90]) sur 2012, 2017 et 2022 (candidats ≥ 2 %, une date par élection, σ_ref actuel)">
-            <thead>
-              <tr className="border-b border-rule">
-                <th className={th}>Scrutin</th>
-                <th className={`${th} text-right`}>σ_logit</th>
-                <th className={`${th} text-right`}>1er tour (brut)</th>
-                <th className={`${th} text-right`}>1er tour (croisé)</th>
-                <th className={`${th} text-right`}>2nd tour (IC 80 %, largeur et CRPS vs réel)</th>
-              </tr>
-            </thead>
-            <tbody>
-              {bt.coverage80.map((r) => (
-                <tr key={r.year} className="border-b border-rule/60">
-                  <td className={`${td} font-medium`}>
-                    <span className="num">{r.year}</span>{' '}
-                    <span className="text-xs font-normal text-ink-3">
-                      (J−{r.effectiveDaysBefore}
-                      {r.usedStabilizedHorizon ? ', offre stabilisée' : ''})
-                    </span>
-                  </td>
-                  <td className={`${td} num text-right`}>{num(r.sigmaLogit, 2)}</td>
-                  <td className={`${td} num text-right`}>
-                    {r.coveredRaw} / {r.evaluatedCount} ({pct((100 * r.coveredRaw) / r.evaluatedCount, 0)})
-                  </td>
-                  <td className={`${td} num text-right font-medium`}>
-                    {r.coveredCrossProjected} / {r.evaluatedCount} (
-                    {pct((100 * r.coveredCrossProjected) / r.evaluatedCount, 0)})
-                  </td>
-                  <td className={`${td} num text-right`}>
-                    {r.secondRoundP10 === null || r.secondRoundP90 === null || r.secondRoundActual === null ? (
-                      <span className="text-ink-3">exclu (2nd tour sans RN)</span>
-                    ) : (
-                      <>
-                        [{pct(r.secondRoundP10, 1)} ; {pct(r.secondRoundP90, 1)}] · réel{' '}
-                        {pct(r.secondRoundActual, 1)}{' '}
-                        <span className={r.secondRoundCovered ? 'font-medium text-ballpoint' : 'text-hypo'}>
-                          ({r.secondRoundCovered ? 'couvert' : 'hors IC'})
-                        </span>
-                        {r.secondRoundWidth80 !== null && r.secondRoundCrps !== null && (
-                          <span className="block text-xs font-normal text-ink-3">
-                            larg. {num(r.secondRoundWidth80, 1)} pts · CRPS {num(r.secondRoundCrps, 2)}
-                          </span>
-                        )}
-                      </>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </Table>
-
-          <SigmaCalibrationBlock />
-
-          <Table caption="2nd tour présidentiel (en connaissant le 1er tour réel) : score Macron (% exprimés, moteur P1-bis) — Lég. 2024, Prés. croisée et LOO R2.4 sont hors échantillon ; l’ancre 2022 est en échantillon sur 2022">
-            <thead>
-              <tr className="border-b border-rule">
-                <th className={th}>Année</th>
-                <th className={`${th} text-right`}>Résultat réel</th>
-                <th className={`${th} text-right`}>Ancre Lég. 2024 (100 %, hors éch.)</th>
-                <th className={`${th} text-right`}>LOO R2.4 (milieu hors ancre)</th>
-                <th className={`${th} text-right`}>Prés. croisée (hors éch.)</th>
-                <th className={`${th} text-right`}>Ancre Prés. 2022 (0 %)</th>
-                <th className={`${th} text-right`}>Sondages T2 à J−{bt.daysBefore}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {bt.secondRoundPresidential.map((r) => (
-                <tr key={r.year} className="border-b border-rule/60">
-                  <td className={`${td} num font-medium`}>{r.year}</td>
-                  <td className={`${td} num text-right font-semibold`}>{pct(r.actualAntiRn, 2)}</td>
-                  <td className={`${td} num text-right`}>
-                    {pct(r.predLeg2024, 2)} ({pts(r.predLeg2024 - r.actualAntiRn, 1)})
-                  </td>
-                  <td className={`${td} num text-right font-medium`}>
-                    {pct(r.predLooUncertainMidpoint, 2)} ({pts(r.predLooUncertainMidpoint - r.actualAntiRn, 1)})
-                    <span className="block text-xs font-normal text-ink-3">
-                      ancres {r.looAnchors.join(' ↔ ')}
-                    </span>
-                  </td>
-                  <td className={`${td} num text-right`}>
-                    {pct(r.predCrossPresidential, 2)} ({pts(r.predCrossPresidential - r.actualAntiRn, 1)})
-                  </td>
-                  <td className={`${td} num text-right`}>
-                    {pct(r.predPres2022, 2)} ({pts(r.predPres2022 - r.actualAntiRn, 1)})
-                    {r.year === 2022 && (
-                      <span className="block text-xs font-normal text-ink-3">(en échantillon)</span>
-                    )}
-                  </td>
-                  <td className={`${td} num text-right text-ink-3`}>
-                    {r.directPollsAtDistance !== null ? pct(r.directPollsAtDistance, 1) : '—'}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </Table>
-
-          <SecondRoundP1AuditBlock />
-          <SecondRoundP3BudgetBlock />
-
-          <Table caption="Contrôle interne (en échantillon) sur les 342 duels agrégés des législatives 2024 (Ipsos-Talan brute vs urnes)">
-            <thead>
-              <tr className="border-b border-rule">
-                <th className={th}>Type de duel</th>
-                <th className={`${th} text-right`}>Circos</th>
-                <th className={`${th} text-right`}>Finaliste réel</th>
-                <th className={`${th} text-right`}>Prédit (Ipsos brut)</th>
-                <th className={`${th} text-right`}>Écart</th>
-                <th className={`${th} text-right`}>Abandon net réel</th>
-              </tr>
-            </thead>
-            <tbody>
-              {bt.legislatives2024Coherence.map((r) => (
-                <tr key={r.profileId} className="border-b border-rule/60">
-                  <td className={td}>{r.label}</td>
-                  <td className={`${td} num text-right`}>{r.constituenciesCount}</td>
-                  <td className={`${td} num text-right font-medium`}>{pct(r.actualFinalistPct, 2)}</td>
-                  <td className={`${td} num text-right`}>{pct(r.predictedFinalistPct, 2)}</td>
-                  <td className={`${td} num text-right`}>{pts(r.gapPts, 2)}</td>
-                  <td className={`${td} num text-right text-ink-3`}>{pct(r.actualNetDropout, 2)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </Table>
-        </Step>
-
-        {/* LIMITES ET SOURCES */}
-        <section
-          id="limites"
-          aria-labelledby="limites-title"
-          className="scroll-mt-6 border-t border-rule pt-8"
-        >
-          <h3 id="limites-title" className="text-xl font-bold tracking-tight">
-            Limites, non-réponses et sources
-          </h3>
-          <div className="prose-method mt-4">
-            <p>
-              <strong>Principales limites :</strong> l’offre de candidatures 2027 n’est pas arrêtée (des
-              candidats peuvent se retirer, fusionner ou apparaître ; l’option « incertitude des candidatures
-              » permet d’en mesurer l’impact) ; la projection temporelle reste conditionnelle et ne peut
-              anticiper un événement exogène de campagne ; le niveau réel du front républicain en mai 2027 et
-              surtout le report de la gauche hors LFI vers Jean-Luc Mélenchon n’ont pas été observés à une
-              présidentielle (d’où les curseurs dédiés, l’analyse de sensibilité et les tirages Monte-Carlo) ;
-              enfin, le devenir au 2nd tour des votants blancs et nuls du 1er tour n’est mesuré par aucune
-              enquête publique.
-            </p>
-            <p>
-              <strong>Incertitude du choix au 1er tour (affichage descriptif) :</strong> certains instituts
-              mesurent dans leurs vagues la part des électeurs exprimant une intention de vote qui déclarent
-              pouvoir encore changer d’avis (« sûreté du choix », complément à 100 % des électeurs « sûrs de leur
-              choix » ; actuellement Ifop-Fiducial et Elabe ; extraite chaque jour par la synchronisation du rapport PDF de l’institut, vague par vague, avec des contrôles stricts (dates de terrain, lignes à 100 %, candidats connus), et ajoutée à{' '}
-              <code>src/data/choice-uncertainty-2027.json</code>). Le simulateur présente ces résultats par candidat en
-              moyenne simple parmi les seuls sondeurs qui évaluent cet indicateur, à titre purement descriptif
-              et sans les utiliser dans les tirages Monte-Carlo ni dans les scores simulés.
-            </p>
-            {NO_INTENTION && (
-              <p>
-                <strong>Part sans intention de vote dans les sondages directs de 2nd tour :</strong> selon les
-                instituts et les duels, {range(NO_INTENTION.min, NO_INTENTION.max)} des personnes interrogées
-                n’expriment aucun choix :
-              </p>
-            )}
-          </div>
-
-          {NO_INTENTION && (
-            <div className="mt-4">
-              <Table caption="Sondages directs de 2nd tour publiant la part sans intention de vote">
-                <thead>
-                  <tr className="border-b border-rule">
-                    <th className={th}>Institut</th>
-                    <th className={th}>Terrain</th>
-                    <th className={th}>Duel</th>
-                    <th className={th}>Sans intention de vote</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {NO_INTENTION.polls.map((p) => {
-                    const [c1, c2] = Object.keys(p.scores)
-                    return (
-                      <tr
-                        key={`${p.institute}-${p.fieldwork.end}-${c1}-${c2}`}
-                        className="border-b border-rule/60"
-                      >
-                        <td className={`${td} font-medium`}>{p.institute}</td>
-                        <td className={`${td} num`}>{fieldwork(p.fieldwork)}</td>
-                        <td className={td}>
-                          {cand(c1!).shortName} – {cand(c2!).shortName}
-                        </td>
-                        <td className={td}>
-                          <a
-                            href={p.noIntention!.source.url}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="link"
-                          >
-                            {noIntentionLabel(p.noIntention!)}
-                          </a>
-                        </td>
-                      </tr>
-                    )
-                  })}
-                </tbody>
-              </Table>
-            </div>
-          )}
-
-          <div className="prose-method mt-6">
-            <h4 className="font-semibold text-ink">Sources principales</h4>
-            <ul>
-              {polls.collection.sources.map((s) => (
-                <li key={s.url}>
-                  <a href={s.url} target="_blank" rel="noreferrer" className="link">
-                    {s.label}
-                  </a>
-                </li>
-              ))}
-              <li>
-                <strong>
-                  Historique des vagues 2025–2027 ({pollHistory.polls.length} sondages archivés)
-                </strong>{' '}
-                — {pollHistory.description}
-              </li>
-              {Object.values(transfers.sources)
-                .filter((s) => s.url)
-                .map((s) => (
-                  <li key={`${s.label}-${s.url}`}>
-                    <a href={s.url} target="_blank" rel="noreferrer" className="link">
-                      {s.label}
-                    </a>{' '}
-                    — {s.description}
-                  </li>
-                ))}
-              {declaredTransfers.sources.map((s) => (
-                <li key={s.url}>
-                  <a href={s.url} target="_blank" rel="noreferrer" className="link">
-                    {s.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <LimitsAndSources />
       </div>
     </article>
   )

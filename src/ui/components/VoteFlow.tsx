@@ -11,6 +11,15 @@ import { VoteFlowSankey } from './VoteFlowSankey'
 
 type View = 'table' | 'chart'
 
+/** Score affiché de chaque électorat : celui du candidat classé, sinon son score brut du 1er tour. */
+const shownScores = (result: SimulationResult, flows: Flow[]) =>
+  new Map(
+    flows.map((f) => {
+      const entrant = result.entrants.find((e) => e.id === f.candidateId)
+      return [f.candidateId, entrant ? shownScore(result, entrant) : f.firstRoundPct] as const
+    }),
+  )
+
 /**
  * Composition des voix de chaque finaliste et taux de report de chaque électorat, en tableau ou en
  * diagramme de Sankey, directement issus du moteur unifié en flux bruts (% des inscrits).
@@ -26,12 +35,7 @@ export function VoteFlow({ result }: { result: SimulationResult }) {
   const a = cand(sr.a)
   const b = cand(sr.b)
 
-  const scores = new Map(
-    flows.map((f) => {
-      const entrant = result.entrants.find((e) => e.id === f.candidateId)
-      return [f.candidateId, entrant ? shownScore(result, entrant) : f.firstRoundPct] as const
-    }),
-  )
+  const scores = shownScores(result, flows)
 
   return (
     <section
@@ -106,9 +110,25 @@ export function VoteFlow({ result }: { result: SimulationResult }) {
           />
         </>
       )}
+      <FlowFootnote sr={sr} flows={flows} transferSource={settings.transferSource} />
+    </section>
+  )
+}
+
+/** Note de bas de section : taux directement issus du calcul, front républicain, petits candidats, écart entre-deux-tours. */
+function FlowFootnote({
+  sr,
+  flows,
+  transferSource,
+}: {
+  sr: SimulationResult['secondRound']
+  flows: Flow[]
+  transferSource: string
+}) {
+  return (
       <p className="mt-2 text-sm text-ink-3">
         Les taux affichés sont directement ceux du calcul (aucun recalibrage post-hoc par camp).
-        {sr.republicanFrontStrength !== null && settings.transferSource !== 'declared2027' && (
+        {sr.republicanFrontStrength !== null && transferSource !== 'declared2027' && (
           <>
             {' '}
             Curseur front républicain (0 % = Prés. 2022, 100 % = Lég. 2024) :{' '}
@@ -130,7 +150,6 @@ export function VoteFlow({ result }: { result: SimulationResult }) {
           </>
         )}
       </p>
-    </section>
   )
 }
 
