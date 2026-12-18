@@ -2,27 +2,36 @@
 import { CALIBRATION_YEARS, type SigmaCalibration } from '../../domain/validation/sigmaCalibration'
 import type { P3AuditJson } from '../../domain/validation/secondRoundP3'
 
+type SigmaCalibrationCheck = [label: string, isValid: (r: Partial<SigmaCalibration>) => boolean]
+
+const isNumber = (v: unknown) => typeof v === 'number'
+const hasLength = (v: unknown, n: number) => Array.isArray(v) && v.length === n
+
+/** Contrôles de forme, évalués dans l'ordre : le premier qui échoue désigne le champ fautif. */
+const SIGMA_CALIBRATION_CHECKS: SigmaCalibrationCheck[] = [
+  ['sigmaRef', (r) => typeof r.sigmaRef === 'number' && r.sigmaRef > 0],
+  ['coverageTarget', (r) => isNumber(r.coverageTarget)],
+  ['coverageAtSigmaRef', (r) => isNumber(r.coverageAtSigmaRef)],
+  ['crpsAtSigmaRef', (r) => isNumber(r.crpsAtSigmaRef)],
+  ['crpsArgmin', (r) => Boolean(r.crpsArgmin) && isNumber(r.crpsArgmin!.sigma)],
+  ['curve', (r) => Array.isArray(r.curve) && r.curve.length > 0],
+  ['curve (couverture)', (r) => r.curve!.every((c) => isNumber(c.coverageMean) && isNumber(c.coveragePooled))],
+  ['leaveOneOut', (r) => hasLength(r.leaveOneOut, CALIBRATION_YEARS.length)],
+  ['datesByElection', (r) => hasLength(r.datesByElection, CALIBRATION_YEARS.length)],
+  [
+    'coverage',
+    (r) => Boolean(r.coverage?.pooled) && Array.isArray(r.coverage!.byYear) && Array.isArray(r.coverage!.byHorizonBand),
+  ],
+  ['rawControl', (r) => Boolean(r.rawControl)],
+  ['sigmaRef absent de la courbe', (r) => r.curve!.some((c) => Math.abs(c.sigma - r.sigmaRef!) < 1e-9)],
+]
+
 /** Valide et renvoie le JSON de calibration ; lève une erreur explicite s'il est incomplet ou incohérent. */
 export function parseSigmaCalibration(raw: unknown): SigmaCalibration {
   const r = raw as Partial<SigmaCalibration> | null
-  const fail = (m: string): never => {
-    throw new Error(`sigma-calibration.json invalide : ${m}`)
-  }
-  if (!r || typeof r !== 'object') return fail('objet attendu')
-  if (typeof r.sigmaRef !== 'number' || !(r.sigmaRef > 0)) return fail('sigmaRef')
-  if (typeof r.coverageTarget !== 'number') return fail('coverageTarget')
-  if (typeof r.coverageAtSigmaRef !== 'number') return fail('coverageAtSigmaRef')
-  if (typeof r.crpsAtSigmaRef !== 'number') return fail('crpsAtSigmaRef')
-  if (!r.crpsArgmin || typeof r.crpsArgmin.sigma !== 'number') return fail('crpsArgmin')
-  if (!Array.isArray(r.curve) || r.curve.length === 0) return fail('curve')
-  if (!r.curve.every((c) => typeof c.coverageMean === 'number' && typeof c.coveragePooled === 'number'))
-    return fail('curve (couverture)')
-  if (!Array.isArray(r.leaveOneOut) || r.leaveOneOut.length !== CALIBRATION_YEARS.length) return fail('leaveOneOut')
-  if (!Array.isArray(r.datesByElection) || r.datesByElection.length !== CALIBRATION_YEARS.length) return fail('datesByElection')
-  if (!r.coverage || !r.coverage.pooled || !Array.isArray(r.coverage.byYear) || !Array.isArray(r.coverage.byHorizonBand))
-    return fail('coverage')
-  if (!r.rawControl) return fail('rawControl')
-  if (!r.curve.some((c) => Math.abs(c.sigma - r.sigmaRef!) < 1e-9)) return fail('sigmaRef absent de la courbe')
+  if (!r || typeof r !== 'object') throw new Error('sigma-calibration.json invalide : objet attendu')
+  const failed = SIGMA_CALIBRATION_CHECKS.find(([, isValid]) => !isValid(r))
+  if (failed) throw new Error(`sigma-calibration.json invalide : ${failed[0]}`)
   return r as SigmaCalibration
 }
 
