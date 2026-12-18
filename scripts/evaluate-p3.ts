@@ -36,8 +36,7 @@ for (const row of report.campaignVsSecondRound) {
   )
 }
 
-function printCurve(title: string, curve: EtaCalibrationCurve, fullTable = false) {
-  console.log(`\n=== ${title} (N=${curve.iterations}) ===`)
+function printCurrentAndSelected(curve: EtaCalibrationCurve) {
   const cur = curve.currentAt3
   console.log(
     `Actuel σ_η=3,00 : 2017 [${f(cur.y2017.p10)}; ${f(cur.y2017.p90)}] (${cur.y2017.covered ? 'OK' : 'KO'}, CRPS ${f(cur.y2017.crps, 3)}) | 2022 [${f(cur.y2022.p10)}; ${f(cur.y2022.p90)}] (${cur.y2022.covered ? 'OK' : 'KO'}, CRPS ${f(cur.y2022.crps, 3)}) | larg moy=${f(cur.meanWidth80)} | CRPS moy=${f(cur.meanCrps, 3)}`,
@@ -50,16 +49,23 @@ function printCurve(title: string, curve: EtaCalibrationCurve, fullTable = false
   } else {
     console.log('Retenu : AUCUN σ_η dans [0 ; 5] ne couvre simultanément 2017 et 2022.')
   }
-  console.log('Critères §5.3 :', curve.adoptionCriteria)
-  if (fullTable) {
-    console.log('  σ_η  | 2017 [P10;P90] (cov, CRPS)        | 2022 [P10;P90] (cov, CRPS)        | Larg.moy | CRPS moy | ΔCRPS/3')
-    for (const g of curve.grid) {
-      const m = curve.selected?.sigmaEta === g.sigmaEta ? ' *' : ''
-      console.log(
-        `  ${f(g.sigmaEta, 2)} | [${f(g.y2017.p10, 1).padStart(4)}; ${f(g.y2017.p90, 1).padStart(4)}] (${g.y2017.covered ? 'OK' : 'KO'}, ${f(g.y2017.crps, 3)}) | [${f(g.y2022.p10, 1).padStart(4)}; ${f(g.y2022.p90, 1).padStart(4)}] (${g.y2022.covered ? 'OK' : 'KO'}, ${f(g.y2022.crps, 3)}) | ${f(g.meanWidth80, 2).padStart(8)} | ${f(g.meanCrps, 3).padStart(8)} | ${sgn(g.crpsDeltaVs3Pct, 2).padStart(6)}%${m}`,
-      )
-    }
+}
+
+function printCurveTable(curve: EtaCalibrationCurve) {
+  console.log('  σ_η  | 2017 [P10;P90] (cov, CRPS)        | 2022 [P10;P90] (cov, CRPS)        | Larg.moy | CRPS moy | ΔCRPS/3')
+  for (const g of curve.grid) {
+    const m = curve.selected?.sigmaEta === g.sigmaEta ? ' *' : ''
+    console.log(
+      `  ${f(g.sigmaEta, 2)} | [${f(g.y2017.p10, 1).padStart(4)}; ${f(g.y2017.p90, 1).padStart(4)}] (${g.y2017.covered ? 'OK' : 'KO'}, ${f(g.y2017.crps, 3)}) | [${f(g.y2022.p10, 1).padStart(4)}; ${f(g.y2022.p90, 1).padStart(4)}] (${g.y2022.covered ? 'OK' : 'KO'}, ${f(g.y2022.crps, 3)}) | ${f(g.meanWidth80, 2).padStart(8)} | ${f(g.meanCrps, 3).padStart(8)} | ${sgn(g.crpsDeltaVs3Pct, 2).padStart(6)}%${m}`,
+    )
   }
+}
+
+function printCurve(title: string, curve: EtaCalibrationCurve, fullTable = false) {
+  console.log(`\n=== ${title} (N=${curve.iterations}) ===`)
+  printCurrentAndSelected(curve)
+  console.log('Critères §5.3 :', curve.adoptionCriteria)
+  if (fullTable) printCurveTable(curve)
 }
 
 printCurve('PRIMAIRE — leg2024 LOO + finalistes mesurés R2.5', report.calibration.primary_leg2024_r25, true)
