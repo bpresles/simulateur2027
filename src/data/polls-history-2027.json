@@ -51,6 +51,32 @@
       }
     },
     {
+      "id": "yougov-20261215",
+      "institute": "YouGov",
+      "fieldwork": {
+        "start": "2026-12-09",
+        "end": "2026-12-15"
+      },
+      "sampleSize": 1045,
+      "scores": {
+        "arthaud": 1,
+        "melenchon": 13.1,
+        "roussel": 2,
+        "tondelier": 2,
+        "glucksmann": 12.1,
+        "attal": 3,
+        "philippe": 6.1,
+        "villepin": 2,
+        "retailleau": 4,
+        "lisnard": 14.1,
+        "dupont-aignan": 2,
+        "lepen": 32.3,
+        "zemmour": 4,
+        "riner": 1,
+        "polony": 1
+      }
+    },
+    {
       "id": "elabe-20261211",
       "institute": "Elabe",
       "fieldwork": {
@@ -222,9 +248,9 @@
         "dupont-aignan": 1.5,
         "lepen": 34,
         "zemmour": 2,
-        "riner": 1.5,
         "bouamrane": 0,
-        "polony": 1
+        "polony": 1,
+        "riner": 1.5
       }
     },
     {
@@ -249,9 +275,9 @@
         "dupont-aignan": 2,
         "lepen": 28.5,
         "zemmour": 2,
-        "riner": 2,
         "asselineau": 1.5,
-        "polony": 2
+        "polony": 2,
+        "riner": 2
       }
     },
     {
@@ -276,8 +302,8 @@
         "dupont-aignan": 2,
         "lepen": 32.8,
         "zemmour": 3,
-        "riner": 2,
-        "bouamrane": 0.5
+        "bouamrane": 0.5,
+        "riner": 2
       }
     },
     {
@@ -352,8 +378,8 @@
         "dupont-aignan": 1.5,
         "lepen": 32,
         "zemmour": 3,
-        "riner": 4,
         "polony": 1,
+        "riner": 4,
         "ruffin": 2
       }
     },
@@ -378,8 +404,8 @@
         "dupont-aignan": 2,
         "lepen": 31,
         "zemmour": 3,
-        "riner": 4.5,
-        "polony": 1.5
+        "polony": 1.5,
+        "riner": 4.5
       }
     },
     {
@@ -403,8 +429,8 @@
         "dupont-aignan": 2,
         "lepen": 30.8,
         "zemmour": 3,
-        "riner": 4,
-        "bouamrane": 0.5
+        "bouamrane": 0.5,
+        "riner": 4
       }
     },
     {
@@ -429,10 +455,10 @@
         "dupont-aignan": 2,
         "lepen": 27,
         "zemmour": 2,
-        "riner": 2,
         "asselineau": 1,
         "lagarde": 8,
         "polony": 2.5,
+        "riner": 2,
         "ruffin": 1.5
       }
     },

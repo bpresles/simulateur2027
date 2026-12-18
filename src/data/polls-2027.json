@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-18",
   "electionDate": "2027-04-18",
   "windowDays": 21,
   "collection": {
@@ -1242,6 +1242,134 @@
       ]
     },
     {
+      "id": "yougov-20261215",
+      "origin": "wikipedia",
+      "institute": "YouGov",
+      "sponsor": "Non indiqué",
+      "fieldwork": {
+        "start": "2026-12-09",
+        "end": "2026-12-15"
+      },
+      "sampleSize": 1045,
+      "sources": [
+        {
+          "label": "Publication",
+          "url": "https://www.huffingtonpost.fr/politique/article/dans-notre-sondage-pour-la-presidentielle-le-match-est-toujours-aussi-serre-pour-la-deuxieme-place_375077.html"
+        },
+        {
+          "label": "Wikipedia – liste des sondages",
+          "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+        }
+      ],
+      "note": "Repris de Wikipedia : chiffres non revérifiés.",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "label": "Tondelier, Attal, Philippe, Retailleau, Lisnard, Riner, Polony",
+          "scores": {
+            "arthaud": 1,
+            "melenchon": 13,
+            "roussel": 2,
+            "tondelier": 2,
+            "glucksmann": 12,
+            "attal": 3,
+            "philippe": 6,
+            "villepin": 2,
+            "retailleau": 4,
+            "lisnard": 14,
+            "dupont-aignan": 2,
+            "lepen": 32,
+            "zemmour": 4,
+            "riner": 1,
+            "polony": 1
+          }
+        },
+        {
+          "id": "H2",
+          "label": "Tondelier, Philippe, Lisnard",
+          "scores": {
+            "arthaud": 2,
+            "melenchon": 14,
+            "roussel": 3,
+            "tondelier": 2,
+            "glucksmann": 12,
+            "philippe": 7,
+            "villepin": 4,
+            "lisnard": 17,
+            "dupont-aignan": 2,
+            "lepen": 33,
+            "zemmour": 4
+          }
+        },
+        {
+          "id": "H3",
+          "label": "Lisnard",
+          "scores": {
+            "arthaud": 1,
+            "melenchon": 16,
+            "roussel": 3,
+            "glucksmann": 14,
+            "villepin": 5,
+            "lisnard": 20,
+            "dupont-aignan": 3,
+            "lepen": 35,
+            "zemmour": 4
+          }
+        },
+        {
+          "id": "H4",
+          "label": "Philippe",
+          "scores": {
+            "arthaud": 2,
+            "melenchon": 16,
+            "roussel": 3,
+            "glucksmann": 15,
+            "philippe": 12,
+            "villepin": 5,
+            "dupont-aignan": 4,
+            "lepen": 39,
+            "zemmour": 5
+          }
+        },
+        {
+          "id": "H5",
+          "label": "Tondelier, Attal, Lisnard",
+          "scores": {
+            "arthaud": 1,
+            "melenchon": 15,
+            "roussel": 3,
+            "tondelier": 3,
+            "glucksmann": 12,
+            "attal": 5,
+            "villepin": 3,
+            "lisnard": 18,
+            "dupont-aignan": 2,
+            "lepen": 34,
+            "zemmour": 4
+          }
+        },
+        {
+          "id": "H6",
+          "label": "Tondelier, Attal, Philippe, Retailleau, Lisnard",
+          "scores": {
+            "arthaud": 2,
+            "melenchon": 15,
+            "roussel": 3,
+            "tondelier": 2,
+            "glucksmann": 12,
+            "attal": 4,
+            "philippe": 5,
+            "villepin": 2,
+            "retailleau": 4,
+            "lisnard": 15,
+            "dupont-aignan": 3,
+            "lepen": 31,
+            "zemmour": 3
+          }
+        }
+      ]
+    },
+    {
       "id": "elabe-20261211",
       "origin": "wikipedia",
       "institute": "Elabe",
@@ -1787,7 +1915,7 @@
         },
         {
           "id": "H5",
-          "label": "Attal, Philippe, Villepin, Retailleau, Lisnard, Riner, Asselineau, Polony",
+          "label": "Attal, Philippe, Villepin, Retailleau, Lisnard, Asselineau, Polony, Riner",
           "scores": {
             "arthaud": 0.5,
             "melenchon": 20,
@@ -1802,120 +1930,9 @@
             "dupont-aignan": 2,
             "lepen": 28.5,
             "zemmour": 2,
-            "riner": 2,
             "asselineau": 1.5,
-            "polony": 2
-          }
-        }
-      ]
-    },
-    {
-      "id": "yougov-20261117",
-      "origin": "wikipedia",
-      "institute": "YouGov",
-      "sponsor": "Le HuffPost",
-      "fieldwork": {
-        "start": "2026-11-12",
-        "end": "2026-11-17"
-      },
-      "sampleSize": 952,
-      "sources": [
-        {
-          "label": "Notice (Commission des sondages)",
-          "url": "http://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
-          "kind": "notice"
-        },
-        {
-          "label": "Wikipedia – liste des sondages",
-          "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
-        }
-      ],
-      "note": "Repris de Wikipedia : chiffres non revérifiés.",
-      "hypotheses": [
-        {
-          "id": "H1",
-          "label": "Tondelier, Attal, Philippe, Retailleau, Lisnard",
-          "scores": {
-            "arthaud": 1,
-            "melenchon": 19,
-            "roussel": 2,
-            "tondelier": 4,
-            "glucksmann": 9,
-            "attal": 5,
-            "philippe": 8,
-            "retailleau": 6,
-            "lisnard": 9,
-            "dupont-aignan": 2,
-            "lepen": 32,
-            "zemmour": 3
-          }
-        },
-        {
-          "id": "H2",
-          "label": "Tondelier, Attal, Retailleau, Lisnard",
-          "scores": {
-            "arthaud": 1,
-            "melenchon": 19,
-            "roussel": 2,
-            "tondelier": 6,
-            "glucksmann": 10,
-            "attal": 7,
-            "retailleau": 8,
-            "lisnard": 10,
-            "dupont-aignan": 1,
-            "lepen": 34,
-            "zemmour": 3
-          }
-        },
-        {
-          "id": "H3",
-          "label": "Tondelier, Philippe, Retailleau, Lisnard",
-          "scores": {
-            "arthaud": 1,
-            "melenchon": 19,
-            "roussel": 3,
-            "tondelier": 4,
-            "glucksmann": 10,
-            "philippe": 9,
-            "retailleau": 7,
-            "lisnard": 10,
-            "dupont-aignan": 2,
-            "lepen": 33,
-            "zemmour": 3
-          }
-        },
-        {
-          "id": "H4",
-          "label": "Philippe",
-          "scores": {
-            "arthaud": 1,
-            "melenchon": 22,
-            "roussel": 3,
-            "glucksmann": 12,
-            "philippe": 16,
-            "dupont-aignan": 2,
-            "lepen": 40,
-            "zemmour": 4
-          }
-        },
-        {
-          "id": "H5",
-          "label": "Tondelier, Attal, Philippe, Villepin, Retailleau, Lisnard, Riner",
-          "scores": {
-            "arthaud": 1,
-            "melenchon": 17,
-            "roussel": 2,
-            "tondelier": 5,
-            "glucksmann": 9,
-            "attal": 4,
-            "philippe": 7,
-            "villepin": 2,
-            "retailleau": 6,
-            "lisnard": 9,
-            "dupont-aignan": 2,
-            "lepen": 32,
-            "zemmour": 3,
-            "riner": 3
+            "polony": 2,
+            "riner": 2
           }
         }
       ]
@@ -1984,6 +2001,21 @@
     },
     {
       "origin": "wikipedia",
+      "institute": "YouGov",
+      "sponsor": "Non indiqué",
+      "fieldwork": {
+        "start": "2026-12-09",
+        "end": "2026-12-15"
+      },
+      "sampleSize": 1045,
+      "url": "https://www.huffingtonpost.fr/politique/article/dans-notre-sondage-pour-la-presidentielle-le-match-est-toujours-aussi-serre-pour-la-deuxieme-place_375077.html",
+      "scores": {
+        "attal": 40,
+        "lepen": 60
+      }
+    },
+    {
+      "origin": "wikipedia",
       "institute": "OpinionWay",
       "sponsor": "CNews",
       "fieldwork": {
@@ -1995,6 +2027,21 @@
       "scores": {
         "glucksmann": 45,
         "lepen": 55
+      }
+    },
+    {
+      "origin": "wikipedia",
+      "institute": "YouGov",
+      "sponsor": "Non indiqué",
+      "fieldwork": {
+        "start": "2026-12-09",
+        "end": "2026-12-15"
+      },
+      "sampleSize": 1045,
+      "url": "https://www.huffingtonpost.fr/politique/article/dans-notre-sondage-pour-la-presidentielle-le-match-est-toujours-aussi-serre-pour-la-deuxieme-place_375077.html",
+      "scores": {
+        "glucksmann": 44,
+        "lepen": 56
       }
     },
     {
@@ -2014,6 +2061,21 @@
     },
     {
       "origin": "wikipedia",
+      "institute": "YouGov",
+      "sponsor": "Non indiqué",
+      "fieldwork": {
+        "start": "2026-12-09",
+        "end": "2026-12-15"
+      },
+      "sampleSize": 1045,
+      "url": "https://www.huffingtonpost.fr/politique/article/dans-notre-sondage-pour-la-presidentielle-le-match-est-toujours-aussi-serre-pour-la-deuxieme-place_375077.html",
+      "scores": {
+        "lisnard": 47,
+        "lepen": 53
+      }
+    },
+    {
+      "origin": "wikipedia",
       "institute": "OpinionWay",
       "sponsor": "CNews",
       "fieldwork": {
@@ -2025,6 +2087,51 @@
       "scores": {
         "melenchon": 32,
         "lepen": 68
+      }
+    },
+    {
+      "origin": "wikipedia",
+      "institute": "YouGov",
+      "sponsor": "Non indiqué",
+      "fieldwork": {
+        "start": "2026-12-09",
+        "end": "2026-12-15"
+      },
+      "sampleSize": 1045,
+      "url": "https://www.huffingtonpost.fr/politique/article/dans-notre-sondage-pour-la-presidentielle-le-match-est-toujours-aussi-serre-pour-la-deuxieme-place_375077.html",
+      "scores": {
+        "melenchon": 33,
+        "lepen": 67
+      }
+    },
+    {
+      "origin": "wikipedia",
+      "institute": "YouGov",
+      "sponsor": "Non indiqué",
+      "fieldwork": {
+        "start": "2026-12-09",
+        "end": "2026-12-15"
+      },
+      "sampleSize": 1045,
+      "url": "https://www.huffingtonpost.fr/politique/article/dans-notre-sondage-pour-la-presidentielle-le-match-est-toujours-aussi-serre-pour-la-deuxieme-place_375077.html",
+      "scores": {
+        "philippe": 42,
+        "lepen": 58
+      }
+    },
+    {
+      "origin": "wikipedia",
+      "institute": "YouGov",
+      "sponsor": "Non indiqué",
+      "fieldwork": {
+        "start": "2026-12-09",
+        "end": "2026-12-15"
+      },
+      "sampleSize": 1045,
+      "url": "https://www.huffingtonpost.fr/politique/article/dans-notre-sondage-pour-la-presidentielle-le-match-est-toujours-aussi-serre-pour-la-deuxieme-place_375077.html",
+      "scores": {
+        "melenchon": 38,
+        "philippe": 62
       }
     },
     {
@@ -2209,81 +2316,6 @@
     },
     {
       "origin": "wikipedia",
-      "institute": "YouGov",
-      "sponsor": "Le HuffPost",
-      "fieldwork": {
-        "start": "2026-11-12",
-        "end": "2026-11-17"
-      },
-      "sampleSize": 952,
-      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
-      "scores": {
-        "attal": 45,
-        "lepen": 55
-      }
-    },
-    {
-      "origin": "wikipedia",
-      "institute": "YouGov",
-      "sponsor": "Le HuffPost",
-      "fieldwork": {
-        "start": "2026-11-12",
-        "end": "2026-11-17"
-      },
-      "sampleSize": 952,
-      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
-      "scores": {
-        "glucksmann": 42,
-        "lepen": 58
-      }
-    },
-    {
-      "origin": "wikipedia",
-      "institute": "YouGov",
-      "sponsor": "Le HuffPost",
-      "fieldwork": {
-        "start": "2026-11-12",
-        "end": "2026-11-17"
-      },
-      "sampleSize": 952,
-      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
-      "scores": {
-        "melenchon": 37,
-        "lepen": 63
-      }
-    },
-    {
-      "origin": "wikipedia",
-      "institute": "YouGov",
-      "sponsor": "Le HuffPost",
-      "fieldwork": {
-        "start": "2026-11-12",
-        "end": "2026-11-17"
-      },
-      "sampleSize": 952,
-      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
-      "scores": {
-        "philippe": 46,
-        "lepen": 54
-      }
-    },
-    {
-      "origin": "wikipedia",
-      "institute": "YouGov",
-      "sponsor": "Le HuffPost",
-      "fieldwork": {
-        "start": "2026-11-12",
-        "end": "2026-11-17"
-      },
-      "sampleSize": 952,
-      "url": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
-      "scores": {
-        "melenchon": 39,
-        "philippe": 61
-      }
-    },
-    {
-      "origin": "wikipedia",
       "institute": "Harris Interactive (Toluna)",
       "sponsor": "Non indiqué",
       "fieldwork": {
@@ -2359,7 +2391,7 @@
     }
   ],
   "period": {
-    "label": "Octobre-décembre 2026",
+    "label": "Décembre 2026",
     "start": "2026-08-25"
   }
 }
