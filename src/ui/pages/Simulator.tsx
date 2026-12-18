@@ -62,9 +62,10 @@ export function Simulator({
               aux sondés par au moins un institut sont proposées.
             </li>
             <li>
-              <strong>2nd tour en flux bruts (% des inscrits)</strong> : interpolation logit directe entre
-              deux repères mesurés — présidentielle 2022 (0 %) et législatives 2024 (100 %) — sur les 4 types
-              de duels face au RN, curseur dédié et analyse de sensibilité pour le report gauche hors LFI →
+              <strong>2nd tour en flux bruts (% des inscrits)</strong> : interpolation logit par morceaux sur
+              trois ancres mesurées — présidentielle 2022 (0 %), présidentielle 2017 (55 %) et législatives
+              2024 (100 %) — sur les 4 types de duels face au RN, curseur dédié et analyse de sensibilité pour
+              le report gauche hors LFI →
               Mélenchon (non mesuré en présidentielle), présidentielles 2007–2012 pour les duels hors RN,
               option activable pour les déclarations 2027 corrigées en logit, et option d’écart entre-deux-tours
               (activée par défaut sur la moyenne 2017–2022 des derniers sondages avant le 2nd tour vs résultat
@@ -78,7 +79,7 @@ export function Simulator({
             </li>
             <li>
               <strong>Incertitude explicite</strong> : {integer(result.monteCarlo.iterations)} simulations
-              Monte-Carlo propageant la volatilité historique des campagnes (1995–2022), l’incertitude des
+              Monte-Carlo propageant la volatilité historique des campagnes (2012–2022), l’incertitude des
               reports (dont la plage gauche hors LFI → Mélenchon) et, en option activée par défaut (hors
               alliance forcée), l’incertitude sur les candidatures au centre et à droite.
             </li>

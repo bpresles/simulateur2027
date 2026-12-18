@@ -62,7 +62,7 @@ const STEPS: [string, string][] = [
   ['sondages', 'Moyenne pondérée et projection d’offre'],
   ['alliances', 'Alliances testées'],
   ['projection', 'Projection temporelle (avril 2027)'],
-  ['reports', 'Reports et front républicain (2022 ↔ 2024)'],
+  ['reports', 'Reports et front républicain (2022 ↔ 2017 ↔ 2024)'],
   ['flux', 'Second tour en flux bruts'],
   ['validation', 'Incertitude Monte-Carlo et validation historique'],
 ]
@@ -408,7 +408,9 @@ function SecondRoundP3BudgetBlock() {
         <thead>
           <tr className="border-b border-rule">
             <th className={th}>σ_η</th>
-            <th className={`${th} text-right`}>Primaire `leg2024` + R2.5 : 2017 / 2022</th>
+            <th className={`${th} text-right`}>
+              Primaire <code>leg2024</code> + R2.5 : 2017 / 2022
+            </th>
             <th className={`${th} text-right`}>Larg. moy.</th>
             <th className={`${th} text-right`}>CRPS moy. (prim.)</th>
             <th className={`${th} text-right`}>CRPS moy. (Incert. R2.5)</th>
@@ -835,20 +837,20 @@ function ActiveTransferRow({
   )
 }
 
-/** Étape 4 : matrices de reports et front républicain (2022 ↔ 2024). */
+/** Étape 4 : matrices de reports et front républicain (2022 ↔ 2017 ↔ 2024). */
 function Step4Transfers({ settings, activeProfiles }: MethodContext) {
   return (
     <>
-    <Step id="reports" n={4} title="Matrices de reports et front républicain (2022 ↔ 2024)">
+    <Step id="reports" n={4} title="Matrices de reports et front républicain (2022 ↔ 2017 ↔ 2024)">
       <div className="prose-method">
         <p>
           Pour les duels face au RN, la <strong>base historique</strong> repose sur une{' '}
-          <strong>interpolation directe sur échelle logit entre deux scrutins réellement mesurés</strong>{' '}
-          — sans coefficients ad hoc ni extrapolation en dessous de 2022 :
+          <strong>interpolation logit linéaire par morceaux entre trois scrutins réellement mesurés</strong>{' '}
+          — sans coefficients ad hoc ni extrapolation hors [0 % ; 100 %] :
         </p>
         <ul>
           <li>
-            <strong>Repère 100 % — Législatives 2024 (défaut provisoire) :</strong> taux directs de
+            <strong>Repère 100 % — Législatives 2024 (par défaut) :</strong> taux directs de
             l’enquête Ipsos-Talan du 7 juillet 2024, seule enquête publique mesurant simultanément les 4
             configurations de duels face au RN (<code>lfi_rn</code>, <code>ecolo_ps_pcf_rn</code>,{' '}
             <code>ensemble_rn</code>, <code>lr_rn</code>).
@@ -919,7 +921,7 @@ function Step4Transfers({ settings, activeProfiles }: MethodContext) {
         </p>
       </div>
 
-      <Table caption="Préréglages du front républicain par électorat qui se reporte (interpolation directe 2022 ↔ 2024)">
+      <Table caption="Préréglages du front républicain par électorat qui se reporte (interpolation sur 3 ancres 2022 ↔ 2017 ↔ 2024)">
         <thead>
           <tr className="border-b border-rule">
             <th className={th}>Préréglage</th>
@@ -951,13 +953,13 @@ function Step4Transfers({ settings, activeProfiles }: MethodContext) {
             ? 'source : déclarations 2027 corrigées en logit'
             : settings.transferSource === 'blend'
               ? `mélange ${pct((1 - settings.declaredWeight) * 100, 0)} base historique / ${pct(settings.declaredWeight * 100, 0)} déclarations 2027`
-              : 'base historique 2022 ↔ 2024 par paire exacte de finalistes'
+              : 'base historique 2022 ↔ 2017 ↔ 2024 par paire exacte de finalistes'
         })`}
       >
         <thead>
           <tr className="border-b border-rule">
             <th className={th}>Paire de finalistes</th>
-            <th className={th}>Électorat (curseur 2022 ↔ 2024)</th>
+            <th className={th}>Électorat (curseur 2022 ↔ 2017 ↔ 2024)</th>
             <th className={`${th} text-right`}>Finaliste</th>
             <th className={`${th} text-right`}>RN</th>
             <th className={`${th} text-right`}>Abst./BN</th>
@@ -1017,7 +1019,7 @@ function Step4Transfers({ settings, activeProfiles }: MethodContext) {
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
-        <Table caption="Repères présidentiels Macron – Le Pen : enquêtes « jour du vote » 2017 et 2022 (ancre 0 %)">
+        <Table caption="Repères présidentiels Macron – Le Pen : enquêtes « jour du vote » 2017 (ancre 55 %) et 2022 (ancre 0 %)">
           <thead>
             <tr className="border-b border-rule">
               <th className={th}>Électorat</th>
@@ -1215,10 +1217,10 @@ function Step6Validation({ result, settings, bt }: MethodContext) {
           </li>
           <li>
             <strong>Incertitude du 2nd tour :</strong> tirage Dirichlet (κ = 40, soit ±5 à 7 pts par ligne
-            de report), choc corrélé sur la position 2022 ↔ 2024 du front républicain (σ = 0,25, borné à
+            de report), choc corrélé sur la position 2022 ↔ 2017 ↔ 2024 du front républicain (σ = 0,25, borné à
             ±0,50),{' '}
             <strong>
-              tirage uniforme explicite du report gauche hors LFI → Mélenchon sur [
+              tirage triangulaire explicite du report gauche hors LFI → Mélenchon sur [
               {settings.lfiLeftTransferRange[0]} % ; {settings.lfiLeftTransferRange[1]} %]
             </strong>
             , tirage uniforme du report de l’extrême droite hors finaliste entre les deux bornes admissibles
@@ -1246,8 +1248,9 @@ function Step6Validation({ result, settings, bt }: MethodContext) {
         </p>
         <p>
           <strong>Aides à la lecture (v2.2) :</strong> le préréglage « Incertain » du front républicain tire
-          à chaque itération Monte-Carlo une position commune uniforme entre 2022 et 2024 pour les trois
-          électorats (0,5 en affichage déterministe ; défaut inchangé : législatives 2024). Le bloc
+          à chaque itération Monte-Carlo une position commune uniforme sur l’étendue des 3 ancres
+          (2022 ↔ 2017 ↔ 2024) pour les trois électorats (0,5 en affichage déterministe ; défaut inchangé :
+          législatives 2024). Le bloc
           « Repère » du 2nd tour signale tout écart au sondage moyen supérieur à 2 × le RMSE historique des
           sondages directs et indique le comportement implicite des sans-intention. Un tableau de
           sensibilité repliable donne, sans Monte-Carlo, l’effet des réglages non mesurés (front républicain,
@@ -1263,7 +1266,7 @@ function Step6Validation({ result, settings, bt }: MethodContext) {
           l’option (activée par défaut sur la moyenne des écarts « derniers » 2017 et 2022, soit +2,9 pts, et
           modifiable vers 2022 à +2,4 pts, 2017 à +3,4 pts ou désactivable dans les paramètres de la
           simulation et les réglages avancés) applique l’écart mesuré entre les derniers sondages avant
-          l’interdiction légale et le résultat officiel — 2022 (+2,3 pts) ou 2017 (+3,4 pts) — au score
+          l’interdiction légale et le résultat officiel — 2022 (+2,4 pts) ou 2017 (+3,4 pts) — au score
           simulé de l’adversaire du RN sur les duels face au RN (score central et Monte-Carlo, sans effet
           hors duel RN), avec avertissement explicite sur le risque de double compte lorsque les matrices
           historiques « jour du vote » sont actives ; (ii) les sondages de circonscription

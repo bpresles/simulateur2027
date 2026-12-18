@@ -19,7 +19,7 @@
 </li>
 <li>
 <a href="/methodologie#reports" class="inline-flex items-baseline gap-2 rounded-lg bg-surface px-3 py-2 text-sm font-medium shadow-(--ballot-shadow) hover:text-ballpoint">
-<span class="figure text-base text-ballpoint">4</span>Reports et front républicain (2022 ↔ 2024)</a>
+<span class="figure text-base text-ballpoint">4</span>Reports et front républicain (2022 ↔ 2017 ↔ 2024)</a>
 </li>
 <li>
 <a href="/methodologie#flux" class="inline-flex items-baseline gap-2 rounded-lg bg-surface px-3 py-2 text-sm font-medium shadow-(--ballot-shadow) hover:text-ballpoint">
@@ -211,13 +211,13 @@
 </section>
 <section id="reports" aria-labelledby="reports-title" class="scroll-mt-6 border-t border-rule pt-8">
 <h3 id="reports-title" class="flex items-baseline gap-3 text-xl font-bold tracking-tight">
-<span class="figure text-3xl text-ballpoint">4</span>Matrices de reports et front républicain (2022 ↔ 2024)</h3>
+<span class="figure text-3xl text-ballpoint">4</span>Matrices de reports et front républicain (2022 ↔ 2017 ↔ 2024)</h3>
 <div class="mt-4 space-y-5">
 <div class="prose-method">
-<p>Pour les duels face au RN, la <strong>base historique</strong> repose sur une <strong>interpolation directe sur échelle logit entre deux scrutins réellement mesurés</strong> — sans coefficients ad hoc ni extrapolation en dessous de 2022 :</p>
+<p>Pour les duels face au RN, la <strong>base historique</strong> repose sur une <strong>interpolation logit linéaire par morceaux entre trois scrutins réellement mesurés</strong> — sans coefficients ad hoc ni extrapolation hors [0 % ; 100 %] :</p>
 <ul>
 <li>
-<strong>Repère 100 % — Législatives 2024 (défaut provisoire) :</strong> taux directs de l’enquête Ipsos-Talan du 7 juillet 2024, seule enquête publique mesurant simultanément les 4 configurations de duels face au RN (<code>lfi_rn</code>, <code>ecolo_ps_pcf_rn</code>, <code>ensemble_rn</code>, <code>lr_rn</code>).</li>
+<strong>Repère 100 % — Législatives 2024 (par défaut) :</strong> taux directs de l’enquête Ipsos-Talan du 7 juillet 2024, seule enquête publique mesurant simultanément les 4 configurations de duels face au RN (<code>lfi_rn</code>, <code>ecolo_ps_pcf_rn</code>, <code>ensemble_rn</code>, <code>lr_rn</code>).</li>
 <li>
 <strong>Repère 0 % — Présidentielle 2022 (admissible R1.8) :</strong> pour <code>ensemble_rn</code>, le modèle rejoint exactement les taux mesurés « jour du vote » admissibles en 2022 (gauche : 45,9 / 13,5 / 40,6 ; droite : 52,5 / 18,0 / 29,5).</li>
 <li>
@@ -236,7 +236,7 @@
 </div>
 <div class="overflow-x-auto rounded-lg bg-surface p-1 shadow-(--ballot-shadow)">
 <table class="w-full min-w-136 text-sm">
-<caption class="px-3 pb-1 pt-2 text-left text-ink-3">Préréglages du front républicain par électorat qui se reporte (interpolation directe 2022 ↔ 2024)</caption>
+<caption class="px-3 pb-1 pt-2 text-left text-ink-3">Préréglages du front républicain par électorat qui se reporte (interpolation sur 3 ancres 2022 ↔ 2017 ↔ 2024)</caption>
 <thead>
 <tr class="border-b border-rule">
 <th class="px-3 py-2 text-left font-medium text-ink-3">Préréglage</th>
@@ -273,11 +273,11 @@
 </div>
 <div class="overflow-x-auto rounded-lg bg-surface p-1 shadow-(--ballot-shadow)">
 <table class="w-full min-w-136 text-sm">
-<caption class="px-3 pb-1 pt-2 text-left text-ink-3">Reports effectifs appliqués dans le scénario actif (base historique 2022 ↔ 2024 par paire exacte de finalistes)</caption>
+<caption class="px-3 pb-1 pt-2 text-left text-ink-3">Reports effectifs appliqués dans le scénario actif (base historique 2022 ↔ 2017 ↔ 2024 par paire exacte de finalistes)</caption>
 <thead>
 <tr class="border-b border-rule">
 <th class="px-3 py-2 text-left font-medium text-ink-3">Paire de finalistes</th>
-<th class="px-3 py-2 text-left font-medium text-ink-3">Électorat (curseur 2022 ↔ 2024)</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3">Électorat (curseur 2022 ↔ 2017 ↔ 2024)</th>
 <th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Finaliste</th>
 <th class="px-3 py-2 text-left font-medium text-ink-3 text-right">RN</th>
 <th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Abst./BN</th>
@@ -660,7 +660,7 @@
 <div class="grid gap-6 md:grid-cols-2">
 <div class="overflow-x-auto rounded-lg bg-surface p-1 shadow-(--ballot-shadow)">
 <table class="w-full min-w-136 text-sm">
-<caption class="px-3 pb-1 pt-2 text-left text-ink-3">Repères présidentiels Macron – Le Pen : enquêtes « jour du vote » 2017 et 2022 (ancre 0 %)</caption>
+<caption class="px-3 pb-1 pt-2 text-left text-ink-3">Repères présidentiels Macron – Le Pen : enquêtes « jour du vote » 2017 (ancre 55 %) et 2022 (ancre 0 %)</caption>
 <thead>
 <tr class="border-b border-rule">
 <th class="px-3 py-2 text-left font-medium text-ink-3">Électorat</th>
@@ -879,16 +879,16 @@
 <li>
 <strong>Incertitude des candidatures (activée par défaut sans alliance forcée) :</strong> chaque tirage échantillonne d’abord une offre parmi 5 configurations testées au centre et à droite (Philippe + Lisnard 40 %, Philippe seul 30 %, Philippe + Attal 15 %, Attal seul 10 %, Lagarde seule 5 %). Désactivable dans les paramètres.</li>
 <li>
-<strong>Incertitude du 2nd tour :</strong> tirage Dirichlet (κ = 40, soit ±5 à 7 pts par ligne de report), choc corrélé sur la position 2022 ↔ 2024 du front républicain (σ = 0,25, borné à ±0,50), <strong>tirage uniforme explicite du report gauche hors LFI → Mélenchon sur [35 % ; 75 %]</strong>, tirage uniforme du report de l’extrême droite hors finaliste entre les deux bornes admissibles 2017 (27 / 30 / 43 %) et 2022 (9,5 / 75,5 / 15 %), participation (±5 pts), mobilisation des non-exprimés (±8,5 pts, couvrant Ifop 14 % et Insee 25,3 %) et orientation (±8 pts centrée sur le partage neutre ou manuel), fidélité (±2,5 pts) et choc commun national (σ = 3,0 pts face au RN, 2,0 pts hors RN).</li>
+<strong>Incertitude du 2nd tour :</strong> tirage Dirichlet (κ = 40, soit ±5 à 7 pts par ligne de report), choc corrélé sur la position 2022 ↔ 2017 ↔ 2024 du front républicain (σ = 0,25, borné à ±0,50), <strong>tirage triangulaire explicite du report gauche hors LFI → Mélenchon sur [35 % ; 75 %]</strong>, tirage uniforme du report de l’extrême droite hors finaliste entre les deux bornes admissibles 2017 (27 / 30 / 43 %) et 2022 (9,5 / 75,5 / 15 %), participation (±5 pts), mobilisation des non-exprimés (±8,5 pts, couvrant Ifop 14 % et Insee 25,3 %) et orientation (±8 pts centrée sur le partage neutre ou manuel), fidélité (±2,5 pts) et choc commun national (σ = 3,0 pts face au RN, 2,0 pts hors RN).</li>
 <li>
 <strong>Échelles fixes 0–100 % :</strong> toutes les barres de probabilités de victoire (« Issues simulées ») et de scores du 1er tour sont tracées sur une échelle fixe de 0 % à 100 % avec un repère à 50 %.</li>
 </ul>
 <p>
 <strong>Distinction stricte hors échantillon / en échantillon :</strong> les cinq tableaux ci-dessous séparent explicitement les évaluations <em>hors échantillon</em> (aucun paramètre estimé sur l’élection testée : ratio croisé 2017↔2022, vote utile avec cibles de l’autre scrutin, reports 2024 et présidentielle croisée sur 2017 et 2022) des <em>contrôles internes / de calibration</em> (cibles moyennes 2017–2022, ancre 2022 sur 2022, cohérence agrégée des 342 duels 2024, couverture empirique à 80 %). Les élections évaluées sont les présidentielles 2012, 2017 et 2022 (aucune autre élection), en validation croisée « leave-one-out » ; le 2nd tour 2012 (Hollande – Sarkozy, sans RN) est exclu du backtest du front républicain. Poids des scénarios de candidatures (40/30/15/10/5 %) : hypothèse non sourcée.</p>
 <p>
-<strong>Aides à la lecture (v2.2) :</strong> le préréglage « Incertain » du front républicain tire à chaque itération Monte-Carlo une position commune uniforme entre 2022 et 2024 pour les trois électorats (0,5 en affichage déterministe ; défaut inchangé : législatives 2024). Le bloc « Repère » du 2nd tour signale tout écart au sondage moyen supérieur à 2 × le RMSE historique des sondages directs et indique le comportement implicite des sans-intention. Un tableau de sensibilité repliable donne, sans Monte-Carlo, l’effet des réglages non mesurés (front républicain, projection de campagne, fuite inter-blocs, concentration du centre, nouveaux votants, mobilisation des abstentionnistes, fidélité des finalistes, report gauche hors LFI).</p>
+<strong>Aides à la lecture (v2.2) :</strong> le préréglage « Incertain » du front républicain tire à chaque itération Monte-Carlo une position commune uniforme sur l’étendue des 3 ancres (2022 ↔ 2017 ↔ 2024) pour les trois électorats (0,5 en affichage déterministe ; défaut inchangé : législatives 2024). Le bloc « Repère » du 2nd tour signale tout écart au sondage moyen supérieur à 2 × le RMSE historique des sondages directs et indique le comportement implicite des sans-intention. Un tableau de sensibilité repliable donne, sans Monte-Carlo, l’effet des réglages non mesurés (front républicain, projection de campagne, fuite inter-blocs, concentration du centre, nouveaux votants, mobilisation des abstentionnistes, fidélité des finalistes, report gauche hors LFI).</p>
 <p>
-<strong>Sondages de l’entre-deux-tours (P4, moyenne 2017–2022 activée par défaut) :</strong> le bloc du 2nd tour affiche deux tableaux distincts, jamais utilisés dans les mesures d’écart historique avant 1er tour (<code>pollBiasGaps</code>, <code>directPollRmse</code>, backtest) : (i) l’ensemble des sondages publiés entre les deux tours jusqu’à l’interdiction légale en 2017 (22 sondages, 23/04 au 05/05/2017) et 2022 (42 sondages, 10/04 au 22/04/2022) pour Macron – Le Pen (2002 exclu) ; l’option (activée par défaut sur la moyenne des écarts « derniers » 2017 et 2022, soit +2,9 pts, et modifiable vers 2022 à +2,4 pts, 2017 à +3,4 pts ou désactivable dans les paramètres de la simulation et les réglages avancés) applique l’écart mesuré entre les derniers sondages avant l’interdiction légale et le résultat officiel — 2022 (+2,3 pts) ou 2017 (+3,4 pts) — au score simulé de l’adversaire du RN sur les duels face au RN (score central et Monte-Carlo, sans effet hors duel RN), avec avertissement explicite sur le risque de double compte lorsque les matrices historiques « jour du vote » sont actives ; (ii) les sondages de circonscription d’entre-deux-tours des législatives 2024 (duels uniquement, triangulaires exclues, stockés dans <code>legislative-duel-polls-2024.json</code>) selon une règle d’identité stricte des partis écrite candidat par candidat (un allié ou une coalition ne compte pas), jamais utilisés dans le calcul. Après inventaire (Wikipédia FR/EN, notices de la Commission des sondages n° 9865 à 9888 et publications d’instituts de juillet 2024), seul un duel de circonscription d’entre-deux-tours a été identifié : la 6e circonscription du Calvados (Ifop-Fiducial pour Sud Radio, 02-03/07/2024, n = 611 inscrits, Renaissance – RN : Élisabeth Borne 54 % contre 56,36 % au résultat officiel), affiché uniquement sur le duel Attal – Le Pen. Aucun sondage de circonscription d’entre-deux-tours n’ayant été identifié pour les autres paires de partis (notamment LFI – RN, Horizons – RN, LR – RN, Place publique – RN), rien n’est affiché pour ces duels.</p>
+<strong>Sondages de l’entre-deux-tours (P4, moyenne 2017–2022 activée par défaut) :</strong> le bloc du 2nd tour affiche deux tableaux distincts, jamais utilisés dans les mesures d’écart historique avant 1er tour (<code>pollBiasGaps</code>, <code>directPollRmse</code>, backtest) : (i) l’ensemble des sondages publiés entre les deux tours jusqu’à l’interdiction légale en 2017 (22 sondages, 23/04 au 05/05/2017) et 2022 (42 sondages, 10/04 au 22/04/2022) pour Macron – Le Pen (2002 exclu) ; l’option (activée par défaut sur la moyenne des écarts « derniers » 2017 et 2022, soit +2,9 pts, et modifiable vers 2022 à +2,4 pts, 2017 à +3,4 pts ou désactivable dans les paramètres de la simulation et les réglages avancés) applique l’écart mesuré entre les derniers sondages avant l’interdiction légale et le résultat officiel — 2022 (+2,4 pts) ou 2017 (+3,4 pts) — au score simulé de l’adversaire du RN sur les duels face au RN (score central et Monte-Carlo, sans effet hors duel RN), avec avertissement explicite sur le risque de double compte lorsque les matrices historiques « jour du vote » sont actives ; (ii) les sondages de circonscription d’entre-deux-tours des législatives 2024 (duels uniquement, triangulaires exclues, stockés dans <code>legislative-duel-polls-2024.json</code>) selon une règle d’identité stricte des partis écrite candidat par candidat (un allié ou une coalition ne compte pas), jamais utilisés dans le calcul. Après inventaire (Wikipédia FR/EN, notices de la Commission des sondages n° 9865 à 9888 et publications d’instituts de juillet 2024), seul un duel de circonscription d’entre-deux-tours a été identifié : la 6e circonscription du Calvados (Ifop-Fiducial pour Sud Radio, 02-03/07/2024, n = 611 inscrits, Renaissance – RN : Élisabeth Borne 54 % contre 56,36 % au résultat officiel), affiché uniquement sur le duel Attal – Le Pen. Aucun sondage de circonscription d’entre-deux-tours n’ayant été identifié pour les autres paires de partis (notamment LFI – RN, Horizons – RN, LR – RN, Place publique – RN), rien n’est affiché pour ces duels.</p>
 </div>
 <div class="grid gap-6 lg:grid-cols-2">
 <div class="overflow-x-auto rounded-lg bg-surface p-1 shadow-(--ballot-shadow)">
@@ -1492,7 +1492,7 @@
 <thead>
 <tr class="border-b border-rule">
 <th class="px-3 py-2 text-left font-medium text-ink-3">σ_η</th>
-<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Primaire `leg2024` + R2.5 : 2017 / 2022</th>
+<th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Primaire <code>leg2024</code> + R2.5 : 2017 / 2022</th>
 <th class="px-3 py-2 text-left font-medium text-ink-3 text-right">Larg. moy.</th>
 <th class="px-3 py-2 text-left font-medium text-ink-3 text-right">CRPS moy. (prim.)</th>
 <th class="px-3 py-2 text-left font-medium text-ink-3 text-right">CRPS moy. (Incert. R2.5)</th>

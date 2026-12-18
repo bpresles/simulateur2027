@@ -53,7 +53,7 @@ export function ElectedPresident({ result }: { result: SimulationResult }) {
       {leader && leaderCand && (
         <p className="mt-2 text-ink-2">
           À cet horizon, aucune issue n’est acquise : compte tenu de la volatilité historique des campagnes
-          (1995–2022) et de l’incertitude des reports, <strong>{leaderCand.shortName}</strong> l’emporte dans{' '}
+          (2012–2022) et de l’incertitude des reports, <strong>{leaderCand.shortName}</strong> l’emporte dans{' '}
           <strong className="num">{pct(leader.winProb, 0)}</strong> des simulations (qualification dans{' '}
           <span className="num">{pct(leader.qualifProb, 0)}</span> des cas). Dans le duel affiché (
           {cand(sr.a).shortName} – {cand(sr.b).shortName}), {cand(sr.a).shortName} gagne dans{' '}
