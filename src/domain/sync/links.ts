@@ -109,6 +109,24 @@ export function findSynthesis(poll: Poll, items: FeedItem[]): FeedItem | undefin
 
 const isNotice = (s: PollSource) => s.kind === 'notice' || /commission-des-sondages\.fr/.test(s.url)
 
+/** Synthèse (gardée, sinon trouvée dans le flux) et notice (trouvée ou conservée) d'un sondage. */
+function linksOf(poll: Poll, own: PollSource[], kept: PollSource[], sources: LinkSources): PollSource[] {
+  const known = [...own, ...kept].find((s) => s.kind === 'synthese')
+  const item = known
+    ? undefined
+    : findSynthesis(poll, sources.publications[canonicalInstitute(poll.institute)] ?? [])
+  const synthesis: PollSource | undefined =
+    known ?? (item && { label: SYNTHESIS_LABEL, url: item.url, kind: 'synthese' })
+  const hasNotice = own.some(isNotice)
+  const entry = hasNotice ? undefined : findNotice(poll, sources.notices)
+  const notices: PollSource[] = hasNotice
+    ? []
+    : entry
+      ? [{ label: NOTICE_LABEL, url: entry.url, kind: 'notice' }]
+      : kept.filter((s) => s.kind === 'notice')
+  return [...(synthesis ? [synthesis] : []), ...notices]
+}
+
 /**
  * Ajoute à chaque sondage la synthèse de l'institut, en premier, et sa notice si la page n'en donne pas.
  * Le flux ne sert qu'à trouver une synthèse manquante : une synthèse déjà enregistrée (trouvée lors d'une
@@ -120,20 +138,7 @@ export function addLinks(polls: Poll[], previous: Poll[], sources: LinkSources):
   return polls.map((poll) => {
     const kept = before.get(poll.id) ?? []
     const own = poll.sources.map((s): PollSource => (isNotice(s) ? { ...s, kind: 'notice' } : s))
-    const known = [...own, ...kept].find((s) => s.kind === 'synthese')
-    const item = known
-      ? undefined
-      : findSynthesis(poll, sources.publications[canonicalInstitute(poll.institute)] ?? [])
-    const synthesis: PollSource | undefined =
-      known ?? (item && { label: SYNTHESIS_LABEL, url: item.url, kind: 'synthese' })
-    const hasNotice = own.some(isNotice)
-    const entry = hasNotice ? undefined : findNotice(poll, sources.notices)
-    const notices: PollSource[] = hasNotice
-      ? []
-      : entry
-        ? [{ label: NOTICE_LABEL, url: entry.url, kind: 'notice' }]
-        : kept.filter((s) => s.kind === 'notice')
-    const links = [...(synthesis ? [synthesis] : []), ...notices]
+    const links = linksOf(poll, own, kept, sources)
     return {
       ...poll,
       sources: [...links, ...own.filter((s) => s.kind !== 'synthese' && !links.some((l) => l.url === s.url))],

@@ -318,6 +318,55 @@ export interface SyncReport {
   history: HistoricalPoll[]
 }
 
+/** Candidats principaux absents de plus de la moitié des sondages récents. */
+function absentMainCandidateAlerts(data: PollsData, recent: Poll[]): string[] {
+  const alerts: string[] = []
+  for (const c of data.candidates.filter((c) => !c.minor)) {
+    const presentCount = recent.filter((p) => p.hypotheses.some((h) => c.id in h.scores)).length
+    if (presentCount < recent.length / 2) {
+      alerts.push(
+        `Candidat principal absent de plus de la moitié des sondages récents : ${c.name} (${presentCount}/${recent.length} instituts) — retrait ou remplacement ?`,
+      )
+    }
+  }
+  return alerts
+}
+
+/** Instituts (canoniques) qui testent chaque remplacement `remplaçant→remplacé` d'un candidat non simulé. */
+function replacementInstitutes(data: PollsData, recent: Poll[]): Map<string, Set<string>> {
+  const replacementCounts = new Map<string, Set<string>>()
+  for (const p of recent) {
+    for (const h of p.hypotheses) {
+      for (const [sub, target] of Object.entries(h.replacing ?? {})) {
+        if (data.candidates.some((c) => c.id === sub)) continue
+        const k = `${sub}→${target}`
+        const set = replacementCounts.get(k) ?? new Set<string>()
+        set.add(canonicalInstitute(p.institute))
+        replacementCounts.set(k, set)
+      }
+    }
+  }
+  return replacementCounts
+}
+
+/** Remplaçants (candidat non simulé testé à la place d'un autre) présents dans au moins la moitié des instituts. */
+function frequentReplacementAlerts(data: PollsData, recent: Poll[]): string[] {
+  const nameOf = new Map([
+    ...data.candidates.map((c) => [c.id, c.name] as const),
+    ...data.otherCandidates.map((c) => [c.id, c.name] as const),
+  ])
+  const alerts: string[] = []
+  for (const [pair, insts] of replacementInstitutes(data, recent).entries()) {
+    if (insts.size >= Math.ceil(recent.length / 2)) {
+      const [sub, target] = pair.split('→') as [string, string]
+      alerts.push(
+        `Remplaçant fréquent détecté : ${nameOf.get(sub) ?? sub} remplace ${nameOf.get(target) ?? target} dans ${insts.size}/${recent.length} instituts.`,
+      )
+    }
+  }
+  return alerts
+}
+
 /**
  * Repère les changements structurels de l'offre de candidatures nécessitant une revue manuelle sans bloquer la
  * synchronisation quotidienne : bascule vers la liste officielle, candidat principal absent de > 50 % des sondages
@@ -342,39 +391,7 @@ export function detectStructuralAlerts(
   }
   const recent = data.polls
   if (recent.length >= 3) {
-    const main = data.candidates.filter((c) => !c.minor)
-    const nameOf = new Map([
-      ...data.candidates.map((c) => [c.id, c.name] as const),
-      ...data.otherCandidates.map((c) => [c.id, c.name] as const),
-    ])
-    for (const c of main) {
-      const presentCount = recent.filter((p) => p.hypotheses.some((h) => c.id in h.scores)).length
-      if (presentCount < recent.length / 2) {
-        alerts.push(
-          `Candidat principal absent de plus de la moitié des sondages récents : ${c.name} (${presentCount}/${recent.length} instituts) — retrait ou remplacement ?`,
-        )
-      }
-    }
-    const replacementCounts = new Map<string, Set<string>>()
-    for (const p of recent) {
-      for (const h of p.hypotheses) {
-        for (const [sub, target] of Object.entries(h.replacing ?? {})) {
-          if (data.candidates.some((c) => c.id === sub)) continue
-          const k = `${sub}→${target}`
-          const set = replacementCounts.get(k) ?? new Set<string>()
-          set.add(canonicalInstitute(p.institute))
-          replacementCounts.set(k, set)
-        }
-      }
-    }
-    for (const [pair, insts] of replacementCounts.entries()) {
-      if (insts.size >= Math.ceil(recent.length / 2)) {
-        const [sub, target] = pair.split('→') as [string, string]
-        alerts.push(
-          `Remplaçant fréquent détecté : ${nameOf.get(sub) ?? sub} remplace ${nameOf.get(target) ?? target} dans ${insts.size}/${recent.length} instituts.`,
-        )
-      }
-    }
+    alerts.push(...absentMainCandidateAlerts(data, recent), ...frequentReplacementAlerts(data, recent))
   }
   return alerts
 }
