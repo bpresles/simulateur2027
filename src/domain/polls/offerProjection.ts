@@ -1,4 +1,4 @@
-import { normalize, pollWeight } from './pollAverage'
+import { addNormalizedShares, cleanPairAddition, normalize, pairDeltas, pollWeight } from './pollAverage'
 import type { Bloc, Candidate, CandidateId, Hypothesis, Poll } from '../shared/types'
 
 type Scores = Record<CandidateId, number>
@@ -19,6 +19,54 @@ export interface PairTransferModel {
   byCandidate: Record<CandidateId, PairTransfer>
 }
 
+type PairRef = { institute: string; without: string; with: string }
+
+/** Score moyen observé de chaque candidat simulé dans ce sondage, cumulé pondéré par `w`. */
+function accumulateMeanScores(
+  poll: Pick<Poll, 'hypotheses'>,
+  simulated: ReadonlySet<CandidateId>,
+  w: number,
+  scoreAcc: Record<CandidateId, { sum: number; weight: number }>,
+): void {
+  const perCand = new Map<CandidateId, number[]>()
+  for (const h of poll.hypotheses) {
+    const norm = normalize(h.scores)
+    for (const [id, v] of Object.entries(norm)) {
+      if (!simulated.has(id) || id in (h.replacing ?? {})) continue
+      const list = perCand.get(id) ?? []
+      list.push(v)
+      perCand.set(id, list)
+    }
+  }
+  for (const [id, vals] of perCand) {
+    const avg = vals.reduce((s, v) => s + v, 0) / vals.length
+    const acc = (scoreAcc[id] ??= { sum: 0, weight: 0 })
+    acc.sum += avg * w
+    acc.weight += w
+  }
+}
+
+/** Paires propres mono-candidat : a = b ∪ {x}, cumulées dans `sums` (parts de transfert) et `pairs`. */
+function accumulatePairs(
+  poll: Pick<Poll, 'institute' | 'hypotheses'>,
+  simulated: ReadonlySet<CandidateId>,
+  sums: Record<CandidateId, Record<CandidateId, number>>,
+  pairs: Record<CandidateId, PairRef[]>,
+): void {
+  for (const a of poll.hypotheses) {
+    for (const b of poll.hypotheses) {
+      if (a === b) continue
+      const x = cleanPairAddition(a, b, simulated)
+      if (x === null) continue
+
+      const { deltas, total } = pairDeltas(a, b, (id) => simulated.has(id))
+      if (total <= 0) continue
+      addNormalizedShares((sums[x] ??= {}), deltas, total)
+      ;(pairs[x] ??= []).push({ institute: poll.institute, without: b.id, with: a.id })
+    }
+  }
+}
+
 /**
  * Mesure les coefficients de transfert de 1er tour à partir de toutes les paires propres mono-candidat
  * (exactement 1 candidat d'écart entre deux hypothèses du même institut).
@@ -30,52 +78,13 @@ export function measurePairTransfers(
 ): PairTransferModel {
   const simulated = new Set(candidates.map((c) => c.id))
   const sums: Record<CandidateId, Record<CandidateId, number>> = {}
-  const pairs: Record<CandidateId, { institute: string; without: string; with: string }[]> = {}
+  const pairs: Record<CandidateId, PairRef[]> = {}
   const scoreAcc: Record<CandidateId, { sum: number; weight: number }> = {}
 
   for (const poll of polls) {
     const w = pollWeight(poll, asOf)
-    // Score moyen observé de chaque candidat simulé dans ce sondage
-    const perCand = new Map<CandidateId, number[]>()
-    for (const h of poll.hypotheses) {
-      const norm = normalize(h.scores)
-      for (const [id, v] of Object.entries(norm)) {
-        if (!simulated.has(id) || id in (h.replacing ?? {})) continue
-        const list = perCand.get(id) ?? []
-        list.push(v)
-        perCand.set(id, list)
-      }
-    }
-    for (const [id, vals] of perCand) {
-      const avg = vals.reduce((s, v) => s + v, 0) / vals.length
-      const acc = (scoreAcc[id] ??= { sum: 0, weight: 0 })
-      acc.sum += avg * w
-      acc.weight += w
-    }
-
-    // Paires propres mono-candidat : a = b ∪ {x}
-    for (const a of poll.hypotheses) {
-      for (const b of poll.hypotheses) {
-        if (a === b) continue
-        const added = Object.keys(a.scores).filter((id) => !(id in b.scores))
-        if (added.length !== 1) continue
-        const x = added[0]!
-        if (!simulated.has(x)) continue
-        const removed = Object.keys(b.scores).filter((id) => !(id in a.scores))
-        if (removed.length !== 0) continue
-
-        const withX = normalize(a.scores)
-        const withoutX = normalize(b.scores)
-        const deltas = Object.keys(withoutX)
-          .filter((id) => simulated.has(id))
-          .map((id) => [id, Math.max(0, withoutX[id]! - withX[id]!)] as const)
-        const total = deltas.reduce((s, [, v]) => s + v, 0)
-        if (total <= 0) continue
-        const bucket = (sums[x] ??= {})
-        for (const [id, v] of deltas) if (v > 0) bucket[id] = (bucket[id] ?? 0) + v / total
-        ;(pairs[x] ??= []).push({ institute: poll.institute, without: b.id, with: a.id })
-      }
-    }
+    accumulateMeanScores(poll, simulated, w, scoreAcc)
+    accumulatePairs(poll, simulated, sums, pairs)
   }
 
   const byCandidate: Record<CandidateId, PairTransfer> = {}
@@ -191,49 +200,75 @@ export function projectHypothesis(
   candidates: readonly Candidate[],
 ): ProjectedHypothesis | null {
   const candidatesById = new Map(candidates.map((c) => [c.id, c]))
-  const shortName = (id: CandidateId) => candidatesById.get(id)?.shortName ?? id
   let best: ProjectedHypothesis | null = null
 
   for (const h of poll.hypotheses) {
-    // Écarter toute hypothèse qui teste un remplaçant d'un candidat exclu ou requis (ex. Hollande à la place de Glucksmann)
-    const replaced = Object.values(h.replacing ?? {})
-    if (filter.exclude.some((id) => replaced.includes(id))) continue
-    if (filter.require.some((id) => replaced.includes(id))) continue
-
-    const missing = filter.require.filter((id) => !(id in h.scores))
-    const toRemove = filter.exclude.filter((id) => id in h.scores)
-    const edits = missing.length + toRemove.length
-    if (edits === 0 || edits > MAX_PROJECTION_EDITS) continue
-
-    // Tous les candidats manquants doivent disposer d'un score moyen observé dans les autres sondages récents
-    if (missing.some((id) => (model.byCandidate[id]?.meanShare ?? 0) <= 0)) continue
-
-    // Bruit des candidats hors-offre présents dans h (ex. Lagarde 8 % + petits candidats hors-seuil)
-    const offTargetMass = Object.entries(h.scores).reduce(
-      (s, [id, v]) => s + (targetKeep.has(id) || toRemove.includes(id) ? 0 : v),
-      0,
-    )
-    const penalty = edits * 4 + offTargetMass
-    if (best && penalty >= best.penalty) continue
-
-    // Projeter sur les candidats simulés de l'offre cible + ceux à retirer
-    let current: Scores = normalize(
-      Object.fromEntries(
-        Object.entries(h.scores).filter(([id]) => targetKeep.has(id) || toRemove.includes(id)),
-      ),
-    )
-    const steps: string[] = []
-    for (const id of toRemove) {
-      current = removeCandidate(current, id, model, candidatesById)
-      steps.push(`−${shortName(id)}`)
-    }
-    for (const id of missing) {
-      const share = model.byCandidate[id]!.meanShare
-      current = addCandidate(current, id, share, model, candidatesById)
-      steps.push(`+${shortName(id)}`)
-    }
-    best = { hypothesis: h, scores: current, steps, penalty }
+    const candidate = projectOneHypothesis(h, filter, targetKeep, model, candidatesById, best?.penalty)
+    if (candidate) best = candidate
   }
 
   return best
+}
+
+/** Écarter toute hypothèse qui teste un remplaçant d'un candidat exclu ou requis (ex. Hollande à la place de Glucksmann). */
+function replacesExcludedOrRequired(h: Hypothesis, filter: { require: CandidateId[]; exclude: CandidateId[] }): boolean {
+  const replaced = Object.values(h.replacing ?? {})
+  return filter.exclude.some((id) => replaced.includes(id)) || filter.require.some((id) => replaced.includes(id))
+}
+
+/** Projette une hypothèse ; null si elle est écartée ou si sa pénalité n'améliore pas `bestPenalty`. */
+function projectOneHypothesis(
+  h: Hypothesis,
+  filter: { require: CandidateId[]; exclude: CandidateId[] },
+  targetKeep: ReadonlySet<CandidateId>,
+  model: PairTransferModel,
+  candidatesById: Map<CandidateId, Candidate>,
+  bestPenalty: number | undefined,
+): ProjectedHypothesis | null {
+  if (replacesExcludedOrRequired(h, filter)) return null
+
+  const missing = filter.require.filter((id) => !(id in h.scores))
+  const toRemove = filter.exclude.filter((id) => id in h.scores)
+  const edits = missing.length + toRemove.length
+  if (edits === 0 || edits > MAX_PROJECTION_EDITS) return null
+
+  // Tous les candidats manquants doivent disposer d'un score moyen observé dans les autres sondages récents
+  if (missing.some((id) => (model.byCandidate[id]?.meanShare ?? 0) <= 0)) return null
+
+  // Bruit des candidats hors-offre présents dans h (ex. Lagarde 8 % + petits candidats hors-seuil)
+  const offTargetMass = Object.entries(h.scores).reduce(
+    (s, [id, v]) => s + (targetKeep.has(id) || toRemove.includes(id) ? 0 : v),
+    0,
+  )
+  const penalty = edits * 4 + offTargetMass
+  if (bestPenalty !== undefined && penalty >= bestPenalty) return null
+
+  const { scores, steps } = applyEdits(h, targetKeep, toRemove, missing, model, candidatesById)
+  return { hypothesis: h, scores, steps, penalty }
+}
+
+/** Projette sur les candidats simulés de l'offre cible + ceux à retirer, puis retire et ajoute. */
+function applyEdits(
+  h: Hypothesis,
+  targetKeep: ReadonlySet<CandidateId>,
+  toRemove: CandidateId[],
+  missing: CandidateId[],
+  model: PairTransferModel,
+  candidatesById: Map<CandidateId, Candidate>,
+): { scores: Scores; steps: string[] } {
+  const shortName = (id: CandidateId) => candidatesById.get(id)?.shortName ?? id
+  let current: Scores = normalize(
+    Object.fromEntries(Object.entries(h.scores).filter(([id]) => targetKeep.has(id) || toRemove.includes(id))),
+  )
+  const steps: string[] = []
+  for (const id of toRemove) {
+    current = removeCandidate(current, id, model, candidatesById)
+    steps.push(`−${shortName(id)}`)
+  }
+  for (const id of missing) {
+    const share = model.byCandidate[id]!.meanShare
+    current = addCandidate(current, id, share, model, candidatesById)
+    steps.push(`+${shortName(id)}`)
+  }
+  return { scores: current, steps }
 }

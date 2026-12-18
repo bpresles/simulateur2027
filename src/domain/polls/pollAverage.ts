@@ -1,6 +1,6 @@
 import { addDays, daysBetween } from '../shared/dates'
 import { minorTransferParts } from '../secondRound/transfers'
-import { measurePairTransfers, projectHypothesis } from './offerProjection'
+import { measurePairTransfers, projectHypothesis, type PairTransferModel } from './offerProjection'
 import type {
   Candidate,
   CandidateId,
@@ -150,6 +150,42 @@ interface HypothesisPoll extends Dated {
 
 export type Donors = Readonly<Record<CandidateId, readonly ReferencePart[]>>
 
+/** Candidat x tel que `a` = `b` ∪ {x} avec x dans `allowed` (paire propre mono-candidat) ; sinon null. */
+export function cleanPairAddition(
+  a: Pick<Hypothesis, 'scores'>,
+  b: Pick<Hypothesis, 'scores'>,
+  allowed: ReadonlySet<CandidateId>,
+): CandidateId | null {
+  const added = Object.keys(a.scores).filter((id) => !(id in b.scores))
+  if (added.length !== 1) return null
+  const x = added[0]!
+  if (!allowed.has(x)) return null
+  const removed = Object.keys(b.scores).filter((id) => !(id in a.scores))
+  return removed.length === 0 ? x : null
+}
+
+/** Voix perdues par chaque candidat retenu (`keepId`) de `b` quand x s'ajoute (`a`), et leur total. */
+export function pairDeltas(
+  a: Pick<Hypothesis, 'scores'>,
+  b: Pick<Hypothesis, 'scores'>,
+  keepId: (id: CandidateId) => boolean,
+): { deltas: (readonly [CandidateId, number])[]; total: number } {
+  const [withX, withoutX] = [normalize(a.scores), normalize(b.scores)]
+  const deltas = Object.keys(withoutX)
+    .filter(keepId)
+    .map((id) => [id, Math.max(0, withoutX[id]! - withX[id]!)] as const)
+  return { deltas, total: deltas.reduce((s, [, v]) => s + v, 0) }
+}
+
+/** Cumule dans `bucket` la part de chaque delta positif dans le total. */
+export function addNormalizedShares(
+  bucket: Record<CandidateId, number>,
+  deltas: readonly (readonly [CandidateId, number])[],
+  total: number,
+): void {
+  for (const [id, v] of deltas) if (v > 0) bucket[id] = (bucket[id] ?? 0) + v / total
+}
+
 /**
  * Donneurs observés dans les sondages — règle stricte *ceteris paribus* :
  * deux hypothèses (a, b) d'un même sondage ne forment une paire valide pour un candidat x que si
@@ -169,20 +205,11 @@ export function observedDonors(
     for (const a of poll.hypotheses) {
       for (const b of poll.hypotheses) {
         if (a === b) continue
-        const added = Object.keys(a.scores).filter((id) => !(id in b.scores))
-        if (added.length !== 1) continue
-        const x = added[0]!
-        if (!idSet.has(x)) continue
-        const removed = Object.keys(b.scores).filter((id) => !(id in a.scores))
-        if (removed.length !== 0) continue
-        const [withX, withoutX] = [normalize(a.scores), normalize(b.scores)]
-        const loss = Object.keys(withoutX)
-          .filter(donor)
-          .map((id) => [id, Math.max(0, withoutX[id]! - withX[id]!)] as const)
-        const total = loss.reduce((s, [, v]) => s + v, 0)
+        const x = cleanPairAddition(a, b, idSet)
+        if (x === null) continue
+        const { deltas, total } = pairDeltas(a, b, donor)
         if (total <= 0) continue
-        const sum = (sums[x] ??= {})
-        for (const [k, v] of loss) if (v > 0) sum[k] = (sum[k] ?? 0) + v / total
+        addNormalizedShares((sums[x] ??= {}), deltas, total)
         ;(pairs[x] ??= []).push({ institute: poll.institute, without: b.id, with: a.id })
       }
     }
@@ -281,6 +308,164 @@ export function minorDonors(data: Pick<PollsData, 'candidates'>, choices: Settin
   return Object.fromEntries(data.candidates.filter((c) => c.minor).map((c) => [c.id, parts[c.id] ?? []]))
 }
 
+type Projection = { hypothesis: Hypothesis; scores: Scores; steps: string[] }
+
+/** Meilleure hypothèse projetée vers l'offre cible, si elle améliore le bruit hors-offre des hypothèses exactes. */
+function projectionFor<P extends HypothesisPoll>(
+  poll: P,
+  exact: Hypothesis[],
+  filter: HypothesisFilter,
+  keep: ReadonlySet<CandidateId>,
+  pairModel: PairTransferModel | null,
+  candidates: readonly Candidate[] | undefined,
+  offTargetMass: (h: Hypothesis) => number,
+): Projection | null {
+  if (!pairModel || !candidates) return null
+  const projected = projectHypothesis(poll, filter, keep, pairModel, candidates)
+  if (projected && (exact.length === 0 || projected.penalty < offTargetMass(exact[0]!))) {
+    return { hypothesis: projected.hypothesis, scores: projected.scores, steps: projected.steps }
+  }
+  return null
+}
+
+/** Pour chaque sondage récent : hypothèses exactes ou (si projection activée) meilleure hypothèse projetée. */
+function matchHypotheses<P extends HypothesisPoll>(
+  latest: P[],
+  filter: HypothesisFilter,
+  keep: ReadonlySet<CandidateId>,
+  pairModel: PairTransferModel | null,
+  candidates: readonly Candidate[] | undefined,
+): { exactMatches: Map<P, Hypothesis[]>; projections: Map<P, Projection | null> } {
+  const exactMatches = new Map(latest.map((p) => [p, p.hypotheses.filter((h) => hypothesisMatches(h, filter))]))
+  const projections = new Map<P, Projection | null>()
+
+  // Éviter qu'une hypothèse "fourre-tout" remplie de petits candidats hors-seuil (ex. Cluster17 H4 avec
+  // Lagarde 8 % + 6 autres = 16 % hors-offre) ne soit choisie quand une hypothèse propre à 1 candidat près existe.
+  const offTargetMass = (h: Hypothesis) =>
+    Object.entries(h.scores).reduce((s, [id, v]) => s + (keep.has(id) ? 0 : v), 0)
+
+  for (const poll of latest) {
+    const exact = exactMatches.get(poll)!
+    const cleanestExact = exact.filter((h) => offTargetMass(h) <= 8)
+    if (cleanestExact.length > 0) {
+      // S'il y a des hypothèses exactes propres, garder celles qui minimisent le bruit hors-offre
+      const minNoise = Math.min(...cleanestExact.map(offTargetMass))
+      exactMatches.set(
+        poll,
+        cleanestExact.filter((h) => offTargetMass(h) <= minNoise + 2),
+      )
+      projections.set(poll, null)
+      continue
+    }
+    projections.set(poll, projectionFor(poll, exact, filter, keep, pairModel, candidates, offTargetMass))
+  }
+  return { exactMatches, projections }
+}
+
+/** Scores retenus (complétés des zéros) de chaque sondage inclus : projection ou hypothèses exactes. */
+function retainedScoresOf<P extends HypothesisPoll>(
+  included: P[],
+  projections: Map<P, Projection | null>,
+  exactMatches: Map<P, Hypothesis[]>,
+  zeros: Scores,
+  keep: ReadonlySet<CandidateId>,
+): Map<P, Scores[]> {
+  const retained = new Map<P, Scores[]>()
+  for (const p of included) {
+    const proj = projections.get(p)
+    if (proj) {
+      retained.set(p, [{ ...zeros, ...normalize(pick(proj.scores, keep)) }])
+    } else {
+      retained.set(
+        p,
+        exactMatches.get(p)!.map((h) => ({ ...zeros, ...normalize(pick(h.scores, keep)) })),
+      )
+    }
+  }
+  return retained
+}
+
+interface UsageContext<P extends HypothesisPoll> {
+  inWindow: P[]
+  superseded: P[]
+  included: P[]
+  hasMatch: (p: P) => boolean
+  projections: Map<P, Projection | null>
+  exactMatches: Map<P, Hypothesis[]>
+  retained: Map<P, Scores[]>
+  impute: (poll: P, s: Scores) => Scores
+  rawWeights: Map<P, number>
+  totalWeight: number
+}
+
+const skippedUsage = <P extends HypothesisPoll>(poll: P, status: PollStatus): PollUsage<P> => ({
+  poll,
+  status,
+  matchedHypotheses: [],
+  weight: 0,
+  weightShare: 0,
+  projected: false,
+  projectionSteps: [],
+  average: null,
+})
+
+function usedPoll<P extends HypothesisPoll>(poll: P, ctx: UsageContext<P>): PollUsage<P> {
+  const proj = ctx.projections.get(poll)
+  const average = meanByKey(ctx.retained.get(poll)!.map((s) => ctx.impute(poll, s)))
+  const w = ctx.rawWeights.get(poll) ?? 0
+  return {
+    poll,
+    status: 'used',
+    matchedHypotheses: proj ? [proj.hypothesis.id] : ctx.exactMatches.get(poll)!.map((h) => h.id),
+    weight: w,
+    weightShare: ctx.totalWeight > 0 ? (100 * w) / ctx.totalWeight : 0,
+    projected: proj !== null,
+    projectionSteps: proj ? proj.steps : [],
+    average,
+  }
+}
+
+function pollUsageOf<P extends HypothesisPoll>(poll: P, ctx: UsageContext<P>): PollUsage<P> {
+  if (!ctx.inWindow.includes(poll)) return skippedUsage(poll, 'out-of-window')
+  if (ctx.superseded.includes(poll)) return skippedUsage(poll, 'superseded')
+  if (!ctx.hasMatch(poll)) return skippedUsage(poll, 'no-matching-hypothesis')
+  if (!ctx.included.includes(poll)) return skippedUsage(poll, 'excluded')
+  return usedPoll(poll, ctx)
+}
+
+/** Moyenne pondérée des sondages utilisés, en écartant les candidats optionnels ou imputés à 0. */
+function averageOfUsed<P extends HypothesisPoll>(
+  used: PollUsage<P>[],
+  optional: readonly CandidateId[],
+  activeImputed: Donors,
+): Scores {
+  if (used.length === 0) return {}
+  return Object.fromEntries(
+    Object.entries(
+      normalize(weightedMeanByKey(used.map((u) => ({ scores: u.average!, weight: u.weight })))),
+    ).filter(([id, v]) => v > 0 || !(optional.includes(id) || id in activeImputed)),
+  )
+}
+
+/** Sondages retenus par `include`, ou tous les sondages éligibles si aucun n'est retenu. */
+function preferIncluded<P>(eligible: P[], include: (poll: P) => boolean): P[] {
+  return eligible.some(include) ? eligible.filter(include) : eligible
+}
+
+/** Donneurs des candidats imputables : paires observées, sinon parts de repli. */
+function imputationDonors<P extends HypothesisPoll>(
+  latest: P[],
+  activeImputed: Donors,
+  keep: ReadonlySet<CandidateId>,
+  absent: (id: CandidateId) => boolean,
+): Record<CandidateId, ImputationDonors> {
+  const imputable = Object.keys(activeImputed).filter((id) => !absent(id))
+  const observed = observedDonors(latest, imputable, (id) => keep.has(id) && !(id in activeImputed))
+  return Object.fromEntries(
+    imputable.map((id) => [id, observed[id] ?? { parts: [...activeImputed[id]!], pairs: [] }]),
+  )
+}
+
 /**
  * Moyenne pondérée de 1er tour sur des sondages à hypothèses (utilisée aussi par le backtest).
  * Quand `weighted` vaut false, tous les instituts pèsent 1 (utile pour comparaison historique).
@@ -317,116 +502,44 @@ export function averageHypothesisPolls<P extends HypothesisPoll>(
   )
 
   // Mesure des transferts sur paires propres intra-institut (sur tous les sondages récents)
-  const pairModel =
-    options.offerProjection && options.candidates
-      ? measurePairTransfers(latest, options.candidates, asOf)
-      : null
+  const pairModel = options.offerProjection && options.candidates
+    ? measurePairTransfers(latest, options.candidates, asOf)
+    : null
 
-  // Pour chaque sondage récent : hypothèses exactes ou (si projection activée) meilleure hypothèse projetée.
-  const exactMatches = new Map(latest.map((p) => [p, p.hypotheses.filter((h) => hypothesisMatches(h, filter))]))
-  const projections = new Map<P, { hypothesis: Hypothesis; scores: Scores; steps: string[] } | null>()
-
-  // Éviter qu'une hypothèse "fourre-tout" remplie de petits candidats hors-seuil (ex. Cluster17 H4 avec
-  // Lagarde 8 % + 6 autres = 16 % hors-offre) ne soit choisie quand une hypothèse propre à 1 candidat près existe.
-  const offTargetMass = (h: Hypothesis) =>
-    Object.entries(h.scores).reduce((s, [id, v]) => s + (effectiveKeep.has(id) ? 0 : v), 0)
-
-  for (const poll of latest) {
-    const exact = exactMatches.get(poll)!
-    const cleanestExact = exact.filter((h) => offTargetMass(h) <= 8)
-    if (cleanestExact.length > 0) {
-      // S'il y a des hypothèses exactes propres, garder celles qui minimisent le bruit hors-offre
-      const minNoise = Math.min(...cleanestExact.map(offTargetMass))
-      exactMatches.set(
-        poll,
-        cleanestExact.filter((h) => offTargetMass(h) <= minNoise + 2),
-      )
-      projections.set(poll, null)
-      continue
-    }
-    if (pairModel && options.candidates) {
-      const projected = projectHypothesis(poll, filter, effectiveKeep, pairModel, options.candidates)
-      if (projected && (exact.length === 0 || projected.penalty < offTargetMass(exact[0]!))) {
-        projections.set(poll, {
-          hypothesis: projected.hypothesis,
-          scores: projected.scores,
-          steps: projected.steps,
-        })
-        continue
-      }
-    }
-    projections.set(poll, null)
-  }
+  const { exactMatches, projections } = matchHypotheses(latest, filter, effectiveKeep, pairModel, options.candidates)
 
   const hasMatch = (p: P) => exactMatches.get(p)!.length > 0 || projections.get(p) !== null
   const eligiblePolls = latest.filter(hasMatch)
-  const included = eligiblePolls.some(include) ? eligiblePolls.filter(include) : eligiblePolls
+  const included = preferIncluded(eligiblePolls, include)
   const absent = (id: CandidateId) => filter.exclude.includes(id) || !effectiveKeep.has(id)
   const zeros = Object.fromEntries(
     optional.filter((id) => !absent(id) && !(id in activeImputed)).map((id) => [id, 0]),
   )
 
-  const retained = new Map<P, Scores[]>()
-  for (const p of included) {
-    const proj = projections.get(p)
-    if (proj) {
-      retained.set(p, [{ ...zeros, ...normalize(pick(proj.scores, effectiveKeep)) }])
-    } else {
-      retained.set(
-        p,
-        exactMatches.get(p)!.map((h) => ({ ...zeros, ...normalize(pick(h.scores, effectiveKeep)) })),
-      )
-    }
-  }
+  const retained = retainedScoresOf(included, projections, exactMatches, zeros, effectiveKeep)
 
-  const imputable = Object.keys(activeImputed).filter((id) => !absent(id))
-  const observed = observedDonors(latest, imputable, (id) => effectiveKeep.has(id) && !(id in activeImputed))
-  const donors: Record<CandidateId, ImputationDonors> = Object.fromEntries(
-    imputable.map((id) => [id, observed[id] ?? { parts: [...activeImputed[id]!], pairs: [] }]),
-  )
+  const donors = imputationDonors(latest, activeImputed, effectiveKeep, absent)
   const impute = imputer(retained, Object.fromEntries(Object.entries(donors).map(([id, d]) => [id, d.parts])))
 
   const rawWeights = new Map(included.map((p) => [p, weighted ? pollWeight(p, asOf) : 1]))
   const totalWeight = [...rawWeights.values()].reduce((s, w) => s + w, 0)
 
-  const usage: PollUsage<P>[] = polls.map((poll) => {
-    const skip = (status: PollStatus): PollUsage<P> => ({
-      poll,
-      status,
-      matchedHypotheses: [],
-      weight: 0,
-      weightShare: 0,
-      projected: false,
-      projectionSteps: [],
-      average: null,
-    })
-    if (!inWindow.includes(poll)) return skip('out-of-window')
-    if (superseded.includes(poll)) return skip('superseded')
-    if (!hasMatch(poll)) return skip('no-matching-hypothesis')
-    if (!included.includes(poll)) return skip('excluded')
-    const proj = projections.get(poll)
-    const average = meanByKey(retained.get(poll)!.map((s) => impute(poll, s)))
-    const w = rawWeights.get(poll) ?? 0
-    return {
-      poll,
-      status: 'used',
-      matchedHypotheses: proj ? [proj.hypothesis.id] : exactMatches.get(poll)!.map((h) => h.id),
-      weight: w,
-      weightShare: totalWeight > 0 ? (100 * w) / totalWeight : 0,
-      projected: proj !== null,
-      projectionSteps: proj ? proj.steps : [],
-      average,
-    }
-  })
+  const ctx: UsageContext<P> = {
+    inWindow,
+    superseded,
+    included,
+    hasMatch,
+    projections,
+    exactMatches,
+    retained,
+    impute,
+    rawWeights,
+    totalWeight,
+  }
+  const usage: PollUsage<P>[] = polls.map((poll) => pollUsageOf(poll, ctx))
 
   const used = usage.filter((u) => u.average !== null)
-  const average = used.length
-    ? Object.fromEntries(
-        Object.entries(
-          normalize(weightedMeanByKey(used.map((u) => ({ scores: u.average!, weight: u.weight })))),
-        ).filter(([id, v]) => v > 0 || !(optional.includes(id) || id in activeImputed)),
-      )
-    : {}
+  const average = averageOfUsed(used, optional, activeImputed)
 
   return {
     usage,

@@ -21,6 +21,19 @@ export function alliancesConflict(a: Alliance, b: Alliance): boolean {
 export const defaultSet = (data: Pick<PollsData, 'hypothesisSets'>): HypothesisSet =>
   data.hypothesisSets.find((s) => s.default) ?? data.hypothesisSets[0]!
 
+/** Nombre de sondages dans lesquels chaque candidat apparaît (une fois par sondage). */
+function countPollsPerCandidate(polls: PollsData['polls']): Map<CandidateId, number> {
+  const counts = new Map<CandidateId, number>()
+  for (const poll of polls) {
+    const seenInPoll = new Set<CandidateId>()
+    for (const h of poll.hypotheses) {
+      for (const id of Object.keys(h.scores)) seenInPoll.add(id)
+    }
+    for (const id of seenInPoll) counts.set(id, (counts.get(id) ?? 0) + 1)
+  }
+  return counts
+}
+
 /**
  * Offre de repli déduite dynamiquement des sondages récents : candidats simulés présents dans au moins
  * la moitié des instituts retenus (utile si un retrait majeur ou la liste officielle rend le jeu par
@@ -37,14 +50,7 @@ export function majorityOfferSet(
 
   const baseExclude = defaultSet(data).exclude
   const threshold = Math.ceil(active.length / 2)
-  const counts = new Map<CandidateId, number>()
-  for (const poll of active) {
-    const seenInPoll = new Set<CandidateId>()
-    for (const h of poll.hypotheses) {
-      for (const id of Object.keys(h.scores)) seenInPoll.add(id)
-    }
-    for (const id of seenInPoll) counts.set(id, (counts.get(id) ?? 0) + 1)
-  }
+  const counts = countPollsPerCandidate(active)
   const require = data.candidates
     .filter((c) => !c.minor && !baseExclude.includes(c.id) && (counts.get(c.id) ?? 0) >= threshold)
     .map((c) => c.id)
@@ -216,11 +222,19 @@ function bestCombo(data: PollsData, h: Hypothesis, combos: Alliance[][]): Allian
 
 const optionsCache = new WeakMap<PollsData, TestedOption[]>()
 
-export function testedOptions(data: PollsData): TestedOption[] {
-  const cached = optionsCache.get(data)
-  if (cached) return cached
+type FoundOption = { alliances: Alliance[]; testedBy: TestedBy[]; tested: Set<CandidateId> }
+
+function recordTest(data: PollsData, entry: FoundOption, institute: string, h: Hypothesis): void {
+  if (!entry.testedBy.some((t) => t.institute === institute && t.hypothesis === h.label)) {
+    entry.testedBy.push({ institute, hypothesis: h.label })
+  }
+  for (const c of data.candidates) if (c.minor && c.id in h.scores) entry.tested.add(c.id)
+}
+
+/** Regroupe les combinaisons d'alliances effectivement testées par les sondages les plus récents. */
+function collectFoundOptions(data: PollsData): Map<string, FoundOption> {
   const { latest } = latestPerInstitute(data.polls, data.asOf, windowDaysOf(data))
-  const found = new Map<string, { alliances: Alliance[]; testedBy: TestedBy[]; tested: Set<CandidateId> }>()
+  const found = new Map<string, FoundOption>()
   for (const poll of latest) {
     for (const h of poll.hypotheses) {
       if (hypothesisMatches(h, scenarioFilter(data, []))) continue
@@ -228,46 +242,57 @@ export function testedOptions(data: PollsData): TestedOption[] {
       if (!combo) continue
       const id = `teste-${combo.map((a) => a.id).sort().join('-')}`
       const entry = found.get(id) ?? { alliances: combo, testedBy: [], tested: new Set<CandidateId>() }
-      if (!entry.testedBy.some((t) => t.institute === poll.institute && t.hypothesis === h.label)) {
-        entry.testedBy.push({ institute: poll.institute, hypothesis: h.label })
-      }
-      for (const c of data.candidates) if (c.minor && c.id in h.scores) entry.tested.add(c.id)
+      recordTest(data, entry, poll.institute, h)
       found.set(id, entry)
     }
   }
+  return found
+}
+
+/** Libellé « derrière X : A, B ; derrière Y : C » d'une combinaison d'alliances. */
+function describeBehind(data: PollsData, alliances: Alliance[]): string {
+  const leaders = [...new Set(alliances.map((a) => a.leader))]
+  return leaders
+    .map(
+      (l) =>
+        `derrière ${shortName(data, l)} : ${alliances
+          .filter((a) => a.leader === l)
+          .flatMap(ralliedOf)
+          .map((id) => shortName(data, id))
+          .join(', ')}`,
+    )
+    .join(' ; ')
+}
+
+function toTestedOption(data: PollsData, id: string, { alliances, testedBy, tested }: FoundOption): TestedOption {
+  const behind = describeBehind(data, alliances)
+  const label = namedSet(data, alliances)?.label ?? `D${behind.slice(1)}`
+  const require = scenarioFilter(data, alliances).require
+  const inRace = data.candidates.filter((c) => require.includes(c.id)).map((c) => c.shortName)
+  const extra = data.candidates
+    .filter((c) => c.minor && tested.has(c.id) && !require.includes(c.id))
+    .map((c) => c.shortName)
+  const by = testedBy.map((t) => (t.hypothesis ? `${t.institute} (hypothèse « ${t.hypothesis} »)` : t.institute))
+  return {
+    id,
+    label,
+    description: `Candidats : ${inRace.join(', ')}${extra.length ? ` ; selon les sondages, aussi : ${extra.join(', ')}` : ''}. Testée par : ${by.join(', ')}`,
+    alliances,
+    testedBy,
+  }
+}
+
+export function testedOptions(data: PollsData): TestedOption[] {
+  const cached = optionsCache.get(data)
+  if (cached) return cached
+  const found = collectFoundOptions(data)
   const order = (c: Alliance[]) => c.map((a) => data.alliances.indexOf(a)).sort((a, b) => a - b)
   const options = [...found.entries()]
     .sort(([, a], [, b]) => {
       const [x, y] = [order(a.alliances), order(b.alliances)]
       return a.alliances.length - b.alliances.length || x.join().localeCompare(y.join(), undefined, { numeric: true })
     })
-    .map(([id, { alliances, testedBy, tested }]): TestedOption => {
-      const leaders = [...new Set(alliances.map((a) => a.leader))]
-      const behind = leaders
-        .map(
-          (l) =>
-            `derrière ${shortName(data, l)} : ${alliances
-              .filter((a) => a.leader === l)
-              .flatMap(ralliedOf)
-              .map((id) => shortName(data, id))
-              .join(', ')}`,
-        )
-        .join(' ; ')
-      const label = namedSet(data, alliances)?.label ?? `D${behind.slice(1)}`
-      const require = scenarioFilter(data, alliances).require
-      const inRace = data.candidates.filter((c) => require.includes(c.id)).map((c) => c.shortName)
-      const extra = data.candidates
-        .filter((c) => c.minor && tested.has(c.id) && !require.includes(c.id))
-        .map((c) => c.shortName)
-      const by = testedBy.map((t) => (t.hypothesis ? `${t.institute} (hypothèse « ${t.hypothesis} »)` : t.institute))
-      return {
-        id,
-        label,
-        description: `Candidats : ${inRace.join(', ')}${extra.length ? ` ; selon les sondages, aussi : ${extra.join(', ')}` : ''}. Testée par : ${by.join(', ')}`,
-        alliances,
-        testedBy,
-      }
-    })
+    .map(([id, entry]) => toTestedOption(data, id, entry))
   optionsCache.set(data, options)
   return options
 }
