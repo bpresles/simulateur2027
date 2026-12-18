@@ -8,6 +8,7 @@ import {
   REPUBLICAN_FRONT_PRESETS,
 } from '../domain/secondRound/transfers'
 import { REPUBLICAN_FRONT_BLOCS } from '../domain/shared/types'
+import { migrateSettings } from './settingsMigration'
 import type {
   BetweenRoundsBiasMode,
   Bloc,
@@ -198,134 +199,7 @@ export const useSettings = create<SettingsStore>()(
         betweenRoundsBias: s.betweenRoundsBias,
         selectedDuel: s.selectedDuel,
       }),
-      migrate: (persisted, version) => {
-        if (version < 1 || version > 21 || !persisted || typeof persisted !== 'object')
-          return defaultSettings()
-        const old = persisted as Partial<Settings> & {
-          hypothesisSetId?: string | null
-          centerRnPresidentialWeight?: number
-          lfiLeftTransfer?: number
-        }
-        if (version === 20) {
-          const defProj = defaultProjectionSettings()
-          return {
-            ...defaultSettings(),
-            ...old,
-            betweenRoundsBias:
-              old.betweenRoundsBias === 'none' || old.betweenRoundsBias === '2022' || !old.betweenRoundsBias
-                ? 'mean'
-                : old.betweenRoundsBias,
-            projection: old.projection ? { ...defProj, ...old.projection } : defProj,
-          }
-        }
-        if (version === 19) {
-          const defProj = defaultProjectionSettings()
-          return {
-            ...defaultSettings(),
-            ...old,
-            betweenRoundsBias:
-              old.betweenRoundsBias === 'none' || !old.betweenRoundsBias ? 'mean' : old.betweenRoundsBias,
-            projection: old.projection ? { ...defProj, ...old.projection } : defProj,
-          }
-        }
-        if (version === 18) {
-          const defProj = defaultProjectionSettings()
-          return {
-            ...defaultSettings(),
-            ...old,
-            projection: old.projection ? { ...defProj, ...old.projection } : defProj,
-          }
-        }
-        // v17 → v18 (v2.3 P1-bis) : réinitialise uniquement les anciens défauts (a = 0,20 → 0,225 ; q = 0,55 → null),
-        // les choix explicites des utilisateurs sont conservés.
-        const migrateNewVoters = (
-          mob: number | undefined,
-          q: number | null | undefined,
-        ): { abstainerMobilization: number; abstainerAntiRnShare: number | null } => {
-          const def = defaultSettings()
-          return {
-            abstainerMobilization: mob === undefined || Math.abs(mob - 0.2) < 1e-9 ? def.abstainerMobilization : mob,
-            abstainerAntiRnShare: q === undefined || (q !== null && Math.abs(q - 0.55) < 1e-9) ? def.abstainerAntiRnShare : q,
-          }
-        }
-        if (version === 17) {
-          const defProj = defaultProjectionSettings()
-          return {
-            ...defaultSettings(),
-            ...old,
-            ...migrateNewVoters(old.abstainerMobilization, old.abstainerAntiRnShare),
-            projection: old.projection ? { ...defProj, ...old.projection } : defProj,
-          }
-        }
-        if (version === 16) {
-          // v2.2 → v2.3 : le choix de l'utilisateur pour la projection est conservé.
-          const { lfiLeftTransfer: _legacyLfi, ...rest } = old
-          const defProj = defaultProjectionSettings()
-          return {
-            ...defaultSettings(),
-            ...rest,
-            ...migrateNewVoters(old.abstainerMobilization, old.abstainerAntiRnShare),
-            projection: old.projection ? { ...defProj, ...old.projection } : defProj,
-          }
-        }
-        if (version === 15) {
-          const { lfiLeftTransfer: _legacyLfi, ...rest } = old
-          return {
-            ...defaultSettings(),
-            ...rest,
-            ...migrateNewVoters(old.abstainerMobilization, old.abstainerAntiRnShare),
-            republicanFront: defaultRepublicanFront(),
-          }
-        }
-        if (version === 14) {
-          const { lfiLeftTransfer: _legacyLfi, ...rest } = old
-          const defProj = defaultProjectionSettings()
-          return {
-            ...defaultSettings(),
-            ...rest,
-            ...migrateNewVoters(old.abstainerMobilization, old.abstainerAntiRnShare),
-            projection: old.projection ? { ...defProj, ...old.projection, enabled: true } : defProj,
-            republicanFront: defaultRepublicanFront(),
-            candidacyUncertaintyEnabled: true,
-          }
-        }
-        if (version >= 11 && version <= 13) {
-          const { centerRnPresidentialWeight: _legacy, lfiLeftTransfer: _legacyLfi, ...rest } = old
-          const defProj = defaultProjectionSettings()
-          const keptProj =
-            version >= 12 && old.projection
-              ? {
-                  ...defProj,
-                  enabled: true,
-                  usefulVote: old.projection.usefulVote,
-                  mergeCenterRight: old.projection.mergeCenterRight,
-                }
-              : defProj
-          return {
-            ...defaultSettings(),
-            ...rest,
-            ...migrateNewVoters(old.abstainerMobilization, old.abstainerAntiRnShare),
-            projection: keptProj,
-            republicanFront: defaultRepublicanFront(),
-            lfiLeftTransferRange: [...DEFAULT_LFI_LEFT_TRANSFER_RANGE],
-            candidacyUncertaintyEnabled: true,
-          }
-        }
-        const { 'philippe-glucksmann': _dynamic, ...keptAlliances } = old.alliances ?? {}
-        const baseAlliances = version <= 2 ? keptAlliances : (old.alliances ?? {})
-        const alliances =
-          old.hypothesisSetId === 'philippe-seul'
-            ? { ...baseAlliances, 'attal-philippe': true }
-            : baseAlliances
-        return {
-          ...defaultSettings(),
-          excludedPolls: Array.isArray(old.excludedPolls) ? old.excludedPolls : [],
-          alliances,
-          transferOverrides: version === 1 ? {} : (old.transferOverrides ?? {}),
-          minorTransfers: old.minorTransfers ?? {},
-          fidelity: typeof old.fidelity === 'number' ? old.fidelity : null,
-        }
-      },
+      migrate: migrateSettings,
     },
   ),
 )
