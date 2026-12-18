@@ -4,7 +4,7 @@ Plan de la partie 1 : passer à l'architecture hexagonale **par déplacements de
 fonctionnel. Les tests de référence de `src/test/golden/` (partie 0, `dcfffd7`) doivent rester identiques : seuls
 leurs chemins d'import changent. La complexité (partie 2) et les tests unitaires (partie 3) viennent après.
 
-> État : partie 1 faite (étapes 0 à 11 du §6) ; partie 2 faite (complexité ≤ 9 par fonction, §10). Les décisions prises sont en §8, les écarts au plan en §9. Les garde-fous sont vérifiés par `bun run lint` (règle `no-restricted-imports` par zone dans `eslint.config.js`).
+> État : partie 1 faite (étapes 0 à 11 du §6) ; partie 2 faite (complexité ≤ 9 par fonction, §10) ; partie 3 faite (tests unitaires stricts et seuils de couverture, §11). Les décisions prises sont en §8, les écarts au plan en §9. Les garde-fous sont vérifiés par `bun run lint` (règle `no-restricted-imports` par zone dans `eslint.config.js`).
 
 ## 1. Structure cible
 
@@ -701,7 +701,31 @@ golden inchangés (aucun `-u`). Sorties identiques à la référence pour les si
 réseau ; migration des réglages identique pour les versions -1 à 23 ; HTML rendu identique pour les composants
 d'interface testés (quatre jeux de réglages).
 
-**Point ouvert (partie 3).** Les seuils de couverture de `vite.config.ts` (94 % lignes, 92 % fonctions, 79 %
-branches) ne sont pas atteints, avant comme après la partie 2 (89,2 % → 89,6 % lignes, 85,5 % → 87,0 % fonctions,
-77,3 % → 77,5 % branches). Les nouvelles fonctions nommées sont les cibles naturelles des tests unitaires de la
-partie 3.
+Le point ouvert sur les seuils de couverture est traité à la partie 3 (§11).
+
+## 11. Partie 3 : tests unitaires stricts et couverture
+
+**Fait.** 40 fichiers de tests ajoutés (38 -> 78 fichiers, 359 -> 606 tests), aucun code de production modifié,
+instantanés golden inchangés (aucun `-u`, données `polls-2027.json` du 17/12 comprises).
+
+| Couche | Tests ajoutés | Principe |
+|---|---|---|
+| application | les 13 cas d'usage (`SyncPolls`, `ExtractChoiceUncertainty`, `CheckNotices`, `CalibrateSigma`, évaluations, simulation, validation, données de référence) | fonctions du domaine mockées (`vi.mock`), ports en objets `vi.fn()` typés ; règles vérifiées avant tout appel de port, chaque erreur et chaque avertissement, appels et paramètres |
+| infra | `src/infra/node/**` (fichiers JSON, sorties GitHub, `fetch`, Ghostscript, sources Wikipedia, notices et publications), `staticDataValidator`, `markup`, `rssFeed` | `node:fs/promises`, `node:child_process`, `fetch` simulés ; entrées exactes, échecs propagés, statut non OK traduit en `SyncAbortedError` |
+| domaine | `freshness`, `noticeCheck`, `waveLabel`, `sigmaCalibrationRun` | entrées et sorties simples, bornes en `it.each` (45 / 46 jours) ; le balayage de σ est testé avec `runMonteCarlo` et la grille simulés |
+| état et interface | `settingsStore` (toutes les actions), `useSimulation`, `router`, `theme`, `Link`, `App`, `Simulator`, `candidates`, `newVotersText`, `provenance` | transport seulement : composants enfants et modules simulés, aucun calcul métier testé ici |
+
+Les données de mock partagées (`opaque`, fournisseurs de données simulés) sont dans `src/test/mocks/`. Les tests
+d'intégration existants (`*.integration.test.*`) et les instantanés golden restent en place.
+
+**Couverture (v8, `src/**`).** Lignes 89,6 % -> 96,5 %, fonctions 87,0 % -> 95,7 %, branches 77,6 % -> 82,2 %.
+Seuils de `vite.config.ts` relevés de 94 / 92 / 79 % à 95 % (lignes) / 94 % (fonctions) / 81 % (branches), tous au
+moins égaux à 80 %.
+
+**Vérifications.** Lint 0 problème, typecheck, 78 fichiers / 606 tests, couverture au-dessus des seuils, build,
+bench (médiane 18,7 ms).
+
+**Points ouverts.** Quelques fichiers restent sous 80 % de branches, tenus par la couverture globale : composants
+d'interface lourds (`SecondRoundChart`, `SettingsSheet`, `CampaignTrajectory`, `controls`), `Methodology.tsx`, et
+`domain/shared/dataValidation.ts`, `secondRoundP3.ts`, `sigmaCalibration.ts`. Les scripts (`scripts/*.ts`) restent
+hors du périmètre de couverture (sous `src/` seulement).
