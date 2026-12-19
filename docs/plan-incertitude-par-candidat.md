@@ -1,6 +1,8 @@
 # Plan : incertitude propre à chaque candidat (option 3)
 
-Rédigé le 23/11/2026, à l'état de la branche `methode-v2-2` (σ_ref = 0,825). Il s'agit d'un plan : aucune règle n'est encore arrêtée, aucun calcul de calage n'a été lancé. Les décisions à prendre figurent à la fin.
+> **Statut (19/12/2026) : piste non retenue, jamais implémentée dans le code.** L’option 3 avait déjà été abandonnée le 24/11/2026 (`docs/plan-front-republicain.md`). L’utilisateur confirme le 19/12 qu’une évaluation antérieure aboutissait au même statu quo : `σ_ref = 0,825`, `σ_η = 3,0 / 2,0` et moteur inchangés. Le texte ci-dessous est conservé pour traçabilité ; il décrit une piste écartée, pas des règles actives.
+
+Rédigé le 23/11/2026, à l'état de la branche `methode-v2-2` (σ_ref = 0,825). Version historique du plan initial, sans valeur de décision pour le moteur actuel. Les décisions à prendre y figuraient à la fin.
 
 ## 1. Objectif
 

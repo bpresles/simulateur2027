@@ -25,8 +25,12 @@ vi.mock('../components/ScenarioBar', () => ({ ScenarioBar: vi.fn(() => <div data
 vi.mock('../components/SecondRoundDuel', () => ({ SecondRoundDuel: vi.fn(() => <div data-testid="SecondRoundDuel" />) }))
 vi.mock('../components/VoteFlow', () => ({ VoteFlow: vi.fn(() => <div data-testid="VoteFlow" />) }))
 
-const resultWith = (warnings: string[]) =>
-  ({ warnings, monteCarlo: { iterations: 1000 } }) as unknown as SimulationResult
+const resultWith = (warnings: string[], projectionEnabled = true) =>
+  ({
+    warnings,
+    monteCarlo: { iterations: 1000 },
+    projection: { enabled: projectionEnabled },
+  }) as unknown as SimulationResult
 
 describe('Simulator', () => {
   const onOpenSettings = vi.fn()
@@ -81,6 +85,29 @@ describe('Simulator', () => {
 
     expect(noIntentionRange).toHaveBeenCalledWith(['duels'])
     expect(document.body.textContent).toMatch(expected)
+  })
+
+  it("rend visibles l'avertissement pédagogique et la limite de la projection", () => {
+    render(<Simulator result={resultWith([])} onOpenSettings={onOpenSettings} />)
+
+    const text = document.body.textContent
+    expect(text).toContain('Simulateur pédagogique :')
+    expect(text).toContain('estimations fondées sur des données historiques et des hypothèses explicites.')
+    expect(text).toContain('Projection temporelle activée par choix éditorial')
+    expect(text).toContain('4,954 contre 4,079 pts')
+    expect(text).toContain('2,942 contre 5,329 pts')
+    const projectionWarning = screen
+      .getByText(/Projection temporelle activée par choix éditorial/)
+      .closest('p')
+    expect(projectionWarning?.className).toContain('mt-3')
+    expect(projectionWarning?.className).toContain('mb-6')
+  })
+
+  it('masque la limite de projection en mode instantané', () => {
+    render(<Simulator result={resultWith([], false)} onOpenSettings={onOpenSettings} />)
+
+    expect(screen.queryByText(/Projection temporelle activée par choix éditorial/)).toBeNull()
+    expect(screen.getByText(/Simulateur pédagogique/)).toBeTruthy()
   })
 
   it('avertissements : une ligne par avertissement', () => {

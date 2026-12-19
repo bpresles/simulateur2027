@@ -21,4 +21,15 @@ describe('SimulateElection', () => {
     expect(simulate).toHaveBeenCalledTimes(1)
     expect(simulate).toHaveBeenCalledWith(simulationDataMock, settings)
   })
+
+  it('transmet les options de simulation lorsqu’elles sont fournies', () => {
+    const settings = opaque<Settings>('settings')
+    const options = { monteCarloIterations: 1 }
+    const result = opaque<SimulationResult>('result')
+    vi.mocked(simulate).mockReturnValue(result)
+    const data = mockSimulationDataProvider()
+
+    expect(new SimulateElection({ data }).execute({ settings, options })).toBe(result)
+    expect(simulate).toHaveBeenCalledWith(simulationDataMock, settings, options)
+  })
 })

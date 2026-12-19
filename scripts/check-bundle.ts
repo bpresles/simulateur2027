@@ -18,6 +18,7 @@ const HISTORICAL_DATA_MARKERS = [
   'Matrices brutes de reports de voix publiées pour les seconds tours présidentiels 2017 et 2022',
   'minimum du CRPS (premier amendement du 23/11/2026, abandonné)',
   '2017_leg2024_loo',
+  'Variante de sensibilité documentée, sans changement des poids actifs.',
 ]
 
 if (!existsSync(ASSETS)) throw new Error('dist/assets est absent : lancez bun run build avant bun run check:bundle')

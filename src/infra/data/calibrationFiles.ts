@@ -1,6 +1,8 @@
-// Lecture des fichiers de calibrage (sigma-calibration.json, second-round-p3-audit.json) : contrôles de forme.
+// Lecture et validation des fichiers de calibrage et de comparaison générés hors application.
+import type { CandidacyWeightsComparison } from '../../domain/shared/types'
 import { CALIBRATION_YEARS, type SigmaCalibration } from '../../domain/validation/sigmaCalibration'
 import type { P3AuditJson } from '../../domain/validation/secondRoundP3'
+import { candidacyWeightsComparisonSchema } from './schemas'
 
 type SigmaCalibrationCheck = [label: string, isValid: (r: Partial<SigmaCalibration>) => boolean]
 
@@ -33,6 +35,10 @@ export function parseSigmaCalibration(raw: unknown): SigmaCalibration {
   const failed = SIGMA_CALIBRATION_CHECKS.find(([, isValid]) => !isValid(r))
   if (failed) throw new Error(`sigma-calibration.json invalide : ${failed[0]}`)
   return r as SigmaCalibration
+}
+
+export function parseCandidacyWeightsComparison(raw: unknown): CandidacyWeightsComparison {
+  return candidacyWeightsComparisonSchema.parse(raw)
 }
 
 export function parseP3AuditJson(raw: unknown): P3AuditJson {

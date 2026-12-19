@@ -1,4 +1,5 @@
 import { simulate } from '../../domain/simulation/simulate'
+import type { SimulateOptions } from '../../domain/simulation/simulate'
 import type { Settings, SimulationResult } from '../../domain/shared/types'
 import type { SimulationDataProvider } from './ports'
 
@@ -10,7 +11,8 @@ export interface SimulateElectionOptions {
 export class SimulateElection {
   constructor(private readonly options: SimulateElectionOptions) {}
 
-  execute({ settings }: { settings: Settings }): SimulationResult {
-    return simulate(this.options.data.simulationData(), settings)
+  execute({ settings, options }: { settings: Settings; options?: SimulateOptions }): SimulationResult {
+    const data = this.options.data.simulationData()
+    return options ? simulate(data, settings, options) : simulate(data, settings)
   }
 }

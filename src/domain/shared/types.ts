@@ -910,6 +910,29 @@ export interface SecondRoundResult {
 
 // ——— Monte-Carlo & incertitude ———
 
+export interface CandidacyScenarioWeight {
+  id: string
+  weight: number
+}
+
+export interface CandidacyWeightVariant {
+  weights: CandidacyScenarioWeight[]
+  candidates: Record<CandidateId, CandidateUncertainty>
+  displayedDuel: MonteCarloSummary['displayedDuel'] & { id: string }
+  topDuels: DuelUncertainty[]
+}
+
+export interface CandidacyWeightsComparison {
+  description: string
+  dataAsOf: string
+  iterations: number
+  seed: number
+  variants: {
+    current: CandidacyWeightVariant
+    uniform: CandidacyWeightVariant
+  }
+}
+
 export interface CandidateUncertainty {
   candidateId: CandidateId
   median: number
