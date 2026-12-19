@@ -1,6 +1,6 @@
 import { frozenData as simulationData } from '../../test/frozenData'
 import { defaultProjectionSettings } from '../polls/campaignProjection'
-import { defaultSettings, PLAUSIBLE_DUEL_MIN_FREQUENCY, simulate } from './simulate'
+import { CANDIDACY_SCENARIO_WEIGHTS, defaultSettings, PLAUSIBLE_DUEL_MIN_FREQUENCY, simulate } from './simulate'
 
 const run = (overrides: Partial<ReturnType<typeof defaultSettings>> = {}) =>
   simulate(simulationData, { ...defaultSettings(), ...overrides })
@@ -144,6 +144,25 @@ describe('simulate (données figées)', () => {
     const officialData = { ...simulationData, polls: { ...simulationData.polls, officialList: true } }
     const official = simulate(officialData, { ...defaultSettings(), candidacyUncertaintyEnabled: true })
     expect(official.monteCarlo.candidates.philippe!.median).toBeCloseTo(fixed.monteCarlo.candidates.philippe!.median, 6)
+  })
+
+  it('poids de candidatures : surcharge actuelle identique au défaut et uniforme déterministe', () => {
+    const standard = run()
+    const explicit = simulate(simulationData, defaultSettings(), {
+      candidacyScenarioWeights: CANDIDACY_SCENARIO_WEIGHTS,
+    })
+    expect(explicit.monteCarlo).toEqual(standard.monteCarlo)
+
+    const uniform = simulate(simulationData, defaultSettings(), {
+      candidacyScenarioWeights: CANDIDACY_SCENARIO_WEIGHTS.map((scenario) => ({
+        ...scenario,
+        weight: 1 / CANDIDACY_SCENARIO_WEIGHTS.length,
+      })),
+    })
+    expect(uniform.monteCarlo.iterations).toBe(standard.monteCarlo.iterations)
+    expect(uniform.monteCarlo.seed).toBe(standard.monteCarlo.seed)
+    expect(Object.values(uniform.monteCarlo.candidates).reduce((s, c) => s + c.winProb, 0)).toBeCloseTo(100, 6)
+    expect(uniform.monteCarlo.candidates).not.toEqual(standard.monteCarlo.candidates)
   })
 
   it('repli automatique sur l’offre majoritaire si un candidat principal du jeu par défaut disparaît des sondages', () => {

@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import type {
   CampaignPolls,
+  CandidacyWeightsComparison,
   ChoiceUncertaintyData,
   DeclaredTransfersData,
   LegislativeDuelPolls2024Data,
@@ -508,4 +509,42 @@ export const legislativeDuelPolls2024Schema: z.ZodType<LegislativeDuelPolls2024D
       candidates: z.tuple([legislativeDuelCandidateSchema, legislativeDuelCandidateSchema]),
     }),
   ),
+})
+
+const candidateUncertaintySchema = z.object({
+  candidateId: z.string(),
+  median: percent,
+  p10: percent,
+  p90: percent,
+  qualifProb: percent,
+  winProb: percent,
+})
+
+const duelUncertaintySchema = z.object({
+  id: z.string(),
+  a: z.string(),
+  b: z.string(),
+  frequency: percent,
+  aWinProb: percent,
+  aScoreMedian: percent,
+  aScoreP10: percent,
+  aScoreP90: percent,
+})
+
+const candidacyWeightVariantSchema = z.object({
+  weights: z.array(z.object({ id: z.string(), weight: z.number().min(0).max(1) })).min(1),
+  candidates: z.record(z.string(), candidateUncertaintySchema),
+  displayedDuel: duelUncertaintySchema.omit({ frequency: true }).extend({ id: z.string() }),
+  topDuels: z.array(duelUncertaintySchema),
+})
+
+export const candidacyWeightsComparisonSchema: z.ZodType<CandidacyWeightsComparison> = z.object({
+  description: z.string().min(1),
+  dataAsOf: isoDate,
+  iterations: z.number().int().positive(),
+  seed: z.number().int(),
+  variants: z.object({
+    current: candidacyWeightVariantSchema,
+    uniform: candidacyWeightVariantSchema,
+  }),
 })

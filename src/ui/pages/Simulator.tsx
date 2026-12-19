@@ -31,6 +31,9 @@ export function Simulator({
           Présidentielle 2027
         </h1>
         <h2 className="text-[1.7rem]">Simulateur probabiliste des résultats de second tour</h2>
+        <p role="note" className="mt-4 rounded-lg border-l-4 border-ballpoint bg-ballpoint-soft px-4 py-3 text-sm text-ink">
+          <strong>Simulateur pédagogique :</strong> estimations fondées sur des données historiques et des hypothèses explicites.
+        </p>
         <div className="mt-3 space-y-[1lh] text-[1.05rem] leading-relaxed text-ink-2">
           <p>
             Dans les sondages directs de second tour,{' '}
@@ -93,6 +96,18 @@ export function Simulator({
           </p>
         </div>
       </div>
+
+      {result.projection.enabled && (
+        <p role="note" className="mb-6 mt-3 rounded-lg border-l-4 border-hypo bg-hypo-soft px-4 py-3 text-sm text-ink">
+          <strong>Projection temporelle activée par choix éditorial :</strong> en validation croisée, l’erreur
+          quadratique (RMSE) est identique en 2012 (1,398 pt), dégradée en 2017 (4,954 contre 4,079 pts) et
+          améliorée en 2022 (2,942 contre 5,329 pts).{' '}
+          <Link to="methodologie" hash="projection" className="link">
+            Détail de la validation
+          </Link>
+          .
+        </p>
+      )}
 
       <ScenarioBar result={result} onOpenSettings={onOpenSettings} />
 

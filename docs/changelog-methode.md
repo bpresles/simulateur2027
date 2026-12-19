@@ -1,5 +1,38 @@
 # Journal méthodologique — simulateur2027
 
+## 19/12/2026 — Arbitrages métier, transparence publique et statu quo scientifique (défauts inchangés)
+
+**Aucun réglage par défaut, paramètre de calcul ou version de stockage n'est modifié.** Les arbitrages ci-dessous ont été explicités avec l'utilisateur avant implémentation.
+
+### Régularisation retrospective de `betweenRoundsBias = 'mean'`
+
+- Le commit `3b2a840` du 28/11/2026 a fait passer le défaut de `'none'` à `'mean'` et les migrations de v19 à v21, **sans entrée datée dans le présent journal avant examen de ses effets**. Ce manquement au pré-enregistrement n'est pas effacé rétrospectivement.
+- Après arbitrage du 19/12/2026, `'mean'` est **conservé** et la présente entrée documente explicitement la décision initiale, sa date réelle et l'absence de pré-enregistrement. Le README et l'interface décrivent déjà l'écart moyen 2017–2022 appliqué par défaut aux duels RN.
+
+### Projection temporelle : activation conservée, limite rendue visible
+
+- `projection.enabled = true` est **conservé par choix éditorial**. Le simulateur affiche désormais les RMSE croisées brutes/projetées : **2012 : 1,398 / 1,398 pt** (égalité), **2017 : 4,079 / 4,954 pts** (dégradation), **2022 : 5,329 / 2,942 pts** (amélioration). La photographie « Aujourd'hui » reste disponible en un clic.
+
+### Front républicain : `leg2024` conservé, écart de validation publié
+
+- Le défaut **`leg2024` est conservé** par choix éditorial, malgré R2.2 qui désignait `uncertain`. Dans le contrôle R2.5 + ED de l'année, la MAE croisée est de **2,18 pts pour `uncertain` contre 3,48 pts pour `leg2024`**. Cet écart est maintenant publié dans `/methodologie` ; le préréglage `uncertain` reste accessible.
+
+### Hypothèses non sourcées : valeurs conservées, poids de candidatures chiffrés
+
+- `CROSS_BLOC_LEAK = 0,12`, `TARGET_CONCENTRATION.centre = 0,75` et les poids de candidatures **40/30/15/10/5 %** sont conservés : aucune source ne justifie une autre valeur précise. Les deux premières hypothèses ont déjà des sensibilités chiffrées.
+- La comparaison reproductible **poids actuels contre poids uniformes (20 % chacun)** est produite par `bun scripts/evaluate-candidacy-weights.ts --write`, archivée dans `src/data/candidacy-weights-comparison.json` et publiée dans `/methodologie`. Elle ne change pas les poids actifs. Sur les données au 18/12/2026 (2 000 tirages, graine 2027), les poids uniformes font passer les victoires simulées de Mélenchon de **32,85 % à 36,00 %** (+3,15 pts), de Lisnard de **28,10 % à 25,70 %** (−2,40 pts) et de Le Pen de **28,25 % à 27,85 %** (−0,40 pt). Dans le duel affiché Le Pen–Mélenchon, la victoire de Le Pen passe de **49,40 % à 47,80 %** (−1,60 pt). Ces chiffres décrivent une variante de sensibilité, pas un nouveau défaut.
+
+### Avertissement public
+
+- Le simulateur affiche désormais : **« Simulateur pédagogique : estimations fondées sur des données historiques et des hypothèses explicites. »** Cette mention complète les limites déjà publiées dans `/methodologie` et ne constitue pas un avis juridique sur la loi n° 77-808 du 19/07/1977.
+
+### Point 2 scientifique : statu quo confirmé, aucun recalage
+
+- L'option 3 (`docs/plan-incertitude-par-candidat.md`) avait déjà été **abandonnée le 24/11/2026** (`docs/plan-front-republicain.md`). L'utilisateur confirme le 19/12 qu'une évaluation antérieure aboutissait au même choix de conserver le fonctionnement actuel.
+- En conséquence, **aucun choc persistant τ n'est implémenté** : `σ_ref = 0,825`, `σ_η = 3,0 pts` face au RN et `2,0 pts` hors RN restent inchangés. Les limites de couverture et le rejet P3 `rejected_width_not_reduced` demeurent publiés ; le plan τ est marqué comme piste non retenue, sans effacer son historique.
+
+---
+
 ## 26/11/2026 — Option facultative : écart entre derniers sondages d'entre-deux-tours et résultats réels (`STORAGE_VERSION = 19`)
 
 **Réglage par défaut strictement inchangé** (`betweenRoundsBias = 'none'`, aucun impact sur le scénario par défaut, le Monte-Carlo par défaut, `pollBiasGaps`, `directPollRmse` ni le backtest).

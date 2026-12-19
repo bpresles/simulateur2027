@@ -1,0 +1,472 @@
+{
+  "description": "Variante de sensibilité documentée, sans changement des poids actifs.",
+  "dataAsOf": "2026-12-18",
+  "iterations": 2000,
+  "seed": 2027,
+  "variants": {
+    "current": {
+      "weights": [
+        {
+          "id": "philippe-lisnard",
+          "weight": 0.4
+        },
+        {
+          "id": "philippe-seul",
+          "weight": 0.3
+        },
+        {
+          "id": "philippe-attal",
+          "weight": 0.15
+        },
+        {
+          "id": "attal-seul",
+          "weight": 0.1
+        },
+        {
+          "id": "lagarde-seule",
+          "weight": 0.05
+        }
+      ],
+      "candidates": {
+        "lepen": {
+          "candidateId": "lepen",
+          "median": 27.458622787115353,
+          "p10": 11.58737230697045,
+          "p90": 50.585872217423514,
+          "qualifProb": 77.2,
+          "winProb": 28.25
+        },
+        "melenchon": {
+          "candidateId": "melenchon",
+          "median": 19.102531923143843,
+          "p10": 8.017440770519498,
+          "p90": 39.94232848293794,
+          "qualifProb": 59.6,
+          "winProb": 32.85
+        },
+        "lisnard": {
+          "candidateId": "lisnard",
+          "median": 14.615940916826048,
+          "p10": 5.9162622084879,
+          "p90": 31.625273817314845,
+          "qualifProb": 42.5,
+          "winProb": 28.1
+        },
+        "philippe": {
+          "candidateId": "philippe",
+          "median": 7.090470476183945,
+          "p10": 0,
+          "p90": 18.280405717860983,
+          "qualifProb": 11.45,
+          "winProb": 7.55
+        },
+        "glucksmann": {
+          "candidateId": "glucksmann",
+          "median": 6.496343789024992,
+          "p10": 2.597275240703907,
+          "p90": 14.610200298973156,
+          "qualifProb": 6.85,
+          "winProb": 2.5
+        },
+        "retailleau": {
+          "candidateId": "retailleau",
+          "median": 1.3348206088016978,
+          "p10": 0,
+          "p90": 6.234806115977676,
+          "qualifProb": 0.75,
+          "winProb": 0.15
+        },
+        "zemmour": {
+          "candidateId": "zemmour",
+          "median": 2.6847632660329186,
+          "p10": 1.010010196433246,
+          "p90": 6.586546796805214,
+          "qualifProb": 0.75,
+          "winProb": 0.05
+        },
+        "dupont-aignan": {
+          "candidateId": "dupont-aignan",
+          "median": 1.5126399551500693,
+          "p10": 0.5983994532206653,
+          "p90": 3.693440667405127,
+          "qualifProb": 0.05,
+          "winProb": 0
+        },
+        "attal": {
+          "candidateId": "attal",
+          "median": 0,
+          "p10": 0,
+          "p90": 2.951600359198005,
+          "qualifProb": 0.7,
+          "winProb": 0.45
+        },
+        "tondelier": {
+          "candidateId": "tondelier",
+          "median": 0.9137592618612375,
+          "p10": 0.3628313374292617,
+          "p90": 2.1615747627061745,
+          "qualifProb": 0,
+          "winProb": 0
+        },
+        "villepin": {
+          "candidateId": "villepin",
+          "median": 1.4144215242361655,
+          "p10": 0.4527596998292805,
+          "p90": 3.977116961198684,
+          "qualifProb": 0.15,
+          "winProb": 0.1
+        },
+        "roussel": {
+          "candidateId": "roussel",
+          "median": 0.8959659196874936,
+          "p10": 0.333677106534615,
+          "p90": 2.168565875165729,
+          "qualifProb": 0,
+          "winProb": 0
+        },
+        "riner": {
+          "candidateId": "riner",
+          "median": 0.9276771194496619,
+          "p10": 0.2959983226664848,
+          "p90": 2.511967313113878,
+          "qualifProb": 0,
+          "winProb": 0
+        },
+        "polony": {
+          "candidateId": "polony",
+          "median": 0,
+          "p10": 0,
+          "p90": 0.6112187185129986,
+          "qualifProb": 0,
+          "winProb": 0
+        },
+        "arthaud": {
+          "candidateId": "arthaud",
+          "median": 0.5043471661902263,
+          "p10": 0.19969284487288816,
+          "p90": 1.2328017169567336,
+          "qualifProb": 0,
+          "winProb": 0
+        }
+      },
+      "displayedDuel": {
+        "id": "lepen|melenchon",
+        "a": "lepen",
+        "b": "melenchon",
+        "aWinProb": 49.4,
+        "aScoreMedian": 49.78421626746542,
+        "aScoreP10": 29.38317829375636,
+        "aScoreP90": 68.96704902687924
+      },
+      "topDuels": [
+        {
+          "id": "lepen|melenchon",
+          "a": "lepen",
+          "b": "melenchon",
+          "frequency": 40.6,
+          "aWinProb": 44.58128078817734,
+          "aScoreMedian": 48.02732951776002,
+          "aScoreP10": 30.855261073297992,
+          "aScoreP90": 67.06736941204844
+        },
+        {
+          "id": "lepen|lisnard",
+          "a": "lepen",
+          "b": "lisnard",
+          "frequency": 25.85,
+          "aWinProb": 23.597678916827853,
+          "aScoreMedian": 40.17604043801557,
+          "aScoreP10": 24.507579604783512,
+          "aScoreP90": 59.77261869389373
+        },
+        {
+          "id": "melenchon|lisnard",
+          "a": "melenchon",
+          "b": "lisnard",
+          "frequency": 13.25,
+          "aWinProb": 50.56603773584906,
+          "aScoreMedian": 50.23291726979796,
+          "aScoreP10": 36.752487000411456,
+          "aScoreP90": 66.66983383937267
+        },
+        {
+          "id": "lepen|philippe",
+          "a": "lepen",
+          "b": "philippe",
+          "frequency": 6.75,
+          "aWinProb": 28.14814814814815,
+          "aScoreMedian": 40.67701034606204,
+          "aScoreP10": 29.564550167640252,
+          "aScoreP90": 62.63878070700781
+        },
+        {
+          "id": "melenchon|glucksmann",
+          "a": "melenchon",
+          "b": "glucksmann",
+          "frequency": 2.95,
+          "aWinProb": 81.35593220338983,
+          "aScoreMedian": 58.99468085484351,
+          "aScoreP10": 46.77299744558876,
+          "aScoreP90": 72.93432018574772
+        },
+        {
+          "id": "lepen|glucksmann",
+          "a": "lepen",
+          "b": "glucksmann",
+          "frequency": 2.55,
+          "aWinProb": 45.09803921568628,
+          "aScoreMedian": 48.8851455521025,
+          "aScoreP10": 32.12029861332058,
+          "aScoreP90": 69.81507276286811
+        },
+        {
+          "id": "melenchon|philippe",
+          "a": "melenchon",
+          "b": "philippe",
+          "frequency": 2.35,
+          "aWinProb": 42.5531914893617,
+          "aScoreMedian": 49.042826752497085,
+          "aScoreP10": 36.25070482259942,
+          "aScoreP90": 60.9614559714956
+        },
+        {
+          "id": "lisnard|philippe",
+          "a": "lisnard",
+          "b": "philippe",
+          "frequency": 2,
+          "aWinProb": 42.5,
+          "aScoreMedian": 49.493650535634856,
+          "aScoreP10": 41.32820660248378,
+          "aScoreP90": 63.87870256477743
+        }
+      ]
+    },
+    "uniform": {
+      "weights": [
+        {
+          "id": "philippe-lisnard",
+          "weight": 0.2
+        },
+        {
+          "id": "philippe-seul",
+          "weight": 0.2
+        },
+        {
+          "id": "philippe-attal",
+          "weight": 0.2
+        },
+        {
+          "id": "attal-seul",
+          "weight": 0.2
+        },
+        {
+          "id": "lagarde-seule",
+          "weight": 0.2
+        }
+      ],
+      "candidates": {
+        "lepen": {
+          "candidateId": "lepen",
+          "median": 27.734732539231636,
+          "p10": 11.836802542209089,
+          "p90": 50.32301642996399,
+          "qualifProb": 76.6,
+          "winProb": 27.85
+        },
+        "melenchon": {
+          "candidateId": "melenchon",
+          "median": 19.82849195628052,
+          "p10": 8.201985141533086,
+          "p90": 39.08252051931574,
+          "qualifProb": 62.45,
+          "winProb": 36
+        },
+        "lisnard": {
+          "candidateId": "lisnard",
+          "median": 14.018852911223238,
+          "p10": 5.721597375582982,
+          "p90": 30.748471172754446,
+          "qualifProb": 40.25,
+          "winProb": 25.7
+        },
+        "philippe": {
+          "candidateId": "philippe",
+          "median": 5.714040926039537,
+          "p10": 0,
+          "p90": 17.174055677873724,
+          "qualifProb": 10.5,
+          "winProb": 6.8
+        },
+        "glucksmann": {
+          "candidateId": "glucksmann",
+          "median": 6.894741754310765,
+          "p10": 2.749048326614285,
+          "p90": 15.173911958763894,
+          "qualifProb": 7.75,
+          "winProb": 2.5
+        },
+        "retailleau": {
+          "candidateId": "retailleau",
+          "median": 2.211767176165374,
+          "p10": 0,
+          "p90": 6.803617976812061,
+          "qualifProb": 0.65,
+          "winProb": 0.25
+        },
+        "zemmour": {
+          "candidateId": "zemmour",
+          "median": 2.694144968699426,
+          "p10": 1.0453108028824993,
+          "p90": 6.399871194572383,
+          "qualifProb": 0.55,
+          "winProb": 0.05
+        },
+        "dupont-aignan": {
+          "candidateId": "dupont-aignan",
+          "median": 1.4796266461211305,
+          "p10": 0.5869515890087678,
+          "p90": 3.529490964860285,
+          "qualifProb": 0,
+          "winProb": 0
+        },
+        "attal": {
+          "candidateId": "attal",
+          "median": 0.2542302263963749,
+          "p10": 0,
+          "p90": 6.210966331989135,
+          "qualifProb": 1.2,
+          "winProb": 0.8
+        },
+        "tondelier": {
+          "candidateId": "tondelier",
+          "median": 0.9004387767165392,
+          "p10": 0.3565707749828893,
+          "p90": 2.268943683497257,
+          "qualifProb": 0,
+          "winProb": 0
+        },
+        "villepin": {
+          "candidateId": "villepin",
+          "median": 1.1945221835977369,
+          "p10": 0.42259278408516504,
+          "p90": 3.4325626073412003,
+          "qualifProb": 0.05,
+          "winProb": 0.05
+        },
+        "roussel": {
+          "candidateId": "roussel",
+          "median": 0.8815494689066852,
+          "p10": 0.35083600321240693,
+          "p90": 2.1700174902512037,
+          "qualifProb": 0,
+          "winProb": 0
+        },
+        "riner": {
+          "candidateId": "riner",
+          "median": 0.8084324556806579,
+          "p10": 0.27451855427534716,
+          "p90": 2.3370016246754077,
+          "qualifProb": 0,
+          "winProb": 0
+        },
+        "polony": {
+          "candidateId": "polony",
+          "median": 0.10910649910786187,
+          "p10": 0,
+          "p90": 1.052257281934417,
+          "qualifProb": 0,
+          "winProb": 0
+        },
+        "arthaud": {
+          "candidateId": "arthaud",
+          "median": 0.5165482890413033,
+          "p10": 0.20956062984000753,
+          "p90": 1.2273925663590368,
+          "qualifProb": 0,
+          "winProb": 0
+        }
+      },
+      "displayedDuel": {
+        "id": "lepen|melenchon",
+        "a": "lepen",
+        "b": "melenchon",
+        "aWinProb": 47.8,
+        "aScoreMedian": 49.01794212848196,
+        "aScoreP10": 29.622941561276008,
+        "aScoreP90": 67.95685832222469
+      },
+      "topDuels": [
+        {
+          "id": "lepen|melenchon",
+          "a": "lepen",
+          "b": "melenchon",
+          "frequency": 41.85,
+          "aWinProb": 42.29390681003584,
+          "aScoreMedian": 47.08056249154934,
+          "aScoreP10": 31.66707907288807,
+          "aScoreP90": 65.0717297894342
+        },
+        {
+          "id": "lepen|lisnard",
+          "a": "lepen",
+          "b": "lisnard",
+          "frequency": 25.15,
+          "aWinProb": 27.037773359840955,
+          "aScoreMedian": 40.602890368910245,
+          "aScoreP10": 26.301576812336876,
+          "aScoreP90": 59.53045106970061
+        },
+        {
+          "id": "melenchon|lisnard",
+          "a": "melenchon",
+          "b": "lisnard",
+          "frequency": 12.55,
+          "aWinProb": 52.191235059760956,
+          "aScoreMedian": 50.50278645598516,
+          "aScoreP10": 36.71297910764258,
+          "aScoreP90": 62.30392381926645
+        },
+        {
+          "id": "lepen|philippe",
+          "a": "lepen",
+          "b": "philippe",
+          "frequency": 5.85,
+          "aWinProb": 29.05982905982906,
+          "aScoreMedian": 43.12681634296489,
+          "aScoreP10": 28.198526951258287,
+          "aScoreP90": 61.13332560079049
+        },
+        {
+          "id": "melenchon|glucksmann",
+          "a": "melenchon",
+          "b": "glucksmann",
+          "frequency": 4.45,
+          "aWinProb": 85.3932584269663,
+          "aScoreMedian": 57.48526299623347,
+          "aScoreP10": 49.217858653769454,
+          "aScoreP90": 69.018311576951
+        },
+        {
+          "id": "melenchon|philippe",
+          "a": "melenchon",
+          "b": "philippe",
+          "frequency": 3.05,
+          "aWinProb": 40.98360655737705,
+          "aScoreMedian": 46.813554880440414,
+          "aScoreP10": 34.16766020409595,
+          "aScoreP90": 63.47232796104903
+        },
+        {
+          "id": "lepen|glucksmann",
+          "a": "lepen",
+          "b": "glucksmann",
+          "frequency": 2.4,
+          "aWinProb": 39.583333333333336,
+          "aScoreMedian": 47.13281688736186,
+          "aScoreP10": 35.85296502345402,
+          "aScoreP90": 64.97974767359631
+        }
+      ]
+    }
+  }
+}

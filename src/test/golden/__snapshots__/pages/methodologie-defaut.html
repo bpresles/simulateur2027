@@ -230,6 +230,10 @@
 <strong>Extrême droite hors finaliste RN (S4) :</strong> le rattachement forcé à la fidélité RN (0 / 96 / 4) est supprimé ; la ligne unique mesurée est la moyenne simple des observations présidentielles admissibles R1.8 de Dupont-Aignan 2017 (27 / 30 / 43) et Zemmour 2022 (9,5 / 75,5 / 15), soit <strong>18,25 / 52,75 / 29 %</strong>, avec tirage uniforme entre ces deux bornes dans Monte-Carlo.</li>
 </ul>
 <p>
+<strong>Arbitrage du défaut (19/12/2026) :</strong> <code>leg2024</code> est conservé par choix éditorial. Dans le contrôle R2.5 + ED de l’année, la MAE croisée est de <strong>2,18 pts pour <code>uncertain</code>
+</strong> contre <strong>3,48 pts pour <code>leg2024</code>
+</strong>. L’écart avec R2.2, qui désignait <code>uncertain</code>, est donc explicite ; ce préréglage reste disponible en un clic.</p>
+<p>
 <strong>Option déclarations 2027 (désactivée par défaut) :</strong> les reports déclarés à l’automne 2026 (Harris Interactive / Odoxa) peuvent être activés seuls ou en mélange pondéré, avec redressement sur échelle <em>logit multinomial</em> (δ_finaliste = 0,35, δ_RN = −0,20 par rapport à l’abstention) d’après l’écart moyen constaté entre campagne et jour du vote en 2017 et 2022.</p>
 <p>
 <strong>Duels hors RN :</strong> pour un duel gauche contre centre ou droite, les reports proviennent des enquêtes « jour du vote » des présidentielles 2007 (Sarkozy – Royal) et 2012 (Hollande – Sarkozy). Une matrice symétrique de repli ne s’applique qu’aux duels entre deux candidats du même côté.</p>
@@ -884,12 +888,87 @@
 <strong>Échelles fixes 0–100 % :</strong> toutes les barres de probabilités de victoire (« Issues simulées ») et de scores du 1er tour sont tracées sur une échelle fixe de 0 % à 100 % avec un repère à 50 %.</li>
 </ul>
 <p>
-<strong>Distinction stricte hors échantillon / en échantillon :</strong> les cinq tableaux ci-dessous séparent explicitement les évaluations <em>hors échantillon</em> (aucun paramètre estimé sur l’élection testée : ratio croisé 2017↔2022, vote utile avec cibles de l’autre scrutin, reports 2024 et présidentielle croisée sur 2017 et 2022) des <em>contrôles internes / de calibration</em> (cibles moyennes 2017–2022, ancre 2022 sur 2022, cohérence agrégée des 342 duels 2024, couverture empirique à 80 %). Les élections évaluées sont les présidentielles 2012, 2017 et 2022 (aucune autre élection), en validation croisée « leave-one-out » ; le 2nd tour 2012 (Hollande – Sarkozy, sans RN) est exclu du backtest du front républicain. Poids des scénarios de candidatures (40/30/15/10/5 %) : hypothèse non sourcée.</p>
+<strong>Distinction stricte hors échantillon / en échantillon :</strong> les cinq tableaux ci-dessous séparent explicitement les évaluations <em>hors échantillon</em> (aucun paramètre estimé sur l’élection testée : ratio croisé 2017↔2022, vote utile avec cibles de l’autre scrutin, reports 2024 et présidentielle croisée sur 2017 et 2022) des <em>contrôles internes / de calibration</em> (cibles moyennes 2017–2022, ancre 2022 sur 2022, cohérence agrégée des 342 duels 2024, couverture empirique à 80 %). Les élections évaluées sont les présidentielles 2012, 2017 et 2022 (aucune autre élection), en validation croisée « leave-one-out » ; le 2nd tour 2012 (Hollande – Sarkozy, sans RN) est exclu du backtest du front républicain. Poids des scénarios de candidatures (40/30/15/10/5 %) : hypothèse non sourcée, comparée ci-dessous à des poids uniformes sans changer le défaut.</p>
 <p>
 <strong>Aides à la lecture (v2.2) :</strong> le préréglage « Incertain » du front républicain tire à chaque itération Monte-Carlo une position commune uniforme sur l’étendue des 3 ancres (2022 ↔ 2017 ↔ 2024) pour les trois électorats (0,5 en affichage déterministe ; défaut inchangé : législatives 2024). Le bloc « Repère » du 2nd tour signale tout écart au sondage moyen supérieur à 2 × le RMSE historique des sondages directs et indique le comportement implicite des sans-intention. Un tableau de sensibilité repliable donne, sans Monte-Carlo, l’effet des réglages non mesurés (front républicain, projection de campagne, fuite inter-blocs, concentration du centre, nouveaux votants, mobilisation des abstentionnistes, fidélité des finalistes, report gauche hors LFI).</p>
 <p>
 <strong>Sondages de l’entre-deux-tours (P4, moyenne 2017–2022 activée par défaut) :</strong> le bloc du 2nd tour affiche deux tableaux distincts, jamais utilisés dans les mesures d’écart historique avant 1er tour (<code>pollBiasGaps</code>, <code>directPollRmse</code>, backtest) : (i) l’ensemble des sondages publiés entre les deux tours jusqu’à l’interdiction légale en 2017 (22 sondages, 23/04 au 05/05/2017) et 2022 (42 sondages, 10/04 au 22/04/2022) pour Macron – Le Pen (2002 exclu) ; l’option (activée par défaut sur la moyenne des écarts « derniers » 2017 et 2022, soit +2,9 pts, et modifiable vers 2022 à +2,4 pts, 2017 à +3,4 pts ou désactivable dans les paramètres de la simulation et les réglages avancés) applique l’écart mesuré entre les derniers sondages avant l’interdiction légale et le résultat officiel — 2022 (+2,4 pts) ou 2017 (+3,4 pts) — au score simulé de l’adversaire du RN sur les duels face au RN (score central et Monte-Carlo, sans effet hors duel RN), avec avertissement explicite sur le risque de double compte lorsque les matrices historiques « jour du vote » sont actives ; (ii) les sondages de circonscription d’entre-deux-tours des législatives 2024 (duels uniquement, triangulaires exclues, stockés dans <code>legislative-duel-polls-2024.json</code>) selon une règle d’identité stricte des partis écrite candidat par candidat (un allié ou une coalition ne compte pas), jamais utilisés dans le calcul. Après inventaire (Wikipédia FR/EN, notices de la Commission des sondages n° 9865 à 9888 et publications d’instituts de juillet 2024), seul un duel de circonscription d’entre-deux-tours a été identifié : la 6e circonscription du Calvados (Ifop-Fiducial pour Sud Radio, 02-03/07/2024, n = 611 inscrits, Renaissance – RN : Élisabeth Borne 54 % contre 56,36 % au résultat officiel), affiché uniquement sur le duel Attal – Le Pen. Aucun sondage de circonscription d’entre-deux-tours n’ayant été identifié pour les autres paires de partis (notamment LFI – RN, Horizons – RN, LR – RN, Place publique – RN), rien n’est affiché pour ces duels.</p>
 </div>
+<section aria-labelledby="candidacy-weights-title" class="mt-6">
+<h3 id="candidacy-weights-title" class="text-lg font-semibold text-ink">Poids des scénarios de candidatures : actuels contre uniformes</h3>
+<p class="mt-2 text-sm leading-relaxed text-ink-2">Variante de sensibilité documentée, sans changement des poids actifs. Comparaison reproductible sur les données au 18/12/2026, avec 2000 tirages et la graine 2027, produite par <code>scripts/evaluate-candidacy-weights.ts</code>.</p>
+<div class="mt-3 overflow-x-auto">
+<table class="w-full border-collapse text-sm">
+<caption class="pb-2 text-left text-ink-2">Probabilités de victoire globale, tous duels confondus</caption>
+<thead>
+<tr>
+<th class="border-b border-rule px-3 py-2 text-left font-medium" scope="col">Candidat</th>
+<th class="border-b border-rule px-3 py-2 text-left font-medium text-right" scope="col">Poids actuels</th>
+<th class="border-b border-rule px-3 py-2 text-left font-medium text-right" scope="col">Poids uniformes</th>
+<th class="border-b border-rule px-3 py-2 text-left font-medium text-right" scope="col">Écart</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="border-b border-rule/60 px-3 py-2 text-left font-medium" scope="row">Jean-Luc Mélenchon</th>
+<td class="border-b border-rule/60 px-3 py-2 num text-right">32,85 %</td>
+<td class="border-b border-rule/60 px-3 py-2 num text-right">36,00 %</td>
+<td class="border-b border-rule/60 px-3 py-2 num text-right">+3,15 pts</td>
+</tr>
+<tr>
+<th class="border-b border-rule/60 px-3 py-2 text-left font-medium" scope="row">Marine Le Pen</th>
+<td class="border-b border-rule/60 px-3 py-2 num text-right">28,25 %</td>
+<td class="border-b border-rule/60 px-3 py-2 num text-right">27,85 %</td>
+<td class="border-b border-rule/60 px-3 py-2 num text-right">−0,40 pt</td>
+</tr>
+<tr>
+<th class="border-b border-rule/60 px-3 py-2 text-left font-medium" scope="row">David Lisnard</th>
+<td class="border-b border-rule/60 px-3 py-2 num text-right">28,10 %</td>
+<td class="border-b border-rule/60 px-3 py-2 num text-right">25,70 %</td>
+<td class="border-b border-rule/60 px-3 py-2 num text-right">−2,40 pts</td>
+</tr>
+<tr>
+<th class="border-b border-rule/60 px-3 py-2 text-left font-medium" scope="row">Édouard Philippe</th>
+<td class="border-b border-rule/60 px-3 py-2 num text-right">7,55 %</td>
+<td class="border-b border-rule/60 px-3 py-2 num text-right">6,80 %</td>
+<td class="border-b border-rule/60 px-3 py-2 num text-right">−0,75 pt</td>
+</tr>
+<tr>
+<th class="border-b border-rule/60 px-3 py-2 text-left font-medium" scope="row">Raphaël Glucksmann</th>
+<td class="border-b border-rule/60 px-3 py-2 num text-right">2,50 %</td>
+<td class="border-b border-rule/60 px-3 py-2 num text-right">2,50 %</td>
+<td class="border-b border-rule/60 px-3 py-2 num text-right">±0,00 pt</td>
+</tr>
+<tr>
+<th class="border-b border-rule/60 px-3 py-2 text-left font-medium" scope="row">Gabriel Attal</th>
+<td class="border-b border-rule/60 px-3 py-2 num text-right">0,45 %</td>
+<td class="border-b border-rule/60 px-3 py-2 num text-right">0,80 %</td>
+<td class="border-b border-rule/60 px-3 py-2 num text-right">+0,35 pt</td>
+</tr>
+<tr>
+<th class="border-b border-rule/60 px-3 py-2 text-left font-medium" scope="row">Bruno Retailleau</th>
+<td class="border-b border-rule/60 px-3 py-2 num text-right">0,15 %</td>
+<td class="border-b border-rule/60 px-3 py-2 num text-right">0,25 %</td>
+<td class="border-b border-rule/60 px-3 py-2 num text-right">+0,10 pt</td>
+</tr>
+<tr>
+<th class="border-b border-rule/60 px-3 py-2 text-left font-medium" scope="row">Dominique de Villepin</th>
+<td class="border-b border-rule/60 px-3 py-2 num text-right">0,10 %</td>
+<td class="border-b border-rule/60 px-3 py-2 num text-right">0,05 %</td>
+<td class="border-b border-rule/60 px-3 py-2 num text-right">−0,05 pt</td>
+</tr>
+<tr>
+<th class="border-b border-rule/60 px-3 py-2 text-left font-medium" scope="row">Éric Zemmour</th>
+<td class="border-b border-rule/60 px-3 py-2 num text-right">0,05 %</td>
+<td class="border-b border-rule/60 px-3 py-2 num text-right">0,05 %</td>
+<td class="border-b border-rule/60 px-3 py-2 num text-right">±0,00 pt</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="mt-3 text-sm leading-relaxed text-ink-2">
+<strong>Duel affiché Marine Le Pen – Jean-Luc Mélenchon :</strong> Marine Le Pen gagne 49,40 % avec les poids actuels contre 47,80 % avec les poids uniformes (−1,60 pt). Score médian de Marine Le Pen : 49,78 % contre 49,02 %.</p>
+</section>
 <div class="grid gap-6 lg:grid-cols-2">
 <div class="overflow-x-auto rounded-lg bg-surface p-1 shadow-(--ballot-shadow)">
 <table class="w-full min-w-136 text-sm">

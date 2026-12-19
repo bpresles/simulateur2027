@@ -7,6 +7,8 @@ import { GetReferenceData } from '../application/referenceData/GetReferenceData'
 import { GetHistoricalValidation } from '../application/validation/GetHistoricalValidation'
 import { bundledFullDataSource } from '../infra/data/bundledFullDataSource'
 
+export { candidacyWeightsComparison } from '../infra/data/validationData'
+
 const referenceData = new GetReferenceData({ source: bundledFullDataSource }).execute()
 export const { sigmaCalibration, p3Audit } = referenceData
 

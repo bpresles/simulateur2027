@@ -20,6 +20,7 @@ import type {
   Bloc,
   Candidate,
   CandidateId,
+  CandidacyScenarioWeight,
   Entrant,
   FirstRoundRow,
   HypothesisSet,
@@ -61,7 +62,7 @@ export const PLAUSIBLE_DUEL_MIN_FREQUENCY = 30
  * sensibilité : poids uniformes. Déclarations datées et liens : `docs/changelog-methode.md` (v2.2).
  * Activées uniquement lorsque l'utilisateur coche l'option `candidacyUncertaintyEnabled` sans alliance forcée.
  */
-const CANDIDACY_SCENARIO_WEIGHTS: { id: string; weight: number }[] = [
+export const CANDIDACY_SCENARIO_WEIGHTS: readonly CandidacyScenarioWeight[] = [
   { id: 'philippe-lisnard', weight: 0.4 },
   { id: 'philippe-seul', weight: 0.3 },
   { id: 'philippe-attal', weight: 0.15 },
@@ -75,6 +76,8 @@ export interface SimulateOptions {
   /** Surcharges de la projection de campagne (tableau de sensibilité uniquement). */
   projectionTargets?: Partial<Record<Bloc, number>>
   crossBlocLeak?: number
+  /** Poids des scénarios de candidatures (comparaisons reproductibles, jamais requis par l'interface). */
+  candidacyScenarioWeights?: readonly CandidacyScenarioWeight[]
 }
 
 type PollSelection = ReturnType<typeof averagePolls>
@@ -241,6 +244,9 @@ function parseSelectedDuel(
   return [aId, bId]
 }
 
+const scenarioWeightsOf = (options: SimulateOptions): readonly CandidacyScenarioWeight[] =>
+  options.candidacyScenarioWeights ?? CANDIDACY_SCENARIO_WEIGHTS
+
 /** Scénarios de candidatures pondérés optionnels (désactivés automatiquement dès que la liste officielle est arrêtée). */
 function buildCandidacyScenarios(
   data: SimulationData,
@@ -252,7 +258,7 @@ function buildCandidacyScenarios(
   const { polls, pollHistory } = data
   if (!settings.candidacyUncertaintyEnabled || polls.officialList || tested.length > 0) return undefined
   const built: CandidacyScenario[] = []
-  for (const spec of CANDIDACY_SCENARIO_WEIGHTS) {
+  for (const spec of scenarioWeightsOf(options)) {
     const set = polls.hypothesisSets.find((s) => s.id === spec.id)
     if (!set) continue
     const sel = averageFor(polls, set, excluded, settings)

@@ -743,8 +743,8 @@ hors du périmètre de couverture (sous `src/` seulement).
   2022. Les campagnes 2017/2022 sont dans `campaign-polls-*.json` ; celle de 2012 reste inline dans son fichier de
   référence, entièrement lazy.
 - `scripts/check-bundle.ts` (commande `check:bundle`, exécutée en CI après le build) impose `index-*.js <= 500 kB` et
-  compare six empreintes des JSON historiques : absentes de tous les chunks référencés par `index.html` (script et
-  modulepreload), présentes dans `webValidation-*.js`.
+  compare sept empreintes des JSON historiques et de comparaison : absentes de tous les chunks référencés par
+  `index.html` (script et modulepreload), présentes dans `webValidation-*.js`.
 - `scripts/measure-startup.ts` vérifie dans Chromium que les chunks Methodology et validation sont absents de `/`,
   chargés sur `/methodologie`, sans requête JSON séparée, sans Google Fonts et sans erreur JavaScript.
 

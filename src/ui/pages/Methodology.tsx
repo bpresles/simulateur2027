@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { simulationData } from '../../composition/web'
-import { p3Audit, sigmaCalibration } from '../../composition/webValidation'
+import { candidacyWeightsComparison, p3Audit, sigmaCalibration } from '../../composition/webValidation'
 import type { MethodologyValidation } from '../../composition/webValidation'
 import { availableAlliances, testedOptions } from '../../domain/polls/alliances'
 import {
@@ -35,6 +35,7 @@ import type { PollOrigin, PollStatus, ProfileId, SimulationResult } from '../../
 import { BLOCS } from '../../domain/shared/types'
 import { useSettings } from '../../state/settingsStore'
 import { BLOC_LABELS, BLOC_VOTERS, cand } from '../candidates'
+import { CandidacyWeightsComparison } from '../components/CandidacyWeightsComparison'
 import { ProvenanceLegend, ProvenanceValue } from '../components/Provenance'
 import { date, distance, fieldwork, integer, noIntentionLabel, num, pct, pts, range } from '../format'
 import { Link } from '../Link'
@@ -896,6 +897,13 @@ function Step4Transfers({ settings, activeProfiles }: MethodContext) {
           </li>
         </ul>
         <p>
+          <strong>Arbitrage du défaut (19/12/2026) :</strong> <code>leg2024</code> est conservé par choix
+          éditorial. Dans le contrôle R2.5 + ED de l’année, la MAE croisée est de{' '}
+          <strong>2,18 pts pour <code>uncertain</code></strong> contre{' '}
+          <strong>3,48 pts pour <code>leg2024</code></strong>. L’écart avec R2.2, qui désignait{' '}
+          <code>uncertain</code>, est donc explicite ; ce préréglage reste disponible en un clic.
+        </p>
+        <p>
           <strong>Option déclarations 2027 (désactivée par défaut) :</strong> les reports déclarés à
           l’automne 2026 (Harris Interactive / Odoxa) peuvent être activés seuls ou en mélange pondéré,
           avec redressement sur échelle <em>logit multinomial</em> (δ_finaliste ={' '}
@@ -1234,7 +1242,7 @@ function Step6Validation({ result, settings, bt, p1Step1, p1Step2, p1Step3 }: Me
           cohérence agrégée des 342 duels 2024, couverture empirique à 80 %). Les élections évaluées sont les
           présidentielles 2012, 2017 et 2022 (aucune autre élection), en validation croisée
           « leave-one-out » ; le 2nd tour 2012 (Hollande – Sarkozy, sans RN) est exclu du backtest du front
-          républicain. Poids des scénarios de candidatures (40/30/15/10/5 %) : hypothèse non sourcée.
+          républicain. Poids des scénarios de candidatures (40/30/15/10/5 %) : hypothèse non sourcée, comparée ci-dessous à des poids uniformes sans changer le défaut.
         </p>
         <p>
           <strong>Aides à la lecture (v2.2) :</strong> le préréglage « Incertain » du front républicain tire
@@ -1272,6 +1280,8 @@ function Step6Validation({ result, settings, bt, p1Step1, p1Step2, p1Step3 }: Me
           n’est affiché pour ces duels.
         </p>
       </div>
+
+      <CandidacyWeightsComparison comparison={candidacyWeightsComparison} />
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Table caption="1er tour — Dernière semaine (hors échantillon sur le ratio croisé 2017 ↔ 2022)">
