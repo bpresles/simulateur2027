@@ -1,5 +1,5 @@
 import p3AuditJson from '../../data/second-round-p3-audit.json'
-import { secondRoundReferenceMatrices, simulationData } from '../../infra/data/bundledData'
+import { secondRoundReferenceMatrices, simulationData } from '../../infra/data/validationData'
 import { parseP3AuditJson } from '../../infra/data/calibrationFiles'
 import {
   CURRENT_SIGMA_ETA_NON_RN,
@@ -7,6 +7,7 @@ import {
   P3_SIGMA_ETA_GRID,
   computeP3Report,
   evaluateEtaCalibrationCurve,
+  serializeP3AuditJson,
 } from './secondRoundP3'
 
 describe('P3 — décomposition de variance du 2nd tour et calage CRPS conditionnel de σ_η', () => {
@@ -28,6 +29,17 @@ describe('P3 — décomposition de variance du 2nd tour et calage CRPS condition
     expect(eta.deltaVarPct).toBeGreaterThan(50)
     expect(dir.deltaVarPct).toBeGreaterThan(20)
     expect(Math.abs(mob.deltaVarPct)).toBeLessThan(1)
+  })
+
+  it('round-trippe le rapport P3 en JSON avec les métadonnées du fichier publié', () => {
+    const serialized = serializeP3AuditJson(report, p3AuditJson.generatedOn)
+    const roundTripped = parseP3AuditJson(JSON.parse(JSON.stringify(serialized)))
+    expect(roundTripped).toEqual(serialized)
+    expect(roundTripped.varianceFixedR1).toHaveLength(report.varianceFixedR1.length)
+    expect(roundTripped.curves.primary_leg2024_r25.grid).toHaveLength(P3_SIGMA_ETA_GRID.length)
+    expect(roundTripped.iterations).toBe(p3AuditJson.iterations)
+    expect(roundTripped.seed).toBe(p3AuditJson.seed)
+    expect(roundTripped.verdict).toBe(p3AuditJson.verdict)
   })
 
   it('calage conditionnel CRPS (R2.4 LOO + R2.5) : sélectionne σ_η > 3,0 et échoue au critère §5.3 de réduction de largeur', () => {

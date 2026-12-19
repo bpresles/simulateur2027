@@ -9,16 +9,51 @@ import {
 import { averagePolls, hypothesisMatches, latestPerInstitute, windowDaysOf } from '../../domain/polls/pollAverage'
 import { aggregatedProfileDropout } from '../../domain/secondRound/secondRound'
 import { defaultSettings, simulate } from '../../domain/simulation/simulate'
-import type { Alliance, Poll } from '../../domain/shared/types'
+import { reference2012Of, type Alliance, type Poll } from '../../domain/shared/types'
 import frozenPollsJson from '../../data/__fixtures__/polls-2027-20261210.json'
-import { legislativeDuelPolls2024, secondRoundReferenceMatrices, simulationData } from '../../infra/data/bundledData'
-import { parseData, parseLegislativeDuelPolls2024, parseSecondRoundReferenceMatrices } from '../../infra/data/parsers'
+import { legislativeDuelPolls2024 } from '../../infra/data/coreData'
+import { secondRoundReferenceMatrices, simulationData } from '../../infra/data/validationData'
+import { simulationData as coreSimulationData } from '../../infra/data/coreData'
+import { historicalDataInput } from '../../infra/data/validationData'
+import {
+  parseData,
+  parseHistoricalData,
+  parseLegislativeDuelPolls2024,
+  parseSecondRoundReferenceMatrices,
+} from '../../infra/data/parsers'
 import { validateData, validateLegislativeDuelPolls2024, validateSecondRoundReferenceMatrices } from '../../domain/shared/dataValidation'
 import { frozenDataDecember } from '../../test/frozenData'
 
 describe('données', () => {
   it('tous les fichiers JSON passent la validation et les contrôles croisés', () => {
     expect(validateData(simulationData)).toEqual([])
+  })
+
+  it('le noyau initial exclut l’historique (chargé par la racine de validation) et reste valide', () => {
+    expect(coreSimulationData.reference2012).toBeUndefined()
+    expect(coreSimulationData.reference2017.campaignPolls).toBeUndefined()
+    expect(coreSimulationData.reference2022.campaignPolls).toBeUndefined()
+    expect(validateData(coreSimulationData)).toEqual([])
+    expect(simulationData.reference2012).toBeDefined()
+    expect(simulationData.reference2017.campaignPolls).toBeDefined()
+    expect(simulationData.reference2022.campaignPolls).toBeDefined()
+    expect(validateData(simulationData)).toEqual([])
+  })
+
+  it('refuse une racine historique sans 2012 ou sans l’une des trois campagnes', () => {
+    const input = { ...historicalDataInput }
+    const reference2012 = structuredClone(simulationData.reference2012!)
+    delete reference2012.campaignPolls
+    expect(() => parseHistoricalData({ ...input, reference2012: undefined })).toThrow(/reference2012 absente/)
+    expect(() => parseHistoricalData({ ...input, reference2012 })).toThrow(/campaignPolls absent/)
+    expect(() => parseHistoricalData({ ...input, campaignPolls2017: undefined })).toThrow(/campaignPolls absent/)
+    expect(() => parseHistoricalData({ ...input, campaignPolls2022: undefined })).toThrow(/campaignPolls absent/)
+  })
+
+  it('valide les sondages de campagne historiques quand ils sont fournis (racine de validation)', () => {
+    const broken = structuredClone(simulationData)
+    broken.reference2022.campaignPolls!.polls[0]!.fieldwork = { start: '2022-05-01', end: '2022-04-01' }
+    expect(validateData(broken)).toEqual([expect.stringMatching(/Campagne 2022.*dates inversées/)])
   })
 
   it('le jeu d’hypothèses par défaut retient au moins un sondage et la simulation par défaut aboutit', () => {
@@ -219,10 +254,10 @@ describe('données', () => {
   it('le 2nd tour de 2012 est cohérent et chaque erreur est détectée', () => {
     expect(validateData(simulationData)).toEqual([])
     const broken = structuredClone(simulationData)
-    broken.reference2012.secondRound.blankOrInvalid += 1
+    reference2012Of(broken).secondRound.blankOrInvalid += 1
     expect(validateData(broken)).toEqual([expect.stringMatching(/2012 : 2nd tour incohérent/)])
     const broken2 = structuredClone(simulationData)
-    broken2.reference2012.secondRound.candidates[0]!.votes += 1
+    reference2012Of(broken2).secondRound.candidates[0]!.votes += 1
     expect(validateData(broken2).join(' ')).toMatch(/2012 : total des voix/)
   })
 

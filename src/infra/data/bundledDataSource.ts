@@ -1,11 +1,8 @@
-import type { ReferenceDataSource } from '../../application/referenceData/GetReferenceData'
-import * as bundled from './bundledData'
+import type { SimulatorDataSource } from '../../application/simulation/ports'
+import * as core from './coreData'
 
-/** Les constantes sont lues à l'appel (et non copiées) : un module de données simulé reste respecté. */
-export const bundledDataSource: ReferenceDataSource = {
-  simulationData: () => bundled.simulationData,
-  secondRoundReferenceMatrices: () => bundled.secondRoundReferenceMatrices,
-  legislativeDuelPolls2024: () => bundled.legislativeDuelPolls2024,
-  sigmaCalibration: () => bundled.sigmaCalibration,
-  p3Audit: () => bundled.p3Audit,
+/** Source du noyau initial (simulateur) : les constantes sont lues à l'appel (et non copiées) : un module de données simulé reste respecté. */
+export const bundledDataSource: SimulatorDataSource = {
+  simulationData: () => core.simulationData,
+  legislativeDuelPolls2024: () => core.legislativeDuelPolls2024,
 }

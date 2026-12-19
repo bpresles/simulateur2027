@@ -1,4 +1,4 @@
-import { secondRoundReferenceMatrices, simulationData } from '../../infra/data/bundledData'
+import { secondRoundReferenceMatrices, simulationData } from '../../infra/data/validationData'
 import {
   P1_BIS_DEFAULT_MOBILIZATION,
   computeInseeAdjustedMobilization,

@@ -107,3 +107,30 @@ jobs:
       - name: Redéployer sur Vercel (Deploy Hook)
         if: steps.sync.outputs.changed == 'true' && env.VERCEL_DEPLOY_HOOK_URL != ''
         run: curl -fsS -X POST "$VERCEL_DEPLOY_HOOK_URL"
+
+      - name: Fermer l'alerte de synchronisation après rétablissement (non bloquant)
+        if: steps.sync.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TITLE="[sync-polls] Synchronisation en échec"
+          for NUM in $(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[].number'); do
+            gh issue close "$NUM" --comment "Synchronisation rétablie avec succès le $(date -u +%d/%m/%Y) : ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          done
+
+      - name: Ouvrir une alerte si la synchronisation échoue (non bloquant)
+        if: ${{ always() && steps.sync.outcome == 'failure' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TITLE="[sync-polls] Synchronisation en échec"
+          BODY="La synchronisation des sources a échoué le $(date -u +%d/%m/%Y). Les données publiées restent inchangées. Journal : ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          EXISTING="$(gh issue list --state open --search "\"$TITLE\" in:title" --json number,body --jq '.[0] // empty')"
+          if [ -z "$EXISTING" ]; then
+            gh issue create --title "$TITLE" --body "$BODY"
+          else
+            NUM="$(echo "$EXISTING" | jq -r '.number')"
+            gh issue comment "$NUM" --body "$BODY"
+          fi

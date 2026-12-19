@@ -1,4 +1,4 @@
-import { secondRoundReferenceMatrices, simulationData } from '../../infra/data/bundledData'
+import { secondRoundReferenceMatrices, simulationData } from '../../infra/data/validationData'
 import {
   applyIfopParticipationR17,
   computePartialReproduction,

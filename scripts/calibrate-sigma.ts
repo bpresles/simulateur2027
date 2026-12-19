@@ -3,7 +3,7 @@
 // Hors exécution de l'application : écrit src/data/sigma-calibration.json (versionné), lu par la page Méthodologie.
 // Usage : bun scripts/calibrate-sigma.ts [--out chemin.json]
 import { CalibrateSigma } from '../src/application/calibration/CalibrateSigma'
-import { bundledDataSource } from '../src/infra/data/bundledDataSource'
+import { bundledFullDataSource } from '../src/infra/data/bundledFullDataSource'
 import { createSigmaCalibrationWriter } from '../src/infra/node/data/calibrationWriters'
 
 const outIdx = process.argv.indexOf('--out')
@@ -11,7 +11,7 @@ const outPath = outIdx >= 0 ? process.argv[outIdx + 1]! : new URL('../src/data/s
 
 const t0 = Date.now()
 const seconds = () => Math.round((Date.now() - t0) / 1000)
-const calibrateSigma = new CalibrateSigma({ data: bundledDataSource, writer: createSigmaCalibrationWriter(outPath) })
+const calibrateSigma = new CalibrateSigma({ data: bundledFullDataSource, writer: createSigmaCalibrationWriter(outPath) })
 const { diagnostics } = await calibrateSigma.execute({
   generatedOn: new Date().toISOString().slice(0, 10),
   onStart: ({ cases, skipped, gridSize }) =>

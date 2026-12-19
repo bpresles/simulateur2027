@@ -1,4 +1,5 @@
-import { legislativeDuelPolls2024, simulationData as liveSimulationData } from '../../infra/data/bundledData'
+import { legislativeDuelPolls2024 } from '../../infra/data/coreData'
+import { simulationData as liveSimulationData } from '../../infra/data/coreData'
 import { frozenData as simulationData } from '../../test/frozenData'
 import {
   aggregatedProfileDropout,

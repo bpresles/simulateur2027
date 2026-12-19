@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import type {
+  CampaignPolls,
   ChoiceUncertaintyData,
   DeclaredTransfersData,
   LegislativeDuelPolls2024Data,
@@ -153,6 +154,25 @@ export const choiceUncertaintySchema: z.ZodType<ChoiceUncertaintyData> = z.objec
   ),
 })
 
+/** Campagne d'une élection passée : fichiers dédiés 2017/2022, bloc inline de `reference-2012.json`. */
+export const campaignPollsSchema: z.ZodType<CampaignPolls> = z.object({
+  description: z.string(),
+  windowDays: z.number().int().positive(),
+  require: z.array(z.string()),
+  exclude: z.array(z.string()),
+  otherCandidates: z.array(z.object({ id: z.string(), name: z.string() })),
+  source: sourceLink,
+  polls: z.array(
+    z.object({
+      institute: z.string(),
+      fieldwork,
+      sampleSize: z.number().int().positive(),
+      url: z.url(),
+      hypotheses: z.array(z.object({ id: z.string(), label: z.string().optional(), scores })).min(1),
+    }),
+  ),
+})
+
 const pastElectionShape = {
   electionDate: isoDate,
   windowDays: z.number().int().positive(),
@@ -173,23 +193,8 @@ const pastElectionShape = {
       scores,
     }),
   ),
-  campaignPolls: z.object({
-    description: z.string(),
-    windowDays: z.number().int().positive(),
-    require: z.array(z.string()),
-    exclude: z.array(z.string()),
-    otherCandidates: z.array(z.object({ id: z.string(), name: z.string() })),
-    source: sourceLink,
-    polls: z.array(
-      z.object({
-        institute: z.string(),
-        fieldwork,
-        sampleSize: z.number().int().positive(),
-        url: z.url(),
-        hypotheses: z.array(z.object({ id: z.string(), label: z.string().optional(), scores })).min(1),
-      }),
-    ),
-  }),
+  // Absent du noyau initial : validé quand il est fourni (racine de validation, tests, scripts).
+  campaignPolls: campaignPollsSchema.optional(),
 }
 
 const secondRoundShape = z.object({

@@ -2,8 +2,9 @@
 // Tests de référence (golden master) du rendu HTML des deux pages (Simulateur et Méthodologie), en jsdom.
 // Les données vivantes sont remplacées par les sondages figés du 10/12/2026 et la date est figée.
 //
-// Cible du `vi.mock` : `src/infra/data/bundledData`, en amont de tout calcul dérivé (validation historique, rapports
-// de la page Méthodologie), lu à l'appel par `bundledDataSource`.
+// Cibles des `vi.mock` : les deux modules de données, en amont de tout calcul dérivé (validation historique,
+// rapports de la page Méthodologie), lus à l'appel par `bundledDataSource` (noyau) et `bundledFullDataSource`
+// (validation) : les deux racines utilisent les données figées.
 import { cleanup, render } from '@testing-library/react'
 import { MotionConfig } from 'motion/react'
 import * as Tooltip from '@radix-ui/react-tooltip'
@@ -17,8 +18,15 @@ import { useSettings } from '../../state/settingsStore'
 import { Methodology } from '../../ui/pages/Methodology'
 import { Simulator } from '../../ui/pages/Simulator'
 
-vi.mock('../../infra/data/bundledData', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('../../infra/data/bundledData')>()
+vi.mock('../../infra/data/coreData', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../infra/data/coreData')>()
+  const { parseData } = await import('../../infra/data/parsers')
+  const { buildFrozenDecemberCore } = await import('./frozenDecember')
+  return { ...actual, simulationData: buildFrozenDecemberCore(parseData) }
+})
+
+vi.mock('../../infra/data/validationData', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../infra/data/validationData')>()
   const { parseData } = await import('../../infra/data/parsers')
   const { buildFrozenDecember } = await import('./frozenDecember')
   return { ...actual, simulationData: buildFrozenDecember(parseData) }

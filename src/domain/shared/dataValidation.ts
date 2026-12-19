@@ -4,6 +4,7 @@ import type {
   LegislativeDuelPolls2024Data,
   PastElectionReference,
   PollsData,
+  Reference2012,
   Reference2017,
   Reference2022,
   SecondRoundReferenceMatricesData,
@@ -23,6 +24,8 @@ function validatePastPollScores(label: string, ref: PastElectionReference, ids: 
 function validatePastCampaign(label: string, ref: PastElectionReference, ids: Set<string>): string[] {
   const errors: string[] = []
   const campaign = ref.campaignPolls
+  // Absent du noyau initial : contrôlé par la racine de validation, les scripts et les tests d'intégration.
+  if (!campaign) return errors
   const known = new Set([...ids, ...campaign.otherCandidates.map((c) => c.id)])
   for (const id of [...campaign.require, ...campaign.exclude]) {
     if (!known.has(id)) errors.push(`Campagne ${label} : candidat inconnu « ${id} » dans le filtre`)
@@ -178,7 +181,7 @@ function validateNewVoters(data: SimulationData): string[] {
   return errors
 }
 
-function validateSecondRound2012(reference2012: SimulationData['reference2012']): string[] {
+function validateSecondRound2012(reference2012: Reference2012): string[] {
   const errors: string[] = []
   const t2 = reference2012.secondRound
   if (t2.voters - t2.blankOrInvalid !== t2.expressed)
@@ -335,8 +338,8 @@ export function validateData(data: SimulationData): string[] {
     ...validateNewVoters(data),
     ...validatePastElection('2022', reference2022),
     ...validatePastElection('2017', reference2017),
-    ...validatePastElection('2012', reference2012),
-    ...validateSecondRound2012(reference2012),
+    ...(reference2012 ? validatePastElection('2012', reference2012) : []),
+    ...(reference2012 ? validateSecondRound2012(reference2012) : []),
     ...validateSecondRoundOf('2022', reference2022),
     ...validateSecondRoundOf('2017', reference2017),
     ...validateFidelities(data, simulated),

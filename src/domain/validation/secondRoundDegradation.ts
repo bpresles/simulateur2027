@@ -1,4 +1,4 @@
-import { historicalBloc } from './backtest'
+import { historicalBloc } from './historical'
 import { ALL_REPRODUCTION_VARIANTS, resolveReferenceRows } from './secondRoundReproduction'
 import type { ReproductionVariant } from './secondRoundReproduction'
 import type {
@@ -9,7 +9,6 @@ import type {
   ReferenceMatrixYear,
   ReferenceTransferTriplet,
   SecondRoundReferenceMatricesData,
-  TransfersData,
 } from '../shared/types'
 
 export type SimplificationKey = 'a' | 'b' | 'd' | 'f'
@@ -294,7 +293,6 @@ export function evaluateSecondRoundConfig(
   year: ReferenceMatrixYear,
   ref: Reference2017 | Reference2022,
   matrices: SecondRoundReferenceMatricesData,
-  transfers: TransfersData,
   flags: Step2Flags,
   options: {
     variant?: ReproductionVariant
@@ -322,8 +320,6 @@ export function evaluateSecondRoundConfig(
     rn: fidLePen2027.loyal,
     nonExpressed: 100 - fidLePen2027.loyal,
   }
-  void transfers
-
   const participation = (100 * ref.voters) / ref.registered
   const abstention1 = 100 - participation
   const blankNullShare = (ref.voters - ref.expressed) / ref.voters
@@ -389,21 +385,20 @@ export function computeStep2Report(
   year: ReferenceMatrixYear,
   ref: Reference2017 | Reference2022,
   matrices: SecondRoundReferenceMatricesData,
-  transfers: TransfersData,
 ): Step2YearReport {
   const referenceVariants = Object.fromEntries(
     ALL_REPRODUCTION_VARIANTS.map((variant) => [
       variant,
-      evaluateSecondRoundConfig(year, ref, matrices, transfers, REFERENCE_FLAGS, { variant }),
+      evaluateSecondRoundConfig(year, ref, matrices, REFERENCE_FLAGS, { variant }),
     ]),
   ) as Record<ReproductionVariant, Step2EvalResult>
 
   const reference = referenceVariants.r1_1
-  const currentEngine = evaluateSecondRoundConfig(year, ref, matrices, transfers, CURRENT_ENGINE_FLAGS)
+  const currentEngine = evaluateSecondRoundConfig(year, ref, matrices, CURRENT_ENGINE_FLAGS)
 
   const degradations: DegradationRow[] = SIMPLIFICATION_KEYS.map((key) => {
-    const withOne = evaluateSecondRoundConfig(year, ref, matrices, transfers, { ...REFERENCE_FLAGS, [key]: true })
-    const withoutOne = evaluateSecondRoundConfig(year, ref, matrices, transfers, {
+    const withOne = evaluateSecondRoundConfig(year, ref, matrices, { ...REFERENCE_FLAGS, [key]: true })
+    const withoutOne = evaluateSecondRoundConfig(year, ref, matrices, {
       ...CURRENT_ENGINE_FLAGS,
       [key]: false,
     })

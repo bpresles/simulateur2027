@@ -2,12 +2,10 @@
 // de σ_η sur grille [0 ; 5] (pas 0,25) en leave-one-out R2.4 avec finalistes mesurés R2.5.
 // Aucun réglage du simulateur n'est modifié ici (évaluation en lecture seule avant validation).
 import { computeBacktest } from './backtest'
+import { historicalBloc } from './historical'
 import {
-  CAMPAIGN_REF_DAYS,
   MONTE_CARLO_ITERATIONS,
   MONTE_CARLO_SEED,
-  SIGMA_CAMPAIGN_REF,
-  SIGMA_POLLING_FLOOR,
   mulberry32,
   runMonteCarlo,
 } from '../simulation/monteCarlo'
@@ -26,7 +24,8 @@ import {
   resolveDuel,
   shiftTransferLogit,
 } from '../secondRound/transfers'
-import { BLOCS } from '../shared/types'
+import { BLOCS, reference2012Of } from '../shared/types'
+import { clamp, createNormalSampler, quantile, sampleDirichlet3, sampleTriangular } from '../shared/sampling'
 import type {
   ResolvedDuel,
   Bloc,
@@ -293,85 +292,6 @@ export interface P3Report {
   }
 }
 
-const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v))
-
-function createNormalSampler(rng: () => number): () => number {
-  let spare: number | null = null
-  return () => {
-    if (spare !== null) {
-      const s = spare
-      spare = null
-      return s
-    }
-    let u: number
-    let v: number
-    let s: number
-    do {
-      u = rng() * 2 - 1
-      v = rng() * 2 - 1
-      s = u * u + v * v
-    } while (s >= 1 || s === 0)
-    const mul = Math.sqrt((-2 * Math.log(s)) / s)
-    spare = v * mul
-    return u * mul
-  }
-}
-
-function sampleGamma(alpha: number, rng: () => number, nextNormal: () => number): number {
-  if (alpha <= 0) return 0
-  if (alpha < 1) {
-    const u = Math.max(1e-12, rng())
-    return sampleGamma(alpha + 1, rng, nextNormal) * u ** (1 / alpha)
-  }
-  const d = alpha - 1 / 3
-  const c = 1 / Math.sqrt(9 * d)
-  while (true) {
-    let x = nextNormal()
-    let v = 1 + c * x
-    while (v <= 0) {
-      x = nextNormal()
-      v = 1 + c * x
-    }
-    v = v * v * v
-    const u = rng()
-    if (u < 1 - 0.0331 * x * x * x * x) return d * v
-    if (Math.log(Math.max(1e-12, u)) < 0.5 * x * x + d * (1 - v + Math.log(v))) return d * v
-  }
-}
-
-function sampleDirichlet3(
-  p1: number,
-  p2: number,
-  p3: number,
-  kappa: number,
-  rng: () => number,
-  nextNormal: () => number,
-): [number, number] {
-  const g1 = p1 > 1e-4 ? sampleGamma((p1 / 100) * kappa, rng, nextNormal) : 0
-  const g2 = p2 > 1e-4 ? sampleGamma((p2 / 100) * kappa, rng, nextNormal) : 0
-  const g3 = p3 > 1e-4 ? sampleGamma((p3 / 100) * kappa, rng, nextNormal) : 0
-  const total = g1 + g2 + g3
-  if (total <= 0) return [p1 / 100, p2 / 100]
-  return [g1 / total, g2 / total]
-}
-
-function sampleTriangular(min: number, max: number, mode: number, u: number): number {
-  if (max <= min) return min
-  const m = clamp(mode, min, max)
-  const fc = (m - min) / (max - min)
-  if (u < fc) return min + Math.sqrt(u * (max - min) * (m - min))
-  return max - Math.sqrt((1 - u) * (max - min) * (max - m))
-}
-
-function quantile(sorted: readonly number[], q: number): number {
-  if (sorted.length === 0) return 0
-  const pos = clamp(q, 0, 1) * (sorted.length - 1)
-  const lo = Math.floor(pos)
-  const hi = Math.ceil(pos)
-  if (lo === hi) return sorted[lo]!
-  return sorted[lo]! + (sorted[hi]! - sorted[lo]!) * (pos - lo)
-}
-
 export function summarizeSamples(samples: ArrayLike<number>): DistributionStats {
   const n = samples.length
   const arr = Array.from(samples)
@@ -390,20 +310,6 @@ export function summarizeSamples(samples: ArrayLike<number>): DistributionStats 
     p90,
     width80: p90 - p10,
   }
-}
-
-const HISTORICAL_LEFT = new Set([
-  'arthaud', 'poutou', 'roussel', 'hidalgo', 'melenchon', 'hamon', 'jadot', 'joly',
-  'hollande', 'montebourg', 'taubira', 'valls', 'duflot', 'peillon', 'pinel',
-])
-const HISTORICAL_RIGHT = new Set(['fillon', 'pecresse', 'lassalle', 'bertrand', 'juppe', 'sarkozy'])
-const HISTORICAL_FAR_RIGHT = new Set(['lepen', 'zemmour', 'dupont-aignan', 'asselineau', 'philippot'])
-
-function historicalBloc(id: string): Bloc {
-  if (HISTORICAL_LEFT.has(id)) return 'gauche'
-  if (HISTORICAL_RIGHT.has(id)) return 'droite'
-  if (HISTORICAL_FAR_RIGHT.has(id)) return 'extreme_droite'
-  return 'centre'
 }
 
 function buildHistoricalCandidates(ref: Reference2012 | Reference2017 | Reference2022): Map<string, Candidate> {
@@ -1034,7 +940,7 @@ export function computeP3Report(
 
   const ref17 = data.reference2017
   const ref22 = data.reference2022
-  const ref12 = data.reference2012
+  const ref12 = reference2012Of(data)
 
   // 1. Décomposition de variance à 1er tour fixé (2017, 2022, 2012 et 2027)
   const varianceFixedR1: VarianceDecompCase[] = [
@@ -1278,10 +1184,6 @@ export function computeP3Report(
       varianceFixedR1.find((v) => v.id === caseId)!,
     )
   }
-  void CAMPAIGN_REF_DAYS
-  void SIGMA_CAMPAIGN_REF
-  void SIGMA_POLLING_FLOOR
-
   // 3. Courbes CRPS conditionnelles (grille [0 ; 5] pas 0,25, R2.4 LOO + R2.5 finalistes, + variantes)
   const calibration = {
     primary_leg2024_r25: evaluateEtaCalibrationCurve(data, matrices, 'leg2024_loo', 'r2_5_measured', 2000),

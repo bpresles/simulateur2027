@@ -1,5 +1,4 @@
-import { historicalBloc } from './backtest'
-import type { BacktestReport } from './backtest'
+import { historicalBloc } from './historical'
 import {
   CURRENT_ANTI_RN_SHARE,
   CURRENT_MOBILIZATION,
@@ -24,6 +23,7 @@ import type {
   SimulationData,
   TransferValues,
 } from '../shared/types'
+import { reference2012Of } from '../shared/types'
 
 /** Défaut S1 (arrondi au demi-point de la moyenne Insee ajustée 2017–2022 : 22,46 %). */
 export const P1_BIS_DEFAULT_MOBILIZATION = 0.225
@@ -605,7 +605,7 @@ function evaluateLeg2024P1Bis(
 }
 
 function evaluate2012Diagnostic(data: SimulationData, symmetricFidelity: FidelitySplit): P1Bis2012Diagnostic {
-  const ref12 = data.reference2012
+  const ref12 = reference2012Of(data)
   const p12 = data.secondRoundDropout.presidential.elections.find((e) => e.year === 2012)!
   const expr1Pct = (100 * ref12.expressed) / ref12.registered
   const nonExpr1Pct = 100 - expr1Pct
@@ -721,7 +721,6 @@ function buildR14Bis(
 export function computeP1BisReport(
   data: SimulationData,
   matrices: SecondRoundReferenceMatricesData,
-  existingBacktest?: BacktestReport,
 ): P1BisReport {
   const admissibility = evaluateSurveyAdmissibility(data, matrices)
   const admissibleSurveyIds = admissibility.filter((a) => a.feasible).map((a) => a.surveyId)
@@ -741,7 +740,6 @@ export function computeP1BisReport(
   })
   const admissibleEdRow = admissibleEdRowOf(b17Adm.blocRows, b22Adm.blocRows)
 
-  void existingBacktest
   const step3 = computeStep3Report(data, matrices)
   const baseCross = summarizeCross(step3.baseline.cross['2017'].errorPts, step3.baseline.cross['2022'].errorPts)
   const baselineLeg2024Preds = evalLeg2024WithAbstainersV22(data, CURRENT_MOBILIZATION, CURRENT_ANTI_RN_SHARE)

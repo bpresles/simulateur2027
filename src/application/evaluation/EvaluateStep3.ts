@@ -1,6 +1,5 @@
 import { computeStep3Report } from '../../domain/validation/secondRoundStep3'
 import type { Step3Report } from '../../domain/validation/secondRoundStep3'
-import type { BacktestReport } from '../../domain/validation/backtest'
 import type { EvaluationDataProvider } from './ports'
 
 export interface EvaluateStep3Options {
@@ -11,11 +10,10 @@ export interface EvaluateStep3Options {
 export class EvaluateStep3 {
   constructor(private readonly options: EvaluateStep3Options) {}
 
-  execute({ backtest }: { backtest?: BacktestReport } = {}): Step3Report {
+  execute(): Step3Report {
     return computeStep3Report(
       this.options.data.simulationData(),
       this.options.data.secondRoundReferenceMatrices(),
-      backtest,
     )
   }
 }

@@ -1,5 +1,4 @@
-import { historicalBloc } from './backtest'
-import type { BacktestReport } from './backtest'
+import { historicalBloc } from './historical'
 import {
   CURRENT_ANTI_RN_SHARE,
   CURRENT_MOBILIZATION,
@@ -396,10 +395,9 @@ function evaluateModeVariant(
 export function computeStep3Report(
   data: SimulationData,
   matrices: SecondRoundReferenceMatricesData,
-  existingBacktest?: BacktestReport,
 ): Step3Report {
-  const step2_17 = computeStep2Report('2017', data.reference2017, matrices, data.transfers)
-  const step2_22 = computeStep2Report('2022', data.reference2022, matrices, data.transfers)
+  const step2_17 = computeStep2Report('2017', data.reference2017, matrices)
+  const step2_22 = computeStep2Report('2022', data.reference2022, matrices)
 
   const corrigibleKeys = ['a', 'b', 'd'] as const
   const r13SelectedKeys: ('a' | 'b' | 'd')[] = []
@@ -426,7 +424,6 @@ export function computeStep3Report(
   const baseCr22 = evalPresidentialWithBlocRows('2022', data.reference2022, data, repo17)
   const baselineCrossMeanAbsErrorPts = (Math.abs(baseCr17.errorPts) + Math.abs(baseCr22.errorPts)) / 2
 
-  void existingBacktest
   const baselineLeg2024 = evalLeg2024WithAbstainersV22(data, CURRENT_MOBILIZATION, CURRENT_ANTI_RN_SHARE)
 
   const r13ByVariant = Object.fromEntries(

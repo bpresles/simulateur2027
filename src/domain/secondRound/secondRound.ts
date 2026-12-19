@@ -1,4 +1,5 @@
 import { daysBetween } from '../shared/dates'
+import { clamp } from '../shared/sampling'
 import { blendProfiles, blocRow, nonRnSplit } from './transfers'
 import type { ProfileTable } from './transfers'
 import type {
@@ -25,8 +26,6 @@ import type {
   TransfersData,
   VoteFlow,
 } from '../shared/types'
-
-const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v))
 
 /**
  * Part des électeurs exprimés du 1er tour qui ne s'expriment pas au 2nd tour (blancs, nuls,

@@ -1,4 +1,5 @@
 import { defaultProjectionSettings, projectCampaign } from '../polls/campaignProjection'
+import { historicalBloc } from './historical'
 import { runMonteCarlo } from '../simulation/monteCarlo'
 import type { MonteCarloInput } from '../simulation/monteCarlo'
 import { averageHypothesisPolls, normalize, pollWeight, weightedMeanByKey } from '../polls/pollAverage'
@@ -15,7 +16,7 @@ import {
   shiftTransferLogit,
 } from '../secondRound/transfers'
 import type { ProfileTable } from '../secondRound/transfers'
-import { BLOCS } from '../shared/types'
+import { BLOCS, campaignPollsOf, reference2012Of } from '../shared/types'
 import type {
   Bloc,
   Candidate,
@@ -125,27 +126,6 @@ export interface BacktestReport {
   legislatives2024Coherence: Coherence2024Row[]
 }
 
-const LEFT_IDS = new Set([
-  'arthaud',
-  'poutou',
-  'roussel',
-  'melenchon',
-  'hamon',
-  'hidalgo',
-  'jadot',
-  'montebourg',
-  'taubira',
-  'valls',
-  'duflot',
-  'hollande',
-  'peillon',
-  'pinel',
-  'joly',
-])
-
-const RIGHT_IDS = new Set(['fillon', 'pecresse', 'lassalle', 'bertrand', 'juppe', 'sarkozy'])
-const ED_IDS = new Set(['lepen', 'zemmour', 'dupont-aignan', 'asselineau', 'philippot'])
-
 const COVERAGE_MC_ITERATIONS = 600
 const COVERAGE_MC_SEED = 2027
 
@@ -178,13 +158,6 @@ function maxError(actual: Record<string, number>, predicted: Record<string, numb
 function logit(p: number): number {
   const c = Math.max(1e-4, Math.min(1 - 1e-4, p))
   return Math.log(c / (1 - c))
-}
-
-export function historicalBloc(id: string): Bloc {
-  if (LEFT_IDS.has(id)) return 'gauche'
-  if (ED_IDS.has(id)) return 'extreme_droite'
-  if (RIGHT_IDS.has(id)) return 'droite'
-  return 'centre'
 }
 
 /**
@@ -331,9 +304,9 @@ interface BacktestRef {
 
 function backtestRefs(data: SimulationData): BacktestRef[] {
   const all = [
-    { year: 2012 as const, ref: data.reference2012 as PastElectionReference },
-    { year: 2017 as const, ref: data.reference2017 as PastElectionReference },
-    { year: 2022 as const, ref: data.reference2022 as PastElectionReference },
+    { year: 2012 as const, ref: reference2012Of(data) },
+    { year: 2017 as const, ref: data.reference2017 },
+    { year: 2022 as const, ref: data.reference2022 },
   ]
   return all.map(({ year, ref }) => ({ year, ref, others: all.filter((x) => x.year !== year).map((x) => x.ref) }))
 }
@@ -374,11 +347,12 @@ function stabilizedHorizon(
   requestedDate: string,
   runAvgAt: (dt: string) => CampaignAverage,
 ): { targetDate: string; avg: CampaignAverage; usedStabilizedHorizon: boolean } {
+  const campaign = campaignPollsOf(ref)
   const avg = runAvgAt(requestedDate)
   if (avg.institutesUsed !== 0) return { targetDate: requestedDate, avg, usedStabilizedHorizon: false }
   const candidateDates = [
     ...new Set(
-      ref.campaignPolls.polls.map((p) => p.fieldwork.end).filter((d) => d >= requestedDate && d < ref.electionDate),
+      campaign.polls.map((p) => p.fieldwork.end).filter((d) => d >= requestedDate && d < ref.electionDate),
     ),
   ].sort()
   let fallbackDate: string | null = null
@@ -407,18 +381,19 @@ interface CampaignYearContext {
 /** 2. Campagne 1er tour à J−d (ou à offre stabilisée) : brut, projeté et projeté avec cibles croisées. */
 function campaignBacktestYear(entry: BacktestRef, daysBefore: number): CampaignYearContext {
   const { year, ref, others } = entry
+  const campaign = campaignPollsOf(ref)
   const requestedDate = addDays(ref.electionDate, -daysBefore)
   const actual = actualScores(ref)
   const allKnown = new Set([
     ...ref.candidates.map((c) => c.id),
-    ...ref.campaignPolls.otherCandidates.map((c) => c.id),
+    ...campaign.otherCandidates.map((c) => c.id),
   ])
   const runAvgAt = (dt: string) =>
     averageHypothesisPolls(
-      ref.campaignPolls.polls,
+      campaign.polls,
       dt,
-      ref.campaignPolls.windowDays,
-      { require: ref.campaignPolls.require, exclude: ref.campaignPolls.exclude },
+      campaign.windowDays,
+      { require: campaign.require, exclude: campaign.exclude },
       allKnown,
       undefined,
       [],
@@ -435,10 +410,10 @@ function campaignBacktestYear(entry: BacktestRef, daysBefore: number): CampaignY
   const empiricalLogitRms =
     logitDiffs.length > 0 ? Math.sqrt(logitDiffs.reduce((s, d) => s + d * d, 0) / logitDiffs.length) : 0
   const leftActual = Object.entries(actual)
-    .filter(([id]) => LEFT_IDS.has(id))
+    .filter(([id]) => historicalBloc(id) === 'gauche')
     .reduce((s, [, v]) => s + v, 0)
   const leftAtHorizon = Object.entries(avg.average)
-    .filter(([id]) => LEFT_IDS.has(id))
+    .filter(([id]) => historicalBloc(id) === 'gauche')
     .reduce((s, [, v]) => s + v, 0)
 
   const candMap = historicalCandidatesMap(ref, allKnown)
@@ -771,18 +746,19 @@ export function buildSigmaCalibrationCases(data: SimulationData): {
   skipped: { year: CalibrationYear; daysBefore: number; date: string }[]
 } {
   const all = [
-    { year: 2012 as const, ref: data.reference2012 as PastElectionReference },
-    { year: 2017 as const, ref: data.reference2017 as PastElectionReference },
-    { year: 2022 as const, ref: data.reference2022 as PastElectionReference },
+    { year: 2012 as const, ref: reference2012Of(data) },
+    { year: 2017 as const, ref: data.reference2017 },
+    { year: 2022 as const, ref: data.reference2022 },
   ]
   const cases: SigmaCalibrationCase[] = []
   const skipped: { year: CalibrationYear; daysBefore: number; date: string }[] = []
   for (const { year, ref } of all) {
+    const campaign = campaignPollsOf(ref)
     const others = all.filter((x) => x.year !== year).map((x) => x.ref)
     const actual = actualScores(ref)
     const allKnown = new Set([
       ...ref.candidates.map((c) => c.id),
-      ...ref.campaignPolls.otherCandidates.map((c) => c.id),
+      ...campaign.otherCandidates.map((c) => c.id),
     ])
     const candMap = historicalCandidatesMap(ref, allKnown)
     const campaignCands = [...candMap.values()]
@@ -790,10 +766,10 @@ export function buildSigmaCalibrationCases(data: SimulationData): {
     const projSettings = { ...defaultProjectionSettings(), enabled: true, meanReversion: 0, dampedTrend: 0 }
     for (const { daysBefore, date } of calibrationDates(ref.electionDate)) {
       const avg = averageHypothesisPolls(
-        ref.campaignPolls.polls,
+        campaign.polls,
         date,
-        ref.campaignPolls.windowDays,
-        { require: ref.campaignPolls.require, exclude: ref.campaignPolls.exclude },
+        campaign.windowDays,
+        { require: campaign.require, exclude: campaign.exclude },
         allKnown,
         undefined,
         [],
@@ -898,18 +874,19 @@ export function computeUsefulVoteVariants(
   pollsRef: { asOf: string; electionDate: string } = data.polls,
 ): UsefulVoteVariantYear[] {
   const report = computeBacktest(data, pollsRef)
-  const all = [data.reference2012, data.reference2017, data.reference2022] as PastElectionReference[]
+  const all: PastElectionReference[] = [reference2012Of(data), data.reference2017, data.reference2022]
   const years = [2012, 2017, 2022] as const
   return years.map((year, i) => {
     const ref = all[i]!
+    const campaign = campaignPollsOf(ref)
     const others = all.filter((_, j) => j !== i)
     const camp = report.firstRoundCampaign.find((c) => c.year === year)!
     const cov = report.coverage80.find((c) => c.year === year)!
     const actual = actualScores(ref)
-    const allKnown = new Set([...ref.candidates.map((c) => c.id), ...ref.campaignPolls.otherCandidates.map((c) => c.id)])
+    const allKnown = new Set([...ref.candidates.map((c) => c.id), ...campaign.otherCandidates.map((c) => c.id)])
     const avgAt = (dt: string, win: number) =>
-      averageHypothesisPolls(ref.campaignPolls.polls, dt, win, { require: ref.campaignPolls.require, exclude: ref.campaignPolls.exclude }, allKnown, undefined, [], {}, { weighted: true, offerProjection: false })
-    const avg = avgAt(camp.targetDate, ref.campaignPolls.windowDays)
+      averageHypothesisPolls(campaign.polls, dt, win, { require: campaign.require, exclude: campaign.exclude }, allKnown, undefined, [], {}, { weighted: true, offerProjection: false })
+    const avg = avgAt(camp.targetDate, campaign.windowDays)
     const last = avgAt(camp.targetDate, 7)
     const byId = historicalCandidatesMap(ref, allKnown)
     const cands = [...byId.values()]

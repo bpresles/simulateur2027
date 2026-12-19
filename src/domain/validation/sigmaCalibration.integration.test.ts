@@ -1,4 +1,4 @@
-import { simulationData } from '../../infra/data/bundledData'
+import { simulationData } from '../../infra/data/validationData'
 import { parseSigmaCalibration } from '../../infra/data/calibrationFiles'
 import sigmaCalibrationJson from '../../data/sigma-calibration.json'
 import { buildSigmaCalibrationCases } from './backtest'

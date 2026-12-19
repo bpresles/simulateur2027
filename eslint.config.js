@@ -51,7 +51,7 @@ export default tseslint.config(
     forbid('Les JSON et zod sont réservés à infra/.', '**/*.json', 'zod'),
   ]),
   zone(['scripts/**/*.ts'], [
-    forbid('Les scripts passent par les cas d’usage et les adaptateurs.', '**/infra/data/schemas', '**/infra/data/parsers', '**/infra/data/bundledData', '**/ui/**', '**/hooks/**', '**/state/**', '**/composition/**'),
+    forbid('Les scripts passent par les cas d’usage et les adaptateurs.', '**/infra/data/schemas', '**/infra/data/parsers', '**/infra/data/coreData', '**/infra/data/validationData', '**/ui/**', '**/hooks/**', '**/state/**', '**/composition/**'),
     forbid('Les JSON et zod sont réservés à infra/.', '**/*.json', 'zod'),
   ], ['scripts/bench-simulate.ts']),
 )

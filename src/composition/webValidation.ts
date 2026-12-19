@@ -5,15 +5,15 @@ import { EvaluateStep3 } from '../application/evaluation/EvaluateStep3'
 import { ReproduceSecondRound } from '../application/evaluation/ReproduceSecondRound'
 import { GetReferenceData } from '../application/referenceData/GetReferenceData'
 import { GetHistoricalValidation } from '../application/validation/GetHistoricalValidation'
-import { bundledDataSource } from '../infra/data/bundledDataSource'
+import { bundledFullDataSource } from '../infra/data/bundledFullDataSource'
 
-export const referenceData = new GetReferenceData({ source: bundledDataSource }).execute()
+const referenceData = new GetReferenceData({ source: bundledFullDataSource }).execute()
 export const { sigmaCalibration, p3Audit } = referenceData
 
-const getHistoricalValidation = new GetHistoricalValidation({ data: bundledDataSource })
-const reproduceSecondRound = new ReproduceSecondRound({ data: bundledDataSource })
-const evaluateDegradation = new EvaluateDegradation({ data: bundledDataSource })
-const evaluateStep3 = new EvaluateStep3({ data: bundledDataSource })
+const getHistoricalValidation = new GetHistoricalValidation({ data: bundledFullDataSource })
+const reproduceSecondRound = new ReproduceSecondRound({ data: bundledFullDataSource })
+const evaluateDegradation = new EvaluateDegradation({ data: bundledFullDataSource })
+const evaluateStep3 = new EvaluateStep3({ data: bundledFullDataSource })
 
 type HistoricalValidation = ReturnType<typeof getHistoricalValidation.execute>
 
@@ -33,7 +33,7 @@ export function getMethodologyValidation(): MethodologyValidation {
   const historical = getHistoricalValidation.execute()
   const p1Step1 = reproduceSecondRound.execute()
   const p1Step2 = evaluateDegradation.execute()
-  const p1Step3 = evaluateStep3.execute({ backtest: historical.backtest })
+  const p1Step3 = evaluateStep3.execute()
   validation = {
     bt: historical.backtest,
     rates: historical.newVoterRates,

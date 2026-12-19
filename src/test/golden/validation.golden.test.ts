@@ -1,7 +1,7 @@
 // Tests de référence (golden master) de la validation historique : backtest, calibrage de σ, sensibilité et
 // évaluations du 2nd tour (P1-bis, P2, étapes 2 et 3, P3, reproduction partielle). Données figées uniquement ;
 // les références 2012/2017/2022 et les matrices historiques sont des fichiers statiques que le robot ne touche pas.
-import { secondRoundReferenceMatrices } from '../../infra/data/bundledData'
+import { secondRoundReferenceMatrices } from '../../infra/data/validationData'
 import { buildSigmaCalibrationCases, computeBacktest, computeUsefulVoteVariants, sigmaCalibrationMcInput } from '../../domain/validation/backtest'
 import { runMonteCarlo } from '../../domain/simulation/monteCarlo'
 import { newVoterRates } from '../../domain/simulation/newVoters'
@@ -111,8 +111,8 @@ describe('validation historique : résultats de référence', { timeout: 120_000
   it('étape 2 : dégradation du 2nd tour (2017 et 2022)', async () => {
     await snapshot(
       {
-        '2017': computeStep2Report('2017', data.reference2017, secondRoundReferenceMatrices, data.transfers),
-        '2022': computeStep2Report('2022', data.reference2022, secondRoundReferenceMatrices, data.transfers),
+        '2017': computeStep2Report('2017', data.reference2017, secondRoundReferenceMatrices),
+        '2022': computeStep2Report('2022', data.reference2022, secondRoundReferenceMatrices),
       },
       'etape-2',
     )
