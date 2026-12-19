@@ -10,6 +10,7 @@ import * as Tooltip from '@radix-ui/react-tooltip'
 import type { ReactNode } from 'react'
 import { afterEach, beforeEach, vi } from 'vitest'
 import { simulationData } from '../../composition/web'
+import { getMethodologyValidation } from '../../composition/webValidation'
 import { defaultProjectionSettings } from '../../domain/polls/campaignProjection'
 import { defaultSettings, simulate } from '../../domain/simulation/simulate'
 import { useSettings } from '../../state/settingsStore'
@@ -88,7 +89,9 @@ describe('rendu HTML des pages : instantanés de référence', () => {
 
   it('Méthodologie, réglages par défaut', async () => {
     const result = simulate(simulationData, defaultSettings())
-    const { container } = render(<Methodology result={result} />, { wrapper: Providers })
+    const { container } = render(<Methodology result={result} validation={getMethodologyValidation()} />, {
+      wrapper: Providers,
+    })
     await snapshot(container, 'methodologie-defaut')
   })
 })

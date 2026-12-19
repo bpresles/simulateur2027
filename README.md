@@ -32,6 +32,26 @@ bun run sync-polls    # synchronise les sondages depuis Wikipedia et les flux RS
 bun run check-notices # outil local : liste les notices de 2nd tour sans noIntention + fraîcheur reports 2027
 ```
 
+## Intégration continue
+
+`.github/workflows/ci.yml` s'exécute sur les pull requests, les push sur `main` et à la demande : installation
+figée, lint, TypeScript, tests avec couverture et build de production. Pour bloquer une fusion en cas d'échec, déclarer
+le contrôle `verify` comme requis dans les règles de protection de branche GitHub.
+
+## Mesure de démarrage
+
+Installer Chromium une première fois avec `bunx playwright install chromium`, puis lancer :
+
+```bash
+bun run build
+bun run measure:startup
+```
+
+Le script démarre et arrête `vite preview`, utilise un profil Chromium headless neuf et affiche les timings de la
+Performance API. Il vérifie que les chunks Méthodologie et validation sont absents du chargement initial, présents
+après navigation, qu’aucune erreur JavaScript ne survient, que les polices auto-hébergées sont disponibles et qu’aucune
+requête n’est envoyée à Google Fonts. Les sources et licences des polices sont dans `public/fonts/README.md`.
+
 ## Architecture
 
 Architecture hexagonale (`infra → application → domain`), avec dépendances vérifiées par ESLint (`no-restricted-imports`, voir `docs/architecture.md`) :
@@ -44,10 +64,11 @@ src/
                 choiceUncertainty, notices, calibration, evaluation.
   infra/        Adaptateurs : schémas Zod et lecture des JSON (`data/`), lecteurs de formats externes
                 (`sources/` : Wikipedia, RSS, notices, rapports PDF) et adaptateurs Node (`node/`).
-  composition/  Assemblage adaptateurs → cas d'usage pour l'interface (`web.ts`, `webValidation.ts`).
+  composition/  Assemblage adaptateurs → cas d'usage (`web.ts` pour le simulateur,
+                `webValidation.ts` pour les audits chargés à la demande par `/methodologie`).
   data/         Fichiers JSON sourcés (mis à jour par la synchronisation quotidienne).
   state/        Réglages utilisateur persistés (`settingsStore.ts`, `settingsMigration.ts`, v21).
-  hooks/        `useSimulation()`, `backtestReport`, `newVoterReferenceRates`.
+  hooks/        `useSimulation()`, sans dépendance à la validation historique.
   ui/           Composants React, graphiques (Sankey, trajectoire, barres 0–100 % + IC 80 %), page `/methodologie`.
 scripts/        Points d'entrée CLI (synchronisation, notices, calibrage, évaluations, benchmark).
 docs/

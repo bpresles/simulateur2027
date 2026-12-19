@@ -5,6 +5,8 @@ fonctionnel. Les tests de référence de `src/test/golden/` (partie 0, `dcfffd7`
 leurs chemins d'import changent. La complexité (partie 2) et les tests unitaires (partie 3) viennent après.
 
 > État : partie 1 faite (étapes 0 à 11 du §6) ; partie 2 faite (complexité ≤ 9 par fonction, §10) ; partie 3 faite (tests unitaires stricts et seuils de couverture, §11). Les décisions prises sont en §8, les écarts au plan en §9. Les garde-fous sont vérifiés par `bun run lint` (règle `no-restricted-imports` par zone dans `eslint.config.js`).
+>
+> Les sections 2 à 6 conservent le plan de migration initial. L'état actuel des racines web et du lazy-loading de `/methodologie` est décrit en §3.1 et §5.1.
 
 ## 1. Structure cible
 
@@ -29,7 +31,7 @@ src/
       data/  http/  sources/  pdf/  github/   fichiers JSON, fetch, sources distantes, Ghostscript, sorties GitHub
   composition/                assemblage adaptateurs → cas d'usage (racines de composition)
     web.ts                    pour l'interface : instancie l'adaptateur JSON et les cas d'usage
-    webValidation.ts          validation historique calculée au chargement (importé par useSimulation seulement)
+    webValidation.ts          audits chargés à la demande par /methodologie, puis mémorisés
   data/                       fichiers JSON seulement (inchangés, écrits par le robot de sync-polls.yml)
   ui/  hooks/  state/         points d'entrée de l'interface
   test/                       données figées et tests de référence (inchangés hors imports)
@@ -219,14 +221,13 @@ export interface ReferenceData {
 ```
 
 **Comment l'interface obtient les données.** Les données sont statiques et embarquées par Vite ; leur lecture
-reste **synchrone et faite une fois au chargement du module**, comme aujourd'hui (pas de `Suspense`, pas de
-chargement asynchrone, donc pas d'écart de rendu). Chaîne :
+reste **synchrone et faite une fois au chargement des modules de données**. Chaîne :
 `src/data/*.json` → `infra/data/bundledData.ts` (import JSON + `parsers.ts` : zod puis contrôles du domaine) →
-`infra/data/bundledDataSource.ts` (implémente `ReferenceDataSource`) → `composition/web.ts` (instancie les cas
-d'usage, appelle une fois `GetReferenceData` et `GetHistoricalValidation`, exporte les résultats et les instances)
-→ `hooks/useSimulation.ts` et composants. Les données statiques de la page Méthodologie (calibrage σ, audit P3)
-passent par le même port : `sigmaCalibration()` et `p3Audit()` remplacent les deux imports JSON et les deux appels
-`parse*` de `Methodology.tsx`.
+`infra/data/bundledDataSource.ts` → racines de composition → hooks et composants. `composition/web.ts` expose les
+données communes, les taux légers de nouveaux votants et les cas d'usage de simulation. `composition/webValidation.ts`,
+importé seulement par le chargeur `React.lazy` de `/methodologie` et sa page, expose le calibrage σ, l'audit P3 et
+`getMethodologyValidation()` : le backtest et les audits P1 sont exécutés à la première demande, puis mémorisés.
+Le code de la page est asynchrone (`Suspense`), mais pas la lecture des JSON.
 
 ### 3.2 Évaluations (scripts et page Méthodologie)
 
@@ -431,49 +432,43 @@ rien ne change dans les en-têtes envoyés.
 
 ### 5.1 Interface : `composition/web.ts`, `useSimulation`, composants
 
-`src/composition/web.ts`, seul pont entre l'interface et l'infra, évalué une fois au chargement (comme
-`schema.ts` aujourd'hui) :
+`src/composition/web.ts` assemble les dépendances communes au simulateur, évaluées une fois au chargement :
 
 ```ts
-import { bundledDataSource } from '../infra/data/bundledDataSource'
-
-export const referenceData = new GetReferenceData({ source: bundledDataSource }).execute()
-export const { simulationData, secondRoundReferenceMatrices, legislativeDuelPolls2024, sigmaCalibration, p3Audit } =
-  referenceData
+export const simulationData = bundledDataSource.simulationData()
+export const legislativeDuelPolls2024 = bundledDataSource.legislativeDuelPolls2024()
+export const newVoterReferenceRates = newVoterRates(simulationData)
 export const simulateElection = new SimulateElection({ data: bundledDataSource })
 export const computeSensitivity = new ComputeSensitivity({ data: bundledDataSource })
-export const reproduceSecondRound = new ReproduceSecondRound({ data: bundledDataSource })
-export const evaluateDegradation = new EvaluateDegradation({ data: bundledDataSource })
-export const evaluateStep3 = new EvaluateStep3({ data: bundledDataSource })
 ```
 
-Le backtest est coûteux et n'est calculé aujourd'hui qu'à l'import de `useSimulation.ts`. Pour garder ce profil
-(les composants qui n'importaient que `schema.ts` ne doivent pas le déclencher), il vit dans un second module,
-importé seulement par `useSimulation.ts` :
+`src/hooks/useSimulation.ts` ne dépend que de cette racine et mémorise le résultat tant que les réglages sont
+identiques. `VoteFlow.tsx` lit les taux légers `newVoterReferenceRates` dans `composition/web.ts`, sans déclencher
+le backtest.
+
+La page Méthodologie est chargée à la demande dans `App.tsx` :
 
 ```ts
-// src/composition/webValidation.ts
-export const historicalValidation = new GetHistoricalValidation({ data: bundledDataSource }).execute()
+const Methodology = lazy(async () => {
+  const [{ default: Page }, { getMethodologyValidation }] = await Promise.all([
+    import('./pages/Methodology'),
+    import('../composition/webValidation'),
+  ])
+  const validation = getMethodologyValidation()
+  return { default: ({ result }) => <Page result={result} validation={validation} /> }
+})
+// …
+<Suspense fallback={<p role="status">Chargement de la méthodologie…</p>}>
+  <Methodology result={result} />
+</Suspense>
 ```
 
-`src/hooks/useSimulation.ts` devient :
-
-```ts
-export const backtestReport = historicalValidation.backtest
-export const newVoterReferenceRates = historicalValidation.newVoterRates
-export function useSimulation() {
-  const settings = useSettings(useShallow(selectSettings))
-  return useMemo(() => simulateElection.execute({ settings }), [settings])
-}
-```
-
-Les deux constantes restent exportées par le crochet pour ne pas toucher `VoteFlow.tsx` ni `Methodology.tsx` au-delà
-du nécessaire. Dans `Methodology.tsx`, les calculs de module deviennent, au même endroit et donc au même moment :
-`const sigmaCalibration = …` → import depuis `composition/web` ; `p1Step1` → `reproduceSecondRound.execute()` ;
-`p1Step2` → `evaluateDegradation.execute()` ; `p1Step3` → `evaluateStep3.execute({ backtest: backtestReport })` ;
-`p3Audit` → import. Le développeur vérifie que les arguments passés aujourd'hui (`reference2017`, `reference2022`,
-`transfers` de `simulationData`) sont exactement ceux qu'utilise le cas d'usage ; sinon le cas d'usage prend le
-paramètre manquant en entrée de `execute`.
+Sa racine `src/composition/webValidation.ts` lit les données de référence par `GetReferenceData` et instancie les cas
+d'usage de validation sans exécuter les audits. La fonction `getMethodologyValidation()` lance le backtest et les
+audits P1 à la première demande, puis retourne le même objet mémorisé lors des navigations suivants. Elle est appelée
+dans le chargeur `lazy`, pendant que le fallback `Suspense` est visible, et non pendant le render React.
+`Methodology.tsx` reçoit le résultat en prop ; aucun audit n'est exécuté au scope module ni au chargement initial du
+simulateur.
 
 Résultat attendu, vérifiable par `rg`: aucun `from '…/data/schema'`, aucun `.json'` et aucun `infra/` dans
 `src/ui`, `src/hooks`, `src/state`.
@@ -597,7 +592,7 @@ peut venir que d'une source distante modifiée entre les deux lancements (relanc
 | Chemins des JSON | `new URL('../src/data/…', import.meta.url)` dans les scripts ; imports `../../data/*.json` depuis `src/infra/data/` ; `--out` par défaut de `calibrate-sigma` et `--write` de P3 | chemins calculés relativement au **nouveau** fichier ; vérifier par les comparaisons des étapes 8 et 10 qu'ils écrivent bien dans `src/data/` ; les JSON ne bougent pas, la page Méthodologie et `sync-polls.yml` restent justes |
 | Imports des tests d'intégration | 20 tests importent `data/schema` ; `frozenData.ts` et `frozenDecember.ts` | réexport provisoire (étape 4), puis bascule groupée (étape 6) |
 | `vi.mock` | une cible en aval des calculs dérivés (par exemple `composition/web`) laisserait la validation historique sur les données vivantes et changerait l'instantané de Méthodologie | cible `infra/data/bundledData` et lecture à l'appel (§5.3) |
-| Performance | wrappers de cas d'usage dans la boucle de `useMemo` ; calcul au chargement déplacé | `execute` n'ajoute qu'un appel de méthode ; `bun run bench` après les étapes 2, 5 et 11 (médiane ~33 ms, tolérance ±10 %) ; vérifier que `webValidation.ts` n'est importé que par `useSimulation.ts` |
+| Performance | wrappers de cas d'usage dans la boucle de `useMemo` ; calcul au chargement déplacé | `execute` n'ajoute qu'un appel de méthode ; `bun run bench` après les étapes 2, 5 et 11 (médiane ~33 ms, tolérance ±10 %) ; depuis le lazy-loading de `/methodologie`, vérifier que `webValidation.ts` n'est importé que par le chargeur lazy et `Methodology.tsx` |
 | Paquet du navigateur | un module Node atteint par l'interface | `src/infra/node` exclu de `tsconfig.app.json` : `typecheck` échoue d'emblée ; `build` le confirme |
 | Ordre des écritures de `sync-polls` | `SyncPolls` écrit les fichiers avant que le script n'affiche le compte rendu (aujourd'hui : affichage puis écriture) | sans effet sur les fichiers ni les sorties GitHub ; seule une erreur d'écriture serait affichée avant le compte rendu au lieu d'après |
 | Scripts sans tests | `sync-polls`, `check-notices`, évaluations | comparaisons de sorties des étapes 0, 8, 9 et 10 ; les tests unitaires viennent à la partie 3 |

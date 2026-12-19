@@ -1,12 +1,7 @@
 import type { ReactNode } from 'react'
-import {
-  evaluateDegradation,
-  evaluateStep3,
-  p3Audit,
-  reproduceSecondRound,
-  sigmaCalibration,
-  simulationData,
-} from '../../composition/web'
+import { simulationData } from '../../composition/web'
+import { p3Audit, sigmaCalibration } from '../../composition/webValidation'
+import type { MethodologyValidation } from '../../composition/webValidation'
 import { availableAlliances, testedOptions } from '../../domain/polls/alliances'
 import {
   CANDIDATE_FLOOR,
@@ -38,7 +33,6 @@ import {
 } from '../../domain/secondRound/transfers'
 import type { PollOrigin, PollStatus, ProfileId, SimulationResult } from '../../domain/shared/types'
 import { BLOCS } from '../../domain/shared/types'
-import { backtestReport, newVoterReferenceRates } from '../../hooks/useSimulation'
 import { useSettings } from '../../state/settingsStore'
 import { BLOC_LABELS, BLOC_VOTERS, cand } from '../candidates'
 import { ProvenanceLegend, ProvenanceValue } from '../components/Provenance'
@@ -250,12 +244,6 @@ const P1_VARIANT_LABELS: Record<ReproductionVariant, string> = {
   r1_7_ifop_only: 'R1.7 sur Ifop seul',
 }
 
-const p1Step1 = reproduceSecondRound.execute()
-
-const p1Step2 = evaluateDegradation.execute()
-
-const p1Step3 = evaluateStep3.execute({ backtest: backtestReport })
-
 const P3_SHOCK_ROLES: { shock: string; role: string; overlap: string }[] = [
   {
     shock: 'rfShock (front républicain)',
@@ -451,8 +439,10 @@ function SecondRoundP3BudgetBlock() {
   )
 }
 
+type P1Audits = Pick<MethodologyValidation, 'p1Step1' | 'p1Step2' | 'p1Step3'>
+
 /** Audit P1 du moteur du 2nd tour (24/11/2026) : résultats publiés quel que soit le verdict (P1 rejeté). */
-function SecondRoundP1AuditBlock() {
+function SecondRoundP1AuditBlock({ p1Step1, p1Step2, p1Step3 }: P1Audits) {
   const ed = p1Step3.r13ByVariant.r1_1.r114PooledExtremeDroiteRow
   return (
     <>
@@ -581,12 +571,12 @@ function SecondRoundP1AuditBlock() {
 }
 
 /** Données calculées une fois et partagées par les sections de la page. */
-interface MethodContext {
+interface MethodContext extends P1Audits {
   result: SimulationResult
   settings: ReturnType<typeof useSettings.getState>
   sr: SimulationResult['secondRound']
-  bt: typeof backtestReport
-  rates: typeof newVoterReferenceRates
+  bt: MethodologyValidation['bt']
+  rates: MethodologyValidation['rates']
   inWindow: SimulationResult['pollUsage']
   rnId: string
   activeProfiles: ReturnType<typeof effectiveProfiles>
@@ -1184,7 +1174,7 @@ function Step5RawFlows({ settings, sr, rates }: MethodContext) {
 }
 
 /** Étape 6 : incertitude Monte-Carlo et validation historique. */
-function Step6Validation({ result, settings, bt }: MethodContext) {
+function Step6Validation({ result, settings, bt, p1Step1, p1Step2, p1Step3 }: MethodContext) {
   return (
     <>
     <Step id="validation" n={6} title="Incertitude Monte-Carlo et validation historique">
@@ -1437,7 +1427,7 @@ function Step6Validation({ result, settings, bt }: MethodContext) {
         </tbody>
       </Table>
 
-      <SecondRoundP1AuditBlock />
+      <SecondRoundP1AuditBlock p1Step1={p1Step1} p1Step2={p1Step2} p1Step3={p1Step3} />
       <SecondRoundP3BudgetBlock />
 
       <Table caption="Contrôle interne (en échantillon) sur les 342 duels agrégés des législatives 2024 (Ipsos-Talan brute vs urnes)">
@@ -1592,11 +1582,10 @@ function LimitsAndSources() {
   )
 }
 
-export function Methodology({ result }: { result: SimulationResult }) {
+export function Methodology({ result, validation }: { result: SimulationResult; validation: MethodologyValidation }) {
   const settings = useSettings()
   const sr = result.secondRound
-  const bt = backtestReport
-  const rates = newVoterReferenceRates
+  const { bt, rates, p1Step1, p1Step2, p1Step3 } = validation
   const inWindow = result.pollUsage.filter((u) => u.status !== 'out-of-window')
   const rnId = polls.candidates.find((c) => c.isRN)?.id ?? 'lepen'
   const activeProfiles = effectiveProfiles(transfers, declaredTransfers, settings, { rnId })
@@ -1608,6 +1597,9 @@ export function Methodology({ result }: { result: SimulationResult }) {
     sr,
     bt,
     rates,
+    p1Step1,
+    p1Step2,
+    p1Step3,
     inWindow,
     rnId,
     activeProfiles,
@@ -1678,3 +1670,5 @@ export function Methodology({ result }: { result: SimulationResult }) {
     </article>
   )
 }
+
+export default Methodology

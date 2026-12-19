@@ -5,11 +5,8 @@ import type { Settings, SimulationResult } from '../domain/shared/types'
 import { opaque } from '../test/mocks/opaque'
 import { useSettings } from '../state/settingsStore'
 import { simulateElection } from '../composition/web'
-import { backtestReport, newVoterReferenceRates, useSimulation } from './useSimulation'
+import { useSimulation } from './useSimulation'
 
-vi.mock('../composition/webValidation', () => ({
-  historicalValidation: { backtest: { backtest: 1 }, newVoterRates: { rates: 1 } },
-}))
 vi.mock('../composition/web', () => ({ simulateElection: { execute: vi.fn() } }))
 vi.mock('../state/settingsStore', () => ({ useSettings: vi.fn(), selectSettings: vi.fn() }))
 
@@ -21,11 +18,6 @@ describe('useSimulation', () => {
     vi.clearAllMocks()
     vi.mocked(useSettings).mockReturnValue(settings)
     vi.mocked(simulateElection.execute).mockReturnValue(result)
-  })
-
-  it('expose la validation historique calculée une fois', () => {
-    expect(backtestReport).toEqual({ backtest: 1 })
-    expect(newVoterReferenceRates).toEqual({ rates: 1 })
   })
 
   it('simule avec les réglages du magasin et mémorise le résultat tant qu\'ils sont identiques', () => {

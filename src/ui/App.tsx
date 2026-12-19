@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { simulationData } from '../composition/web'
+import type { SimulationResult } from '../domain/shared/types'
 import { useSimulation } from '../hooks/useSimulation'
-import { Methodology } from './pages/Methodology'
 import { SettingsSheet } from './components/SettingsSheet'
 import type { SettingsTab } from './components/SettingsSheet'
 import { date } from './format'
@@ -11,6 +11,17 @@ import type { Route } from './router'
 import { useTheme } from './theme'
 import type { ThemePreference } from './theme'
 import { Simulator } from './pages/Simulator'
+
+const Methodology = lazy(async () => {
+  const [{ default: Page }, { getMethodologyValidation }] = await Promise.all([
+    import('./pages/Methodology'),
+    import('../composition/webValidation'),
+  ])
+  const validation = getMethodologyValidation()
+  return {
+    default: ({ result }: { result: SimulationResult }) => <Page result={result} validation={validation} />,
+  }
+})
 
 const THEME_LABELS: Record<ThemePreference, string> = {
   system: 'Thème auto',
@@ -80,7 +91,9 @@ export function App() {
           <Simulator result={result} onOpenSettings={openSettings} />
         ) : (
           <div className="pt-10 sm:pt-14">
-            <Methodology result={result} />
+            <Suspense fallback={<p role="status">Chargement de la méthodologie…</p>}>
+              <Methodology result={result} />
+            </Suspense>
           </div>
         )}
       </main>
