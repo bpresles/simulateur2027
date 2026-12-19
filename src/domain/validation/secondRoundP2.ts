@@ -2,10 +2,10 @@
 // leave-one-out sur les ancres (R2.4) et règle de défaut (R2.2) sur le moteur P1-bis (S1–S5).
 import { computeSecondRound } from '../secondRound/secondRound'
 import { computeP1BisReport } from './secondRoundP1Bis'
+import { historicalBloc } from './historical'
 import { resolveReferenceRows } from './secondRoundReproduction'
 import { logitDelta, resolveDuel, shiftTransferLogit } from '../secondRound/transfers'
 import type { ProfileTable } from '../secondRound/transfers'
-import { BLOCS } from '../shared/types'
 import type {
   Bloc,
   Candidate,
@@ -82,20 +82,6 @@ export interface P2Report {
     r25PooledEd: AnchorScenarioSummary
   }
   r14BisCheck: ReturnType<typeof computeP1BisReport>['r14Bis']
-}
-
-const HISTORICAL_LEFT = new Set([
-  'arthaud', 'poutou', 'roussel', 'hidalgo', 'melenchon', 'hamon', 'jadot', 'joly',
-  'hollande', 'montebourg', 'taubira', 'valls', 'duflot', 'peillon', 'pinel',
-])
-const HISTORICAL_RIGHT = new Set(['fillon', 'pecresse', 'lassalle', 'bertrand', 'juppe', 'sarkozy'])
-const HISTORICAL_FAR_RIGHT = new Set(['lepen', 'zemmour', 'dupont-aignan', 'asselineau', 'philippot'])
-
-function historicalBloc(id: string): Bloc {
-  if (HISTORICAL_LEFT.has(id)) return 'gauche'
-  if (HISTORICAL_RIGHT.has(id)) return 'droite'
-  if (HISTORICAL_FAR_RIGHT.has(id)) return 'extreme_droite'
-  return 'centre'
 }
 
 function firstRoundScores(ref: ReferencePresidential): Record<string, number> {
@@ -481,7 +467,6 @@ export function evaluateP2Report(data: SimulationData, matrices: SecondRoundRefe
   const r25Meas = estimates.find((e) => e.fidelityMode === 'r2_5_r1_1' && e.edMode === 'measured_2017')!
   const r25Pool = estimates.find((e) => e.fidelityMode === 'r2_5_r1_1' && e.edMode === 's4_pooled')!
   const p1Bis = computeP1BisReport(data, matrices)
-  void BLOCS
 
   return {
     estimates,

@@ -212,6 +212,17 @@ export interface CampaignPoll {
   hypotheses: Hypothesis[]
 }
 
+/** Campagne d'une élection passée : fichiers dédiés 2017/2022, bloc inline de `reference-2012.json`. */
+export interface CampaignPolls {
+  description: string
+  windowDays: number
+  require: string[]
+  exclude: string[]
+  otherCandidates: OtherCandidate[]
+  source: SourceLink
+  polls: CampaignPoll[]
+}
+
 export interface PastElectionReference {
   electionDate: string
   windowDays: number
@@ -223,15 +234,8 @@ export interface PastElectionReference {
   voters: number
   candidates: ReferenceCandidate[]
   polls: ReferencePoll[]
-  campaignPolls: {
-    description: string
-    windowDays: number
-    require: string[]
-    exclude: string[]
-    otherCandidates: OtherCandidate[]
-    source: SourceLink
-    polls: CampaignPoll[]
-  }
+  /** Absent du noyau initial (chunk du simulateur) : chargé par la racine de validation (`validationData.ts`). */
+  campaignPolls?: CampaignPolls
 }
 
 export interface SecondRoundOfficial {
@@ -631,11 +635,26 @@ export interface SimulationData {
   pollHistory: PollHistoryData
   reference2022: Reference2022
   reference2017: Reference2017
-  reference2012: Reference2012
+  /** Absente du noyau initial (chunk du simulateur) : chargée par la racine de validation (`validationData.ts`). */
+  reference2012?: Reference2012
   transfers: TransfersData
   declaredTransfers: DeclaredTransfersData
   secondRoundDropout: SecondRoundDropoutData
   secondRoundPollBias: SecondRoundPollBiasData
+}
+
+/** Référence 2012 exigée par les audits historiques : absente du noyau initial, chargée par la racine de validation. */
+export function reference2012Of(data: SimulationData): Reference2012 {
+  const ref = data.reference2012
+  if (!ref) throw new Error('reference2012 absente : données du noyau initial, audits historiques indisponibles')
+  return ref
+}
+
+/** Campagne exigée par le backtest : absente du noyau initial, chargée par la racine de validation. */
+export function campaignPollsOf(ref: PastElectionReference): CampaignPolls {
+  const campaign = ref.campaignPolls
+  if (!campaign) throw new Error('campaignPolls absent : données du noyau initial, backtest historique indisponible')
+  return campaign
 }
 
 // ——— Projection temporelle vers avril/mai 2027 ———

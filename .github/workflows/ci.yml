@@ -38,3 +38,6 @@ jobs:
 
       - name: Build de production
         run: bun run build
+
+      - name: Taille et découpage du bundle
+        run: bun run check:bundle

@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { ChoiceUncertaintyData, PollHistoryData, PollsData } from '../../domain/shared/types'
-import { parseData } from './parsers'
+import { parseHistoricalData } from './parsers'
 import { staticDataValidator } from './staticDataValidator'
 
-vi.mock('./parsers', () => ({ parseData: vi.fn() }))
+vi.mock('./parsers', () => ({ parseHistoricalData: vi.fn() }))
 
 describe('staticDataValidator', () => {
   beforeEach(() => vi.clearAllMocks())
@@ -14,16 +14,18 @@ describe('staticDataValidator', () => {
     pollHistory: { h: 1 } as unknown as PollHistoryData,
   }
 
-  it('délègue à parseData avec les données reçues et les JSON de référence embarqués', () => {
+  it('délègue à parseHistoricalData avec les données reçues et les JSON de référence embarqués', () => {
     staticDataValidator.validate(input)
 
-    expect(parseData).toHaveBeenCalledTimes(1)
-    const arg = vi.mocked(parseData).mock.calls[0]![0] as unknown as Record<string, unknown>
+    expect(parseHistoricalData).toHaveBeenCalledTimes(1)
+    const arg = vi.mocked(parseHistoricalData).mock.calls[0]![0] as unknown as Record<string, unknown>
     expect(arg.polls).toBe(input.polls)
     expect(arg.choiceUncertainty).toBe(input.choiceUncertainty)
     expect(arg.pollHistory).toBe(input.pollHistory)
     expect(Object.keys(arg).sort()).toEqual(
       [
+        'campaignPolls2017',
+        'campaignPolls2022',
         'choiceUncertainty',
         'declaredTransfers',
         'pollHistory',
@@ -39,7 +41,7 @@ describe('staticDataValidator', () => {
   })
 
   it('laisse remonter l\'erreur de validation', () => {
-    vi.mocked(parseData).mockImplementation(() => {
+    vi.mocked(parseHistoricalData).mockImplementation(() => {
       throw new Error('Données invalides : x')
     })
 

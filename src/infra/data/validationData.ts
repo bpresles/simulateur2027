@@ -1,46 +1,51 @@
+// Données de validation historique, chargées par la racine lazy `composition/webValidation.ts`
+// (page `/methodologie`) et par les scripts d'évaluation : noyau complet + référence 2012 +
+// sondages de campagne 2017/2022 + matrices de référence + calibrage σ + audit P3.
+// `parseHistoricalData` y exige et valide l'historique complet (campagnes et 2012 compris).
+import campaignPolls2017Json from '../../data/campaign-polls-2017.json'
+import campaignPolls2022Json from '../../data/campaign-polls-2022.json'
 import choiceUncertaintyJson from '../../data/choice-uncertainty-2027.json'
-import legislativeDuelPolls2024Json from '../../data/legislative-duel-polls-2024.json'
 import pollsJson from '../../data/polls-2027.json'
 import pollsHistoryJson from '../../data/polls-history-2027.json'
 import reference2012Json from '../../data/reference-2012.json'
 import reference2017Json from '../../data/reference-2017.json'
-import referenceJson from '../../data/reference-2022.json'
+import reference2022Json from '../../data/reference-2022.json'
 import p3AuditJson from '../../data/second-round-p3-audit.json'
 import secondRoundDropoutJson from '../../data/second-round-dropout.json'
 import secondRoundPollBiasJson from '../../data/second-round-poll-bias.json'
-import sigmaCalibrationJson from '../../data/sigma-calibration.json'
 import secondRoundReferenceMatricesJson from '../../data/second-round-reference-matrices.json'
+import sigmaCalibrationJson from '../../data/sigma-calibration.json'
 import transfersJson from '../../data/transfers-legislatives-2024.json'
 import declaredTransfersJson from '../../data/transfers-2027-declared.json'
-import type { LegislativeDuelPolls2024Data, SecondRoundReferenceMatricesData, SimulationData } from '../../domain/shared/types'
+import type { SecondRoundReferenceMatricesData, SimulationData } from '../../domain/shared/types'
 import type { P3AuditJson } from '../../domain/validation/secondRoundP3'
 import type { SigmaCalibration } from '../../domain/validation/sigmaCalibration'
 import { parseP3AuditJson, parseSigmaCalibration } from './calibrationFiles'
-import { parseData, parseLegislativeDuelPolls2024, parseSecondRoundReferenceMatrices } from './parsers'
+import { parseHistoricalData, parseSecondRoundReferenceMatrices } from './parsers'
 
-export const simulationData: SimulationData = parseData({
+/** Entrée brute complète, partagée avec les tests qui vérifient les données historiques obligatoires. */
+export const historicalDataInput = {
   polls: pollsJson,
   choiceUncertainty: choiceUncertaintyJson,
   pollHistory: pollsHistoryJson,
-  reference2022: referenceJson,
+  reference2022: reference2022Json,
   reference2017: reference2017Json,
   reference2012: reference2012Json,
+  campaignPolls2022: campaignPolls2022Json,
+  campaignPolls2017: campaignPolls2017Json,
   transfers: transfersJson,
   declaredTransfers: declaredTransfersJson,
   secondRoundDropout: secondRoundDropoutJson,
   secondRoundPollBias: secondRoundPollBiasJson,
-})
+}
+
+/** Données complètes : noyau + historique, validées en une passe par `parseHistoricalData`. */
+export const simulationData: SimulationData = parseHistoricalData(historicalDataInput)
 
 /** Matrices brutes 2017–2022 validées ; non branchées sur le moteur par défaut tant que P1 n'est pas adopté (R1.12). */
 export const secondRoundReferenceMatrices: SecondRoundReferenceMatricesData = parseSecondRoundReferenceMatrices(
   secondRoundReferenceMatricesJson,
   { '2017': simulationData.reference2017, '2022': simulationData.reference2022 },
-)
-
-/** Sondages de circonscription d'entre-deux-tours des législatives 2024 (P4, affichage seulement, jamais dans les calculs). */
-export const legislativeDuelPolls2024: LegislativeDuelPolls2024Data = parseLegislativeDuelPolls2024(
-  legislativeDuelPolls2024Json,
-  simulationData.polls,
 )
 
 /** Calage de σ_ref par couverture : JSON produit hors application par `scripts/calibrate-sigma.ts`. */

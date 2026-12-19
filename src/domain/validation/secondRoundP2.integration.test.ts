@@ -1,4 +1,4 @@
-import { secondRoundReferenceMatrices, simulationData } from '../../infra/data/bundledData'
+import { secondRoundReferenceMatrices, simulationData } from '../../infra/data/validationData'
 import {
   evaluateP2Report,
   interpolateAnchorsPiecewiseLogit,

@@ -1,5 +1,6 @@
 import { normalize, POLL_HALF_LIFE_DAYS, pollWeight, weightedMeanByKey } from './pollAverage'
 import { addDays, daysBetween } from '../shared/dates'
+import { clamp } from '../shared/sampling'
 import { BLOCS } from '../shared/types'
 import type {
   Bloc,
@@ -70,8 +71,6 @@ const LEAK_TARGETS: Record<Bloc, Record<Bloc, number>> = {
   droite: { gauche: 0.05, centre: 0.55, droite: 0, extreme_droite: 0.4 },
   extreme_droite: { gauche: 0.15, centre: 0.2, droite: 0.65, extreme_droite: 0 },
 }
-
-const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v))
 
 export function defaultProjectionSettings(): CampaignProjectionSettings {
   return {

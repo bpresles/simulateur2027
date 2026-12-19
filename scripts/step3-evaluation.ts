@@ -2,7 +2,7 @@
 // (avec les variantes R1.6 et R1.7), sans modifier aucun réglage par défaut.
 // Usage : bun scripts/step3-evaluation.ts [--json]
 import { EvaluateStep3 } from '../src/application/evaluation/EvaluateStep3'
-import { bundledDataSource } from '../src/infra/data/bundledDataSource'
+import { bundledFullDataSource } from '../src/infra/data/bundledFullDataSource'
 import { ALL_REPRODUCTION_VARIANTS } from '../src/domain/validation/secondRoundReproduction'
 import type { R14EvaluationResult } from '../src/domain/validation/secondRoundStep3'
 
@@ -10,7 +10,7 @@ const fmtSigned = (n: number, digits = 2) =>
   `${n >= 0 ? '+' : '−'}${Math.abs(n).toFixed(digits).replace('.', ',')}`
 const fmtNum = (n: number, digits = 2) => n.toFixed(digits).replace('.', ',')
 
-const report = new EvaluateStep3({ data: bundledDataSource }).execute()
+const report = new EvaluateStep3({ data: bundledFullDataSource }).execute()
 
 function printEvalLine(label: string, r: R14EvaluationResult) {
   const verdict = r.r14Passed ? 'R1.4 ADOPTÉ' : 'R1.4 ÉCHOUÉ'

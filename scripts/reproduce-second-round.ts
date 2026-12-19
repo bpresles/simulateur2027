@@ -3,7 +3,7 @@
 // Usage : bun scripts/reproduce-second-round.ts [--json]
 import { ReproduceSecondRound } from '../src/application/evaluation/ReproduceSecondRound'
 import { newVoterRates } from '../src/domain/simulation/newVoters'
-import { bundledDataSource } from '../src/infra/data/bundledDataSource'
+import { bundledFullDataSource } from '../src/infra/data/bundledFullDataSource'
 import { ALL_REPRODUCTION_VARIANTS } from '../src/domain/validation/secondRoundReproduction'
 import type { ReproductionVariant } from '../src/domain/validation/secondRoundReproduction'
 
@@ -19,11 +19,11 @@ const fmtInt = (n: number) => Math.round(n).toLocaleString('fr-FR')
 const fmtSignedInt = (n: number) => `${n >= 0 ? '+' : '−'}${Math.abs(Math.round(n)).toLocaleString('fr-FR')}`
 const fmtPct = (n: number, digits = 2) => `${n < 0 ? '−' : ''}${Math.abs(n).toFixed(digits).replace('.', ',')} %`
 
-const simulationData = bundledDataSource.simulationData()
+const simulationData = bundledFullDataSource.simulationData()
 const rates = newVoterRates(simulationData)
 const inseeByYear = new Map(rates.insee.map((x) => [String(x.year), x.share]))
 
-const allResults = new ReproduceSecondRound({ data: bundledDataSource }).execute()
+const allResults = new ReproduceSecondRound({ data: bundledFullDataSource }).execute()
 
 if (process.argv.includes('--json')) {
   console.log(JSON.stringify({ inseeAbstainersVotingPct: Object.fromEntries(inseeByYear), results: allResults }, null, 2))

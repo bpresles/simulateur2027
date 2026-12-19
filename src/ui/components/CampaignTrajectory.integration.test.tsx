@@ -2,7 +2,7 @@
 // Graphique de trajectoire : piloté uniquement par l'horizon temporel des paramètres de la simulation.
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { act } from 'react'
-import { simulationData } from '../../infra/data/bundledData'
+import { simulationData } from '../../infra/data/coreData'
 import { simulate } from '../../domain/simulation/simulate'
 import { selectSettings, useSettings } from '../../state/settingsStore'
 import { date } from '../format'

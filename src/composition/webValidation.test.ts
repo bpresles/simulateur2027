@@ -12,7 +12,7 @@ const source = vi.hoisted(() => ({
   p3Audit: vi.fn(() => ({ audit: 1 })),
 }))
 
-vi.mock('../infra/data/bundledDataSource', () => ({ bundledDataSource: source }))
+vi.mock('../infra/data/bundledFullDataSource', () => ({ bundledFullDataSource: source }))
 
 afterEach(() => vi.restoreAllMocks())
 
@@ -39,7 +39,7 @@ describe('composition webValidation', () => {
     expect(second).toBe(first)
     expect(first.bt).toBe(historicalResult.backtest)
     expect(first.rates).toBe(historicalResult.newVoterRates)
-    expect(step3).toHaveBeenCalledWith({ backtest: historicalResult.backtest })
+    expect(step3).toHaveBeenCalledWith()
     for (const execute of [historical, reproduce, degradation, step3]) {
       expect(execute).toHaveBeenCalledTimes(1)
     }

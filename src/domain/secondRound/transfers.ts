@@ -1,3 +1,4 @@
+import { clamp } from '../shared/sampling'
 import { BLOCS } from '../shared/types'
 import type {
   Bloc,
@@ -21,7 +22,6 @@ import type {
 
 export type ProfileTable = Record<ProfileId, Record<Bloc, TransferValues>>
 
-const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v))
 const mean = (values: number[]) => values.reduce((s, v) => s + v, 0) / values.length
 
 /**

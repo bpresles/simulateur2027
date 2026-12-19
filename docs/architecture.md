@@ -6,7 +6,7 @@ leurs chemins d'import changent. La complexité (partie 2) et les tests unitaire
 
 > État : partie 1 faite (étapes 0 à 11 du §6) ; partie 2 faite (complexité ≤ 9 par fonction, §10) ; partie 3 faite (tests unitaires stricts et seuils de couverture, §11). Les décisions prises sont en §8, les écarts au plan en §9. Les garde-fous sont vérifiés par `bun run lint` (règle `no-restricted-imports` par zone dans `eslint.config.js`).
 >
-> Les sections 2 à 6 conservent le plan de migration initial. L'état actuel des racines web et du lazy-loading de `/methodologie` est décrit en §3.1 et §5.1.
+> Les sections 2 à 6 conservent le plan de migration initial. L'état actuel des racines web et du lazy-loading de `/methodologie` est décrit en §3.1 et §5.1 ; le découpage core/validation, les garde-fous CI et les nettoyages de maintenabilité sont décrits en §12.
 
 ## 1. Structure cible
 
@@ -221,13 +221,14 @@ export interface ReferenceData {
 ```
 
 **Comment l'interface obtient les données.** Les données sont statiques et embarquées par Vite ; leur lecture
-reste **synchrone et faite une fois au chargement des modules de données**. Chaîne :
-`src/data/*.json` → `infra/data/bundledData.ts` (import JSON + `parsers.ts` : zod puis contrôles du domaine) →
-`infra/data/bundledDataSource.ts` → racines de composition → hooks et composants. `composition/web.ts` expose les
-données communes, les taux légers de nouveaux votants et les cas d'usage de simulation. `composition/webValidation.ts`,
-importé seulement par le chargeur `React.lazy` de `/methodologie` et sa page, expose le calibrage σ, l'audit P3 et
-`getMethodologyValidation()` : le backtest et les audits P1 sont exécutés à la première demande, puis mémorisés.
-Le code de la page est asynchrone (`Suspense`), mais pas la lecture des JSON.
+reste **synchrone et faite une fois au chargement des modules de données**. Le noyau initial suit la chaîne
+`src/data/*.json` → `infra/data/coreData.ts` (`parseData`) → `bundledDataSource.ts` → `composition/web.ts`.
+La racine de validation suit `src/data/*.json` → `infra/data/validationData.ts` (`parseHistoricalData`, qui exige
+2012 et les trois campagnes) → `bundledFullDataSource.ts` → `composition/webValidation.ts`. Cette seconde racine est
+importée seulement par le chargeur `React.lazy` de `/methodologie` et par les scripts d'évaluation ; elle expose le
+calibrage σ, l'audit P3 et `getMethodologyValidation()`, exécuté à la première demande puis mémorisé. Les JSON sont
+intégrés aux chunks JavaScript, pas exposés comme ressources HTTP séparées. Le code de la page est asynchrone
+(`Suspense`), mais pas la lecture des JSON.
 
 ### 3.2 Évaluations (scripts et page Méthodologie)
 
@@ -238,7 +239,7 @@ Méthodologie réutilise les trois premiers pour ses tableaux, au lieu de rappel
 | --- | --- | --- |
 | `ReproduceSecondRound.ts` | P1 étape 1 : reproduction 2017 et 2022, toutes variantes | `execute(): Record<'2017' \| '2022', Record<ReproductionVariant, ReturnType<typeof reproduceReferenceElection>>>` |
 | `EvaluateDegradation.ts` | étape 2 : dégradation des matrices | `execute(): Record<'2017' \| '2022', Step2Report>` |
-| `EvaluateStep3.ts` | étape 3 (R14) | `execute({ backtest }: { backtest?: BacktestReport }): R14EvaluationResult` (la page passe le backtest, le script non : comme aujourd'hui) |
+| `EvaluateStep3.ts` | étape 3 (R14) | `execute(): R14EvaluationResult` |
 | `EvaluateP1Bis.ts` | P1 bis | `execute(): P1BisReport` |
 | `EvaluateP2.ts` | P2 | `execute(): P2Report` |
 | `EvaluateP3.ts` | P3, écriture facultative de l'audit | options `{ data, auditWriter?: P3AuditWriter }` · `execute({ write }: { write?: { generatedOn: string } }): P3Report` |
@@ -442,6 +443,10 @@ export const simulateElection = new SimulateElection({ data: bundledDataSource }
 export const computeSensitivity = new ComputeSensitivity({ data: bundledDataSource })
 ```
 
+`bundledDataSource` lit `coreData.ts` : ni la référence 2012 ni les campagnes 2017/2022 ne sont dans le chunk
+initial. Les tests d'intégration du simulateur (UI, polls, sync et second tour) utilisent aussi `coreData.ts` pour
+rester représentatifs de ce noyau.
+
 `src/hooks/useSimulation.ts` ne dépend que de cette racine et mémorise le résultat tant que les réglages sont
 identiques. `VoteFlow.tsx` lit les taux légers `newVoterReferenceRates` dans `composition/web.ts`, sans déclencher
 le backtest.
@@ -463,8 +468,8 @@ const Methodology = lazy(async () => {
 </Suspense>
 ```
 
-Sa racine `src/composition/webValidation.ts` lit les données de référence par `GetReferenceData` et instancie les cas
-d'usage de validation sans exécuter les audits. La fonction `getMethodologyValidation()` lance le backtest et les
+Sa racine `src/composition/webValidation.ts` lit les données complètes via `bundledFullDataSource` et
+`GetReferenceData`, puis instancie les cas d'usage de validation sans exécuter les audits. La fonction `getMethodologyValidation()` lance le backtest et les
 audits P1 à la première demande, puis retourne le même objet mémorisé lors des navigations suivants. Elle est appelée
 dans le chargeur `lazy`, pendant que le fallback `Suspense` est visible, et non pendant le render React.
 `Methodology.tsx` reçoit le résultat en prop ; aucun audit n'est exécuté au scope module ni au chargement initial du
@@ -724,3 +729,42 @@ bench (médiane 18,7 ms).
 d'interface lourds (`SecondRoundChart`, `SettingsSheet`, `CampaignTrajectory`, `controls`), `Methodology.tsx`, et
 `domain/shared/dataValidation.ts`, `secondRoundP3.ts`, `sigmaCalibration.ts`. Les scripts (`scripts/*.ts`) restent
 hors du périmètre de couverture (sous `src/` seulement).
+
+## 12. Durcissement CI, données et maintenabilité (v22)
+
+> État : implémenté. Cette section décrit l'état courant et complète le plan historique des sections 2 à 6.
+
+### Découpage des données et bundle
+
+- `infra/data/coreData.ts` contient le noyau du simulateur ; `bundledDataSource.ts` l'expose via le port
+  `SimulatorDataSource`. Les tests UI, polls, sync et second tour utilisent ce noyau, comme la production.
+- `infra/data/validationData.ts` contient la racine complète ; `bundledFullDataSource.ts` l'expose aux audits lazy et
+  aux scripts. `parseHistoricalData` refuse une racine sans référence 2012 ou sans l'une des campagnes 2012, 2017 et
+  2022. Les campagnes 2017/2022 sont dans `campaign-polls-*.json` ; celle de 2012 reste inline dans son fichier de
+  référence, entièrement lazy.
+- `scripts/check-bundle.ts` (commande `check:bundle`, exécutée en CI après le build) impose `index-*.js <= 500 kB` et
+  compare six empreintes des JSON historiques : absentes de tous les chunks référencés par `index.html` (script et
+  modulepreload), présentes dans `webValidation-*.js`.
+- `scripts/measure-startup.ts` vérifie dans Chromium que les chunks Methodology et validation sont absents de `/`,
+  chargés sur `/methodologie`, sans requête JSON séparée, sans Google Fonts et sans erreur JavaScript.
+
+### CI et fraîcheur des sources
+
+- Le job `verify` est requis sur `main`, avec branche à jour et protection applicable aux administrateurs.
+- `sync-polls.yml` ouvre/commente `[sync-polls] Synchronisation en échec` puis ferme l'issue après rétablissement.
+- `data-freshness.yml` vérifie toutes les 6 h le dernier succès de synchronisation sur `main` et alerte au-delà de 48 h, y
+  compris si le workflow est désactivé ou ne produit plus de run.
+
+### Maintenabilité et tests
+
+- Les réglages persistés sont en v22 ; la migration v21 → v22 conserve tous les choix au lieu de les faire passer par
+  le chemin legacy.
+- Les primitives stochastiques dupliquées sont regroupées dans `domain/shared/sampling.ts` et `historicalBloc` dans
+  `domain/validation/historical.ts`. Les déplacements conservent les expressions et l'ordre du RNG.
+- Les paramètres inutilisés des audits et la fonction `duelKey` morte ont été supprimés ; les primitives sigma ont des
+  tests unitaires dédiés et le sérialiseur P3 un test de round-trip JSON.
+- Aucun arbitrage métier n'est modifié. Les golden masters de simulation, validation et pages doivent rester
+  strictement inchangés.
+
+Vérifications de référence : `bun run lint`, `bun run typecheck`, `bun run test`, `bun run test:coverage`,
+`bun run build`, `bun run check:bundle`, puis `PORT=4174 bun run measure:startup`.

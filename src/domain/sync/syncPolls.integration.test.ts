@@ -1,5 +1,5 @@
 import { parseData } from '../../infra/data/parsers'
-import { simulationData } from '../../infra/data/bundledData'
+import { simulationData } from '../../infra/data/coreData'
 import { MIN_MINOR_INSTITUTES } from '../polls/pollAverage'
 import type { Poll, PollsData } from '../shared/types'
 import { frozenData } from '../../test/frozenData'

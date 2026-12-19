@@ -1,0 +1,51 @@
+name: Fraîcheur des données
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  issues: write
+
+concurrency:
+  group: data-freshness
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Vérifier le dernier succès de synchronisation
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STALE_AFTER_SECONDS: 172800
+        run: |
+          TITLE="[sync-polls] Fraîcheur des données"
+          WORKFLOW_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/workflows/sync-polls.yml"
+          LAST_SUCCESS="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/sync-polls.yml/runs?status=success&branch=main&per_page=1" --jq '.workflow_runs[0].run_started_at // empty')"
+
+          if [ -z "$LAST_SUCCESS" ]; then
+            BODY="Aucun succès de synchronisation n'est enregistré. Vérifiez que le workflow est actif et consultez ${WORKFLOW_URL}."
+          else
+            LAST_EPOCH="$(date -d "$LAST_SUCCESS" +%s)"
+            NOW="$(date +%s)"
+            AGE=$((NOW - LAST_EPOCH))
+            if [ "$AGE" -le "$STALE_AFTER_SECONDS" ]; then
+              for NUM in $(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[].number'); do
+                gh issue close "$NUM" --comment "Synchronisation récente confirmée : dernier succès le ${LAST_SUCCESS}."
+              done
+              exit 0
+            fi
+            BODY="Dernier succès de synchronisation le ${LAST_SUCCESS}, soit il y a $((AGE / 3600)) h (seuil : 48 h). Consultez ${WORKFLOW_URL} et le journal du dernier échec."
+          fi
+
+          EXISTING="$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0] // empty')"
+          if [ -z "$EXISTING" ]; then
+            gh issue create --title "$TITLE" --body "$BODY"
+          else
+            NUM="$(echo "$EXISTING" | jq -r '.number')"
+            gh issue edit "$NUM" --body "$BODY"
+          fi

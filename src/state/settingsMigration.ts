@@ -34,6 +34,13 @@ const migrateNewVoters = (
   }
 }
 
+/** v21 → v22 : schéma inchangé, tous les choix sont conservés et les champs manquants sont complétés. */
+const migrateFrom21: Migration = (old) => ({
+  ...defaultSettings(),
+  ...old,
+  projection: mergedProjection(old),
+})
+
 const migrateFrom20: Migration = (old) => ({
   ...defaultSettings(),
   ...old,
@@ -128,7 +135,7 @@ function legacyAlliances(old: PersistedSettings, version: number): Record<string
   return old.hypothesisSetId === 'philippe-seul' ? { ...baseAlliances, 'attal-philippe': true } : baseAlliances
 }
 
-/** Versions antérieures à v11 (et v21, dont le schéma est inchangé) : seuls les choix de base sont conservés. */
+/** Versions antérieures à v11 : seuls les choix de base sont conservés. */
 const migrateLegacy: Migration = (old, version) => {
   return {
     ...defaultSettings(),
@@ -151,10 +158,11 @@ const MIGRATIONS: Record<number, Migration> = {
   18: migrateFrom18,
   19: migrateFrom19,
   20: migrateFrom20,
+  21: migrateFrom21,
 }
 
 /** Version de schéma la plus récente que `migrateSettings` sait lire. */
-const MAX_MIGRATED_VERSION = 21
+const MAX_MIGRATED_VERSION = 22
 
 /** Migre des réglages persistés vers le schéma courant ; réinitialise si la version ou le contenu est inexploitable. */
 export function migrateSettings(persisted: unknown, version: number): Settings {

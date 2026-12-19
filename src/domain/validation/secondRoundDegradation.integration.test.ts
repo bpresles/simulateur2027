@@ -1,4 +1,4 @@
-import { secondRoundReferenceMatrices, simulationData } from '../../infra/data/bundledData'
+import { secondRoundReferenceMatrices, simulationData } from '../../infra/data/validationData'
 import { computeSecondRound } from '../secondRound/secondRound'
 import {
   CURRENT_ENGINE_FLAGS,
@@ -16,14 +16,12 @@ describe('P1 étape 2 — configuration de référence, contrôle R1.2 et dégra
       '2017',
       simulationData.reference2017,
       secondRoundReferenceMatrices,
-      simulationData.transfers,
       CURRENT_ENGINE_FLAGS,
     )
     const cur2022 = evaluateSecondRoundConfig(
       '2022',
       simulationData.reference2022,
       secondRoundReferenceMatrices,
-      simulationData.transfers,
       CURRENT_ENGINE_FLAGS,
     )
 
@@ -45,7 +43,7 @@ describe('P1 étape 2 — configuration de référence, contrôle R1.2 et dégra
       ['2022', simulationData.reference2022],
     ] as const) {
       for (const flags of [REFERENCE_FLAGS, CURRENT_ENGINE_FLAGS]) {
-        const res = evaluateSecondRoundConfig(year, ref, secondRoundReferenceMatrices, simulationData.transfers, flags)
+        const res = evaluateSecondRoundConfig(year, ref, secondRoundReferenceMatrices, flags)
         expect(res.totals.a + res.totals.b + res.totals.nonExpressed + res.blankNull1).toBeCloseTo(100, 9)
       }
     }
@@ -104,13 +102,11 @@ describe('P1 étape 2 — configuration de référence, contrôle R1.2 et dégra
       '2017',
       simulationData.reference2017,
       secondRoundReferenceMatrices,
-      simulationData.transfers,
     )
     const r2022 = computeStep2Report(
       '2022',
       simulationData.reference2022,
       secondRoundReferenceMatrices,
-      simulationData.transfers,
     )
 
     // Retrait de (d) du moteur actuel : correspond aux chiffres de diagnostic §2.3 (+0,27 en 2017, +0,23 en 2022)

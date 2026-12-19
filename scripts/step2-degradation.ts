@@ -2,7 +2,7 @@
 // dans les deux ordres et borne de (c) (R1.9), docs/plan-front-republicain.md.
 // Usage : bun scripts/step2-degradation.ts [--json] [--strict]
 import { EvaluateDegradation } from '../src/application/evaluation/EvaluateDegradation'
-import { bundledDataSource } from '../src/infra/data/bundledDataSource'
+import { bundledFullDataSource } from '../src/infra/data/bundledFullDataSource'
 import { ALL_REPRODUCTION_VARIANTS } from '../src/domain/validation/secondRoundReproduction'
 import type { ReferenceMatrixYear } from '../src/domain/shared/types'
 
@@ -10,7 +10,7 @@ const fmtSigned = (n: number, digits = 2) =>
   `${n >= 0 ? '+' : '−'}${Math.abs(n).toFixed(digits).replace('.', ',')}`
 const fmtNum = (n: number, digits = 2) => n.toFixed(digits).replace('.', ',')
 
-const reports = new EvaluateDegradation({ data: bundledDataSource }).execute()
+const reports = new EvaluateDegradation({ data: bundledFullDataSource }).execute()
 
 if (process.argv.includes('--json')) {
   console.log(JSON.stringify(reports, null, 2))

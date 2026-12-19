@@ -14,7 +14,7 @@ Ce simulateur reconstruit les scénarios de 1er et 2nd tour de l'élection prés
 
 - **Vite, React 19, TypeScript** (strict) et **Tailwind CSS v4** : SPA statique.
 - **Radix UI** (composants accessibles) et **Motion** (animations).
-- **Zustand** (`persist`) pour les réglages locaux (`localStorage`, version 21).
+- **Zustand** (`persist`) pour les réglages locaux (`localStorage`, version 22).
 - **Zod** pour la validation des données JSON au chargement.
 - **Vitest** pour les tests et **bun** comme gestionnaire de paquets.
 
@@ -27,6 +27,7 @@ bun run typecheck  # vérification TypeScript
 bun run lint       # ESLint
 bun run test       # tests unitaires, domaine, backtest et UI
 bun run build      # vérification TypeScript + build de production dans dist/
+bun run check:bundle # limite de 500 kB et absence des données historiques dans le chunk initial
 bun run preview    # sert dist/ en local
 bun run sync-polls    # synchronise les sondages depuis Wikipedia et les flux RSS/notices
 bun run check-notices # outil local : liste les notices de 2nd tour sans noIntention + fraîcheur reports 2027
@@ -35,8 +36,10 @@ bun run check-notices # outil local : liste les notices de 2nd tour sans noInten
 ## Intégration continue
 
 `.github/workflows/ci.yml` s'exécute sur les pull requests, les push sur `main` et à la demande : installation
-figée, lint, TypeScript, tests avec couverture et build de production. Pour bloquer une fusion en cas d'échec, déclarer
-le contrôle `verify` comme requis dans les règles de protection de branche GitHub.
+figée, lint, TypeScript, tests avec couverture et build de production. Sur GitHub, le contrôle `verify` est requis
+avant fusion, avec une branche à jour ; la protection s'applique également aux administrateurs. Après le build,
+`bun run check:bundle` impose un chunk initial de au plus 500 kB et vérifie que les empreintes des données
+historiques sont absentes de tous les chunks chargés par `index.html` et présentes dans le chunk lazy de validation.
 
 ## Mesure de démarrage
 
@@ -44,13 +47,17 @@ Installer Chromium une première fois avec `bunx playwright install chromium`, p
 
 ```bash
 bun run build
+bun run check:bundle
 bun run measure:startup
 ```
 
 Le script démarre et arrête `vite preview`, utilise un profil Chromium headless neuf et affiche les timings de la
 Performance API. Il vérifie que les chunks Méthodologie et validation sont absents du chargement initial, présents
 après navigation, qu’aucune erreur JavaScript ne survient, que les polices auto-hébergées sont disponibles et qu’aucune
-requête n’est envoyée à Google Fonts. Les sources et licences des polices sont dans `public/fonts/README.md`.
+requête n’est envoyée à Google Fonts. Les JSON sont embarqués dans les chunks JavaScript, pas servis comme ressources
+HTTP séparées : le script vérifie aussi qu’aucune requête `.json` n’est émise. `check:bundle` contrôle le contenu des
+chunks, tandis que Chromium contrôle leur chargement effectif. Les sources et licences des polices sont dans
+`public/fonts/README.md`.
 
 ## Architecture
 
@@ -67,7 +74,7 @@ src/
   composition/  Assemblage adaptateurs → cas d'usage (`web.ts` pour le simulateur,
                 `webValidation.ts` pour les audits chargés à la demande par `/methodologie`).
   data/         Fichiers JSON sourcés (mis à jour par la synchronisation quotidienne).
-  state/        Réglages utilisateur persistés (`settingsStore.ts`, `settingsMigration.ts`, v21).
+  state/        Réglages utilisateur persistés (`settingsStore.ts`, `settingsMigration.ts`, v22).
   hooks/        `useSimulation()`, sans dépendance à la validation historique.
   ui/           Composants React, graphiques (Sankey, trajectoire, barres 0–100 % + IC 80 %), page `/methodologie`.
 scripts/        Points d'entrée CLI (synchronisation, notices, calibrage, évaluations, benchmark).
@@ -79,15 +86,25 @@ docs/
 
 ## Données
 
+Le simulateur et les audits n’utilisent pas la même racine de données :
+
+- `src/infra/data/coreData.ts` et `bundledDataSource.ts` forment le noyau du chunk initial : sondages 2027,
+  reports, références 2017/2022 allégées et duels législatifs 2024. `parseData` valide ce noyau sans historique.
+- `src/infra/data/validationData.ts` et `bundledFullDataSource.ts` ajoutent la référence 2012, les campagnes
+  2017/2022, les matrices et les calibrages. `parseHistoricalData` exige les trois campagnes, celle de 2012 comprise.
+  Cette racine alimente le chunk lazy de `/methodologie` et les scripts d’évaluation.
+- Les tests du simulateur utilisent `coreData.ts` ; seuls les tests des audits utilisent `validationData.ts`.
+
 | Fichier | Contenu |
 |---|---|
 | `src/data/polls-2027.json` | Candidats (dont petits candidats `minor`), jeux d'hypothèses, alliances testables, sondages 1er tour et repères directs 2nd tour (`noIntention`). |
 | `src/data/polls-history-2027.json` | Historique des vagues de sondages 2025–2027 (une seule hypothèse cohérente par vague avec Le Pen + Mélenchon et ≥ 75 % de masse simulée) pour la trajectoire temporelle. |
 | `src/data/choice-uncertainty-2027.json` | Incertitude du choix au 1er tour (part d'électeurs pouvant encore changer d'avis, par candidat et globale), extraite des rapports PDF Ifop-Fiducial et Elabe ou saisie manuellement. |
-| `src/data/reference-2017.json`, `src/data/reference-2022.json` | Résultats officiels des deux tours et sondages de 2017 et 2022 (utilisés uniquement pour le backtest et la règle d'écart-type de campagne). |
+| `src/data/reference-2017.json`, `src/data/reference-2022.json` | Résultats officiels des deux tours et sondages de veille dans le noyau initial ; leurs campagnes complètes sont dans les fichiers dédiés ci-dessous. |
+| `src/data/campaign-polls-2017.json`, `src/data/campaign-polls-2022.json` | Sondages de campagne 2017 et 2022, chargés uniquement par la racine de validation (backtest et calage de σ). |
 | `src/data/transfers-legislatives-2024.json` | Fidélité symétrique neutre (94,75/1,75/3,50 %, S3), profils Ipsos-Talan 2024 (ancre 100 %), enquêtes « jour du vote » admissibles R1.8 2017 (ancre 55 %) et 2022 (ancre 0 %), ligne ED mesurée S4 et 2007–2012 (hors RN). |
 | `src/data/transfers-2027-declared.json` | Option activable : reports et fidélités déclarés 2026 (Harris Interactive / Odoxa) et paramètres de correction logit multinomial. |
-| `src/data/reference-2012.json` | Présidentielle 2012 (deux tours, Conseil constitutionnel) pour le backtest. |
+| `src/data/reference-2012.json` | Présidentielle 2012 (deux tours, Conseil constitutionnel) et campagne 2012 inline, chargés uniquement par la racine de validation. |
 | `src/data/second-round-dropout.json` | Totaux agrégés des 342 duels des législatives 2024 (contrôle interne), repères présidentiels 2002–2012 et statistiques nouveaux votants (Ifop 2022, Insee). |
 | `src/data/second-round-poll-bias.json` | Sondages directs de 2nd tour (2017 et 2022) avant le 1er tour (`avantPremierTour`, pour l'écart historique et le RMSE) et entre les deux tours (`entreDeuxTours` ; écart des derniers sondages face au résultat réel appliqué par défaut sur la moyenne 2017–2022 pour les duels face au RN, désactivable ou réglable sur 2022 ou 2017). |
 | `src/data/legislative-duel-polls-2024.json` | Sondages de circonscription d'entre-deux-tours des législatives 2024 (duels uniquement) et table explicite `candidateParties`, affichés pour les seuls duels de partis strictement identiques (P4) ; jamais utilisés dans les calculs. |
@@ -97,7 +114,12 @@ docs/
 
 ## Synchronisation automatique
 
-`.github/workflows/sync-polls.yml` exécute `bun run sync-polls` chaque jour à 06:17 UTC : le script lit la période la plus récente de la page Wikipedia des sondages 2027 (avec pont glissant de 21 jours entre sections consécutives et reconnaissance des sections « liste officielle »), archive une hypothèse cohérente par vague dans l'historique, rattache les liens vers les synthèses et notices officielles (1er et 2nd tours), promeut automatiquement un nouveau candidat seulement s'il est testé par au moins **3 instituts distincts**, ouvre une issue non bloquante en cas d'alerte structurelle (retrait/remplacement majeur, bascule vers la liste officielle), valide le schéma et lance tests + build avant de commiter. En cas de retrait majeur avant mise à jour manuelle, le simulateur bascule automatiquement sur l'offre majoritaire des sondages récents et désactive l'incertitude pré-campagne des candidatures une fois la liste officielle publiée.
+`.github/workflows/sync-polls.yml` exécute `bun run sync-polls` chaque jour à 06:17 UTC : le script lit la période la plus récente de la page Wikipedia des sondages 2027 (avec pont glissant de 21 jours entre sections consécutives et reconnaissance des sections « liste officielle »), archive une hypothèse cohérente par vague dans l'historique, rattache les liens vers les synthèses et notices officielles (1er et 2nd tours), promeut automatiquement un nouveau candidat seulement s'il est testé par au moins **3 instituts distincts**, ouvre une issue non bloquante en cas d'alerte structurelle (retrait/remplacement majeur, bascule vers la liste officielle), valide le schéma et lance tests + build avant de commiter. En cas de retrait majeur avant mise à jour manuelle, le simulateur bascule automatiquement sur l'offre majoritaire des sondages récents et désactive l'incertitude pré-campagne des candidatures une fois la liste officielle publiée. Si la synchronisation échoue, une issue `[sync-polls] Synchronisation en échec` est ouverte ou commentée avec le lien du journal, tandis que les données publiées restent inchangées ; elle est fermée automatiquement après rétablissement.
+
+`.github/workflows/data-freshness.yml` ajoute un dead man’s switch toutes les 6 h : si le dernier succès de
+`sync-polls` sur `main` date de plus de 48 h (ou si aucun succès n’est enregistré), une issue `[sync-polls] Fraîcheur des
+données` est ouverte ou mise à jour. Elle est fermée dès qu’un succès récent est confirmé. Ce contrôle détecte aussi
+un workflow désactivé ou bloqué qui ne produirait plus d’échec visible.
 
 ## Précautions
 

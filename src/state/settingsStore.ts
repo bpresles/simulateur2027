@@ -63,7 +63,7 @@ interface SettingsActions {
 export type SettingsStore = Settings & SettingsActions
 
 const STORAGE_KEY = 'simulateur2027:settings'
-const STORAGE_VERSION = 21
+const STORAGE_VERSION = 22
 
 export const useSettings = create<SettingsStore>()(
   persist(

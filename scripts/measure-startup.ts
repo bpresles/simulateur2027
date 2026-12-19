@@ -37,7 +37,7 @@ interface PreviewServer {
 }
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url))
-const VITE_BIN = fileURLToPath(new URL('../node_modules/vite/bin/vite.js', import.meta.url))
+const VITE_BIN = fileURLToPath(new URL('../node_modules/.bin/vite', import.meta.url))
 const delay = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
 
 const INIT_SCRIPT = `
@@ -100,7 +100,8 @@ const METHODOLOGY_METRICS = `
       (entry) =>
         entry.name.includes('/assets/Methodology-') ||
         entry.name.includes('/assets/webValidation-') ||
-        entry.name.includes('/fonts/'),
+        entry.name.includes('/fonts/') ||
+        entry.name.includes('.json'),
     )
     .map((entry) => ({ name: entry.name, transferSize: entry.transferSize, duration: Math.round(entry.duration * 10) / 10 }))
   return {
@@ -118,8 +119,8 @@ async function startServer(): Promise<PreviewServer> {
   const port = Number(process.env.PORT ?? 4173)
   const origin = `http://127.0.0.1:${port}`
   const server = spawn(
-    process.execPath,
-    [VITE_BIN, 'preview', '--host', '127.0.0.1', '--port', String(port), '--strictPort'],
+    VITE_BIN,
+    ['preview', '--host', '127.0.0.1', '--port', String(port), '--strictPort'],
     { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] },
   )
   let output = ''
@@ -179,6 +180,7 @@ async function measure(browser: Browser, origin: string) {
   const externalFonts = initial.resources.filter((resource) =>
     /^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(resource.name),
   )
+  const initialJsonRequests = initial.resources.filter((resource) => resource.name.includes('.json'))
 
   await page.evaluate(`performance.mark('methodologie-debut')`)
   await page.getByRole('link', { name: 'Méthodologie', exact: true }).click()
@@ -187,6 +189,7 @@ async function measure(browser: Browser, origin: string) {
   })
   await page.evaluate('document.fonts.ready')
   const methodology = await page.evaluate<MethodologyMetrics>(METHODOLOGY_METRICS)
+  const methodologyJsonRequests = methodology.resources.filter((resource) => resource.name.includes('.json'))
 
   const report = {
     measuredAt: new Date().toISOString(),
@@ -198,8 +201,12 @@ async function measure(browser: Browser, origin: string) {
       webValidationChunkLoaded: initialWebValidation.length > 0,
       localFontCount: localFonts.length,
       externalFontCount: externalFonts.length,
+      jsonRequestCount: initialJsonRequests.length,
     },
-    methodology,
+    methodology: {
+      ...methodology,
+      jsonRequestCount: methodologyJsonRequests.length,
+    },
     pageErrors,
     consoleErrors,
   }
@@ -212,6 +219,12 @@ async function measure(browser: Browser, origin: string) {
   assert.equal(initial.archivoLoaded, true, 'Archivo doit être disponible')
   assert.equal(initialMethodology.length, 0, 'Le chunk Méthodologie ne doit pas être chargé au démarrage')
   assert.equal(initialWebValidation.length, 0, 'Le chunk de validation ne doit pas être chargé au démarrage')
+  assert.equal(initialJsonRequests.length, 0, 'Les données initiales sont embarquées dans les chunks JavaScript')
+  assert.equal(
+    methodologyJsonRequests.length,
+    0,
+    'Les JSON historiques sont embarqués dans le chunk lazy, pas demandés comme ressources HTTP séparées',
+  )
   assert.equal(methodology.title, 'Méthodologie et validation')
   assert.equal(methodology.path, '/methodologie')
   assert.equal(methodology.sourceSerifLoaded, true, 'Source Serif 4 doit être disponible')
