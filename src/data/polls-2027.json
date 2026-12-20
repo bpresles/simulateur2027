@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-20",
   "electionDate": "2027-04-18",
   "windowDays": 21,
   "collection": {
@@ -1106,6 +1106,85 @@
   ],
   "polls": [
     {
+      "id": "harris-interactive-toluna-20261217",
+      "origin": "wikipedia",
+      "institute": "Harris Interactive (Toluna)",
+      "sponsor": "Non indiqué",
+      "fieldwork": {
+        "start": "2026-12-15",
+        "end": "2026-12-17"
+      },
+      "sampleSize": 2059,
+      "sources": [
+        {
+          "label": "Publication",
+          "url": "https://www.rtl.fr/actu/politique/sondage-rtl-presidentielle-2027-melenchon-en-legere-progression-et-lisnard-solide-les-candidats-au-coude-a-coude-pour-le-second-tour-7900709381"
+        },
+        {
+          "label": "Wikipedia – liste des sondages",
+          "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+        }
+      ],
+      "note": "Repris de Wikipedia : chiffres non revérifiés.",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "label": "Attal, Philippe",
+          "scores": {
+            "arthaud": 1,
+            "melenchon": 19,
+            "roussel": 1,
+            "glucksmann": 10,
+            "attal": 5,
+            "philippe": 6,
+            "villepin": 2,
+            "retailleau": 3,
+            "lisnard": 17,
+            "dupont-aignan": 1,
+            "lepen": 31,
+            "zemmour": 3,
+            "riner": 1
+          }
+        },
+        {
+          "id": "H2",
+          "label": "Philippe",
+          "scores": {
+            "arthaud": 1,
+            "melenchon": 19,
+            "roussel": 2,
+            "glucksmann": 10,
+            "philippe": 8,
+            "villepin": 2,
+            "retailleau": 3,
+            "lisnard": 18,
+            "dupont-aignan": 1,
+            "lepen": 31,
+            "zemmour": 4,
+            "riner": 1
+          }
+        },
+        {
+          "id": "H3",
+          "label": "Attal",
+          "scores": {
+            "arthaud": 1,
+            "melenchon": 18,
+            "roussel": 2,
+            "glucksmann": 11,
+            "attal": 6,
+            "villepin": 2,
+            "retailleau": 4,
+            "lisnard": 18,
+            "dupont-aignan": 1,
+            "lepen": 32,
+            "zemmour": 4,
+            "riner": 1
+          }
+        }
+      ]
+    },
+    {
       "id": "ifop-fiducial-20261216",
       "origin": "wikipedia",
       "institute": "Ifop-Fiducial",
@@ -1482,149 +1561,6 @@
       ]
     },
     {
-      "id": "harris-interactive-toluna-20261203",
-      "origin": "wikipedia",
-      "institute": "Harris Interactive (Toluna)",
-      "sponsor": "RTL",
-      "fieldwork": {
-        "start": "2026-12-02",
-        "end": "2026-12-03"
-      },
-      "sampleSize": 2103,
-      "sources": [
-        {
-          "label": "Synthèse de l’institut",
-          "url": "https://tolunacorporate.com/fr/intentions-de-vote-a-lelection-presidentielle-2027-vague-11/",
-          "kind": "synthese"
-        },
-        {
-          "label": "Notice (Commission des sondages)",
-          "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf",
-          "kind": "notice"
-        },
-        {
-          "label": "Wikipedia – liste des sondages",
-          "url": "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
-        }
-      ],
-      "note": "Repris de Wikipedia : chiffres non revérifiés.",
-      "hypotheses": [
-        {
-          "id": "H1",
-          "label": "Tondelier, Attal, Philippe",
-          "scores": {
-            "arthaud": 1,
-            "melenchon": 17,
-            "roussel": 1,
-            "tondelier": 1,
-            "glucksmann": 9,
-            "attal": 5,
-            "philippe": 6,
-            "villepin": 2,
-            "retailleau": 4,
-            "lisnard": 16,
-            "dupont-aignan": 1,
-            "lepen": 31,
-            "zemmour": 5,
-            "riner": 1
-          }
-        },
-        {
-          "id": "H2",
-          "label": "Attal, Philippe",
-          "scores": {
-            "arthaud": 1,
-            "melenchon": 17,
-            "roussel": 1,
-            "glucksmann": 10,
-            "attal": 5,
-            "philippe": 6,
-            "villepin": 2,
-            "retailleau": 4,
-            "lisnard": 16,
-            "dupont-aignan": 1,
-            "lepen": 31,
-            "zemmour": 5,
-            "riner": 1
-          }
-        },
-        {
-          "id": "H3",
-          "label": "Tondelier, Philippe",
-          "scores": {
-            "arthaud": 1,
-            "melenchon": 18,
-            "roussel": 1,
-            "tondelier": 1,
-            "glucksmann": 10,
-            "philippe": 8,
-            "villepin": 2,
-            "retailleau": 3,
-            "lisnard": 18,
-            "dupont-aignan": 1,
-            "lepen": 32,
-            "zemmour": 4,
-            "riner": 1
-          }
-        },
-        {
-          "id": "H4",
-          "label": "Philippe",
-          "scores": {
-            "arthaud": 1,
-            "melenchon": 18,
-            "roussel": 2,
-            "glucksmann": 10,
-            "philippe": 8,
-            "villepin": 2,
-            "retailleau": 4,
-            "lisnard": 17,
-            "dupont-aignan": 1,
-            "lepen": 32,
-            "zemmour": 4,
-            "riner": 1
-          }
-        },
-        {
-          "id": "H5",
-          "label": "Tondelier, Attal",
-          "scores": {
-            "arthaud": 1,
-            "melenchon": 17,
-            "roussel": 2,
-            "tondelier": 1,
-            "glucksmann": 11,
-            "attal": 6,
-            "villepin": 2,
-            "retailleau": 5,
-            "lisnard": 16,
-            "dupont-aignan": 1,
-            "lepen": 33,
-            "zemmour": 4,
-            "riner": 1
-          }
-        },
-        {
-          "id": "H6",
-          "label": "Attal",
-          "scores": {
-            "arthaud": 1,
-            "melenchon": 18,
-            "roussel": 2,
-            "glucksmann": 11,
-            "attal": 6,
-            "villepin": 2,
-            "retailleau": 4,
-            "lisnard": 17,
-            "dupont-aignan": 1,
-            "lepen": 33,
-            "zemmour": 4,
-            "riner": 1
-          }
-        }
-      ]
-    },
-    {
       "id": "ipsos-bva-20261203",
       "origin": "wikipedia",
       "institute": "Ipsos BVA",
@@ -1941,6 +1877,36 @@
   "secondRoundPolls": [
     {
       "origin": "wikipedia",
+      "institute": "Harris Interactive (Toluna)",
+      "sponsor": "Non indiqué",
+      "fieldwork": {
+        "start": "2026-12-15",
+        "end": "2026-12-17"
+      },
+      "sampleSize": 2059,
+      "url": "https://www.cnews.fr/france/2026-12-20/presidentielle-2027-jean-luc-melenchon-et-david-lisnard-se-talonnent-pour-acceder",
+      "scores": {
+        "lisnard": 50,
+        "lepen": 50
+      }
+    },
+    {
+      "origin": "wikipedia",
+      "institute": "Harris Interactive (Toluna)",
+      "sponsor": "Non indiqué",
+      "fieldwork": {
+        "start": "2026-12-15",
+        "end": "2026-12-17"
+      },
+      "sampleSize": 2059,
+      "url": "https://www.cnews.fr/france/2026-12-20/presidentielle-2027-jean-luc-melenchon-et-david-lisnard-se-talonnent-pour-acceder",
+      "scores": {
+        "melenchon": 34,
+        "lepen": 66
+      }
+    },
+    {
+      "origin": "wikipedia",
       "institute": "Ifop-Fiducial",
       "sponsor": "Non indiqué",
       "fieldwork": {
@@ -2207,36 +2173,6 @@
       "scores": {
         "glucksmann": 46,
         "lepen": 54
-      }
-    },
-    {
-      "origin": "wikipedia",
-      "institute": "Harris Interactive (Toluna)",
-      "sponsor": "RTL",
-      "fieldwork": {
-        "start": "2026-12-02",
-        "end": "2026-12-03"
-      },
-      "sampleSize": 2103,
-      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf",
-      "scores": {
-        "lisnard": 50,
-        "lepen": 50
-      }
-    },
-    {
-      "origin": "wikipedia",
-      "institute": "Harris Interactive (Toluna)",
-      "sponsor": "RTL",
-      "fieldwork": {
-        "start": "2026-12-02",
-        "end": "2026-12-03"
-      },
-      "sampleSize": 2103,
-      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf",
-      "scores": {
-        "melenchon": 31,
-        "lepen": 69
       }
     },
     {
