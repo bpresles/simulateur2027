@@ -751,6 +751,10 @@ hors du périmètre de couverture (sous `src/` seulement).
 ### CI et fraîcheur des sources
 
 - Le job `verify` est requis sur `main`, avec branche à jour et protection applicable aux administrateurs.
+- `sync-polls.yml` publie les données via la PR technique `sync-polls/automated` : comme une PR créée avec
+  `GITHUB_TOKEN` ne déclenche pas la CI, le workflow exécute lui-même les mêmes contrôles sur le commit, publie un
+  statut de commit `verify` (`statuses: write`), puis fusionne automatiquement après succès. La fusion dans `main`
+  déclenche Vercel ; aucun push direct sur la branche protégée n'est tenté.
 - `sync-polls.yml` ouvre/commente `[sync-polls] Synchronisation en échec` puis ferme l'issue après rétablissement.
 - `data-freshness.yml` vérifie toutes les 6 h le dernier succès de synchronisation sur `main` et alerte au-delà de 48 h, y
   compris si le workflow est désactivé ou ne produit plus de run.

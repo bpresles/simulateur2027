@@ -9,6 +9,8 @@ on:
 permissions:
   contents: write
   issues: write
+  pull-requests: write
+  statuses: write
 
 concurrency:
   group: sync-polls
@@ -23,6 +25,11 @@ jobs:
       VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
     steps:
       - uses: actions/checkout@v4
+
+      - name: Se baser sur le dernier main
+        run: |
+          git fetch origin main
+          git rebase origin main
 
       - uses: oven-sh/setup-bun@v2
         with:
@@ -44,22 +51,99 @@ jobs:
           SYNC_CHOICE_UNCERTAINTY_FILE: /tmp/sync-choice-uncertainty.md
         run: bun run sync-polls
 
-      - name: Vérifier les données (tests et build)
+      # Une PR créée avec GITHUB_TOKEN ne déclenche pas la CI. Le contrôle est donc exécuté ici sur le
+      # commit de la PR, puis publié comme statut de commit : contrairement à un check workflow_dispatch,
+      # ce statut satisfait la protection de main. La branche technique est réutilisée d'une sync à l'autre.
+      - name: Préparer la pull request de synchronisation
         if: steps.sync.outputs.changed == 'true'
+        id: prepare
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          bun run test
-          bun run build
+          BRANCH="sync-polls/automated"
+          TITLE="Données : synchronisation des sondages du $(date -u +%d/%m/%Y)"
+          BODY="Synchronisation automatique des sondages du $(date -u +%d/%m/%Y).
 
-      # Le push sur la branche principale déclenche le déploiement de production par l'intégration Git de Vercel.
-      - name: Publier les nouvelles données
-        if: steps.sync.outputs.changed == 'true'
-        run: |
+          La fusion dans main est effectuée par ce workflow après lint, TypeScript, tests avec couverture,
+          build et contrôle du bundle. Journal : ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
           git add src/data/polls-2027.json src/data/polls-history-2027.json src/data/choice-uncertainty-2027.json
-          git commit -m "Données : synchronisation des sondages du $(date -u +%d/%m/%Y)"
-          git pull --rebase origin main
-          git push
+          git commit -m "$TITLE"
+          git push --force origin "$BRANCH"
+          PR_NUMBER="$(gh pr list --state open --head "${GITHUB_REPOSITORY_OWNER}:${BRANCH}" --json number --jq '.[0].number // empty')"
+          if [ -z "$PR_NUMBER" ]; then
+            gh pr create --base main --head "$BRANCH" --title "$TITLE" --body "$BODY" > /dev/null
+            PR_NUMBER="$(gh pr list --state open --head "${GITHUB_REPOSITORY_OWNER}:${BRANCH}" --json number --jq '.[0].number // empty')"
+          else
+            gh pr edit "$PR_NUMBER" --title "$TITLE" --body "$BODY"
+          fi
+          if [ -z "$PR_NUMBER" ]; then
+            echo "Impossible de retrouver la pull request de synchronisation." >&2
+            exit 1
+          fi
+          {
+            echo "branch=$BRANCH"
+            echo "pr_number=$PR_NUMBER"
+            echo "head_sha=$(git rev-parse HEAD)"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Vérifier le commit de la pull request
+        if: steps.prepare.outcome == 'success'
+        id: verify
+        run: |
+          bun run lint
+          bun run typecheck
+          bun run test:coverage
+          bun run build
+          bun run check:bundle
+
+      - name: Publier le statut de commit verify
+        if: ${{ always() && steps.prepare.outcome == 'success' }}
+        id: report
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ steps.prepare.outputs.head_sha }}
+          VERIFY_OUTCOME: ${{ steps.verify.outcome }}
+        run: |
+          STATE="failure"
+          if [ "$VERIFY_OUTCOME" = "success" ]; then
+            STATE="success"
+          fi
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/statuses/${HEAD_SHA}" \
+            -f state="$STATE" \
+            -f context="verify" \
+            -f description="Lint, TypeScript, tests, build et bundle : ${STATE}" \
+            -f target_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+
+      # La fusion dans main déclenche le déploiement de production par l'intégration Git de Vercel.
+      - name: Fusionner automatiquement dans main
+        if: steps.verify.outcome == 'success' && steps.report.outcome == 'success'
+        id: merge
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ steps.prepare.outputs.pr_number }}
+        run: |
+          # Laisser à GitHub un court délai pour enregistrer le statut avant d'évaluer la fusion.
+          for attempt in {1..12}; do
+            STATUS="$(gh pr view "$PR_NUMBER" --json mergeStateStatus --jq '.mergeStateStatus')"
+            if [ "$STATUS" = "CLEAN" ]; then
+              break
+            fi
+            sleep 5
+          done
+          gh pr merge "$PR_NUMBER" --merge
+
+      - name: Supprimer la branche technique après fusion
+        if: steps.merge.outcome == 'success'
+        continue-on-error: true
+        env:
+          BRANCH: ${{ steps.prepare.outputs.branch }}
+        run: git push origin --delete "$BRANCH"
 
       - name: Ouvrir une alerte structurelle (non bloquant)
         if: steps.sync.outputs.has_alerts == 'true'
@@ -105,11 +189,12 @@ jobs:
           done
 
       - name: Redéployer sur Vercel (Deploy Hook)
-        if: steps.sync.outputs.changed == 'true' && env.VERCEL_DEPLOY_HOOK_URL != ''
+        if: steps.merge.outcome == 'success' && env.VERCEL_DEPLOY_HOOK_URL != ''
+        id: deploy
         run: curl -fsS -X POST "$VERCEL_DEPLOY_HOOK_URL"
 
       - name: Fermer l'alerte de synchronisation après rétablissement (non bloquant)
-        if: steps.sync.outcome == 'success'
+        if: ${{ always() && steps.sync.outcome == 'success' && (steps.sync.outputs.changed == 'false' || steps.merge.outcome == 'success') && (env.VERCEL_DEPLOY_HOOK_URL == '' || steps.deploy.outcome == 'success') }}
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -120,13 +205,13 @@ jobs:
           done
 
       - name: Ouvrir une alerte si la synchronisation échoue (non bloquant)
-        if: ${{ always() && steps.sync.outcome == 'failure' }}
+        if: ${{ always() && (steps.sync.outcome == 'failure' || steps.prepare.outcome == 'failure' || steps.verify.outcome == 'failure' || steps.report.outcome == 'failure' || steps.merge.outcome == 'failure' || steps.deploy.outcome == 'failure') }}
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TITLE="[sync-polls] Synchronisation en échec"
-          BODY="La synchronisation des sources a échoué le $(date -u +%d/%m/%Y). Les données publiées restent inchangées. Journal : ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          BODY="La synchronisation, la fusion ou le déploiement a échoué le $(date -u +%d/%m/%Y). Les données ne sont fusionnées qu'après un contrôle verify réussi. Journal : ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
           EXISTING="$(gh issue list --state open --search "\"$TITLE\" in:title" --json number,body --jq '.[0] // empty')"
           if [ -z "$EXISTING" ]; then
             gh issue create --title "$TITLE" --body "$BODY"
