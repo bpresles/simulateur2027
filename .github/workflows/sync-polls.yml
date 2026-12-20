@@ -73,10 +73,10 @@ jobs:
           git add src/data/polls-2027.json src/data/polls-history-2027.json src/data/choice-uncertainty-2027.json
           git commit -m "$TITLE"
           git push --force origin "$BRANCH"
-          PR_NUMBER="$(gh pr list --state open --head "${GITHUB_REPOSITORY_OWNER}:${BRANCH}" --json number --jq '.[0].number // empty')"
+          PR_NUMBER="$(gh pr list --state open --head "$BRANCH" --json number --jq '.[0].number // empty')"
           if [ -z "$PR_NUMBER" ]; then
-            gh pr create --base main --head "$BRANCH" --title "$TITLE" --body "$BODY" > /dev/null
-            PR_NUMBER="$(gh pr list --state open --head "${GITHUB_REPOSITORY_OWNER}:${BRANCH}" --json number --jq '.[0].number // empty')"
+            PR_URL="$(gh pr create --base main --head "$BRANCH" --title "$TITLE" --body "$BODY")"
+            PR_NUMBER="${PR_URL##*/}"
           else
             gh pr edit "$PR_NUMBER" --title "$TITLE" --body "$BODY"
           fi
