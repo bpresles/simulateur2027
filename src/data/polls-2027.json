@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-20",
+  "asOf": "2026-12-22",
   "electionDate": "2027-04-18",
   "windowDays": 21,
   "collection": {
@@ -1117,8 +1117,14 @@
       "sampleSize": 2059,
       "sources": [
         {
-          "label": "Publication",
-          "url": "https://www.rtl.fr/actu/politique/sondage-rtl-presidentielle-2027-melenchon-en-legere-progression-et-lisnard-solide-les-candidats-au-coude-a-coude-pour-le-second-tour-7900709381"
+          "label": "Synthèse de l’institut",
+          "url": "https://tolunacorporate.com/fr/intentions-de-vote-a-lelection-presidentielle-2027-vague-12/",
+          "kind": "synthese"
+        },
+        {
+          "label": "Notice (Commission des sondages)",
+          "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10442-pres-iv-toluna-harris-interactive-20-decembre.pdf",
+          "kind": "notice"
         },
         {
           "label": "Wikipedia – liste des sondages",
@@ -1196,8 +1202,9 @@
       "sampleSize": 1605,
       "sources": [
         {
-          "label": "Publication",
-          "url": "https://www.sudradio.fr/sud-radio/exclu-presidentielle-2027-david-lisnard-confirme-la-tendance"
+          "label": "Notice (Commission des sondages)",
+          "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10434-pres-iv-ifop-16-decembre.pdf",
+          "kind": "notice"
         },
         {
           "label": "Wikipedia – liste des sondages",
@@ -1324,7 +1331,7 @@
       "id": "yougov-20261215",
       "origin": "wikipedia",
       "institute": "YouGov",
-      "sponsor": "Non indiqué",
+      "sponsor": "Le HuffPost",
       "fieldwork": {
         "start": "2026-12-09",
         "end": "2026-12-15"
@@ -1332,8 +1339,9 @@
       "sampleSize": 1045,
       "sources": [
         {
-          "label": "Publication",
-          "url": "https://www.huffingtonpost.fr/politique/article/dans-notre-sondage-pour-la-presidentielle-le-match-est-toujours-aussi-serre-pour-la-deuxieme-place_375077.html"
+          "label": "Notice (Commission des sondages)",
+          "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
+          "kind": "notice"
         },
         {
           "label": "Wikipedia – liste des sondages",
@@ -1884,7 +1892,7 @@
         "end": "2026-12-17"
       },
       "sampleSize": 2059,
-      "url": "https://www.cnews.fr/france/2026-12-20/presidentielle-2027-jean-luc-melenchon-et-david-lisnard-se-talonnent-pour-acceder",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10442-pres-iv-toluna-harris-interactive-20-decembre.pdf",
       "scores": {
         "lisnard": 50,
         "lepen": 50
@@ -1899,7 +1907,7 @@
         "end": "2026-12-17"
       },
       "sampleSize": 2059,
-      "url": "https://www.cnews.fr/france/2026-12-20/presidentielle-2027-jean-luc-melenchon-et-david-lisnard-se-talonnent-pour-acceder",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10442-pres-iv-toluna-harris-interactive-20-decembre.pdf",
       "scores": {
         "melenchon": 34,
         "lepen": 66
@@ -1914,7 +1922,7 @@
         "end": "2026-12-16"
       },
       "sampleSize": 1605,
-      "url": "https://www.sudradio.fr/sud-radio/exclu-presidentielle-2027-david-lisnard-confirme-la-tendance",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10434-pres-iv-ifop-16-decembre.pdf",
       "scores": {
         "glucksmann": 45,
         "lepen": 55
@@ -1929,7 +1937,7 @@
         "end": "2026-12-16"
       },
       "sampleSize": 1605,
-      "url": "https://www.sudradio.fr/sud-radio/exclu-presidentielle-2027-david-lisnard-confirme-la-tendance",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10434-pres-iv-ifop-16-decembre.pdf",
       "scores": {
         "lisnard": 49,
         "lepen": 51
@@ -1944,7 +1952,7 @@
         "end": "2026-12-16"
       },
       "sampleSize": 1605,
-      "url": "https://www.sudradio.fr/sud-radio/exclu-presidentielle-2027-david-lisnard-confirme-la-tendance",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10434-pres-iv-ifop-16-decembre.pdf",
       "scores": {
         "melenchon": 34,
         "lepen": 66
@@ -1959,7 +1967,7 @@
         "end": "2026-12-16"
       },
       "sampleSize": 1605,
-      "url": "https://www.sudradio.fr/sud-radio/exclu-presidentielle-2027-david-lisnard-confirme-la-tendance",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10434-pres-iv-ifop-16-decembre.pdf",
       "scores": {
         "philippe": 43,
         "lepen": 57
@@ -1968,13 +1976,13 @@
     {
       "origin": "wikipedia",
       "institute": "YouGov",
-      "sponsor": "Non indiqué",
+      "sponsor": "Le HuffPost",
       "fieldwork": {
         "start": "2026-12-09",
         "end": "2026-12-15"
       },
       "sampleSize": 1045,
-      "url": "https://www.huffingtonpost.fr/politique/article/dans-notre-sondage-pour-la-presidentielle-le-match-est-toujours-aussi-serre-pour-la-deuxieme-place_375077.html",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
       "scores": {
         "attal": 40,
         "lepen": 60
@@ -1998,13 +2006,13 @@
     {
       "origin": "wikipedia",
       "institute": "YouGov",
-      "sponsor": "Non indiqué",
+      "sponsor": "Le HuffPost",
       "fieldwork": {
         "start": "2026-12-09",
         "end": "2026-12-15"
       },
       "sampleSize": 1045,
-      "url": "https://www.huffingtonpost.fr/politique/article/dans-notre-sondage-pour-la-presidentielle-le-match-est-toujours-aussi-serre-pour-la-deuxieme-place_375077.html",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
       "scores": {
         "glucksmann": 44,
         "lepen": 56
@@ -2028,13 +2036,13 @@
     {
       "origin": "wikipedia",
       "institute": "YouGov",
-      "sponsor": "Non indiqué",
+      "sponsor": "Le HuffPost",
       "fieldwork": {
         "start": "2026-12-09",
         "end": "2026-12-15"
       },
       "sampleSize": 1045,
-      "url": "https://www.huffingtonpost.fr/politique/article/dans-notre-sondage-pour-la-presidentielle-le-match-est-toujours-aussi-serre-pour-la-deuxieme-place_375077.html",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
       "scores": {
         "lisnard": 47,
         "lepen": 53
@@ -2058,13 +2066,13 @@
     {
       "origin": "wikipedia",
       "institute": "YouGov",
-      "sponsor": "Non indiqué",
+      "sponsor": "Le HuffPost",
       "fieldwork": {
         "start": "2026-12-09",
         "end": "2026-12-15"
       },
       "sampleSize": 1045,
-      "url": "https://www.huffingtonpost.fr/politique/article/dans-notre-sondage-pour-la-presidentielle-le-match-est-toujours-aussi-serre-pour-la-deuxieme-place_375077.html",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
       "scores": {
         "melenchon": 33,
         "lepen": 67
@@ -2073,13 +2081,13 @@
     {
       "origin": "wikipedia",
       "institute": "YouGov",
-      "sponsor": "Non indiqué",
+      "sponsor": "Le HuffPost",
       "fieldwork": {
         "start": "2026-12-09",
         "end": "2026-12-15"
       },
       "sampleSize": 1045,
-      "url": "https://www.huffingtonpost.fr/politique/article/dans-notre-sondage-pour-la-presidentielle-le-match-est-toujours-aussi-serre-pour-la-deuxieme-place_375077.html",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
       "scores": {
         "philippe": 42,
         "lepen": 58
@@ -2088,13 +2096,13 @@
     {
       "origin": "wikipedia",
       "institute": "YouGov",
-      "sponsor": "Non indiqué",
+      "sponsor": "Le HuffPost",
       "fieldwork": {
         "start": "2026-12-09",
         "end": "2026-12-15"
       },
       "sampleSize": 1045,
-      "url": "https://www.huffingtonpost.fr/politique/article/dans-notre-sondage-pour-la-presidentielle-le-match-est-toujours-aussi-serre-pour-la-deuxieme-place_375077.html",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
       "scores": {
         "melenchon": 38,
         "philippe": 62
